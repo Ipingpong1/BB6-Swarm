@@ -98,3 +98,30 @@ odd-remainder overflow G. Simulation shows G can map into H (P(32) → P(114) �
 question is genuinely arithmetic. symcheck changes this round: matcher tries right-then-left
 order and enumerates all matches (the first non-trivial one wins); new HaltReached /
 `halts: true` lemma kind. Regression certs still pass.
+
+### 7. Soundness testing of symcheck (honest status: WEAK)
+- `tools_s5/soundtest.py`: random 3/4/5-state machines + single-transition mutants of the BB(4)/BB(5)
+  champions; for machines that halt at >= 15 steps, certificates are guessed by autofam from
+  prefixes of the run and must all be rejected. 5 s per certificate.
+- First design bug: random 3-state machines essentially never halt late (0 of 12,714 halted after
+  >= 40 steps), so the first runs tested nothing. Fixed by adding champion mutants.
+- Result so far (seed 11, 4 states): 60 guessed certificates for halting machines, **0 wrongly
+  accepted**. But they come from only **2 distinct halting machines** (halt at 45 and 53 steps),
+  so this proves little. 16 of 30 random non-halting machines got verified certificates (the
+  checker is not vacuous). More seeds were still running at session end
+  (`$SCRATCH/soundtest2.out`, not committed).
+- Stronger evidence for the specific 127123 lemmas: independent concrete cross-check
+  (`lemmatest.py`, 30-40 random instances per lemma, random context), plus direct simulation of the
+  predicted halting set (M <= 130).
+- **A referee should still re-check symcheck by hand**, especially `match_side` (partial
+  consumption, peel-while-assembling), `try_chain` rotation, `canon`, and the induction-hypothesis
+  restriction in `try_lemmas`. Acceleration code is experimental and unused.
+
+## Summary of this session's results
+- NONHALT/HALT claims: **none** (`results/s5-hand-proofs.jsonl` is intentionally empty).
+- Best partial result: 127123 reduced to "does the phase orbit 6, 21, 30, 65, 126, 316, 12461, …
+  ever hit H = {2^{J+3}-2J-6}", with every branch except the odd-remainder overflow G mechanically
+  proven (incl. the halting branch). Next step for a successor: decode G as lemmas
+  (notes/s5-proofs/127123.md §5).
+- Negative results: all "regular-looking" machines surveyed (list in §2) are Collatz-like at the
+  phase level; lemma-free CEGAR edge-family closure decides 0/608.
