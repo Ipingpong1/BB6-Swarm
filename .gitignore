@@ -1,2 +1,4 @@
 # raw sweep logs are committed gzipped (*.attempts.jsonl.gz)
 analysis/s2/sweeps/*.attempts.jsonl
+__pycache__/
+*.pyc
