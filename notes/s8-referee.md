@@ -434,3 +434,9 @@ Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
 No claims anywhere; only s2 committed since 11:20; protected files unchanged. New s2 checker
 `check_lb.py` reviewed (impossibility certificates only; audit driver hardened accordingly).
 Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
+
+### 2026-11-05 12:49 UTC
+No claims anywhere; s1 and s2 committed (search/triage side). Protected files unchanged. s2 `check_lb.py`
+extended to block-size k > 1 impossibility certificates (block-grid pumping); still never a halting
+decision, and `audit_claims.py` refuses `ctl-lb*` certificates as proofs. Strong set unchanged:
+597 direct-verified + 326 macrosim-verified.
