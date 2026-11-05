@@ -274,3 +274,8 @@ bbchallenge tooling has to be checked by the human against the live status and r
 - **Larger block sizes for the bounded-shape machines** (`results_s6_raw/shape_counts_bounded_bigk.txt`):
   only 3 of 217 have fewer shapes at k in {5,6,8} than at k<=4 (70977: 1098 vs 1202 at k=8; 10681,
   9146 at k=6); ASC at those k: too many nodes / time. Block size is not the bottleneck.
+- **Big-budget rerun stopped at 7/131** (all UNKNOWN; mostly "too many nodes" with 8k–20k nodes vs
+  ~100 observed shapes = divergent abstract exploration). 95029 and 127123 with the 10-min budget:
+  "halting branch feasible" (template collapse). Stopped deliberately: the failure mode was already
+  clear and the remaining ~7 CPU-hours were very unlikely to change it. To resume:
+  `ASC_MAX_MACRO=1000000 ASC_MAX_NODES=20000 ASC_NODE_FACTOR=100 python3 tools_s6/run_asc.py tests_s6/holdouts_bigbudget.txt OUT 3 1,2 300`.
