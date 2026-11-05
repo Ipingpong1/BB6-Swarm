@@ -63,8 +63,10 @@ int main(int argc,char**argv){
         // candidate M from total length: the pattern's literal (outer) zeros are stripped by the comparison below
         long long fixedlen=patlen(0);
         long long span = (hdir==1)? (h - (a<h?a:h)) : (z - h);
-        for(long long M=0; M<=N*8+64; M++){
-          long long plen = fixedlen + varw*M; if(plen < span-2 || plen > span+2+fixedlen) { if(plen>span+2+fixedlen) break; else continue; }
+        long long Mc = varw? (span - fixedlen)/varw : 0; if(Mc<0) Mc=0;
+        long long Mlo = Mc - (fixedlen/ (varw?varw:1)) - 4; if(Mlo<0) Mlo=0;
+        for(long long M=Mlo; M<=Mc+4; M++){
+          long long plen = fixedlen + varw*M;
           // build pattern in scratch at a far region and compare aligned at head
           static unsigned char pt[1<<22]; long long sb=(1<<21); long long plo,phi; memset(pt+sb-4, 0, plen+8);
           // reuse build into t? use local copy: emulate build into pt

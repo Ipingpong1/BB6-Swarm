@@ -180,3 +180,13 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - Accelerated halting search (fastsim, 2e7 ops) on fixed-shape + F1 machines: reaches only 5e7..1e10 steps per
   machine (blocks do not compress), i.e. no better than s1's direct runs; stopped. No halts found.
 - 17454: N=179 does not return within 3e11 steps (no halt either); level trace running.
+- cfammap bug fixed: it only tried result exponents M <= 8N+64, so deep recursions were misreported as LIMIT
+  (e.g. 21328 N=3 -> 307, N=11 -> 11323). Halting detection was unaffected (census verdicts stand; its 'limit'
+  counts were inflated for runs before the fix).
+- **21328** `1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE` (census NOHALT): family `0^inf 1^N B> 0^inf`:
+  N even -> N+3; N=1 mod 4 -> (3N+17)/2; N=7 mod 8 -> (9N+85)/4; N=19 mod 32 -> (81N+1069)/16;
+  N=27 mod 64 -> (243N+3263)/32; deeper residues further down (factor 3/2 per binary-digit level).
+  N=3..200: 196 return, 0 halt, 43 and 123 still running (>3e9 steps). Trajectory 10,13,28,31,91,793,1198,...
+  matches. Binary-digit recursion -> each N ends after finitely many levels; non-halting would follow if no
+  branch ever halts (none seen). Mechanism has a variable tail (`1`, `1 1`, `0^3 1`, `0 0 1`) -> finite shape
+  set not yet found. CANDIDATE (like 17454).
