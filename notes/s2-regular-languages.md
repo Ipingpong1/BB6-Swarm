@@ -266,10 +266,12 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   configuration halts within 1e6 steps), **421 with no halting pump**.  Of the 187, 144 are
   *non-locally* fragile (a run >= 50 cells from the head, pumped by as little as +-1, leads to a halt
   >= 1000 steps later; e.g. 7085: run 1,895 cells left of the head, +1 -> halts after 479,190 steps).
-- Meaning for the FAR family: for the 187 fragile machines, any closed language containing the pumped
-  configuration is impossible, so a regular certificate would have to count those runs exactly
-  (unbounded runs -> impossible for a fixed DFA unless the run is bounded in the real dynamics).
-  This is strong, concrete evidence that a large part of the list needs arithmetic invariants.
+- Meaning for the FAR family: rigorous part: no certificate (of any kind) can contain a halting pumped
+  configuration.  Heuristic part (NOT a proof): if such pumps keep halting as the run grows over time,
+  a fixed DFA cannot separate w^e from w^(e+p) for all large e (pumping lemma), so a regular
+  certificate would need the run to stay bounded or be pinned by other context.  One time point was
+  tested, so this is evidence, not an impossibility result, that much of the list needs arithmetic
+  invariants.
   The 421 "no halting pump" machines are the only reasonable regular-CTL targets (CEGAR running on
   them: C_robust).  Caveat: "no halting pump within 1e6 steps" is not robustness forever, and
   multi-run perturbations were not tested.

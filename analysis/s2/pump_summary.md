@@ -3,7 +3,8 @@
 Configuration at T0 = 1e6 steps; each maximal run w^e (|w|<=4, e>=4) pumped to w^(e+p),
 p in {+-1,+-2,+-3,+-4,+-6,+-12,+60}; each pumped configuration simulated 1e6 steps.
 A halting pumped configuration is a concrete nearby halting configuration: any invariant /
-closed language containing it is not a certificate.  No halting pump within 1e6 steps does
+closed language containing it is not a certificate (rigorous).  That regular languages are therefore
+hopeless for these machines is only a heuristic reading (one time point, single-run pumps).  No halting pump within 1e6 steps does
 NOT mean robust forever.
 
 machines: 608, fragile (>=1 halting pump): 187, no halting pump: 421
