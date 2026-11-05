@@ -42,6 +42,22 @@ Sources (every entry is verified by direct simulation in bbsim; step count recor
 |---|---|---|---|---|---|---|
 | (no claims on any branch yet) | | | | | | |
 
+## Checker reviews
+
+### s2 `tools_s2/check_ctl.py` (ctl-macro-v1), read in full at commit 55ea51b
+Macro-block CTL: tape cut into k-cell blocks at fixed absolute positions; word = (u, (q,side,a), v);
+left DFA reads u left-to-right, right DFA reads v right-to-left; ACCEPT is a set of 5-tuples.
+I re-derived each condition from the word-level semantics:
+* (R)/(L) closure conditions match `lam(u a2)=left[s][a2]`, `rho(x v')=right[r][x]` exactly, including
+  the empty-side cases (extension by a 0-block, DFA state 0 = initial). Correct.
+* In-block macro step: HALT detected anywhere inside the block; LOOP = repeated (state,pos,cells) which
+  is a genuine cycle (the block evolution is closed). Correct.
+* Quantification over DFA states reachable from 0 is exhaustive for lam/rho values. Correct.
+* START word built from an explicit T0-step simulation, halting there -> INVALID. Correct.
+* Parser: '---', 'Z/H' and out-of-range next states all halt. Correct.
+Verdict: **no loophole found by reading**. Still to do when certificates exist: fuzz (wrong machine,
+one-transition mutation, tuple deletion) and run the search's output on the strong set.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
