@@ -391,3 +391,31 @@
 166072 1RB0LD_0RC---_0LD0RF_1LE1LD_0LA0RD_0RB1RA runs 3 pumped 28 halted 0 minhalt -1 selftest_fail 0/10391
 166286 1RB1LB_1RC0RD_0LA1RE_0RF1LC_1LA0RB_---1LC runs 9 pumped 108 halted 0 minhalt -1 selftest_fail 0/10400
 166700 1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB runs 14 pumped 176 halted 13 minhalt 1466 selftest_fail 0/10414 [run@-2099 p2 e6 =1 halts@2454] [run@-2086 p2 e53 =1 halts@2347] [run@-1979 p2 e101 =1 halts@2144] [run@-1776 p2 e61 =1 halts@2021] [run@-1653 p2 e90 =1 halts@1840] [run@-1472 p2 e11 =1 halts@1817] [run@-1449 p2 e43 =1 halts@1730] [run@-1362 p2 e11 =1 halts@1707] [run@-1339 p2 e43 =1 halts@1620] [run@-1252 p2 e11 =1 halts@1597] [run@-1229 p2 e43 =1 halts@1510] [run@-1142 p2 e11 =1 halts@1487] [run@-1119 p2 e10 =1 halts@1466]
+167030 1RB1RE_1RC0RF_1LD1RA_1LB1LD_1RC0RC_---0LD runs 196 pumped 2364 halted 0 minhalt -1 selftest_fail 0/10610
+167198 1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_---0RE runs 3 pumped 39 halted 0 minhalt -1 selftest_fail 0/10613
+168016 1RB1RA_1RC1LB_0LD0RA_1RF1LE_---1LF_1LC0LF runs 5 pumped 61 halted 0 minhalt -1 selftest_fail 0/10618
+168729 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0LD--- runs 6 pumped 64 halted 0 minhalt -1 selftest_fail 0/10624
+168752 1RB---_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF runs 49 pumped 590 halted 0 minhalt -1 selftest_fail 0/10673
+169745 1RB0LA_1LC1RF_---1LD_1RE0LA_1RA0RB_1RE0RF runs 6 pumped 75 halted 0 minhalt -1 selftest_fail 0/10679
+170561 1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB runs 3 pumped 39 halted 0 minhalt -1 selftest_fail 0/10682
+170624 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RA--- runs 5 pumped 65 halted 0 minhalt -1 selftest_fail 0/10687
+172044 1RB1RD_1RC1RB_1LD0RA_1RA0LE_1LF0LC_---1LE runs 10 pumped 128 halted 1 minhalt 547970 selftest_fail 0/10697 [run@-2404 p3 e77 =1 halts@547970]
+172498 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RD--- runs 7 pumped 90 halted 1 minhalt 450749 selftest_fail 0/10704 [run@729 p4 e39 =7 halts@450749]
+172963 1RB1RD_1LC0LC_0RD0LB_1RF0LE_0RD---_0RA1RC runs 58 pumped 707 halted 0 minhalt -1 selftest_fail 0/10762
+173433 1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD runs 5 pumped 64 halted 0 minhalt -1 selftest_fail 0/10767
+173562 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LD--- runs 6 pumped 77 halted 0 minhalt -1 selftest_fail 0/10773
+174142 1RB0LC_1LC0RF_1LD1RC_1LA0RE_1LB1RD_---0RD runs 81 pumped 985 halted 0 minhalt -1 selftest_fail 0/10854
+174393 1RB1LE_0RC---_1RD0LA_1RE0RB_0LA0LF_0LD1LF runs 6 pumped 78 halted 0 minhalt -1 selftest_fail 0/10860
+174634 1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA runs 4 pumped 38 halted 0 minhalt -1 selftest_fail 0/10864
+175438 1RB1RF_0RC1RD_1LC1LA_0LE1RE_1RA0RB_---0LC runs 8 pumped 99 halted 0 minhalt -1 selftest_fail 0/10872
+175626 1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RA--- runs 7 pumped 90 halted 0 minhalt -1 selftest_fail 0/10879
+175628 1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA runs 8 pumped 87 halted 0 minhalt -1 selftest_fail 0/10887
+176107 1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD runs 3 pumped 39 halted 0 minhalt -1 selftest_fail 0/10890
+176216 1RB1LD_0LC1RC_1RA1RD_1LE0RB_---1LF_0LC0LA runs 84 pumped 1009 halted 0 minhalt -1 selftest_fail 0/10974
+179721 1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA runs 4 pumped 51 halted 0 minhalt -1 selftest_fail 0/10978
+179725 1RB0RF_1RC0LD_1RD0RA_1LB1LE_0LB0RE_0RD--- runs 4 pumped 45 halted 0 minhalt -1 selftest_fail 0/10982
+180268 1RB1LF_1RC0RA_0RD1RA_1RE1LA_0LA---_1RF0LD runs 9 pumped 116 halted 1 minhalt 612113 selftest_fail 0/10991 [run@1192 p2 e48 =10 halts@612113]
+180313 1RB0RA_1RC0LC_0LD1RF_1RA1LE_1LD0LB_0RE--- runs 7 pumped 81 halted 0 minhalt -1 selftest_fail 0/10998
+180739 1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD runs 60 pumped 728 halted 0 minhalt -1 selftest_fail 0/11058
+181063 1RB1RB_0LC0LD_0LE1LD_1LB0RE_1RA0RF_1RD--- runs 63 pumped 756 halted 0 minhalt -1 selftest_fail 0/11121
+181655 1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB0LE runs 61 pumped 740 halted 0 minhalt -1 selftest_fail 0/11182
