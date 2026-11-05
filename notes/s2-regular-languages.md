@@ -459,3 +459,25 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - Why it does not help (abs_cex on 9516 with outer1c4p6 j=8): the abstraction already lies after 61
   macro steps with a 9-cell left part -- the cell that just left the window -- i.e. the same failure as
   plain n-grams, before the outer run matters at all.
+
+### 13:55 -- lower bounds at T0 = 1e7 and for block sizes 2, 3; nested shapes finished
+- k = 1, T0 = 1e7 (T1 = 3e6, d <= 40): 96 more bounds, all VALID.  Combined with T0 = 1e6 (a certificate
+  starting at step 0 contains both configurations): **113 of the 187 fragile machines have a rigorous
+  bound on at least one side (141 machine-sides)**; best per machine-side L: N=1:21, 2:19, 3:7, 4:10,
+  5:4, 6:3, 7:1, 8:1, 9:1; R: 1:28, 2:17, 3:3, 4:12, 5:8, 6:3, 7:2, 9:1.  A later T0 is not uniformly
+  better (12 machines improve, 27 get worse on the first 106).
+- Block sizes (lbpumpk.c; one witness configuration per grid offset, taken at a block crossing; pumps
+  by multiples of lcm(|w|, k)): k=2: 186 bounds, k=3: 309 bounds, all VALID by check_lb.  A
+  machine-side gets a bound for ALL ctl-macro-v1 certificates with that k only if every grid offset has
+  one (min over offsets): k=2: 92 machine-sides (N=1:33, 2:42, 3:7, 4:9, 6:1; best 63822 R 6);
+  k=3: 89 machine-sides (N=1:67, 2:11, 3:3, 4:7, 5:1; best 139325 R 5).
+  Files: analysis/s2/lb/ (raw lbpump output + certificates).
+- Reading: the rigorous bounds are small everywhere (<= 9 at k = 1).  They prove that the cheapest
+  regular certificates are impossible for these machines, but say nothing about the 10-20-state range
+  where the existing FAR deciders also searched.  The bound is capped by the length e of the sensitive
+  run, and sensitive runs are short.
+- Nested shapes (shape2, variants 20000:7:0 and 200000:97:0, <= 20,000 states; the 8-variant run was
+  stopped after 21 machines for time and kept as *_partial): **0/608** (NO_CERT 1,477, TOO_BIG 953,
+  TIMEOUT 2); among the NO_CERT attempts the abstract run reaches the sink class in 1,147 (the
+  generalisation failure) and stays within observed shapes in 330.  Soundness on the 923 strong
+  halters: 0 certificates.
