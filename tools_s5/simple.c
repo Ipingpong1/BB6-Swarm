@@ -26,7 +26,7 @@ int main(int argc,char**argv){
         for(int b=0;b<nb;b++){ long long L=be[b]-bs[b]+1; int hp=(pos>=bs[b]&&pos<=be[b]);
           if(L==1||(L<4&&tape[bs[b]]!=tape[bs[b]+1])){for(long long q=bs[b];q<=be[b];q++){ if(q==pos)printf("[%c>",'A'+st); putchar('0'+tape[q]); if(q==pos)putchar(']');} putchar(' ');}
           else if(tape[bs[b]]==tape[bs[b]+1]) printf("%s(%d)^%lld ",hp?"*":"",tape[bs[b]],L);
-          else printf("%s(%d%d)^%lld%s ",hp?"*":"",tape[bs[b]],tape[bs[b]+1],L/2,L%2?(tape[bs[b]]?"1":"0"):"");
+          else printf("%s(%d%d)^%lld %s ",hp?"*":"",tape[bs[b]],tape[bs[b]+1],L/2,L%2?(tape[bs[b]]?"1":"0"):"");
           if(hp&&L>1) printf("{%c@%lld} ",'A'+st,pos-bs[b]); }
         if(pos<lo||pos>hi) printf("[%c> outside]",'A'+st);
         putchar('\n'); }
