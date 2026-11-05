@@ -109,3 +109,18 @@ For each holdout: the 4 most frequent 1-exponent edge shapes K, instances N=3..3
 - 30875: `<D 1 0 1^N 0 1 1`: N=1 mod 3 -> (4N-1)/3; N=0,3,2,5 mod 9 -> (16N-9)/9, (16N+15)/9, (16N+31)/9, (16N-17)/9;
   N=6,8 mod 9 deeper. But the real trajectory also grows extra right-hand blocks (`0 1^7`), so it is not a
   closed 1-parameter system.
+
+### 12:00-12:40 17454 (and siblings 104936, 47099): digit-recursive counter, probably total, but stack grows
+Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3).
+- Main dynamics confirmed on the real trajectory: A(M)=`0^inf 1^M A> 0^inf` -> X(M+1)=`0^inf 1^(M+1) 0 C> 0^inf` ->
+  A(f(M+1)); trajectory 39 -> 107 -> 289 -> 2059 -> (predicted 39015).
+- f (exact simulation, N=3..119): N=0 mod 3: 8N/3+1; N=1 mod 3: (8N+1)/3; N=2 mod 9: (64N-29)/9;
+  N=5 mod 9: (64N-113)/9; N=8 mod 27: (512N-1315)/27; deeper residues follow base-3 digits (growth (8/3)^k).
+  **No halting instance for N<=119**; N=26 -> 22037 (1.06e8 steps), 53 -> 17947 (7e7 steps); 98, 107 > 1.5e8 ops.
+- Mechanism: phase 1 `1^(3j+k) <B 0 (01)^(4i) 1` moves 3 ones -> 4 (01)-pairs per round (x4/3), then x2 conversion;
+  remainder 2 triggers another level on the result. The recursion keeps a stack of blocks on the tape
+  (e.g. `1^6 0 1^62 ...`, `1 1 (10)^161 ...` at depth 2-3), so a finite set of affine shapes cannot close it;
+  a proof needs shapes with repeated block lists ((1^b_i 0)*) plus counter constraints -- not supported by my
+  checker. Verdict: plausibly NON-HALTING with a *total* digit-recursive map (NOT obviously Cryptid), but out of
+  reach of the finite-shape method. Good target for a human / Rocq proof.
+- Siblings with the same family maps: 104936 (identical map values), 47099 (same structure, different constants).
