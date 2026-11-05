@@ -10,10 +10,24 @@ out.write('Machines: %d. Status counts: %s.\n\n' % (len(rs), dict(st)))
 out.write('Any HALT here would come with a certificate in the session scratchpad, re-checkable with tools_s4/check_cert.py.\n')
 out.write('`digits` = decimal digits of the exact number of simulated base steps reached (no halt).\n')
 out.write('`GRules` = proven residue/affine macro maps (exact, valid for all values of the variables).\n\n')
-out.write('| id | machine | k | status | digits | loops | rules | max level | GRules |\n|---|---|---|---|---|---|---|---|---|\n')
+import re
+from fractions import Fraction
+def ratios(r):
+    out = set()
+    for g in r.get('grules', []):
+        # start blocks like ^(3*y12+7) and end blocks like ^(10*y12 + 31): ratio = 10/3
+        starts = dict((v, int(m)) for m, v in re.findall(r'\^\((\d+)\*y(\d+)\+\d+\)', g.split('-->')[0]))
+        for v in re.findall(r'\^\(y(\d+)\+\d+\)', g.split('-->')[0]):
+            starts.setdefault(v, 1)
+        end = g.split('-->')[1] if '-->' in g else ''
+        for m, v in re.findall(r'(\d+)\*y(\d+)', end):
+            if v in starts:
+                out.add(str(Fraction(int(m), starts[v])))
+    return ','.join(sorted(out, key=lambda s: float(Fraction(s))))
+out.write('| id | machine | k | status | digits | loops | rules | max level | GRules | map ratios |\n|---|---|---|---|---|---|---|---|---|---|\n')
 for r in rs:
-    out.write('| %s | `%s` | %s | %s | %s | %s | %s | %s | %d |\n' % (r['id'], r['tm'], r.get('k'), r['status'], r.get('steps_digits'),
-              r.get('loops'), r.get('rules'), r.get('maxlevel'), len(r.get('grules', []))))
+    out.write('| %s | `%s` | %s | %s | %s | %s | %s | %s | %d | %s |\n' % (r['id'], r['tm'], r.get('k'), r['status'], r.get('steps_digits'),
+              r.get('loops'), r.get('rules'), r.get('maxlevel'), len(r.get('grules', [])), ratios(r)))
 out.write('\n## Proven macro maps (GRules) and dominant rules, per machine\n\n')
 for r in rs:
     if not r.get('grules') and r.get('steps_digits', 0) < 30: continue
