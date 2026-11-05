@@ -627,3 +627,17 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   after 66 of 153 certificates (it spent 2.5 h inside certificate 66 without output; a slow Python
   simulation, not a failure): **31,320 pumped configurations tested, 0 failures**
   (analysis/s2/lb/test_pump_membership_partial.txt).
+
+### 17:40 -- lazy left-DFA search: complete negatives up to 5 states; 6 running
+- `tools_s2/lazy_left.py`: TNF-style lazy left DFA + the same pushdown saturation with a partial DFA
+  (R-exits needing an undefined transition are deferred; by monotonicity a HALT found with a partial
+  DFA excludes every completion; a complete halt-free DFA goes to the original pds_complete and
+  check_ctl).  `tools_s2/test_lazy_left.py`: vs exhaustive enumeration on random machines: nmax 3,
+  3,000 trials (5,362 both found, 638 both none), nmax 4, 400 trials: **0 disagreements, 0 bad
+  certificates**; 200 random non-halters (190 found): 0 disagreements; positive control 30/30.
+- All 608, NMAX = 5 (12 min, max 39,447 search nodes): **every orientation NONE: complete negative
+  -- no ctl-macro-v1 k = 1 certificate (start 0) whose left DFA has <= 5 states (any right side), and
+  none whose right DFA has <= 5 states (any left side)**.
+- Exhaustive 5-state enumeration (160,675 DFAs per orientation) as an independent cross-check:
+  stopped after 62 machines (too slow next to the lazy runs): 62/62 agree with the lazy result.
+- Soundness: exhaustive 4-state enumeration on the 923 strong halters: 0 certificates.

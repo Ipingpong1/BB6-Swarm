@@ -1,0 +1,3 @@
+DFAs with 5..5 states: 160675
+25/608 machines, 0 found, 352s
+50/608 machines, 0 found, 855s
