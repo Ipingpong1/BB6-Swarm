@@ -1,0 +1,1 @@
+shape-DFA soundness on s8 strong set: attempts 1648 certificates 0 statuses {'NO_CERT': 1610, 'TOO_BIG': 11, 'ERROR:Memory': 27}
