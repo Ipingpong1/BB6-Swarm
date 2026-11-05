@@ -58,6 +58,41 @@ I re-derived each condition from the word-level semantics:
 Verdict: **no loophole found by reading**. Still to do when certificates exist: fuzz (wrong machine,
 one-transition mutation, tuple deletion) and run the search's output on the strong set.
 
+### s6/s7 `tools_s6/check_dfa.py` (closed regular language, cell level), read in full at commit ede3a0f
+DFA over {0,1} ∪ {(q,b)}; word u h v = config 0^∞ u [b] v 0^∞ with head on [b] in state q.
+* (C0) start word "A0" accepted; (C1) halting heads unreachable, via pre-states × co-reachable states —
+  exact for a DFA; (C2) closure per transition via suffix-language inclusion L01(x) ⊆ L01(y) on state
+  pairs — exact; right-end (u h → u w (q',0)) and left-end (h v → (q',0) w v) cases handled explicitly,
+  so no padding-closure assumption is needed (the successor rule is deterministic and exact).
+* Parser: '-' anywhere or next-state out of range → halting. Delta shape/range asserted.
+Verdict: **no loophole found by reading**. Note: certificates are DFAs, so my own `ctl_check.py`
+(NFA format, head letter LEFT of the head cell) can re-verify them after a trivial format conversion;
+I will do that for every claim rather than trust check_dfa.py.
+
+### s3 `tools_s3/ccheck.py` (symbolic configurations with affine exponents, rules + shapes), read in full at cb8181d
+By far the most complex checker (≈400 lines): tapes as blocks with affine exponents, chain rules,
+rule proofs by symbolic simulation with induction, case splits (mod / lt), invariant "shapes".
+Points I verified by hand:
+* `single_step` direction/side bookkeeping is right for all four (facing, move) combinations.
+* `chain`: simulates one copy of the block, requires exit on the far side in the SAME state, detects
+  in-block loops and halts; the reflected block is reversed for the other side. Valid for e ≥ 0.
+* `peel_front`: only expands a block when its constant part ≥ 1, otherwise the rotation identity
+  (c y)^e c Z = c (y c)^e Z; otherwise error (cannot read an undetermined cell). Correct.
+* `normalize` rewrites (primitive root, merge, bit-across-block rotation, absorb copy, drop outer
+  zeros under 0^∞) are all identities for every variable value. Correct.
+* `strip`: only subtracts exponents when the difference is a non-negative affine expression; refuses
+  to match possibly-empty blocks against literals. Conservative. Pattern ending in 0^∞ requires the
+  remainder to normalise to empty. Correct.
+* Induction: base iv=0, step iv+1 with IH usable only with iv ↦ iv (other vars arbitrary); the rule
+  under proof is not registered until proven, so no self-use except via IH. Split on the induction
+  variable inside the step is forbidden. Correct (simple induction).
+* Shapes: every shape instance must reach a shape instance with ≥1 counted TM step; rule
+  applications count 0 steps (conservative); splits cover all residues/cases. Start config must reach
+  a shape instance. Sound argument.
+Verdict: **no loophole found by reading**, but the surface is large (expression parsing, substitution,
+normalisation). Fuzzing on real certificates is mandatory before any ACCEPT from me; I will also
+re-check every s3 claim by direct simulation of the symbolic path on concrete small exponents.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
