@@ -395,6 +395,7 @@ class GRule:
                     if any(a < 0 or a % m for a in e.t.values()): return False
         return True
 
+    def describe(self, mac):
         def sb(b):
             sym, kind, val = b
             s = mac.sym_str(sym)
@@ -433,7 +434,7 @@ class ProofFail(Exception):
     pass
 
 class Sim:
-    RADII = (1, 2, 3, 4, 6)
+    RADII = (1, 2, 3, 4, 6, 8, 12)
 
     def __init__(self, tm, k, recursive=True, max_level=4, verbose=False):
         self.tm = tm
