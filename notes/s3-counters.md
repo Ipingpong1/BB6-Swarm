@@ -237,3 +237,6 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - Census caveat found: 106698 was labelled NOHALT (5e6-step cap), but in its family `<C (010)^N 0 1` odd N -> N+3
   exactly while even N run long and **N=22 HALTS after 9.6e6 steps** -> HALTSET (Collatz-like). Re-checking all NOHALT
   machines' top family with a 1e8-step cap (N<=40), `tools_s3/recheck_nohalt.py`.
+- 55875 higher classes computed directly (N = 2^s u - 4, u=3,5,7): s=8: 384u+5, s=9: 598u-3, s=10: 1536u+5,
+  s=11: 2390u-3 (odd s follow a_s = (7*2^s+4)/6). Orbit from 6 iterated 4245 macro steps without halting (N reaches
+  2401 bits) before needing s=13.
