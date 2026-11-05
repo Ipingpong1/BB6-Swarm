@@ -835,6 +835,26 @@ def main():
                      len(f1o), len(f1all), len(byf["phase-collatz"]), ", ".join("`%s` (x%s)" % (f["id"], f["phase"]["phase_ratio"]) for m, f in sorted(byf["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
                      len(byf["phase-clean"]), ", ".join("`%s` (%s)" % (f["id"], f["phase"].get("stage_label")) for m, f in sorted(byf["phase-clean"], key=lambda x: idx.get(x[0], 0))) or "(none)",
                      len(byf["phase-irregular"]), ids(byf["phase-irregular"]), len(byf["phase-unknown"]), known_txt or "(not traced)"))
+    if f1all:
+        doubt = []
+        for m, f in f1all:
+            sig = []
+            if (f.get("phase") or {}).get("phase_class") == "phase-clean":
+                sig.append("phase-level %s" % f["phase"].get("stage_label"))
+            if f["dynf"].get("robust_late_start") is False:
+                sig.append("sweep ratio unstable under a later trace start")
+            ms = [x for x in f.get("matched_siblings") or [] if not x["family"].startswith("F1")]
+            if ms:
+                sig.append("matched same-table sibling(s) %s" % ", ".join("%s in %s" % (x["id"], x["family"][:2]) for x in ms))
+            if f.get("multi_rule"):
+                sig.append("several sweep ratios (%s)" % ",".join(f["multi_rule"]))
+            if (f.get("phase") or {}).get("phase_class") == "phase-collatz":
+                continue      # confirmed at phase level: the other signals are weaker
+            if sig:
+                doubt.append((len(sig), m, f, sig))
+        doubt.sort(key=lambda x: (-x[0], idx.get(x[1], 0)))
+        L.append("  - **F1 labels with independent doubt signals** (not confirmed at the phase level; each signal is a separate check — the more signals, the less the 'Cryptid-like, skip' advice should be trusted) (%d): %s" % (
+            len(doubt), "; ".join("`%s` (%s)" % (f["id"], "; ".join(sig)) for n, m, f, sig in doubt) or "(none)"))
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))

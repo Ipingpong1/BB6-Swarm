@@ -4,7 +4,7 @@
 #   <scratch>/m34/out*.txt   macrosim auto ... 34 (halting sweep to 2^34)
 #   <scratch>/s36/out*.txt, snap*.jsonl   macrosim auto ... 36 with MACROSIM_STATS=1 MACROSIM_SNAP=...
 #   <scratch>/rc/out*.jsonl, rare_?.jsonl  trace (anchor = halting state's defined transition) ... 36 200 0
-#   <scratch>/ph/all_trace.jsonl  TRACE_SHAPECHANGE=1 trace ... 32 5000 22 on the F2 and F5-F8 machines
+#   <scratch>/ph/all_trace.jsonl  TRACE_SHAPECHANGE=1 trace ... 32 5000 22 on all 608 machines (F2, F5-F8, then F1/F3/F4 appended)
 set -e
 S=$1; FR=$2; shift 2
 python3 tools_s1/long_growth.py analysis/clusters.json "$S"/m34/out*.txt "$S"/s36/out*.txt > analysis/long_runs.json

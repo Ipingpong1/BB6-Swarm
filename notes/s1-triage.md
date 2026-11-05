@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 12:45)
+## TL;DR for other sessions (updated 13:20)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7).
@@ -29,6 +29,9 @@
   stable to < 0.3%; e.g. 65944: 3140 -> 4715 -> 7076 -> ... -> 80720) and moved to F1 (cluster
   `phase-x3/2`); 24 phase-clean (real counters, e.g. 15252 x0' = 2 x0 + 14), 37 phase-irregular
   (unverified, e.g. 25239, 279), 38 too few stages to tell.
+- **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (incl. Antihydra and
+  24009, but NOT 166535: one of three known Cryptids reads "irregular"); contradicts 149506 (three
+  independent signals). See clusters.md "F1 labels with independent doubt signals" before skipping an F1 machine.
 - **Label noise (12:45):** same-table siblings in the same late regime disagree on family in 38 of 266
   pairs (~14%); 50 machines have several sweep steps with different ratios (tag `multi-rule-sweeps`). See
   clusters.md "Label reliability checks" before trusting a single family label.
@@ -420,4 +423,22 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   The F5 machines that look "data-dependent" may be pairing artefacts (unpaired events are dropped).
 - Not used in the report. Right level for this question: the phase-level check (stage totals), which
   already says phase-irregular for 54407/71372/34590/84927/95984. Batch traces stopped.
+
+### 12:54–13:20 — phase-level check completed for F1, F3, F4 (all 608 now traced)
+- Shape-change traces to 2^32 for the 161 untraced machines (F1 64, F3 89, F4 8), 4 jobs, ~22 min;
+  appended to `analysis/phase_level.jsonl` (608 lines, one per machine).
+- Calibration on known Cryptids: 9785 Antihydra phase-collatz x3/2 (stage ratio 1.499), 24009 x3/2
+  (1.499), but 166535 (Lucy's Moonlight, x4/3) phase-irregular with only 8 macro configurations. So the
+  check confirms 2 of 3 known Cryptids; phase-irregular is NOT evidence against Collatz-likeness.
+- F1 (64 machines that were F1 before the phase check): 11 confirmed (3292, 9785, 24009, 116538,
+  119593, 155226, 174634 at x3/2; 48788, 76238, 91443, 141950 at x4/3); 1 contradicted; 34 irregular;
+  18 too few stages.
+- 149506 is contradicted by three independent checks: phase-level totals grow +8 per configuration over
+  367 configurations (additive), its 7/5 sweep ratio was unstable under a later trace start, and its
+  matched same-table sibling 104920 is F7 (weak transfer 8/7). Its F1 label is probably wrong (bouncer-
+  or additive-like?). Not moved, since the family rules have no principled alternative; listed in clusters.md
+  under "F1 labels with independent doubt signals" (12 machines, ranked by number of signals; top 3:
+  149506, 70770, 122390).
+- F3: 5 phase-clean (additive), 10 irregular, 74 too few stages (log counters have few stages by
+  2^32, as expected). F4: all 8 too few stages. No new phase-collatz machines, so no family moves.
 

@@ -10,7 +10,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 2336	1RB0LD_0RC---_1LD0RF_0LE0RA_0RA1LF_0LA1LB	F3-log-counter	C19	LOGB	0.04	236	2147483648	2side	irregular	irregular-dyn				01	
 2968	1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC	F8-irregular-sweeper	C55	SQRT	0.502	23553	268435456	2side	irregular	irregular-dyn				01	
 3006	1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE---	F2-exponential-counter	C14	SQRT	0.47	39461	268435456	2side	one-big-block	multiplicative	2			01	
-3292	1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC	F1-cryptid-like	C01	SQRT	0.492	22400	268435456	1side	few-counters	collatz-like	9/2			011	COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta 
+3292	1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC	F1-cryptid-like	C01	SQRT	0.492	22400	268435456	1side	few-counters	collatz-like	9/2			011	COLLATZ-LIKE (phase level): sweep ratio 9/2 (cells 3/2) but 
 3389	1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB	F7-list-of-counters	C40	SQRT	0.503	15538	268435456	1side	many-irregular-exponents	weak-transfer	3/2	c-6/5?		0011111111	
 3919	1RB0LA_0RC---_1RD0LE_0LC0RE_1RF0RB_1LA1RD	F3-log-counter	C23	LOG	0.074	283	2147483648	skew	irregular	irregular-dyn				01	
 4176	1RB0RC_1LC1RE_0LE0LD_1LC0LB_0RA0RF_1RA---	F3-log-counter	C20	LOGB	0.067	321	2147483648	skew	irregular	irregular-dyn				0011	
@@ -178,7 +178,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 48098	1RB0RA_0RC0LD_1LA1RF_1LE1LD_1LB1RE_---1RA	F3-log-counter	C21	LOG	0.03	114	2147483648	skew	few-counters	irregular-dyn				1	
 48565	1RB0LE_1RC0RE_1RD0RA_1RE1LC_0LA0RF_1LE---	F8-irregular-sweeper	C55	SQRT	0.503	18646	268435456	2side	irregular	irregular-dyn				01	
 48709	1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_---1LB	F1-cryptid-like	C01	SQRT	0.468	23993	268435456	1side	few-counters	collatz-like	3/2			1	COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta 
-48788	1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB	F1-cryptid-like	C01	SQRT	0.494	22807	268435456	1side	few-counters	collatz-like	2/3			01	COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta 
+48788	1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB	F1-cryptid-like	C01	SQRT	0.494	22807	268435456	1side	few-counters	collatz-like	2/3			01	COLLATZ-LIKE (phase level): sweep ratio 2/3 (cells 4/3) but 
 48815	1RB0LD_0RC---_0RD0RF_1LE0LA_1LF1LE_1RA0RD	F7-list-of-counters	C54	SQRT	0.463	15193	268435456	1side	few-counters	irregular-dyn		w-1:1		00110101	
 49413	1RB---_0RC0LA_1LD0RB_1LE0LF_1RC1LF_0LC0LB	F7-list-of-counters	C37	SQRT	0.544	41251	268435456	1side	many-irregular-exponents	irregular-dyn				0001	
 49767	1RB1LC_0RC0RB_1LD0LA_1LE---_1LF0LA_1LA0LB	F3-log-counter	C21	LOG	0.041	200	2147483648	skew	irregular	irregular-dyn			S38	0	
@@ -288,7 +288,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 75404	1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RC---	F2-exponential-counter	C11	SQRT	0.561	43517	268435456	skew	one-big-block	multiplicative	2			01	
 75625	1RB0RE_0RC---_1LD1LE_1LE1LD_1RF0LC_1RA1RF	F7-list-of-counters	C43	SQRT	0.509	34165	268435456	1side	irregular	irregular-dyn				1	
 75665	1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD	F8-irregular-sweeper	C58	SQRT	0.5	20501	268435456	skew	one-big-block	irregular-dyn				011	
-76238	1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB---	F1-cryptid-like	C01	SQRT	0.513	24779	268435456	1side	few-counters	collatz-like	4/3			1	COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta 
+76238	1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB---	F1-cryptid-like	C01	SQRT	0.513	24779	268435456	1side	few-counters	collatz-like	4/3			1	COLLATZ-LIKE (phase level): sweep ratio 4/3 (cells 4/3) but 
 76289	1RB0LA_1RC---_1RD1RA_0RE1LC_1LF0RF_1LD0RC	F5-cubic-multicounter	C28	CBRT	0.387	6001	268435456	skew	irregular	irregular-dyn		w-1:1		1	
 76942	1RB1LE_0LC0RF_1RD0LB_1RE1RD_1RA0RC_1LB---	F7-list-of-counters	C44	SQRT	0.504	19052	268435456	2side	irregular	irregular-dyn				01	
 77294	1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_---0LA	F7-list-of-counters	C39	SQRT	0.442	24248	268435456	1side	few-counters	irregular-dyn				1	
@@ -323,7 +323,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 89727	1RB1RF_1LC0LF_1RD0LB_0RA1RE_1RD---_0RC0LA	F7-list-of-counters	C37	SQRT	0.487	26264	268435456	1side	many-irregular-exponents	irregular-dyn				01011111	
 90097	1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA	F2-exponential-counter	C18	CBRT	0.352	4594	268435456	2side	few-counters	divisive	1/2			01	
 91338	1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_---0RA	F2-exponential-counter	C07	SQRT	0.461	15770	268435456	1side	many-irregular-exponents	multiplicative	3			1	
-91443	1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC	F1-cryptid-like	C01	SQRT	0.495	20893	268435456	1side	few-counters	collatz-like	4/3			01	COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta 
+91443	1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC	F1-cryptid-like	C01	SQRT	0.495	20893	268435456	1side	few-counters	collatz-like	4/3			01	COLLATZ-LIKE (phase level): sweep ratio 4/3 (cells 4/3) but 
 91503	1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC	F6-bouncer-like	C35	SQRT	0.508	28439	268435456	skew	few-counters	conservative	1			001	
 92022	1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RD---	F7-list-of-counters	C52	SQRT	0.551	40442	268435456	skew	few-counters	weak-transfer	5/4			011111	
 92170	1RB1RD_1LC0RF_1LD0LB_1RE0RB_---1RA_0LA1RC	F6-bouncer-like	C32	SQRT	0.503	23213	268435456	1side	few-counters	conservative	1			0111111	
@@ -410,7 +410,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 115779	1RB0LC_1RC1RE_1RD0RA_0LE0RF_1RA0LD_1LD---	F7-list-of-counters	C39	SQRT	0.492	25328	268435456	1side	few-counters	weak-transfer	9			011111	
 116343	1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---	F1-cryptid-like	C01	SQRT	0.493	40693	268435456	1side	few-counters	collatz-like	5/3			01	COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta 
 116372	1RB0LF_1RC1RB_0RD0RC_1LE1LF_1LD---_0LB1LA	F7-list-of-counters	C47	SQRT	0.493	16550	268435456	1side	few-counters	weak-transfer	2	c-x2		1	
-116538	1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF	F1-cryptid-like	C01	SQRT	0.492	32917	268435456	1side	few-counters	collatz-like	3/2			01	COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta 
+116538	1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF	F1-cryptid-like	C01	SQRT	0.492	32917	268435456	1side	few-counters	collatz-like	3/2			01	COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but 
 117020	1RB1LD_1RC0RC_1LD1RB_1LF0LE_0LA1LE_---1LB	F7-list-of-counters	C39	SQRT	0.494	23247	268435456	1side	few-counters	irregular-dyn				010111	
 117456	1RB1LE_0RC1RA_0LD0RB_1LA1LF_0LC1RF_---0LA	F3-log-counter	C20	LOGB	0.054	465	2147483648	skew	irregular	irregular-dyn				1	
 117546	1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD0RF	F7-list-of-counters	C42	SQRT	0.496	18290	268435456	1side	few-counters	weak-transfer	2/3	w-4/3~	S30	01	
@@ -495,7 +495,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 140963	1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB	F2-exponential-counter	C17	SQRT	0.519	32201	268435456	1side	one-big-block	multiplicative	2			011	
 141118	1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RA---_1RB1LF	F7-list-of-counters	C37	SQRT	0.524	21156	268435456	1side	many-irregular-exponents	irregular-dyn				1	
 141594	1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF	F7-list-of-counters	C37	SQRT	0.523	21157	268435456	1side	many-irregular-exponents	irregular-dyn				1	
-141950	1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---	F1-cryptid-like	C01	SQRT	0.493	23217	268435456	1side	few-counters	collatz-like	2/3			0	COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta 
+141950	1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---	F1-cryptid-like	C01	SQRT	0.493	23217	268435456	1side	few-counters	collatz-like	2/3			0	COLLATZ-LIKE (phase level): sweep ratio 2/3 (cells 4/3) but 
 142609	1RB0RA_1LC0RA_0LF0LD_1LE---_0LC0LB_1LA0RE	F7-list-of-counters	C39	SQRT	0.518	22751	268435456	1side	few-counters	weak-transfer	2			01	
 143478	1RB0RF_1RC1RE_0LD---_1LE1LD_1RF0RF_0RA0LB	F8-irregular-sweeper	C56	SQRT	0.5	22544	268435456	2side	one-big-block	irregular-dyn				1	
 144438	1RB1LE_1LC1RE_1LE1LD_1LC0LA_1RF0LA_---0RA	F7-list-of-counters	C40	SQRT	0.565	56739	268435456	1side	many-irregular-exponents	irregular-dyn		w-x3		010111	
@@ -589,7 +589,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 173888	1RB0RD_1RC1LE_1LD---_1RF0LE_1LD1LE_1RA0RF	F7-list-of-counters	C45	SQRT	0.466	19289	268435456	skew	many-irregular-exponents	irregular-dyn				01	
 174142	1RB0LC_1LC0RF_1LD1RC_1LA0RE_1LB1RD_---0RD	F7-list-of-counters	C44	SQRT	0.512	19263	268435456	2side	irregular	irregular-dyn				1	
 174393	1RB1LE_0RC---_1RD0LA_1RE0RB_0LA0LF_0LD1LF	F6-bouncer-like	C33	SQRT	0.491	34674	268435456	1side	many-irregular-exponents	conservative	1			001	
-174634	1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA	F1-cryptid-like	C01	SQRT	0.497	30856	268435456	1side	few-counters	collatz-like	3/2			01	COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta 
+174634	1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA	F1-cryptid-like	C01	SQRT	0.497	30856	268435456	1side	few-counters	collatz-like	3/2			01	COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but 
 175040	1RB1RD_1LC0RF_0LA0RA_1LE1RA_---1LB_0RA0LD	F6-bouncer-like	C33	SQRT	0.548	36927	268435456	1side	many-irregular-exponents	conservative	1			0011111	
 175438	1RB1RF_0RC1RD_1LC1LA_0LE1RE_1RA0RB_---0LC	F4-drifting-engine	C25	LIN	1.001	12318818	2147483648	1side	huge-tape	irregular-dyn					
 175626	1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RA---	F7-list-of-counters	C40	SQRT	0.522	33443	268435456	1side	many-irregular-exponents	irregular-dyn		c-7/3?		001	

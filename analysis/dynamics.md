@@ -6,7 +6,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
 
 ## collatz-like (59 machines)
 
-- `1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC` (id 3292, C01) ratio **9/2**, delta [0, -2, 9] on blocks of length [1, 3, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]
+- `1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC` (id 3292, C01) ratio **9/2**, delta [0, -2, 9] on blocks of length [1, 3, 1]; COLLATZ-LIKE (phase level): sweep ratio 9/2 (cells 3/2) but stage totals grow by a constan
     - shape `1^n 0^1 1^3 011^n 1^n 0^1 1^2 0^1 1^1` (side 1, state A)
 - `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 1, 1]; KNOWN CRYPTID: Antihydra (Collatz-like; sligocki validator test_antihydra; nickdrozd CRYPT
     - shape `1^n 0^1 1^n 0^1 1^n 0^1` (side 1, state A)
@@ -64,7 +64,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=4, exact 30% over 23 macro steps, growth x1.5099): x0≡1 (mod 4): x0' = 3/2*x0 + 11/2  [10/10 exact]; x0≡3 (mod 4): x0' = 3/2*x0 + -101/8  [0/12 exact]
     - side counters: x0≡1: x2' = 0*x0 + 1*x2 + -2 [10/10]; x0≡3: x2' = 0*x0 + 7/11*x2 + 483/8 [0/12]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.510 per macro step
-- `1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB` (id 48788, C01) ratio **2/3**, delta [0, -3, 2] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [0, -3, 2]
+- `1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB` (id 48788, C01) ratio **2/3**, delta [0, -3, 2] on blocks of length [2, 1, 2]; COLLATZ-LIKE (phase level): sweep ratio 2/3 (cells 4/3) but stage totals grow by a constan
     - shape `1^1 0^2 10^n 0^n 1^1 0^2 10^n 1^1` (side 1, state F)
     - macro map (q=3, exact 32% over 19 macro steps, growth x1.3355): x1≡0 (mod 3): x1' = 4/3*x1 + 4  [7/7 exact]; x1≡1 (mod 3): x1' = 4/3*x1 + 20/3  [3/3 exact]; x1≡2 (mod 3): x1' = 4/3*x1 + 211/11  [0/8 exact]
     - side counters: x1≡0: x0' = 0*x1 + 1*x0 + 4 [7/7]; x1≡2: x0' = 0*x1 + 9/11*x0 + 19/8 [0/8]
@@ -99,7 +99,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=6, exact 54% over 28 macro steps, growth x1.514): x0≡0 (mod 6): x0' = 3/2*x0 + 8  [8/8 exact]; x0≡2 (mod 6): x0' = 3/2*x0 + 8  [4/4 exact]; x0≡3 (mod 6): x0' = 17/11*x0 + -8620/11  [0/5 exact]; x0≡5 (mod 6): x0' = 3/2*x0 + 9/2  [10/10 exact]
     - side counters: x0≡0: x2' = 0*x0 + 1*x2 + -3 [8/8]; x0≡2: x2' = 0*x0 + 1*x2 + -3 [4/4]; x0≡3: x2' = 0*x0 + 1/2*x2 + 24577/10 [0/5]; x0≡5: x2' = 0*x0 + 1*x2 + -1 [10/10]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.514 per macro step; macro-level growth ≈ 3/2 per macro step (non-integer) => Collatz-like at the macro level
-- `1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB---` (id 76238, C01) ratio **4/3**, delta [-6, 8] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-6, 8]
+- `1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB---` (id 76238, C01) ratio **4/3**, delta [-6, 8] on blocks of length [1, 1]; COLLATZ-LIKE (phase level): sweep ratio 4/3 (cells 4/3) but stage totals grow by a constan
     - shape `1^n 0^1 1^n 0^1 1^1` (side -1, state B)
 - `1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD` (id 78977, C01) ratio **5/3**, delta [0, -3, 5] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]
     - shape `10^n 1^n 01^n 1^2` (side 1, state C)
@@ -108,7 +108,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=4, exact 17% over 24 macro steps, growth x1.3416): x1≡1 (mod 4): x1' = 3/8*x1 + 665/3  [0/6 exact]; x1≡2 (mod 4): x1' = 4/5*x1 + 833/12  [0/5 exact]; x1≡3 (mod 4): x1' = 15/11*x1 + -2274/11  [0/8 exact]
     - side counters: x1≡0: x0' = 0*x1 + 0*x0 + 5 [4/4]; x1≡1: x0' = 11/12*x1 + 344/7*x0 + -5406/11 [0/6]; x1≡2: x0' = 1/10*x1 + -1/3*x0 + 320/9 [0/5]; x1≡3: x0' = -1/12*x1 + -493/3*x0 + 3601/3 [0/8]; x1≡0: x1' = 1*x0 + 4/3*x1 + -2/3 [4/4, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.342 per macro step
-- `1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC` (id 91443, C01) ratio **4/3**, delta [-3, 4, 0] on blocks of length [2, 2, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-3, 4, 0]
+- `1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC` (id 91443, C01) ratio **4/3**, delta [-3, 4, 0] on blocks of length [2, 2, 3]; COLLATZ-LIKE (phase level): sweep ratio 4/3 (cells 4/3) but stage totals grow by a constan
     - shape `1^3 01^n 10^n 110^n` (side -1, state B)
     - macro map (q=4, exact 9% over 26 macro steps, growth x1.3371): x0≡1 (mod 4): x0' = 4/3*x0 + 26/7  [0/6 exact]; x0≡2 (mod 4): x0' = 4/3*x0 + 47/12  [0/9 exact]; x0≡3 (mod 4): x0' = 4/3*x0 + 24/7  [0/8 exact]
     - side counters: x0≡1: x2' = 0*x0 + 1*x2 + 1 [6/6]; x0≡2: x2' = 0*x0 + 6/7*x2 + 3/2 [0/9]; x0≡3: x2' = 0*x0 + 6/7*x2 + 23/10 [0/8]; x0≡2: x1' = -3/5*x1 + -1/8*x2 + 79/8 [1/9, full affine]
@@ -133,7 +133,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `110^n 1^n 011^n 100^n 110^n 1^3 001^n 101^n 1^2 001^n 101^2 1^2 001^2 101^2 1^2 0^2 110^2 1^3 0^2 1^2` (side -1, state C)
 - `1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---` (id 116343, C01) ratio **5/3**, delta [0, -3, 5] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]
     - shape `10^n 1^n 01^n 1^2` (side 1, state B)
-- `1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF` (id 116538, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 3]
+- `1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF` (id 116538, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 2, 2]; COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but stage totals grow by a constan
     - shape `0^1 1^n 01^n 0^2 10^n 1^1` (side 1, state A)
     - macro map (q=6, exact 33% over 22 macro steps, growth x1.5102): x1≡0 (mod 6): x1' = 3/2*x1 + 6  [3/3 exact]; x1≡1 (mod 6): x1' = 3/2*x1 + -7  [0/9 exact]; x1≡3 (mod 6): x1' = 3/2*x1 + 11/2  [5/5 exact]; x1≡4 (mod 6): x1' = 3/2*x1 + 6  [4/4 exact]
     - side counters: x1≡1: x0' = 0*x1 + 5/11*x0 + 732/5 [0/9]; x1≡3: x0' = 0*x1 + 1*x0 + -4 [5/5]; x1≡4: x0' = 0*x1 + 1*x0 + -4 [4/4]
@@ -156,7 +156,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=4, exact 13% over 21 macro steps, growth x1.2375): x1≡1 (mod 4): x1' = 1*x1 + 12874/11  [0/8 exact]; x1≡3 (mod 4): x1' = 11/10*x1 + 5171/12  [0/12 exact]
     - side counters: x1≡1: x0' = 5/11*x1 + 1/5*x0 + 1329/8 [0/8]; x1≡1: x2' = 0*x1 + 1*x2 + 0 [8/8]; x1≡3: x0' = 1/4*x1 + 1/4*x0 + 1395/4 [0/12]; x1≡3: x2' = 0*x1 + -2/9*x2 + 141/8 [0/12]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.238 per macro step
-- `1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---` (id 141950, C01) ratio **2/3**, delta [2, -3, 0] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, -3, 0]
+- `1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---` (id 141950, C01) ratio **2/3**, delta [2, -3, 0] on blocks of length [2, 1, 2]; COLLATZ-LIKE (phase level): sweep ratio 2/3 (cells 4/3) but stage totals grow by a constan
     - shape `10^n 0^1 1^1 0^n 10^n 0^1 1^1` (side -1, state E)
     - macro map (q=3, exact 67% over 24 macro steps, growth x1.3374): x1≡0 (mod 3): x1' = 4/3*x1 + 7  [7/7 exact]; x1≡1 (mod 3): x1' = 4/3*x1 + 8/3  [9/9 exact]; x1≡2 (mod 3): x1' = 4/3*x1 + 16/3  [7/7 exact]
     - side counters: x1≡0: x2' = 0*x1 + 1*x2 + -1 [7/7]; x1≡1: x2' = 0*x1 + 1*x2 + 4 [9/9]; x1≡2: x2' = 0*x1 + 1*x2 + 6 [7/7]
@@ -208,7 +208,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x2.143 per macro step
 - `1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD` (id 173433, C03) ratio **3/2**, delta [-2, 3, 0, 0, 0, 0] on blocks of length [4, 4, 4, 4, 4, 4]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0, 0, 0, 0]
     - shape `1110^n 1^1 0^2 1101^n 011^2 1011^n 10^2 1101^n 011^2 1011^n 10^2 1101^n` (side -1, state B)
-- `1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA` (id 174634, C01) ratio **3/2**, delta [3, -2, 0] on blocks of length [2, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2, 0]
+- `1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA` (id 174634, C01) ratio **3/2**, delta [3, -2, 0] on blocks of length [2, 2, 2]; COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but stage totals grow by a constan
     - shape `1^2 01^n 10^n 1^2 01^n` (side -1, state E)
     - macro map (q=2, exact 67% over 17 macro steps, growth x1.5053): x1≡0 (mod 2): x1' = 3/2*x1 + 5  [8/8 exact]; x1≡1 (mod 2): x1' = 3/2*x1 + 7/2  [8/8 exact]
     - side counters: x1≡0: x2' = 0*x1 + 1*x2 + -1 [8/8]; x1≡1: x2' = 0*x1 + 1*x2 + 2 [8/8]
