@@ -99,3 +99,36 @@ Job: closed-tape-language (CTL / FAR-family) certificates, pushed beyond existin
   `test_wchecker.py` (one-directional: checker VALID => brute force up to N blocks finds no violation):
   400 trials: 302 valid certificates confirmed, 597/604 mutated certificates rejected (7 accepted
   mutants confirmed harmless by brute force), **0 bugs**.  Positive control: 41/60 random non-halters.
+
+### 07:35-08:05 -- P1 results (pushdown completion, n-gram left DFAs): 0/608
+Every attempt is exact for its left DFA (post* is complete), so NO_CERT = "no certificate with this
+left DFA and ANY regular right side exists".  Both orientations (mirror), start sides L and R for k>1.
+P1 = first 123 machines with all 24 variants; P1b = the other 485 machines without (4,3), (6,2), (8,1).
+
+| (k, j) | left DFA states | attempts (machine x orientation) | NO_CERT | TOO_BIG | FOUND |
+|---|---|---|---|---|---|
+| 1, 2 / 1, 4 / 1, 6 / 1, 8 / 1, 10 / 1, 12 | 4 .. 4096 | 1216 each | 1216 each | 0 | 0 |
+| 2, 1 .. 2, 6 | 4 .. 4096 | 1216 each | 1216 each | 0 | 0 |
+| 3, 1 / 3, 2 / 3, 3 | 8 / 64 / 512 | 1216 each | 1216 each | 0 | 0 |
+| 3, 4 | 4096 | 1216 | 1215 | 1 | 0 |
+| 4, 1 / 4, 2 | 16 / 256 | 1216 each | 1216 each | 0 | 0 |
+| 4, 3 | 4096 | 246 | 244 | 2 | 0 |
+| 5, 1 / 5, 2 | 32 / 1024 | 1216 each | 1216 / 1211 | 0 / 5 | 0 |
+| 6, 1 / 6, 2 | 64 / 4096 | 1216 / 246 | 1216 / 238 | 0 / 8 | 0 |
+| 8, 1 | 256 | 246 | 243 | 3 | 0 |
+
+Reading: for none of the 608 holdouts does a closed tape language exist whose left-half membership depends
+only on the last 12 cells (or last 6 two-cell blocks, 3 three-cell blocks, ...) with an arbitrary regular
+right half -- in either orientation.  Spurious halting paths come from the forgotten far-left context.
+
+### TNF-style partial DFA enumeration (tools_s2/tnf_search.py)
+- Undefined transitions = dead sink; branch only on transitions the closure needs (only block letters
+  that occur get defined) -> makes k = 6..8 searchable (SAT needs n*2^k transition variables).
+- Pruning: partial closure is monotone in the defined transitions, so a halting tuple in a partial
+  closure kills the subtree.  Without it the DFS wasted its whole budget on degenerate 1-state DFAs
+  (observed: two different machines produced identical node statistics -- isomorphic trees).
+- Completeness vs SAT (`test_tnf.py`, unlimited transitions): 264 both / 35 neither / 0 SAT-only /
+  1 TNF-only (TNF's dead sink is an extra state) before pruning; 155 / 45 / 0 / 0 after pruning.
+- Iterative deepening on DFA size (`search_id`) reports the largest size whose search tree was fully
+  exhausted.  On 8002 / 279, 100k nodes exhaust size 4-5 (k=1), 3 (k=2,3), 2-3 (k=4), 1-3 (k=6,8).
+- T1 sweep (k = 2, 3, 4, 6; 15k nodes per search) running.
