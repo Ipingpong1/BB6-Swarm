@@ -71,3 +71,22 @@ So: 101957 halts iff the orbit of 5 under g ever hits a number 2^k - 1. Each rou
 non-halting", but it is a Collatz-type question => CRYPTID TERRITORY, not provable by a finite affine invariant.
 (Not formally certified yet: the map above is empirical for N<=100 plus the trajectory; a formal reduction would
 need rules parameterized by t.)
+
+### 10:00-11:00 prover validation, soundness, triage tools
+- Dev set 1 (60 random 6-state machines, no halt in 2M steps, width>=30; mostly translated cyclers):
+  57/58 valid certificates (all rule-free).
+- Dev set 2 (60 random machines with sublinear growth, width 30..3000 at 2M steps: bouncers / counters):
+  **46/60 valid certificates** (several need acceleration rules: up to 20 proved rules), all re-verified by a
+  separate ccheck.py process and all 46 pass the independent concrete validator (`concrete_validate.py`:
+  rules checked by direct simulation on random instances, shape instances simulated directly).
+- Soundness: 31 long-running *halting* champions from sligocki's Machines/ (6x2-*, 5x2-47176870 etc.;
+  `1RZ` mapped to `---`): 0 certificates produced (31/31 FAIL), as required. Checker negative tests pass.
+- New checker instruction `regroup` (literal runs -> constant-exponent blocks; checker re-verifies the bit string)
+  so chains can cross long literal runs in O(1).
+- Holdouts (80 fixed-shape candidates), 3rd run: 0 certificates. Main failure: loop bodies detected from two
+  same-signature snapshots do not generalize (nested dynamics across scales, 2-counter races with extra
+  literal growth), and genuinely Collatz-like halting branches.
+- Triage tools: `sweep.py` (instantiate trajectory shapes on a parameter grid, simulate directly, record
+  halting instances) -- too weak to separate Cryptids (Antihydra instances do not halt within budget);
+  `fammap.py` / `onepar.py` (tabulate one-parameter macro maps N -> N' by exact simulation, fit affine maps
+  per residue class) -- this is what cracked 101957.

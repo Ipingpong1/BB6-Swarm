@@ -196,6 +196,41 @@ def parse_config(s):
 
 class CheckError(Exception): pass
 
+def expand_bits(items):
+    """bit list of an item list whose blocks all have constant exponents (None if some block is symbolic)."""
+    out = []
+    for it in items:
+        if it[0] == 'b': out.append(it[1])
+        elif it[2].is_const(): out.extend(list(it[1]) * it[2].c)
+        else: return None
+    return out
+
+def regroup(items, maxw=3):
+    """representation change: maximal runs of literal bits are re-written as constant-exponent blocks of a
+    repeated short word (>= 2 copies).  Symbolic blocks are kept.  The result is verified to denote the
+    same string (segment by segment)."""
+    out = []; lit = []
+    def flush():
+        i = 0; seg = []
+        while i < len(lit):
+            best = None
+            for L in range(1, maxw + 1):
+                w = tuple(lit[i:i + L])
+                if len(w) < L: break
+                k = 1
+                while tuple(lit[i + k * L:i + (k + 1) * L]) == w: k += 1
+                if k >= 2 and (best is None or k * L > best[1] * len(best[0])): best = (w, k)
+            if best: seg.append(('r', best[0], Expr(best[1]))); i += best[1] * len(best[0])
+            else: seg.append(('b', lit[i])); i += 1
+        if expand_bits(seg) != lit: raise CheckError('internal: regroup changed the string')
+        out.extend(seg); lit.clear()
+    for it in items:
+        if it[0] == 'b': lit.append(it[1])
+        elif it[2].is_const(): lit.extend(list(it[1]) * it[2].c)
+        else: flush(); out.append(it)
+    flush()
+    return out
+
 # ---------------------------------------------------------------- machine
 def parse_tm(m):
     T = {}
@@ -367,6 +402,8 @@ class Checker:
                 if set(s) != rv: raise CheckError('ih: assignment must cover exactly vars %s' % sorted(rv))
                 if s[var] != Expr(0, {var: 1}): raise CheckError('ih: induction variable must map to itself')
                 self.apply_rule(c, lhs, rhs, s)
+            elif op == 'regroup':
+                c.L = regroup(c.L); c.R = regroup(c.R)
             elif op == 'assert':
                 t = parse_config(ins[1])
                 if not self.equal(c, t): raise CheckError('assert failed:\n  have %r\n  want %r' % (c, t))

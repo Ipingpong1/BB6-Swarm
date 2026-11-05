@@ -104,6 +104,11 @@ class Prover:
                         proof.extend(res); return proof
                     hist = {}
             hist[sg] = (len(proof), exps, n, ops, turns)
+            # periodic regrouping of literal runs into constant blocks (checker instruction 'regroup')
+            if ops % 16 == 0 and ops > 0:
+                nl = K.regroup(c.L); nr = K.regroup(c.R)
+                if len(nl) < len(c.L) or len(nr) < len(c.R):
+                    c.L, c.R = nl, nr; proof.append(['regroup'])
             # basic op
             side, inf = self.ck.facing(c)
             saved = c.copy(); kind = None

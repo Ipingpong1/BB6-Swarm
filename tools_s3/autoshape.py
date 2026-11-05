@@ -2,6 +2,7 @@
 """s3-counters: guess invariant shapes from empirical edge events, then try autoprove + ccheck.
 usage: autoshape.py <machine> [ops] [nshapes] [outdir]"""
 import sys, os, json, re, time, signal
+sys.setrecursionlimit(20000)
 from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fastsim import Sim, all_words, Halted, canon
