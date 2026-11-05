@@ -164,3 +164,19 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   Complication: x=1 is reachable ((0,1)->(7,1)->(4,3)->(1,5)) and x=1 levels create prefixes outside the family
   (`1^6 0 1^4 0`, `1^6 0 1^6 0`, `(10)^3 1^3 0`): the prefix language grows (stack), so no finite affine shape
   set found. Status: UNCLEAR; promising for a human / richer-invariant proof (no halting branch seen anywhere).
+
+### [phase] more overflow Cryptids, prover fix, halting search
+- `tools_s3/overflow_fit.py`: tabulate a 1-parameter family map and fit it per 2-adic class of N+c when the
+  halting set is {2^k - c}. Confirmed overflow-type: 101957 (c=1), 31371 (c=3), 55875 (c=4: halts at
+  N=4,12,28,60 in `<E (10)^N 1`; classes N odd -> (3N+5)/2, s=1: 3u-4, s=2: 6u-1, s=3: 10u-3, no exceptions
+  for N<=100). 9516, 12891, 13743, 15053 have irregular halting sets (general Collatz-like).
+- 31371 closed form verified N=3..300 (`tools_s3/m31371.c`), trajectory matches, 1e5 macro steps without halting
+  (write-up `analysis/s3-31371.md`).
+- 101957 closed form verified N=3..400 (`analysis/s3-101957.md`).
+- Randomized differential tests of the checker engine (`tools_s3/tests/test_engine_random.py`): 3230 random
+  symbolic step/chain/regroup sequences vs direct simulation, 3000 normalize cases: 0 failures.
+- Prover fix: loop generalization no longer turns constant, unchanged blocks into variables (this created
+  unreachable configs such as `0^(x+2)` gaps that "reached halting" or exploded).
+- Accelerated halting search (fastsim, 2e7 ops) on fixed-shape + F1 machines: reaches only 5e7..1e10 steps per
+  machine (blocks do not compress), i.e. no better than s1's direct runs; stopped. No halts found.
+- 17454: N=179 does not return within 3e11 steps (no halt either); level trace running.

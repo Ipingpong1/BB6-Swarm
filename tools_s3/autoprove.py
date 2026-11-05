@@ -178,9 +178,15 @@ class Prover:
                 base = pexps[i].c
                 if d < 0: base = max(base, -d) + extra
                 m.append(base)
-            vs = ['x%d' % i for i in range(len(deltas))]
-            lhs1 = with_exps(n, [Expr(m[i], {vs[i]: 1}) for i in range(len(deltas))])
-            rhs1 = with_exps(n, [Expr(m[i] + deltas[i], {vs[i]: 1}) for i in range(len(deltas))])
+            # blocks that are constant and unchanged by the loop stay constant (no variable)
+            fixed = [deltas[i] == 0 and pexps[i].is_const() and exps[i].is_const() for i in range(len(deltas))]
+            vs = [None if fixed[i] else 'x%d' % i for i in range(len(deltas))]
+            def X(i, const, ncoef=0):
+                t = {} if vs[i] is None else {vs[i]: 1}
+                if ncoef: t['n'] = ncoef
+                return Expr(const, t)
+            lhs1 = with_exps(n, [X(i, m[i]) for i in range(len(deltas))])
+            rhs1 = with_exps(n, [X(i, m[i] + deltas[i]) for i in range(len(deltas))])
             # prove R1 by simulation (fresh prover state for the inner run)
             name1 = 'R%d' % self.nrule
             inner_stop = EqStop(self.ck, rhs1); p1 = None
@@ -197,12 +203,10 @@ class Prover:
             r1 = {'name': name1, 'lhs': repr(lhs1), 'rhs': repr(rhs1), 'induction': None, 'proof': p1}
             # R*: n-fold
             name2 = 'R%d' % self.nrule; self.nrule += 1
-            lhs2 = with_exps(n, [Expr(m[i] + deltas[i], {vs[i]: 1, 'n': -deltas[i]}) if deltas[i] < 0 else Expr(m[i], {vs[i]: 1})
-                                 for i in range(len(deltas))])
-            rhs2 = with_exps(n, [Expr(m[i] + deltas[i], {vs[i]: 1}) if deltas[i] < 0 else Expr(m[i], {vs[i]: 1, 'n': deltas[i]})
-                                 for i in range(len(deltas))])
-            s1 = {vs[i]: ('%s+%dn' % (vs[i], -deltas[i])) if deltas[i] < 0 else vs[i] for i in range(len(deltas))}
-            s2 = {vs[i]: vs[i] if deltas[i] <= 0 else '%s+%d' % (vs[i], deltas[i]) for i in range(len(deltas))}
+            lhs2 = with_exps(n, [X(i, m[i] + deltas[i], -deltas[i]) if deltas[i] < 0 else X(i, m[i]) for i in range(len(deltas))])
+            rhs2 = with_exps(n, [X(i, m[i] + deltas[i]) if deltas[i] < 0 else X(i, m[i], deltas[i]) for i in range(len(deltas))])
+            s1 = {vs[i]: ('%s+%dn' % (vs[i], -deltas[i])) if deltas[i] < 0 else vs[i] for i in range(len(deltas)) if vs[i]}
+            s2 = {vs[i]: vs[i] if deltas[i] <= 0 else '%s+%d' % (vs[i], deltas[i]) for i in range(len(deltas)) if vs[i]}
             s2['n'] = 'n'
             r2 = {'name': name2, 'lhs': repr(lhs2), 'rhs': repr(rhs2), 'induction': 'n', 'base': [],
                   'step': [['rule', name1, s1], ['ih', s2]]}
@@ -287,6 +291,9 @@ class Prover:
             if d < 0: x = exps[i] - (m[i] + d) - nexp.scale(-d)
             else: x = exps[i] - m[i]
             if not x.valid(): return None
+            if vs[i] is None:
+                if not x.is_zero(): return None
+                continue
             sig[vs[i]] = x
         cc = c.copy()
         try:
