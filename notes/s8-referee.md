@@ -291,6 +291,11 @@ lower-bound certificates is not a NONHALT verdict and my audit regex does not ac
   machines (two simulation prefixes each): first 65 attempts all rejected ("case split depth exceeded"
   or "base configuration matches no family"), 0 false NONHALT.
 
+### s4 lower-bound certificates replayed with s4's own checker (08:25)
+`analysis/s4_certs/127123_nohalt_before_1.7e369.json.gz`: 4/4 rules verified, "NO-HALT-BEFORE 1.73326e369
+steps" (2,652,952 loops replayed). These are lower bounds, not NONHALT claims; my audit regex treats
+NO-HALT-BEFORE as non-acceptance. 155226 (1.9e79981) replay running in the background.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
