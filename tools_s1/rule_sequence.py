@@ -13,7 +13,9 @@ letter, so the measurement is about the CHOICE of the next rule, not about run l
 Reading: periodic w -> the rule order is fixed (combined ratio fixed, clean); complexity well below the Markov
 surrogate -> structured order (e.g. hierarchical / counter-like); complexity close to the surrogate -> the choice
 of the next rule is as unpredictable as a Markov chain with these statistics: data-dependent, the Collatz-like
-signature. Calibrated on the known Cryptids and clean counters (see analysis notes). Heuristic; finite window.
+signature. CALIBRATION FAILED: the known Cryptids 166535 and 24009 look single-rule at the sweep level (their
+data-dependent choice is far rarer than sweep ends), so this does NOT detect Collatz-like machines; kept for reference
+only, not used in the report (notes/s1-triage.md, 12:45-13:00). Heuristic; finite window.
 Usage: python3 rule_sequence.py trace*.jsonl > analysis/rule_sequence.jsonl
 """
 import json, sys, collections, random
