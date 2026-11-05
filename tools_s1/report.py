@@ -28,6 +28,7 @@ DYN_TXT = {
     "weak-transfer": "Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour).",
     "untraced": "",
     "*": "Mixed sweep-level dynamics (cluster merged across dynamics labels).",
+    "c-": "Coarse sweep rule (blocks identified up to rotation, glue folded into segments; noisier than the exact-shape rule): ",
 }
 
 FAMILY_TXT = {
@@ -115,6 +116,26 @@ def dyn_features(r):
         dyn = "weak-transfer"
     else:
         dyn = "irregular-dyn"
+    out["dyn_source"] = "fine"
+    if dyn in ("irregular-dyn", "weak-transfer"):
+        ct = r.get("coarse_transfer")
+        ca = r.get("coarse_additive")
+        cdyn = None
+        if ct and ct.get("frac", 0) >= 0.25:
+            fr2 = Fraction(ct["ratio_exp"])
+            out["coarse_transfer"] = ct
+            if fr2 == 1:
+                cdyn = "c-conservative"
+            elif fr2.denominator == 1:
+                cdyn = "c-x%d" % fr2.numerator
+            elif fr2.numerator == 1 and fr2.denominator <= 6:
+                cdyn = "c-divisive"
+            elif fr2.denominator <= 6 and fr2.numerator <= 16:
+                cdyn = "c-%s?" % ct["ratio_exp"]
+        elif ca and ca.get("frac", 0) >= 0.5:
+            cdyn = "c-additive"
+            out["coarse_additive"] = ca
+        out["coarse_dyn"] = cdyn
     out["dyn"] = dyn
     mc = r.get("macro_configs") or []
     if len(mc) >= 3:
@@ -153,8 +174,8 @@ def write_dynamics_md(adir, feats, cid, idx):
         for m, f in sel:
             d = f["dynf"]
             tr = d.get("transfer") or {}
-            L.append("- `%s` (id %s, %s) ratio **%s**, delta %s on blocks of length %s; %s" % (
-                m, f["id"], cid[f["ckey"]], tr.get("ratio_exp"), tr.get("delta"), tr.get("block_lens"),
+            L.append("- `%s` (id %s, %s) ratio **%s**%s, delta %s on blocks of length %s; %s" % (
+                m, f["id"], cid[f["ckey"]], tr.get("ratio_exp"), " (coarse shape match)" if d.get("dyn_source") == "coarse" else "", tr.get("delta"), tr.get("block_lens"),
                 (f.get("cryptid_flag") or "")[:90]))
             td = (d.get("top_deltas") or [{}])[0]
             if td:
@@ -170,6 +191,35 @@ def write_dynamics_md(adir, feats, cid, idx):
                     L.append("    - reading: %s" % "; ".join(d["macro_verdict"]))
         L.append("")
     open(adir + "/dynamics.md", "w").write("\n".join(L))
+
+def sibling_groups(machines):
+    """Connected components of the graph 'canonical transition tables differ in <= 2 of 12 entries'."""
+    sys.path.insert(0, __file__.rsplit("/", 1)[0])
+    from analyze import canon
+    T = {}
+    for m in machines:
+        c = canon(m).split("_")
+        T[m] = [g[k:k + 3] for g in c for k in (0, 3)]
+    ms = list(machines)
+    par = {m: m for m in ms}
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    edges = []
+    for a in range(len(ms)):
+        ta = T[ms[a]]
+        for b in range(a + 1, len(ms)):
+            d = sum(1 for x, y in zip(ta, T[ms[b]]) if x != y)
+            if d <= 2:
+                edges.append((ms[a], ms[b], d))
+                par[find(ms[a])] = find(ms[b])
+    comp = collections.defaultdict(list)
+    for m in ms:
+        comp[find(m)].append(m)
+    groups = sorted([g for g in comp.values() if len(g) > 1], key=lambda g: (-len(g), min(g)))
+    return groups, edges
 
 def main():
     feats = json.load(open(sys.argv[1]))
@@ -218,7 +268,10 @@ def main():
         side = f.get("side", "?")
         g = f.get("gbin", "?")
         f["family"] = family_of(f)
-        f["ckey"] = "%s|%s|%s|%s" % (f["family"], g, side, f["sub"])
+        sub = f["sub"]
+        if f["family"] in ("F7-list-of-counters", "F8-irregular-sweeper") and f["dynf"].get("coarse_dyn"):
+            sub = f["dynf"]["coarse_dyn"]
+        f["ckey"] = "%s|%s|%s|%s" % (f["family"], g, side, sub)
     # merge small clusters: drop structure, then side, then growth
     for level in range(3):
         cnt = collections.Counter(f["ckey"] for f in feats.values())
@@ -273,6 +326,8 @@ def main():
             t.append("collatz-like(%s)" % (f["dynf"].get("transfer") or {}).get("ratio_exp"))
         elif dyn != "untraced":
             t.append(dyn)
+        if f["dynf"].get("coarse_dyn"):
+            t.append("coarse-sweep-rule:" + f["dynf"]["coarse_dyn"][2:])
         mg = f["dynf"].get("macro_growth")
         if mg and mg > 1.2:
             t.append("exponential-macro-growth(x%.2f)" % mg)
@@ -283,9 +338,15 @@ def main():
         if g in ("LOG", "LOGB") or dyn == "multiplicative":
             t.append("counter-like")
         return t
+    sgroups, sedges = sibling_groups(list(feats))
+    sib_of = {}
+    for i, g in enumerate(sgroups):
+        for m in g:
+            sib_of[m] = "S%02d" % (i + 1)
     out = {}
     for m, f in feats.items():
         out[m] = {
+            "sibling_group": sib_of.get(m),
             "tags": tags_of(f),
             "id": f["id"],
             "cluster": cid[f["ckey"]],
@@ -332,7 +393,9 @@ def main():
         }
     json.dump({"meta": {"steps": 1 << logmax, "simulator": "tools_s1/sim.c", "analysis": "tools_s1/analyze.py + tools_s1/report.py",
                         "n_machines": len(out), "n_clusters": len(order),
-                        "behavioural_duplicate_groups": dup_groups},
+                        "behavioural_duplicate_groups": dup_groups,
+                        "sibling_groups": {"S%02d" % (i + 1): g for i, g in enumerate(sgroups)},
+                        "sibling_rule": "canonical (TNF-like, mirror-normalised) transition tables differ in <= 2 of 12 entries"},
                "clusters": {cid[k]: {"key": k, "size": cnt[k], "flag": cluster_flags.get(k)} for k in order},
                "machines": out},
               open(adir + "/clusters.json", "w"), indent=1)
@@ -371,7 +434,7 @@ def main():
         return ", ".join("`%s`" % f["id"] for m, f in sel) if sel else "(none)"
     known = [(m, f) for m, f in feats.items() if (f.get("cryptid_flag") or "").startswith("KNOWN")]
     coll = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "collatz-like" and not (f.get("cryptid_flag") or "").startswith("KNOWN")]
-    bouncer = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "additive" or (f.get("sub") == "regular-exponents" and f["dynf"]["dyn"] not in ("collatz-like",))]
+    bouncer = [(m, f) for m, f in feats.items() if f["family"] == "F6-bouncer-like"]
     provable = [(m, f) for m, f in feats.items() if any("accelerated inductive proof" in v for v in f["dynf"].get("macro_verdict", []))]
     decr = [(m, f) for m, f in feats.items() if any("strictly decreasing" in v for v in f["dynf"].get("macro_verdict", []))]
     logc = [(m, f) for m, f in feats.items() if f.get("gbin") == "LOG"]
@@ -383,7 +446,10 @@ def main():
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
-    L.append("- **Bouncer-like (additive sweep dynamics or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
+    L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
+    L.append("- **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).")
+    nfit = sum(1 for f in feats.values() if f["dynf"].get("macro_fit"))
+    L.append("- Macro-map fitting: %d transfer-rule machines had >= 8 macro steps observed; none had a single exact affine map on >= 99%% of steps, so the 'exact macro map' list is empty for now (the fitter only tries maps of the form a*x_dom + b*x_j + c per residue class)." % nfit)
     L.append("- **Clean log growth (constant cells per doubling of time; binary-counter-like) — try counter-specific methods (FAR/CPS with larger windows, carry-rule induction)** (%d): %s" % (len(logc), ids(logc)))
     L.append("- **Near-linear / super-sqrt drift (translated engine leaving a trail) — try translated-cycler/shift-overflow style arguments with acceleration** (%d): %s" % (len(lin), ids(lin)))
     L.append("")
@@ -392,6 +458,18 @@ def main():
         L.append("## Cryptid flags\n")
         for m, f in sorted(crypt, key=lambda x: idx.get(x[0], 0)):
             L.append("- `%s` (id %s, %s): %s" % (m, f["id"], cid[f["ckey"]], f["cryptid_flag"]))
+        L.append("")
+    if sgroups:
+        L.append("## Sibling groups (transition tables differ in <= 2 entries)\n")
+        same = sum(1 for a, b, d in sedges if feats[a]["family"] == feats[b]["family"])
+        L.append("%d machines are in %d sibling groups; %d of %d sibling edges join machines of the same family "
+                 "(independent consistency check of the behavioural families). Siblings probably share a proof technique.\n" % (
+                     sum(len(g) for g in sgroups), len(sgroups), same, len(sedges)))
+        L.append("| group | size | families | members |\n|---|---|---|---|")
+        for i, g in enumerate(sgroups):
+            fams = collections.Counter(feats[m]["family"] for m in g)
+            L.append("| S%02d | %d | %s | %s |" % (i + 1, len(g), ", ".join("%s ×%d" % kv for kv in fams.most_common()),
+                                               " ".join("`%s`" % feats[m]["id"] for m in sorted(g, key=lambda m: idx.get(m, 0)))))
         L.append("")
     if dup_groups:
         L.append("## Behavioural duplicate groups\n")
@@ -422,6 +500,15 @@ def main():
                                          max(al) if al else float("nan"), sorted(dens)[len(dens) // 2] if dens else float("nan"),
                                          ", ".join("%s ×%d" % kv for kv in sweeps.most_common())))
         hk = hyp.get(k) or hyp.get("%s|%s|%s" % (g, side, sub)) or {}
+        if sub.startswith("c-"):
+            dtxt_c = {"c-additive": "coarse rule: blocks only grow by constants per sweep (bouncer-like at the coarse level)",
+                      "c-conservative": "coarse rule: 1:1 transfer between block segments",
+                      "c-divisive": "coarse rule: ratio 1/q (division)"}.get(sub)
+            if not dtxt_c:
+                dtxt_c = ("coarse rule: integer transfer %s (exponential-counter-like)" % sub[2:] if not sub.endswith("?")
+                          else "coarse rule: non-integer transfer %s (uncertain; possible Collatz-like)" % sub[2:])
+            hk = dict(hk)
+            hk["long"] = "Sub-cluster split by the coarse sweep rule: " + dtxt_c + ". " + (hk.get("long") or "")
         h = hk.get("long")
         dyns = collections.Counter(f["dynf"]["dyn"] for m, f in members)
         rat = collections.Counter((f["dynf"].get("transfer") or {}).get("ratio_exp") for m, f in members if f["dynf"]["dyn"] in ("collatz-like", "multiplicative", "divisive", "conservative"))
@@ -431,6 +518,13 @@ def main():
             dtxt += " Transfer ratios (exponent units): %s." % ", ".join("%s ×%d" % kv for kv in rat.most_common(6))
         if mg:
             dtxt += " Median growth of the largest exponent between macro configurations: %.3f." % mg[len(mg) // 2]
+        if g in ("LOG", "LOGB"):
+            incs = []
+            for m, f in members:
+                dw = [x for x in (f.get("dw_per_doubling") or []) if x > 0]
+                if dw:
+                    incs.append("%s:+%d" % (f["id"], sorted(dw)[len(dw) // 2]))
+            dtxt += " Median width increase per doubling of t (≈ cells per counter digit if binary): " + ", ".join(incs[:30]) + "."
         cl = cluster_flags.get(k)
         L.append(auto + " " + dtxt + (" " + DYN_TXT.get(dyn, "") if DYN_TXT.get(dyn) else "") + (" **Hypothesis:** " + h if h else "") + (" **%s**" % cl if cl else ""))
         L.append("")

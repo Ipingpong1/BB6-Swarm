@@ -83,3 +83,16 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   mechanically checkable certificate in the PROBLEM.md sense (checker = the validator, independent of the
   decider that found the rules). The F2 (exponential counter) and F6 (bouncer-like) families, and any
   machine whose fitted macro map is exact with non-decreasing side counters, are the natural targets.
+
+### 05:05–05:20 — families, coarse dynamics, siblings
+- Families (F1..F8) assigned from the *exact-shape* sweep rule first (Collatz-like -> F1, integer
+  ratio -> F2), then growth/structure. Clusters = `family|growth|side|structure`, merged when < 4.
+- Coarse sweep rule (blocks up to rotation, glue folded into segments, exact cell deltas) for machines
+  where the exact-shape analysis finds nothing (phase-rotating blocks like `(0001)^a -> (0010)^a`
+  defeat exact shapes, e.g. 9129). Coarse results are noisier (the rotation class of a shrinking segment
+  can flip between e.g. `1` and `01`), so they only split clusters inside F7/F8 and non-integer coarse
+  ratios carry a `?`. Not used for family assignment or Cryptid flags.
+- Siblings: canonical tables differing in <= 2 of 12 transitions. 335 sibling edges, 312 of them inside
+  one family (independent consistency check of the behavioural families). Three big F7 sibling groups
+  of 15, 14, 14 machines (S01 around 65180/12989, S02 around 9129, S03 around 13768): one technique may
+  settle each group.
