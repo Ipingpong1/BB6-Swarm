@@ -2202,7 +2202,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "9785",
    "cluster": "C01",
@@ -2356,20 +2357,29 @@
         "min": -1,
         "max": 2,
         "first": 5,
-        "last": 15
+        "last": 15,
+        "frac_neg": 0.471,
+        "frac_pos": 0.529,
+        "median_neg": -1,
+        "median_pos": 2
        },
        "2": {
         "mean": -0.706,
         "min": -12,
         "max": 0,
         "first": 16,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.059,
+        "frac_pos": 0.0,
+        "median_neg": -12,
+        "median_pos": 0
        }
       },
       "growth_median": 1.503,
       "n_macro": 18
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.503 per macro step",
@@ -3960,7 +3970,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "15252",
    "cluster": "C27",
@@ -4215,26 +4226,39 @@
         "min": -16,
         "max": 2,
         "first": 7,
-        "last": 29
+        "last": 29,
+        "frac_neg": 0.115,
+        "frac_pos": 0.846,
+        "median_neg": -4,
+        "median_pos": 2
        },
        "2": {
         "mean": 28.462,
         "min": -15,
         "max": 852,
         "first": 9,
-        "last": 749
+        "last": 749,
+        "frac_neg": 0.846,
+        "frac_pos": 0.154,
+        "median_neg": -8,
+        "median_pos": 70
        },
        "3": {
         "mean": 587.615,
         "min": 0,
         "max": 13552,
         "first": 236,
-        "last": 15514
+        "last": 15514,
+        "frac_neg": 0.0,
+        "frac_pos": 0.154,
+        "median_neg": 0,
+        "median_pos": 954
        }
       },
       "growth_median": 2.0523,
       "n_macro": 27
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x2.052 per macro step"
@@ -4283,6 +4307,7 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "multiplicative",
+    "resembles:probviously-halting-like",
     "counter-like"
    ],
    "id": "16609",
@@ -4892,89 +4917,138 @@
         "min": 0,
         "max": 0,
         "first": 23,
-        "last": 23
+        "last": 23,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 171,
-        "last": 171
+        "last": 171,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 386,
-        "last": 385
+        "last": 385,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "3": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 226,
-        "last": 225
+        "last": 225,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "4": {
         "mean": -0.007,
         "min": -1,
         "max": 0,
         "first": 225,
-        "last": 223
+        "last": 223,
+        "frac_neg": 0.007,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "5": {
         "mean": -0.017,
         "min": -1,
         "max": 0,
         "first": 238,
-        "last": 233
+        "last": 233,
+        "frac_neg": 0.017,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "6": {
         "mean": -0.03,
         "min": -1,
         "max": 0,
         "first": 2954,
-        "last": 2945
+        "last": 2945,
+        "frac_neg": 0.03,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "7": {
         "mean": -0.064,
         "min": -1,
         "max": 0,
         "first": 9524,
-        "last": 9505
+        "last": 9505,
+        "frac_neg": 0.064,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "8": {
         "mean": -0.124,
         "min": -1,
         "max": 0,
         "first": 2520,
-        "last": 2483
+        "last": 2483,
+        "frac_neg": 0.124,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "9": {
         "mean": -0.251,
         "min": -1,
         "max": 0,
         "first": 3154,
-        "last": 3079
+        "last": 3079,
+        "frac_neg": 0.251,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "11": {
         "mean": -1.0,
         "min": -1,
         "max": -1,
         "first": 8631,
-        "last": 8332
+        "last": 8332,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "12": {
         "mean": 6.0,
         "min": 6,
         "max": 6,
         "first": 6644,
-        "last": 8438
+        "last": 8438,
+        "frac_neg": 0.0,
+        "frac_pos": 1.0,
+        "median_neg": 0,
+        "median_pos": 6
        }
       },
       "growth_median": 1.0,
       "n_macro": 300
      },
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)"
      ]
@@ -5406,7 +5480,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:probviously-halting-like"
    ],
    "id": "20053",
    "cluster": "C01",
@@ -5564,20 +5639,29 @@
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": -2.0,
         "min": -2,
         "max": -2,
         "first": 57,
-        "last": 21
+        "last": 21,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -2,
+        "median_pos": 0
        }
       },
       "growth_median": 1.5102,
       "n_macro": 19
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)",
       "dominant counter grows x1.510 per macro step",
@@ -8147,6 +8231,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "counter-like"
    ],
    "id": "28830",
@@ -8321,12 +8406,17 @@
         "min": -4,
         "max": 6590,
         "first": 14,
-        "last": 11498
+        "last": 11498,
+        "frac_neg": 0.143,
+        "frac_pos": 0.714,
+        "median_neg": -4,
+        "median_pos": 736
        }
       },
       "growth_median": 2.8079,
       "n_macro": 8
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x2.808 per macro step"
@@ -8676,6 +8766,7 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(3/2)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.50)"
    ],
    "id": "31371",
@@ -8876,12 +8967,17 @@
         "min": -11956,
         "max": 4560,
         "first": 29,
-        "last": 1235
+        "last": 1235,
+        "frac_neg": 0.273,
+        "frac_pos": 0.727,
+        "median_neg": -472,
+        "median_pos": 312
        }
       },
       "growth_median": 1.0,
       "n_macro": 23
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -9751,7 +9847,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "35366",
    "cluster": "C01",
@@ -9982,19 +10079,28 @@
         "min": -19606,
         "max": 21232,
         "first": 15,
-        "last": 24459
+        "last": 24459,
+        "frac_neg": 0.286,
+        "frac_pos": 0.679,
+        "median_neg": -1714,
+        "median_pos": 906
        },
        "2": {
         "mean": 0.0,
         "min": -27,
         "max": 27,
         "first": 33,
-        "last": 33
+        "last": 33,
+        "frac_neg": 0.286,
+        "frac_pos": 0.286,
+        "median_neg": -27,
+        "median_pos": 27
        }
       },
       "growth_median": 0.872,
       "n_macro": 29
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -12929,6 +13035,7 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(2/3)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x2.88)"
    ],
    "id": "48788",
@@ -13125,19 +13232,28 @@
         "min": -1,
         "max": 6,
         "first": 4,
-        "last": 48
+        "last": 48,
+        "frac_neg": 0.389,
+        "frac_pos": 0.611,
+        "median_neg": -1,
+        "median_pos": 4
        },
        "2": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.3355,
       "n_macro": 19
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.335 per macro step"
@@ -18648,6 +18764,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "counter-like"
    ],
    "id": "55875",
@@ -18846,13 +18963,18 @@
         "min": -15730,
         "max": 15730,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.25,
+        "frac_pos": 0.25,
+        "median_neg": -610,
+        "median_pos": 2068
        }
       },
       "growth_median": 1.5112,
       "n_macro": 17
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.511 per macro step",
@@ -25033,7 +25155,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "70770",
    "cluster": "C03",
@@ -25212,12 +25335,17 @@
         "min": -75,
         "max": 75,
         "first": 6,
-        "last": 81
+        "last": 81,
+        "frac_neg": 0.091,
+        "frac_pos": 0.182,
+        "median_neg": -75,
+        "median_pos": 75
        }
       },
       "growth_median": 1.8904,
       "n_macro": 12
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.890 per macro step"
@@ -26021,7 +26149,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:countdown-with-refills"
    ],
    "id": "74998",
    "cluster": "C01",
@@ -26182,20 +26311,29 @@
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 181.667,
         "min": -3,
         "max": 4955,
         "first": 24,
-        "last": 4929
+        "last": 4929,
+        "frac_neg": 0.963,
+        "frac_pos": 0.037,
+        "median_neg": -1,
+        "median_pos": 4955
        }
       },
       "growth_median": 1.514,
       "n_macro": 28
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "countdown-with-refills (side counter counts down, rare large refills; cf. 166535, 155226)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.514 per macro step",
@@ -28214,6 +28352,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "resembles:countdown-with-refills",
     "exponential-macro-growth(x1.50)",
     "counter-like"
    ],
@@ -28422,20 +28561,29 @@
         "min": 0,
         "max": 0,
         "first": 10,
-        "last": 10
+        "last": 10,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 518.871,
         "min": -3,
         "max": 16161,
         "first": 35,
-        "last": 16120
+        "last": 16120,
+        "frac_neg": 0.968,
+        "frac_pos": 0.032,
+        "median_neg": -3,
+        "median_pos": 16161
        }
       },
       "growth_median": 1.5108,
       "n_macro": 32
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "countdown-with-refills (side counter counts down, rare large refills; cf. 166535, 155226)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.511 per macro step",
@@ -29594,7 +29742,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "95029",
    "cluster": "C27",
@@ -29750,12 +29899,17 @@
         "min": -19657,
         "max": 19657,
         "first": 14,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.471,
+        "frac_pos": 0.529,
+        "median_neg": -322,
+        "median_pos": 703
        }
       },
       "growth_median": 2.7369,
       "n_macro": 18
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x2.737 per macro step"
@@ -29994,6 +30148,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(3/2)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.81)"
    ],
    "id": "96840",
@@ -30198,12 +30353,17 @@
         "min": -3,
         "max": 3,
         "first": 12,
-        "last": 9
+        "last": 9,
+        "frac_neg": 0.333,
+        "frac_pos": 0.25,
+        "median_neg": -3,
+        "median_pos": 3
        }
       },
       "growth_median": 1.5289,
       "n_macro": 13
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.529 per macro step"
@@ -38021,7 +38181,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:countdown-with-refills"
    ],
    "id": "116538",
    "cluster": "C01",
@@ -38176,19 +38337,28 @@
         "min": -4,
         "max": 289,
         "first": 12,
-        "last": 221
+        "last": 221,
+        "frac_neg": 0.952,
+        "frac_pos": 0.048,
+        "median_neg": -4,
+        "median_pos": 289
        },
        "2": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.5102,
       "n_macro": 22
      },
+     "cryptid_resemblance": "countdown-with-refills (side counter counts down, rare large refills; cf. 166535, 155226)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.510 per macro step"
@@ -40115,7 +40285,8 @@
     "full-sweep-per-new-cell",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "126530",
    "cluster": "C22",
@@ -40354,19 +40525,28 @@
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 5.192,
         "min": -344,
         "max": 356,
         "first": 28,
-        "last": 568
+        "last": 568,
+        "frac_neg": 0.25,
+        "frac_pos": 0.75,
+        "median_neg": -179,
+        "median_pos": 6
        }
       },
       "growth_median": 1.0217,
       "n_macro": 105
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -42799,6 +42979,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.32)",
     "counter-like"
    ],
@@ -43003,12 +43184,17 @@
         "min": -253,
         "max": 6295,
         "first": 24,
-        "last": 11106
+        "last": 11106,
+        "frac_neg": 0.083,
+        "frac_pos": 0.917,
+        "median_neg": -253,
+        "median_pos": 221
        }
       },
       "growth_median": 1.9812,
       "n_macro": 13
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.981 per macro step"
@@ -45259,7 +45445,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "145825",
    "cluster": "C01",
@@ -45462,20 +45649,29 @@
         "min": -11434,
         "max": 11434,
         "first": 8,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.333,
+        "frac_pos": 0.444,
+        "median_neg": -1306,
+        "median_pos": 1554
        },
        "2": {
         "mean": -0.056,
         "min": -1,
         "max": 0,
         "first": 5,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.056,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        }
       },
       "growth_median": 1.524,
       "n_macro": 19
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.524 per macro step",
@@ -46233,6 +46429,7 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(3/2)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.20)"
    ],
    "id": "151747",
@@ -46463,19 +46660,28 @@
         "min": -3,
         "max": 3,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.3,
+        "frac_pos": 0.3,
+        "median_neg": -3,
+        "median_pos": 3
        },
        "2": {
         "mean": 229.667,
         "min": -11696,
         "max": 28998,
         "first": 16,
-        "last": 6906
+        "last": 6906,
+        "frac_neg": 0.5,
+        "frac_pos": 0.5,
+        "median_neg": -378,
+        "median_pos": 218
        }
       },
       "growth_median": 1.7635,
       "n_macro": 31
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.764 per macro step"
@@ -46521,6 +46727,7 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(8/5)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.89)"
    ],
    "id": "152765",
@@ -46735,12 +46942,17 @@
         "min": -4082,
         "max": 1610,
         "first": 12,
-        "last": 10
+        "last": 10,
+        "frac_neg": 0.2,
+        "frac_pos": 0.8,
+        "median_neg": -254,
+        "median_pos": 748
        }
       },
       "growth_median": 1.8883,
       "n_macro": 11
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.888 per macro step"
@@ -46991,6 +47203,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "resembles:probviously-halting-like",
     "rare-near-halt(15 visits, 6 contexts)",
     "counter-like"
    ],
@@ -47143,20 +47356,29 @@
         "min": -1,
         "max": -1,
         "first": 21,
-        "last": 4
+        "last": 4,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "2": {
         "mean": -0.706,
         "min": -14,
         "max": 2,
         "first": 19,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.294,
+        "frac_pos": 0.294,
+        "median_neg": -2,
+        "median_pos": 2
        }
       },
       "growth_median": 1.5091,
       "n_macro": 18
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)",
       "side-counter random walk (Antihydra-like)",
@@ -48221,7 +48443,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "159080",
    "cluster": "C01",
@@ -48459,19 +48682,28 @@
         "min": -29942,
         "max": 35202,
         "first": 15,
-        "last": 22855
+        "last": 22855,
+        "frac_neg": 0.361,
+        "frac_pos": 0.639,
+        "median_neg": -712,
+        "median_pos": 486
        },
        "2": {
         "mean": -0.083,
         "min": -3,
         "max": 3,
         "first": 9,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.222,
+        "frac_pos": 0.194,
+        "median_neg": -3,
+        "median_pos": 3
        }
       },
       "growth_median": 0.9816,
       "n_macro": 37
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -48732,7 +48964,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "divisive"
+    "divisive",
+    "resembles:antihydra-like"
    ],
    "id": "162473",
    "cluster": "C04",
@@ -48908,12 +49141,17 @@
         "min": -6,
         "max": 1,
         "first": 10,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.273,
+        "frac_pos": 0.273,
+        "median_neg": -1,
+        "median_pos": 1
        }
       },
       "growth_median": 1.5698,
       "n_macro": 12
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.570 per macro step"
@@ -54649,14 +54887,22 @@
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.3509,
@@ -59472,7 +59718,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "8002",
    "cluster": "C27",
@@ -59681,12 +59928,17 @@
         "min": -15499,
         "max": 15499,
         "first": 10,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.444,
+        "frac_pos": 0.556,
+        "median_neg": -544,
+        "median_pos": 1039
        }
       },
       "growth_median": 1.0,
       "n_macro": 19
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -60735,7 +60987,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "10442",
    "cluster": "C23",
@@ -60892,12 +61145,17 @@
         "min": -3589,
         "max": 3435,
         "first": 6,
-        "last": 3439
+        "last": 3439,
+        "frac_neg": 0.438,
+        "frac_pos": 0.562,
+        "median_neg": -340,
+        "median_pos": 721
        }
       },
       "growth_median": 1.6754,
       "n_macro": 17
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.675 per macro step"
@@ -61166,7 +61424,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(5/2)"
+    "collatz-like(5/2)",
+    "resembles:probviously-halting-like"
    ],
    "id": "12189",
    "cluster": "C01",
@@ -61755,40 +62014,61 @@
         "min": 0,
         "max": 0,
         "first": 11,
-        "last": 11
+        "last": 11,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 2099,
-        "last": 2099
+        "last": 2099,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "3": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "4": {
         "mean": -3.0,
         "min": -3,
         "max": -3,
         "first": 903,
-        "last": 6
+        "last": 6,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -3,
+        "median_pos": 0
        }
       },
       "growth_median": 1.0006,
       "n_macro": 300
      },
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)"
      ]
@@ -62471,7 +62751,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "16925",
    "cluster": "C28",
@@ -62705,12 +62986,17 @@
         "min": -425,
         "max": 3416,
         "first": 7,
-        "last": 6055
+        "last": 6055,
+        "frac_neg": 0.167,
+        "frac_pos": 0.833,
+        "median_neg": -60,
+        "median_pos": 250
        }
       },
       "growth_median": 1.3,
       "n_macro": 13
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.300 per macro step"
@@ -64834,6 +65120,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(3/2)",
+    "resembles:probviously-halting-like",
     "exponential-macro-growth(x1.50)"
    ],
    "id": "24009",
@@ -65028,20 +65315,29 @@
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": -1.412,
         "min": -2,
         "max": -1,
         "first": 54,
-        "last": 30
+        "last": 30,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        }
       },
       "growth_median": 1.5097,
       "n_macro": 18
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)",
       "dominant counter grows x1.510 per macro step",
@@ -78519,6 +78815,7 @@
     "partial-sweeps",
     "few-counters",
     "divisive",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.50)"
    ],
    "id": "65944",
@@ -78714,12 +79011,17 @@
         "min": -1,
         "max": 1,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.222,
+        "frac_pos": 0.222,
+        "median_neg": -1,
+        "median_pos": 1
        }
       },
       "growth_median": 1.5041,
       "n_macro": 10
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.504 per macro step"
@@ -87255,7 +87557,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "87254",
    "cluster": "C27",
@@ -87471,12 +87774,17 @@
         "min": -1545,
         "max": 4352,
         "first": 12,
-        "last": 6533
+        "last": 6533,
+        "frac_neg": 0.412,
+        "frac_pos": 0.588,
+        "median_neg": -52,
+        "median_pos": 484
        }
       },
       "growth_median": 1.8363,
       "n_macro": 18
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.836 per macro step"
@@ -87769,6 +88077,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(4/3)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.34)"
    ],
    "id": "91443",
@@ -88006,19 +88315,28 @@
         "min": -1,
         "max": 1,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.24,
+        "frac_pos": 0.24,
+        "median_neg": -1,
+        "median_pos": 1
        },
        "2": {
         "mean": 0.52,
         "min": -1,
         "max": 1,
         "first": 4,
-        "last": 17
+        "last": 17,
+        "frac_neg": 0.24,
+        "frac_pos": 0.76,
+        "median_neg": -1,
+        "median_pos": 1
        }
       },
       "growth_median": 1.3371,
       "n_macro": 26
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.337 per macro step"
@@ -90596,7 +90914,8 @@
     "full-sweep-per-new-cell",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "101586",
    "cluster": "C22",
@@ -90832,19 +91151,28 @@
         "min": -354,
         "max": 363,
         "first": 8,
-        "last": 578
+        "last": 578,
+        "frac_neg": 0.259,
+        "frac_pos": 0.731,
+        "median_neg": -144,
+        "median_pos": 6
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.0205,
       "n_macro": 109
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -94496,7 +94824,11 @@
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 2.2945,
@@ -101118,6 +101450,7 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "multiplicative",
+    "resembles:probviously-halting-like",
     "counter-like"
    ],
    "id": "139315",
@@ -101727,89 +102060,138 @@
         "min": 6,
         "max": 6,
         "first": 6643,
-        "last": 8437
+        "last": 8437,
+        "frac_neg": 0.0,
+        "frac_pos": 1.0,
+        "median_neg": 0,
+        "median_pos": 6
        },
        "1": {
         "mean": -1.0,
         "min": -1,
         "max": -1,
         "first": 8631,
-        "last": 8332
+        "last": 8332,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "3": {
         "mean": -0.251,
         "min": -1,
         "max": 0,
         "first": 3154,
-        "last": 3079
+        "last": 3079,
+        "frac_neg": 0.251,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "4": {
         "mean": -0.124,
         "min": -1,
         "max": 0,
         "first": 2520,
-        "last": 2483
+        "last": 2483,
+        "frac_neg": 0.124,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "5": {
         "mean": -0.064,
         "min": -1,
         "max": 0,
         "first": 9524,
-        "last": 9505
+        "last": 9505,
+        "frac_neg": 0.064,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "6": {
         "mean": -0.03,
         "min": -1,
         "max": 0,
         "first": 2954,
-        "last": 2945
+        "last": 2945,
+        "frac_neg": 0.03,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "7": {
         "mean": -0.017,
         "min": -1,
         "max": 0,
         "first": 238,
-        "last": 233
+        "last": 233,
+        "frac_neg": 0.017,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "8": {
         "mean": -0.007,
         "min": -1,
         "max": 0,
         "first": 225,
-        "last": 223
+        "last": 223,
+        "frac_neg": 0.007,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "9": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 226,
-        "last": 225
+        "last": 225,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "10": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 386,
-        "last": 385
+        "last": 385,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "11": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 171,
-        "last": 171
+        "last": 171,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "12": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 27,
-        "last": 27
+        "last": 27,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.0,
       "n_macro": 300
      },
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)"
      ]
@@ -104017,6 +104399,7 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(2/3)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.33)"
    ],
    "id": "141950",
@@ -104226,20 +104609,29 @@
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 3.087,
         "min": -1,
         "max": 6,
         "first": 18,
-        "last": 89
+        "last": 89,
+        "frac_neg": 0.304,
+        "frac_pos": 0.696,
+        "median_neg": -1,
+        "median_pos": 4
        }
       },
       "growth_median": 1.3374,
       "n_macro": 24
      },
      "macro_collatz": "4/3",
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.337 per macro step",
@@ -109827,6 +110219,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.90)",
     "counter-like"
    ],
@@ -110034,13 +110427,18 @@
         "min": -6608,
         "max": 3352,
         "first": 26,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.381,
+        "frac_pos": 0.381,
+        "median_neg": -168,
+        "median_pos": 1580
        }
       },
       "growth_median": 1.5005,
       "n_macro": 22
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.500 per macro step",
@@ -110089,7 +110487,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(4/3)"
+    "collatz-like(4/3)",
+    "resembles:countdown-with-refills"
    ],
    "id": "166535",
    "cluster": "C01",
@@ -110235,19 +110634,28 @@
         "min": -2,
         "max": 11285,
         "first": 12,
-        "last": 11276
+        "last": 11276,
+        "frac_neg": 0.923,
+        "frac_pos": 0.077,
+        "median_neg": -2,
+        "median_pos": 11285
        },
        "2": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 2.6829,
       "n_macro": 14
      },
+     "cryptid_resemblance": "countdown-with-refills (side counter counts down, rare large refills; cf. 166535, 155226)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x2.683 per macro step"
@@ -110295,7 +110703,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "167198",
    "cluster": "C27",
@@ -110511,12 +110920,17 @@
         "min": -3298,
         "max": 2314,
         "first": 5,
-        "last": 522
+        "last": 522,
+        "frac_neg": 0.308,
+        "frac_pos": 0.692,
+        "median_neg": -388,
+        "median_pos": 345
        }
       },
       "growth_median": 1.8966,
       "n_macro": 14
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.897 per macro step"
@@ -117872,6 +118286,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "counter-like"
    ],
    "id": "16113",
@@ -118103,19 +118518,28 @@
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 247.05,
         "min": -5121,
         "max": 8836,
         "first": 16,
-        "last": 4957
+        "last": 4957,
+        "frac_neg": 0.75,
+        "frac_pos": 0.25,
+        "median_neg": -81,
+        "median_pos": 718
        }
       },
       "growth_median": 4.0769,
       "n_macro": 21
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x4.077 per macro step"
@@ -118900,6 +119324,7 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "collatz-like(4/3)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.27)"
    ],
    "id": "21160",
@@ -119193,82 +119618,127 @@
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 51,
-        "last": 51
+        "last": 51,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 107,
-        "last": 107
+        "last": 107,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "3": {
         "mean": 0.0,
         "min": -243,
         "max": 243,
         "first": 201,
-        "last": 201
+        "last": 201,
+        "frac_neg": 0.067,
+        "frac_pos": 0.067,
+        "median_neg": -243,
+        "median_pos": 243
        },
        "4": {
         "mean": 0.0,
         "min": -243,
         "max": 243,
         "first": 1251,
-        "last": 1251
+        "last": 1251,
+        "frac_neg": 0.067,
+        "frac_pos": 0.067,
+        "median_neg": -243,
+        "median_pos": 243
        },
        "5": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 394,
-        "last": 394
+        "last": 394,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "6": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 166,
-        "last": 166
+        "last": 166,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "7": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 339,
-        "last": 339
+        "last": 339,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "8": {
         "mean": 13.333,
         "min": 0,
         "max": 200,
         "first": 639,
-        "last": 839
+        "last": 839,
+        "frac_neg": 0.0,
+        "frac_pos": 0.067,
+        "median_neg": 0,
+        "median_pos": 200
        },
        "9": {
         "mean": 154.467,
         "min": -4502,
         "max": 3169,
         "first": 4,
-        "last": 2321
+        "last": 2321,
+        "frac_neg": 0.133,
+        "frac_pos": 0.8,
+        "median_neg": -1,
+        "median_pos": 175
        },
        "11": {
         "mean": -4.2,
         "min": -412,
         "max": 322,
         "first": 67,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.333,
+        "frac_pos": 0.2,
+        "median_neg": -36,
+        "median_pos": 90
        }
       },
       "growth_median": 1.2681,
       "n_macro": 16
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.268 per macro step"
@@ -121978,6 +122448,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "counter-like"
    ],
    "id": "30875",
@@ -122144,12 +122615,17 @@
         "min": -8,
         "max": 8,
         "first": 15,
-        "last": 9
+        "last": 9,
+        "frac_neg": 0.4,
+        "frac_pos": 0.3,
+        "median_neg": -6,
+        "median_pos": 6
        }
       },
       "growth_median": 1.8627,
       "n_macro": 11
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.863 per macro step"
@@ -123787,6 +124263,7 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "multiplicative",
+    "resembles:probviously-halting-like",
     "counter-like"
    ],
    "id": "37988",
@@ -124396,89 +124873,138 @@
         "min": 6,
         "max": 6,
         "first": 6643,
-        "last": 8437
+        "last": 8437,
+        "frac_neg": 0.0,
+        "frac_pos": 1.0,
+        "median_neg": 0,
+        "median_pos": 6
        },
        "1": {
         "mean": -1.0,
         "min": -1,
         "max": -1,
         "first": 8631,
-        "last": 8332
+        "last": 8332,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "3": {
         "mean": -0.251,
         "min": -1,
         "max": 0,
         "first": 3154,
-        "last": 3079
+        "last": 3079,
+        "frac_neg": 0.251,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "4": {
         "mean": -0.124,
         "min": -1,
         "max": 0,
         "first": 2520,
-        "last": 2483
+        "last": 2483,
+        "frac_neg": 0.124,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "5": {
         "mean": -0.064,
         "min": -1,
         "max": 0,
         "first": 9524,
-        "last": 9505
+        "last": 9505,
+        "frac_neg": 0.064,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "6": {
         "mean": -0.03,
         "min": -1,
         "max": 0,
         "first": 2954,
-        "last": 2945
+        "last": 2945,
+        "frac_neg": 0.03,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "7": {
         "mean": -0.017,
         "min": -1,
         "max": 0,
         "first": 238,
-        "last": 233
+        "last": 233,
+        "frac_neg": 0.017,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "8": {
         "mean": -0.007,
         "min": -1,
         "max": 0,
         "first": 225,
-        "last": 223
+        "last": 223,
+        "frac_neg": 0.007,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "9": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 226,
-        "last": 225
+        "last": 225,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "10": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 386,
-        "last": 385
+        "last": 385,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "11": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 171,
-        "last": 171
+        "last": 171,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "12": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 47,
-        "last": 47
+        "last": 47,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.0,
       "n_macro": 300
      },
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)"
      ]
@@ -126946,7 +127472,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "50372",
    "cluster": "C27",
@@ -127125,12 +127652,17 @@
         "min": -105,
         "max": 2552,
         "first": 6,
-        "last": 3833
+        "last": 3833,
+        "frac_neg": 0.167,
+        "frac_pos": 0.833,
+        "median_neg": -35,
+        "median_pos": 95
        }
       },
       "growth_median": 1.9666,
       "n_macro": 13
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.967 per macro step"
@@ -127616,7 +128148,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "53489",
    "cluster": "C01",
@@ -127790,12 +128323,17 @@
         "min": -3845,
         "max": 3845,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.35,
+        "frac_pos": 0.35,
+        "median_neg": -125,
+        "median_pos": 68
        }
       },
       "growth_median": 1.5035,
       "n_macro": 21
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.504 per macro step"
@@ -129648,6 +130186,7 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "multiplicative",
+    "resembles:probviously-halting-like",
     "counter-like"
    ],
    "id": "59536",
@@ -130257,89 +130796,138 @@
         "min": 0,
         "max": 0,
         "first": 49,
-        "last": 49
+        "last": 49,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 171,
-        "last": 171
+        "last": 171,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 386,
-        "last": 385
+        "last": 385,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "3": {
         "mean": -0.003,
         "min": -1,
         "max": 0,
         "first": 226,
-        "last": 225
+        "last": 225,
+        "frac_neg": 0.003,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "4": {
         "mean": -0.007,
         "min": -1,
         "max": 0,
         "first": 225,
-        "last": 223
+        "last": 223,
+        "frac_neg": 0.007,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "5": {
         "mean": -0.017,
         "min": -1,
         "max": 0,
         "first": 238,
-        "last": 233
+        "last": 233,
+        "frac_neg": 0.017,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "6": {
         "mean": -0.03,
         "min": -1,
         "max": 0,
         "first": 2954,
-        "last": 2945
+        "last": 2945,
+        "frac_neg": 0.03,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "7": {
         "mean": -0.064,
         "min": -1,
         "max": 0,
         "first": 9524,
-        "last": 9505
+        "last": 9505,
+        "frac_neg": 0.064,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "8": {
         "mean": -0.124,
         "min": -1,
         "max": 0,
         "first": 2520,
-        "last": 2483
+        "last": 2483,
+        "frac_neg": 0.124,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "9": {
         "mean": -0.251,
         "min": -1,
         "max": 0,
         "first": 3154,
-        "last": 3079
+        "last": 3079,
+        "frac_neg": 0.251,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "11": {
         "mean": -1.0,
         "min": -1,
         "max": -1,
         "first": 8631,
-        "last": 8332
+        "last": 8332,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "12": {
         "mean": 6.0,
         "min": 6,
         "max": 6,
         "first": 6644,
-        "last": 8438
+        "last": 8438,
+        "frac_neg": 0.0,
+        "frac_pos": 1.0,
+        "median_neg": 0,
+        "median_pos": 6
        }
       },
       "growth_median": 1.0,
       "n_macro": 300
      },
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)"
      ]
@@ -131450,7 +132038,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(5/4)"
+    "collatz-like(5/4)",
+    "resembles:antihydra-like"
    ],
    "id": "65980",
    "cluster": "C01",
@@ -131724,40 +132313,61 @@
         "min": -1658,
         "max": 2932,
         "first": 63,
-        "last": 4155
+        "last": 4155,
+        "frac_neg": 0.5,
+        "frac_pos": 0.5,
+        "median_neg": -215,
+        "median_pos": 963
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "3": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "4": {
         "mean": -0.25,
         "min": -177,
         "max": 166,
         "first": 7,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.5,
+        "frac_pos": 0.333,
+        "median_neg": -3,
+        "median_pos": 62
        },
        "5": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.4855,
       "n_macro": 13
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.486 per macro step"
@@ -138039,7 +138649,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(4/3)"
+    "collatz-like(4/3)",
+    "resembles:antihydra-like"
    ],
    "id": "86694",
    "cluster": "C01",
@@ -138217,12 +138828,17 @@
         "min": -1981,
         "max": 1979,
         "first": 11,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.304,
+        "frac_pos": 0.348,
+        "median_neg": -79,
+        "median_pos": 77
        }
       },
       "growth_median": 1.3416,
       "n_macro": 24
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.342 per macro step"
@@ -138952,6 +139568,7 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "collatz-like(3/2)",
+    "resembles:probviously-halting-like",
     "exponential-macro-growth(x1.51)"
    ],
    "id": "92633",
@@ -139185,47 +139802,72 @@
         "min": -12,
         "max": 40,
         "first": 20,
-        "last": 40
+        "last": 40,
+        "frac_neg": 0.5,
+        "frac_pos": 0.5,
+        "median_neg": -12,
+        "median_pos": 16
        },
        "1": {
         "mean": 0.333,
         "min": -36,
         "max": 12,
         "first": 13,
-        "last": 17
+        "last": 17,
+        "frac_neg": 0.333,
+        "frac_pos": 0.5,
+        "median_neg": -12,
+        "median_pos": 12
        },
        "2": {
         "mean": -6.333,
         "min": -12,
         "max": -3,
         "first": 367,
-        "last": 291
+        "last": 291,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -3,
+        "median_pos": 0
        },
        "3": {
         "mean": 5.833,
         "min": 3,
         "max": 11,
         "first": 431,
-        "last": 501
+        "last": 501,
+        "frac_neg": 0.0,
+        "frac_pos": 1.0,
+        "median_neg": 0,
+        "median_pos": 5
        },
        "4": {
         "mean": -5.75,
         "min": -12,
         "max": -2,
         "first": 85,
-        "last": 16
+        "last": 16,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -2,
+        "median_pos": 0
        },
        "6": {
         "mean": -0.75,
         "min": -9,
         "max": 0,
         "first": 15,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.083,
+        "frac_pos": 0.0,
+        "median_neg": -9,
+        "median_pos": 0
        }
       },
       "growth_median": 1.555,
       "n_macro": 13
      },
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)",
       "side-counter random walk (Antihydra-like)",
@@ -149385,7 +150027,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "divisive"
+    "divisive",
+    "resembles:antihydra-like"
    ],
    "id": "126128",
    "cluster": "C04",
@@ -149561,12 +150204,17 @@
         "min": -1,
         "max": 1,
         "first": 4,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.2,
+        "frac_pos": 0.3,
+        "median_neg": -1,
+        "median_pos": 1
        }
       },
       "growth_median": 1.5926,
       "n_macro": 11
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.593 per macro step"
@@ -154284,7 +154932,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "133227",
    "cluster": "C27",
@@ -154514,19 +155163,28 @@
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 219.143,
         "min": -7674,
         "max": 9224,
         "first": 6,
-        "last": 3074
+        "last": 3074,
+        "frac_neg": 0.357,
+        "frac_pos": 0.643,
+        "median_neg": -2140,
+        "median_pos": 558
        }
       },
       "growth_median": 2.981,
       "n_macro": 15
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x2.981 per macro step"
@@ -154924,7 +155582,11 @@
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 2.5748,
@@ -158031,6 +158693,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "conservative",
+    "resembles:probviously-halting-like",
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(378 entries, median 5)"
    ],
@@ -158719,859 +159382,1348 @@
         "min": 0,
         "max": 0,
         "first": 112,
-        "last": 112
+        "last": 112,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 11,
-        "last": 11
+        "last": 11,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "3": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "4": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "5": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "6": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 19,
-        "last": 19
+        "last": 19,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "7": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "8": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "9": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 12,
-        "last": 12
+        "last": 12,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "10": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "11": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "12": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "13": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "14": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "15": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "16": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "17": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "18": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "19": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 12,
-        "last": 12
+        "last": 12,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "20": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "21": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 14,
-        "last": 14
+        "last": 14,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "22": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "23": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "24": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 12,
-        "last": 12
+        "last": 12,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "25": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "26": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "27": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "28": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "29": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "30": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "31": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "32": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "33": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "34": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 12,
-        "last": 12
+        "last": 12,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "35": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "36": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 10,
-        "last": 10
+        "last": 10,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "37": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "38": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "39": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "40": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "41": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "42": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "43": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "44": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "45": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "46": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "47": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "48": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 12,
-        "last": 12
+        "last": 12,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "49": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "50": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 10,
-        "last": 10
+        "last": 10,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "51": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "52": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "53": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "54": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "55": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "56": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "57": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "58": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "59": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "60": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "61": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "62": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 9,
-        "last": 9
+        "last": 9,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "63": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 9,
-        "last": 9
+        "last": 9,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "64": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "65": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "66": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "67": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "68": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "69": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "70": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "71": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "72": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 10,
-        "last": 10
+        "last": 10,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "73": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "74": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "75": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "76": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "77": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "78": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "79": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 9,
-        "last": 9
+        "last": 9,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "80": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "81": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "82": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "83": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 8,
-        "last": 8
+        "last": 8,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "84": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "85": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "86": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "87": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "88": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "89": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 20,
-        "last": 20
+        "last": 20,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "90": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "91": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 9,
-        "last": 9
+        "last": 9,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "92": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "93": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "94": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 14,
-        "last": 14
+        "last": 14,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "95": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "96": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "97": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "98": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 14,
-        "last": 14
+        "last": 14,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "99": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "100": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "101": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "102": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 14,
-        "last": 14
+        "last": 14,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "103": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "104": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "105": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "106": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 14,
-        "last": 14
+        "last": 14,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "107": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "108": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "109": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "110": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 14,
-        "last": 14
+        "last": 14,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "111": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "112": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "113": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "114": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 14,
-        "last": 14
+        "last": 14,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "115": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "116": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "117": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 16,
-        "last": 16
+        "last": 16,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "118": {
         "mean": -1.0,
         "min": -1,
         "max": -1,
         "first": 15,
-        "last": 6
+        "last": 6,
+        "frac_neg": 1.0,
+        "frac_pos": 0.0,
+        "median_neg": -1,
+        "median_pos": 0
        },
        "119": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "121": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "122": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 2.0186,
       "n_macro": 10
      },
+     "cryptid_resemblance": "probviously-halting-like (side counter strictly decreasing; cf. 24009)",
      "macro_verdict": [
       "side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)",
       "dominant counter grows x2.019 per macro step"
@@ -173238,7 +174390,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "13743",
    "cluster": "C01",
@@ -173440,19 +174593,28 @@
         "min": -1,
         "max": 1,
         "first": 7,
-        "last": 7
+        "last": 7,
+        "frac_neg": 0.412,
+        "frac_pos": 0.412,
+        "median_neg": -1,
+        "median_pos": 1
        },
        "2": {
         "mean": 1431.176,
         "min": -3610,
         "max": 13376,
         "first": 37,
-        "last": 24367
+        "last": 24367,
+        "frac_neg": 0.294,
+        "frac_pos": 0.412,
+        "median_neg": -46,
+        "median_pos": 962
        }
       },
       "growth_median": 1.5035,
       "n_macro": 18
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.504 per macro step"
@@ -176075,6 +177237,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "counter-like"
    ],
    "id": "26350",
@@ -176311,19 +177474,28 @@
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "1": {
         "mean": 445.938,
         "min": -3546,
         "max": 7573,
         "first": 23,
-        "last": 7158
+        "last": 7158,
+        "frac_neg": 0.312,
+        "frac_pos": 0.688,
+        "median_neg": -181,
+        "median_pos": 288
        }
       },
       "growth_median": 1.6927,
       "n_macro": 17
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.693 per macro step"
@@ -181434,7 +182606,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:countdown-with-refills"
    ],
    "id": "48709",
    "cluster": "C01",
@@ -181578,19 +182751,28 @@
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 6.636,
         "min": -2,
         "max": 177,
         "first": 8,
-        "last": 154
+        "last": 154,
+        "frac_neg": 0.955,
+        "frac_pos": 0.045,
+        "median_neg": -1,
+        "median_pos": 177
        }
       },
       "growth_median": 1.5099,
       "n_macro": 23
      },
+     "cryptid_resemblance": "countdown-with-refills (side counter counts down, rare large refills; cf. 166535, 155226)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.510 per macro step"
@@ -196074,7 +197256,11 @@
         "min": 0,
         "max": 0,
         "first": 5,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 2.2945,
@@ -201375,7 +202561,8 @@
     "full-sweep-per-new-cell",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "105737",
    "cluster": "C22",
@@ -201620,19 +202807,28 @@
         "min": -457,
         "max": 475,
         "first": 6,
-        "last": 558
+        "last": 558,
+        "frac_neg": 0.286,
+        "frac_pos": 0.714,
+        "median_neg": -139,
+        "median_pos": 6
        },
        "1": {
         "mean": 0.0,
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        }
       },
       "growth_median": 1.024,
       "n_macro": 106
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -201688,7 +202884,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "resembles:antihydra-like"
    ],
    "id": "107208",
    "cluster": "C27",
@@ -201900,19 +203097,28 @@
         "min": 0,
         "max": 0,
         "first": 4,
-        "last": 4
+        "last": 4,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 273.439,
         "min": -8463,
         "max": 14399,
         "first": 5,
-        "last": 11216
+        "last": 11216,
+        "frac_neg": 0.683,
+        "frac_pos": 0.293,
+        "median_neg": -195,
+        "median_pos": 1400
        }
       },
       "growth_median": 2.0038,
       "n_macro": 42
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x2.004 per macro step"
@@ -202819,6 +204025,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "resembles:antihydra-like",
     "counter-like"
    ],
    "id": "113170",
@@ -203051,12 +204258,17 @@
         "min": -1318,
         "max": 1637,
         "first": 12,
-        "last": 994
+        "last": 994,
+        "frac_neg": 0.364,
+        "frac_pos": 0.636,
+        "median_neg": -219,
+        "median_pos": 104
        }
       },
       "growth_median": 1.0613,
       "n_macro": 34
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)"
      ]
@@ -205829,7 +207041,11 @@
         "min": -30,
         "max": 0,
         "first": 39,
-        "last": 9
+        "last": 9,
+        "frac_neg": 0.125,
+        "frac_pos": 0.0,
+        "median_neg": -30,
+        "median_pos": 0
        }
       },
       "growth_median": 2.3548,
@@ -210404,7 +211620,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:countdown-with-refills"
    ],
    "id": "130861",
    "cluster": "C01",
@@ -210634,19 +211851,28 @@
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 40.074,
         "min": -2,
         "max": 1134,
         "first": 20,
-        "last": 1102
+        "last": 1102,
+        "frac_neg": 0.963,
+        "frac_pos": 0.037,
+        "median_neg": -2,
+        "median_pos": 1134
        }
       },
       "growth_median": 1.5225,
       "n_macro": 28
      },
+     "cryptid_resemblance": "countdown-with-refills (side counter counts down, rare large refills; cf. 166535, 155226)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.522 per macro step"
@@ -211343,7 +212569,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "134427",
    "cluster": "C01",
@@ -211576,19 +212803,28 @@
         "min": -4136,
         "max": 5758,
         "first": 24,
-        "last": 6604
+        "last": 6604,
+        "frac_neg": 0.4,
+        "frac_pos": 0.6,
+        "median_neg": -594,
+        "median_pos": 736
        },
        "2": {
         "mean": 0.15,
         "min": -12,
         "max": 12,
         "first": 12,
-        "last": 15
+        "last": 15,
+        "frac_neg": 0.2,
+        "frac_pos": 0.2,
+        "median_neg": -3,
+        "median_pos": 12
        }
       },
       "growth_median": 1.2375,
       "n_macro": 21
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.238 per macro step"
@@ -213182,7 +214418,8 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "144815",
    "cluster": "C01",
@@ -213355,12 +214592,17 @@
         "min": -3824,
         "max": 3824,
         "first": 18,
-        "last": 5
+        "last": 5,
+        "frac_neg": 0.278,
+        "frac_pos": 0.222,
+        "median_neg": -91,
+        "median_pos": 175
        }
       },
       "growth_median": 1.5035,
       "n_macro": 19
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.504 per macro step"
@@ -219139,7 +220381,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "resembles:antihydra-like"
    ],
    "id": "170561",
    "cluster": "C02",
@@ -219316,12 +220559,17 @@
         "min": -6,
         "max": 9,
         "first": 18,
-        "last": 15
+        "last": 15,
+        "frac_neg": 0.4,
+        "frac_pos": 0.3,
+        "median_neg": -3,
+        "median_pos": 3
        }
       },
       "growth_median": 2.1429,
       "n_macro": 11
      },
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x2.143 per macro step"
@@ -219770,6 +221018,7 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(3/2)",
+    "resembles:antihydra-like",
     "exponential-macro-growth(x1.50)"
    ],
    "id": "174634",
@@ -219989,20 +221238,29 @@
         "min": 0,
         "max": 0,
         "first": 6,
-        "last": 6
+        "last": 6,
+        "frac_neg": 0.0,
+        "frac_pos": 0.0,
+        "median_neg": 0,
+        "median_pos": 0
        },
        "2": {
         "mean": 0.5,
         "min": -1,
         "max": 2,
         "first": 5,
-        "last": 13
+        "last": 13,
+        "frac_neg": 0.5,
+        "frac_pos": 0.5,
+        "median_neg": -1,
+        "median_pos": 2
        }
       },
       "growth_median": 1.5053,
       "n_macro": 17
      },
      "macro_collatz": "3/2",
+     "cryptid_resemblance": "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)",
      "macro_verdict": [
       "side-counter random walk (Antihydra-like)",
       "dominant counter grows x1.505 per macro step",

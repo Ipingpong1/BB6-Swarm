@@ -125,8 +125,12 @@ def fit_machine(r):
         if j == d:
             continue
         ds = [b[j] - a[j] for a, b in pairs]
+        neg = [x for x in ds if x < 0]
+        pos = [x for x in ds if x > 0]
         drift[j] = {"mean": round(sum(ds) / len(ds), 3), "min": min(ds), "max": max(ds),
-                    "first": mc[0][j], "last": mc[-1][j]}
+                    "first": mc[0][j], "last": mc[-1][j],
+                    "frac_neg": round(len(neg) / len(ds), 3), "frac_pos": round(len(pos) / len(ds), 3),
+                    "median_neg": sorted(neg)[len(neg) // 2] if neg else 0, "median_pos": sorted(pos)[len(pos) // 2] if pos else 0}
     out["drift"] = drift
     g = [b[d] / a[d] for a, b in pairs if a[d] > 0]
     g.sort()

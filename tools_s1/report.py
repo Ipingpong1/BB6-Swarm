@@ -318,6 +318,20 @@ def main():
             if ap.denominator > 1 and abs(g - float(ap)) <= 0.02 * g:
                 f["dynf"]["macro_collatz"] = str(ap)
                 verdict.append("macro-level growth ≈ %s per macro step (non-integer) => Collatz-like at the macro level" % ap)
+        # resemblance to known Cryptid mechanisms (side-counter behaviour across macro steps)
+        res_kind = None
+        for v in dr.values():
+            if v["max"] < 0:
+                res_kind = "probviously-halting-like (side counter strictly decreasing; cf. 24009)"
+                break
+            if v["min"] < 0 < v["max"]:
+                fp, mp, mn = v.get("frac_pos", 0), v.get("median_pos", 0), v.get("median_neg", 0)
+                if fp < 0.25 and mn and mp > 10 * abs(mn):
+                    res_kind = "countdown-with-refills (side counter counts down, rare large refills; cf. 166535, 155226)"
+                else:
+                    res_kind = "antihydra-like (side counter performs a small-step +/- walk; cf. 9785)"
+        if res_kind:
+            f["dynf"]["cryptid_resemblance"] = res_kind
         f["dynf"]["macro_verdict"] = verdict
     adir = sys.argv[2]
     hold = [l.split() for l in open(sys.argv[3]) if l.strip()]
@@ -361,6 +375,8 @@ def main():
     dup_groups = [sorted(v, key=lambda m: idx.get(m, 0)) for v in sig.values() if len(v) > 1]
 
     cluster_flags = {}
+    resem = collections.Counter(f["dynf"].get("cryptid_resemblance", "").split(" (")[0] for f in feats.values()
+                                if f["family"] == "F1-cryptid-like" and f["dynf"].get("cryptid_resemblance"))
     for k in order:
         mem = [f for f in feats.values() if f["ckey"] == k]
         known = [f for f in mem if f.get("cryptid_flag", "") and f["cryptid_flag"].startswith("KNOWN")]
@@ -401,6 +417,8 @@ def main():
             t.append("collatz-like(%s)" % (f["dynf"].get("transfer") or {}).get("ratio_exp"))
         elif dyn != "untraced":
             t.append(dyn)
+        if f["dynf"].get("cryptid_resemblance"):
+            t.append("resembles:" + f["dynf"]["cryptid_resemblance"].split(" (")[0])
         if f["dynf"].get("coarse_dyn"):
             t.append(("windowed-sweep-rule:" if f["dynf"]["coarse_dyn"].startswith("w-") else "coarse-sweep-rule:") + f["dynf"]["coarse_dyn"][2:])
         mg = f["dynf"].get("macro_growth")
@@ -548,6 +566,10 @@ def main():
     L.append("- **Known Cryptids — skip unless you have a genuinely new idea** (%d): %s" % (len(known), ids(known)))
     L.append("- **Collatz-like at the sweep level (non-integer transfer ratio) — likely Cryptid-like, low priority** (%d): %s" % (len(coll), ids(coll)))
     L.append("  - plus machines whose sweep rule is integer/1:q but whose fitted macro configurations grow by a non-integer factor (≈3/2 etc.) — Collatz-like at the macro level (%d): %s" % (len(mcoll), ids(mcoll)))
+    for kind in ("antihydra-like", "countdown-with-refills", "probviously-halting-like"):
+        sel = [(m, f) for m, f in feats.items() if f["family"] == "F1-cryptid-like" and f["dynf"].get("cryptid_resemblance", "").startswith(kind)]
+        if sel:
+            L.append("  - resemblance (from fitted macro steps): **%s** (%d): %s" % (kind, len(sel), ids(sel)))
     L.append("  - robustness: the transfer ratio was re-measured with tracing started at step 2^26 instead of 2^22; these %d Collatz-like labels were NOT stable (treat as uncertain): %s" % (len(coll_unstable), ids(coll_unstable)))
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
