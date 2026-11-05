@@ -54,7 +54,8 @@ see them. Collatz-like (F1, 64) are believed to be number-theory-hard.
    Abstract a half-tape as its sequence of maximal runs with capped exponents `(sym, min(len,K))`;
    learn the allowed token n-grams + head contexts from simulation, compile to a DFA, check closure,
    add counterexample successors, repeat. Explores *big but structured* regular languages (100s of DFA
-   states) that exhaustive FAR search cannot reach, and sees past long runs (unlike n-gram CPS).
+   states) that exhaustive small-DFA search (as I understand FAR's search) is unlikely to reach, and it
+   sees past long runs (unlike n-gram CPS over raw cells).
    Prediction: decides few/no holdouts, because most need non-regular invariants; still worth
    measuring because it is cheap and its certificate is a plain DFA.
 2. **ASC — affine schema closure (symbolic execution with integer exponents + induction).**
@@ -87,8 +88,8 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
   *blocked by the session's permission policy* (executing downloaded code). I only read his
   `Proof_System.py`: it proves single rules between configurations with the same stripped shape
   (exponent 1 kept, others abstracted) and declares INF_REPEAT when one rule re-applies with
-  non-decreasing exponents. It does not close over a *set* of shapes with case splits — that gap is
-  what ASC targets.
+  non-decreasing exponents. As far as I can tell from reading it, it does not close over a *set* of
+  shapes with case splits — that is the gap ASC aims at (unverified against other tools).
 - **TNG (idea 1) on holdouts, first pass** (109 machines, 9 parameter settings each, unbatched CEGAR):
   0 closed. Every setting ends with "halting word in learned language" or the 300-iteration CEGAR
   budget. Re-running all 608 with batched CEGAR (64 counterexamples per DFA rebuild, ~20x faster)
@@ -176,3 +177,8 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
   y+7 = 10·2^n. The reachable set therefore needs "y+7 is 10 times a power of two" (not Presburger;
   expressible in base-2 automata = idea 5) *and* a relation to the epoch total, whose evolution decides
   the remainder at the end of each epoch. That is the Collatz-like core; idea 5 alone would not close it.
+
+**No novelty is claimed.** The ingredients are standard: Houdini / ICE-style invariant inference and
+regular model checking from program verification, macro machines and chain steps from the BB
+literature, RepWL/CPS-style shape abstractions from bbchallenge. Whether the combination exists in
+bbchallenge tooling has to be checked by the human against the live status and repos.
