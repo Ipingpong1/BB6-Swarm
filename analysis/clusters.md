@@ -331,7 +331,7 @@ Growth: *; median alpha 0.36 (range 0.11–0.64). Median tape density (fraction 
 
 # Family F2-exponential-counter — Exponential (multiplicative) counters (113 machines)
 
-A dominant transfer rule with integer ratio k>=2 (or 1/q, 'divisive'): a block is consumed to produce k times as many units of another (e.g. 28830 `1^2 (01)^n 1^m`, delta (+2,-1)). Counter values grow geometrically between macro steps. These are the classic shape of machines that are provable with an accelerated rule system plus an inductive invariant (sligocki-style rule validation), provided the boundary cases (when the consumed block runs out) are finite in number. **Good proof targets.**
+A dominant transfer rule with integer ratio k>=2 (or 1/q, 'divisive'), or a 1:1 sweep rule whose macro configurations grow by an integer factor >= 2: a block is consumed to produce k times as many units of another (e.g. 28830 `1^2 (01)^n 1^m`, delta (+2,-1)). Counter values grow geometrically between macro steps. These are the classic shape of machines that are provable with an accelerated rule system plus an inductive invariant (sligocki-style rule validation), provided the boundary cases (when the consumed block runs out) are finite in number. **Good proof targets.**
 
 ## C04 — `F2-exponential-counter|SQRT|1side|few-counters` (37 machines)
 

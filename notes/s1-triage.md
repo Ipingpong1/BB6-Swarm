@@ -231,3 +231,7 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   whose macro configurations double (15252: 79 -> 173 -> 363 -> 745 -> 1511 -> 3045; 49956) moved from
   F6 bouncer-like to F2 exponential counters (rule: conservative/additive sweep rule but macro growth
   within 0.1 of an integer >= 2).
+- Tried to extract record-level rules ("C(n,k) -> C(n+3,k+1) per burst") for the 14 clean doubling
+  counters with record-anchored traces (2^16..2^32): only 58-185 record events per machine and the
+  exact shapes keep changing, so no clean rule except additive ones for 48098 (+2 per 2 records) and
+  168016. Dead end for an automatic approach; these need per-machine work (rule sets for a validator).
