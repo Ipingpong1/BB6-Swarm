@@ -1,7 +1,7 @@
 # s3-counters notes
 
 ## SUMMARY (kept up to date)
-- **Resolved holdouts: 0.** No NONHALT/HALT claims, so `results/s3-counters.jsonl` is intentionally absent.
+- **Resolved holdouts: 0.** No NONHALT/HALT claims; `results/s3-counters.jsonl` is intentionally empty.
 - Built a checkable-certificate pipeline for counter/bouncer-style non-halting proofs:
   `tools_s3/ccheck.py` (trusted, self-contained checker: symbolic configs with affine exponents, induction rules,
   residue/threshold/comparison case splits, closed shape sets) + `tools_s3/autoprove.py` (untrusted prover with
