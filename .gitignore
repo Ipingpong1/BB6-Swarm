@@ -2,3 +2,5 @@
 analysis/s2/sweeps/*.attempts.jsonl
 __pycache__/
 *.pyc
+analysis/s2/enum/*.attempts.jsonl
+analysis/s2/enum/*.log
