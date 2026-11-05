@@ -3,8 +3,10 @@
 
 Events: shape-change filtered sweep ends (macrosim.c phase_event), each [steps, side, state, W, nruns, top3] with
 top3 = the 3 largest merged runs "blk^cnt@index". For every block B that is ever the largest run (by default blocks are compared by the rotation class of their
-minimal period, so '0101' / '1010' or '011111011111' / '111110111110' count as one; STAGE_SCAN_RAW_BLOCKS=1 turns that off):
-  - a B-visit = a maximal stretch of consecutive events in which B is the largest run; its value = max count,
+minimal period, so '0101' / '1010' or '011111011111' / '111110111110' count as one — and, separately, as raw
+k-blocks; the candidate with the most stages wins, field `blocking`; STAGE_SCAN_RAW_BLOCKS=1: raw only):
+  - a B-visit = a maximal stretch of consecutive events in which B is the largest run; its value = max count
+    (the visit still running at the end of the window is incomplete and not used),
   - series = the visit values if B is the largest run in >= 3 separate visits, else B's count at every event,
   - stages = plateau starts of the series (a new plateau when a value is >= 5% above the PREVIOUS value, as in
     phase_configs.plateaus) -> stage values P_B.
@@ -79,44 +81,53 @@ def analyse(d):
     if d.get("status"):
         res["label"] = "halted-or-stopped(status %s)" % d["status"]
         return res
-    visits = collections.defaultdict(list)     # B -> [(t, value, W)] one per visit (max)
-    raw = collections.defaultdict(list)        # B -> [(t, value, W)] every event where B is the largest run
-    cur, best = None, None
-    for t, side, st, W, nr, top in ev:
-        tp = parse_top(top)
-        if not tp:
-            continue
-        b, c, i = tp[0]
-        b = canon(b) if CANON else b
-        raw[b].append((t, c, W))
-        if b != cur:
-            if cur is not None:
-                visits[cur].append(best)
-            cur, best = b, (t, c, W)
-        elif c > best[1]:
-            best = (t, c, W)
-    if cur is not None:
-        visits[cur].append(best)
     cands = []
-    for b, vs in visits.items():
-        # series: visit maxima if the block is the largest run in >= 3 separate visits, else every event's count
-        ser = vs if len(vs) >= 3 else raw[b]
-        P, PT, share = [], [], []
-        prev = None
-        for t, c, W in ser:
-            if prev is None or c >= 1.05 * prev:
-                P.append(c); PT.append(t); share.append(c * d["k"] / max(W, 1))
-            prev = c
-        cands.append((len(P), statistics.median(share) if share else 0, b, P, PT))
+    for blocking in (("canonical", "raw") if CANON else ("raw",)):
+        visits = collections.defaultdict(list)     # B -> [(t, value, W)] one per COMPLETE visit (max)
+        raw = collections.defaultdict(list)        # B -> [(t, value, W)] every event where B is the largest run
+        cur, best = None, None
+        for t, side, st, W, nr, top in ev:
+            tp = parse_top(top)
+            if not tp:
+                continue
+            b, c, i = tp[0]
+            if blocking == "canonical":
+                b = canon(b)
+            raw[b].append((t, c, W))
+            if b != cur:
+                if cur is not None:
+                    visits[cur].append(best)
+                cur, best = b, (t, c, W)
+            elif c > best[1]:
+                best = (t, c, W)
+        # the visit still running when the window ends is incomplete (its max not reached yet): not used
+        for b, vs in visits.items():
+            # series: visit maxima if the block is the largest run in >= 3 separate visits, else every event's count
+            ser = vs if len(vs) >= 3 else raw[b]
+            P, PT, share = [], [], []
+            prev = None
+            for t, c, W in ser:
+                if prev is None or c >= 1.05 * prev:
+                    P.append(c); PT.append(t); share.append(c * d["k"] / max(W, 1))
+                prev = c
+            cands.append((len(P), statistics.median(share) if share else 0, b, P, PT, blocking))
+        if cur is not None and cur not in visits:      # a block that was the largest run throughout: one long visit
+            P, PT, share, prev = [], [], [], None
+            for t, c, W in raw[cur]:
+                if prev is None or c >= 1.05 * prev:
+                    P.append(c); PT.append(t); share.append(c * d["k"] / max(W, 1))
+                prev = c
+            cands.append((len(P), statistics.median(share) if share else 0, cur, P, PT, blocking))
     if not cands:
         res["label"] = "no-events"
         return res
-    cands.sort(key=lambda x: (-x[0], -x[1]))
-    n, sh, b, P, PT = cands[0]
+    cands.sort(key=lambda x: (-x[0], -x[1], x[5] != "canonical"))
+    n, sh, b, P, PT, blocking = cands[0]
     lab, fr = label(P)
     if lab.startswith("few-stages") and n <= 2 and len(ev) >= 200:
         lab = "smooth(no stage jumps in %d events)" % len(ev)      # the largest run grows/shrinks gradually
     res["last_event_step"] = ev[-1][0] if ev else None           # < steps when the event cap was hit
+    res["blocking"] = blocking
     res.update({"main_block": b, "block_period": period(b), "exact": period(b) == d["k"] or None, "tape_share": round(sh, 3),
                 "n_stages": n, "stage_values": P[-40:], "stage_steps": PT[-40:], "label": lab,
                 "ratios": [round(y / x, 4) for x, y in zip(P, P[1:]) if x][-20:],

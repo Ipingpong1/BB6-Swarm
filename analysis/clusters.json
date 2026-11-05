@@ -821,7 +821,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476754
@@ -1167,7 +1167,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476778
@@ -1504,7 +1504,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.90..1.20)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 11,
      "steps": 68719476736
@@ -2169,7 +2169,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 1000000 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476738
@@ -2412,10 +2412,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.21..4.93)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.19..3.05)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 11,
      "steps": 68719476849
     }
    },
@@ -3146,7 +3146,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 13,
      "steps": 68719596928
@@ -3512,10 +3512,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.77..2.58)",
-     "main_block": "101111101111",
+     "label": "irregular(ratios 0.73..1.69)",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 9,
      "steps": 68719476753
     }
    },
@@ -4242,8 +4242,8 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.89..2.20)",
-     "main_block": "100010001000",
+     "label": "irregular(ratios 0.91..2.27)",
+     "main_block": "0111",
      "k": 12,
      "n_stages": 9,
      "steps": 68719476736
@@ -4812,7 +4812,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.66..1.29)",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 115,
      "steps": 68719478892
@@ -5218,10 +5218,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.84..3.34)",
-     "main_block": "010001000100",
+     "label": "irregular(ratios 0.83..3.34)",
+     "main_block": "001000100010",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719534804
     }
    },
@@ -5510,7 +5510,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.43..2.00)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 13,
      "steps": 17592189274379
@@ -6927,10 +6927,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.42..2.46)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.92..2.09)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 13,
      "steps": 68719476737
     }
    },
@@ -7246,10 +7246,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.97..3.34)",
+     "label": "irregular(ratios 1.22..3.34)",
      "main_block": "001000100010",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719605559
     }
    },
@@ -7540,7 +7540,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476746
@@ -7880,9 +7880,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.06..2.06)",
-     "main_block": "011101110111",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 14,
      "steps": 68719476740
     }
    },
@@ -8775,10 +8775,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.67..19.23)",
-     "main_block": "101101101101",
+     "label": "additive(+1)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 62,
      "steps": 68719476740
     }
    },
@@ -9102,7 +9102,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476773
@@ -9452,10 +9452,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "101010101010",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476746
     }
    },
@@ -9727,7 +9727,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.44..1.65)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 730,
      "steps": 68719476772
@@ -10099,7 +10099,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.90..1.35)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 194,
      "steps": 68719476782
@@ -10446,9 +10446,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.92..3.34)",
-     "main_block": "100010001000",
+     "main_block": "000100010001",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719823156
     }
    },
@@ -11157,7 +11157,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "110111110111",
+     "main_block": "011111",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476741
@@ -11456,7 +11456,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 2.01..2.73)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 9,
      "steps": 17592187284221
@@ -11809,10 +11809,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.35..3.12)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.93..3.00)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 15,
      "steps": 310887417740
     }
    },
@@ -12215,7 +12215,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.03..1.50)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 17,
      "steps": 68719510802
@@ -12584,10 +12584,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.40..6.80)",
-     "main_block": "100110011001",
+     "label": "irregular(ratios 1.40..1.67)",
+     "main_block": "0011",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 13,
      "steps": 156933133124
     }
    },
@@ -12904,7 +12904,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(1)",
-     "main_block": "0111101111",
+     "main_block": "01111",
      "k": 10,
      "n_stages": 1,
      "steps": 68719476738
@@ -13268,10 +13268,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.07..8.60)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.94..3.58)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 28,
      "steps": 17592186777360
     }
    },
@@ -13738,7 +13738,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.18..2.20)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 11,
      "steps": 68719476750
@@ -14570,7 +14570,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(1)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476743
@@ -14922,9 +14922,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 12,
      "steps": 68719511793
     }
    },
@@ -15303,10 +15303,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.72..3.20)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.60..1.94)",
+     "main_block": "0001",
      "k": 12,
-     "n_stages": 30,
+     "n_stages": 42,
      "steps": 17592186212141
     }
    },
@@ -15818,7 +15818,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.79..1.40)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 32,
      "steps": 68719508827
@@ -16568,7 +16568,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476745
@@ -16901,10 +16901,10 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 0.36..5.11)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.59..2.56)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 18,
      "steps": 68719476742
     }
    },
@@ -17547,7 +17547,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "011011011011",
+     "main_block": "011",
      "k": 12,
      "n_stages": 5,
      "steps": 68719607913
@@ -17855,7 +17855,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.17..2.84)",
-     "main_block": "100100100100",
+     "main_block": "001",
      "k": 12,
      "n_stages": 8,
      "steps": 158833900941
@@ -18258,7 +18258,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-4/3",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 17,
      "steps": 68719628904
@@ -18655,10 +18655,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.06..2.02)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.03..2.03)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 15,
+     "n_stages": 16,
      "steps": 183176245753
     }
    },
@@ -20915,10 +20915,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.21..2.68)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 1.24..1.27)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 16,
+     "n_stages": 24,
      "steps": 68719476767
     }
    },
@@ -22934,7 +22934,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 25029 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719925148
@@ -23208,7 +23208,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.83..1.33)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 7,
      "steps": 68719476737
@@ -23535,10 +23535,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.22..5.86)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.72..2.28)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 22,
      "steps": 129286500031
     }
    },
@@ -24410,7 +24410,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476763
@@ -24802,10 +24802,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.50..2.25)",
-     "main_block": "010101010101",
+     "label": "collatz-ratio-3/2",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 12,
      "steps": 68719476752
     }
    },
@@ -25226,7 +25226,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476746
@@ -25571,10 +25571,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.84..3.34)",
-     "main_block": "010001000100",
+     "label": "irregular(ratios 0.83..3.34)",
+     "main_block": "001000100010",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719534794
     }
    },
@@ -26177,10 +26177,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.21..2.20)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.29..2.14)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 11,
      "steps": 68719476755
     }
    },
@@ -29143,10 +29143,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "smooth(no stage jumps in 39600 events)",
-     "main_block": "010111101011",
+     "label": "bounded(stage values 2..2)",
+     "main_block": "010111101111",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 31,
      "steps": 68719476744
     }
    },
@@ -29471,10 +29471,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.46..1.69)",
-     "main_block": "101101101101",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 17,
+     "n_stages": 25,
      "steps": 68719476739
     }
    },
@@ -32639,7 +32639,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.74..1.31)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 846,
      "steps": 17592186100056
@@ -32997,7 +32997,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.12..1.50)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 23,
      "steps": 68719476815
@@ -33366,10 +33366,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.16..4.78)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.35..2.23)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 12,
+     "n_stages": 21,
      "steps": 68719496183
     }
    },
@@ -33859,10 +33859,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.91..3.34)",
+     "label": "irregular(ratios 0.94..3.34)",
      "main_block": "010001000100",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719675826
     }
    },
@@ -34179,9 +34179,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 32033 events)",
-     "main_block": "110111110111",
+     "main_block": "111101111101",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 1,
      "steps": 68719716351
     }
    },
@@ -34487,7 +34487,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 13,
      "steps": 68719479883
@@ -34871,10 +34871,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.17)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.00..1.14)",
+     "main_block": "010101011111",
      "k": 12,
-     "n_stages": 673,
+     "n_stages": 1575,
      "steps": 68719476745
     }
    },
@@ -35260,10 +35260,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.33)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.86..1.33)",
+     "main_block": "011101111111",
      "k": 12,
-     "n_stages": 543,
+     "n_stages": 1660,
      "steps": 68719476751
     }
    },
@@ -35588,10 +35588,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.51..1.31)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 795,
      "steps": 68719478473
     }
    },
@@ -36031,10 +36031,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.63..7.04)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.47..3.39)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 18,
      "steps": 112766890555
     }
    },
@@ -36442,10 +36442,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..1.35)",
-     "main_block": "000001000001",
+     "label": "irregular(ratios 0.73..1.36)",
+     "main_block": "000001",
      "k": 12,
-     "n_stages": 32,
+     "n_stages": 69,
      "steps": 68719476849
     }
    },
@@ -37125,10 +37125,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "101010101010",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476746
     }
    },
@@ -37399,10 +37399,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.73..1.25)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.82..1.11)",
+     "main_block": "010101010111",
      "k": 12,
-     "n_stages": 2360,
+     "n_stages": 3043,
      "steps": 68719476740
     }
    },
@@ -37727,7 +37727,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "0000000000",
+     "main_block": "0",
      "k": 10,
      "n_stages": 12,
      "steps": 68719731104
@@ -38135,10 +38135,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.90..4.05)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.92..1.70)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 35,
+     "n_stages": 43,
      "steps": 17592191928481
     }
    },
@@ -38678,7 +38678,7 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476747
@@ -39064,10 +39064,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.47..5.99)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.53..3.00)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 12,
+     "n_stages": 24,
      "steps": 218055579488
     }
    },
@@ -40267,7 +40267,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.65..2.28)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 22,
      "steps": 68719476746
@@ -40619,7 +40619,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "110110110110",
+     "main_block": "011",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476752
@@ -40917,7 +40917,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476755
@@ -41231,10 +41231,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..4.03)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 1.00..4.04)",
+     "main_block": "110110110110",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 7,
      "steps": 68719660126
     }
    },
@@ -41511,10 +41511,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "010111100111",
+     "label": "bounded(stage values 3..3)",
+     "main_block": "001110101111",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 16,
      "steps": 68719476747
     }
    },
@@ -41859,10 +41859,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "100100100100",
+     "label": "bounded(stage values 2..2)",
+     "main_block": "011011101111",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 32,
      "steps": 68719476737
     }
    },
@@ -42157,9 +42157,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.89..1.14)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 60,
+     "n_stages": 62,
      "steps": 68719476746
     }
    },
@@ -43570,7 +43570,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "011011111111",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476765
@@ -47625,9 +47625,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "bounded(stage values 3..3)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 21,
+     "n_stages": 27,
      "steps": 68719476740
     }
    },
@@ -48274,10 +48274,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "bounded(stage values 369..377)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.90..2.14)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 100,
+     "n_stages": 197,
      "steps": 68719476770
     }
    },
@@ -48583,10 +48583,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.00..1.33)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.00..3227.33)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 37,
+     "n_stages": 64,
      "steps": 68719476742
     }
    },
@@ -48910,10 +48910,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "101010101010",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476745
     }
    },
@@ -49194,10 +49194,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.90..1.22)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.76..1.31)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 123,
+     "n_stages": 131,
      "steps": 68719479347
     }
    },
@@ -49574,7 +49574,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.83..1.33)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 7,
      "steps": 68719476737
@@ -49915,10 +49915,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.91..3.33)",
-     "main_block": "100010001000",
+     "label": "irregular(ratios 0.94..3.34)",
+     "main_block": "001000100010",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719678043
     }
    },
@@ -50220,7 +50220,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "1010101010",
+     "main_block": "01",
      "k": 10,
      "n_stages": 12,
      "steps": 68719802578
@@ -50555,7 +50555,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.50..1.69)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 717,
      "steps": 68719479602
@@ -51332,7 +51332,7 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "irregular(ratios 1.12..2.50)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 11,
      "steps": 68719517249
@@ -51775,7 +51775,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(1)",
-     "main_block": "110110110110",
+     "main_block": "011",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476765
@@ -52063,10 +52063,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.89..1.45)",
-     "main_block": "1101011010",
+     "label": "irregular(ratios 0.81..2.32)",
+     "main_block": "01011",
      "k": 10,
-     "n_stages": 20,
+     "n_stages": 34,
      "steps": 68719480434
     }
    },
@@ -52524,7 +52524,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 2,
      "steps": 68719476741
@@ -52910,7 +52910,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476740
@@ -53244,10 +53244,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.57..1.95)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.50..1.63)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 121,
+     "n_stages": 479,
      "steps": 68719476753
     }
    },
@@ -53678,10 +53678,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.28..2.06)",
-     "main_block": "110110110110",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 16,
+     "n_stages": 24,
      "steps": 68719476736
     }
    },
@@ -55835,7 +55835,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476755
@@ -56180,8 +56180,8 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.62..1.44)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.62..1.41)",
+     "main_block": "101010101010",
      "k": 12,
      "n_stages": 98,
      "steps": 68719495609
@@ -56543,9 +56543,9 @@
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
      "label": "irregular(ratios 1.29..1.70)",
-     "main_block": "101010101010",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 12,
+     "n_stages": 11,
      "steps": 68719559962
     }
    },
@@ -56956,10 +56956,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.85..3.33)",
-     "main_block": "000100010001",
+     "label": "irregular(ratios 0.94..3.34)",
+     "main_block": "001000100010",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 10,
      "steps": 68719627850
     }
    },
@@ -57260,7 +57260,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "additive(+1)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 7,
      "steps": 68719476737
@@ -57677,7 +57677,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 12,
      "steps": 68719599354
@@ -58687,7 +58687,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476745
@@ -58994,7 +58994,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.50..1.49)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 773,
      "steps": 68719482701
@@ -59340,7 +59340,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.79..1.40)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 33,
      "steps": 68719499179
@@ -60283,7 +60283,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.22..1.75)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 13,
      "steps": 68719476751
@@ -60663,7 +60663,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-4/3",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 16,
      "steps": 68719476755
@@ -61055,9 +61055,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 32008 events)",
-     "main_block": "111011111011",
+     "main_block": "010111",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 1,
      "steps": 68719508008
     }
    },
@@ -61348,7 +61348,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.05..2.41)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 9,
      "steps": 68719478198
@@ -61731,7 +61731,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.09..2.11)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 14,
      "steps": 68719476755
@@ -62139,10 +62139,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.13..2.84)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 1.10..1.65)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 24,
      "steps": 68719582382
     }
    },
@@ -62566,10 +62566,10 @@
     ],
     "sibling_majority_family": "F4-drifting-engine",
     "stage_scan": {
-     "label": "few-stages(4)",
-     "main_block": "111011101110",
+     "label": "few-stages(3)",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 4,
+     "n_stages": 3,
      "steps": 68719867759
     }
    },
@@ -62860,7 +62860,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 11,
      "steps": 68719489169
@@ -63266,10 +63266,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.89..1.73)",
-     "main_block": "110111110111",
+     "label": "irregular(ratios 0.82..1.76)",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 7,
      "steps": 68719476744
     }
    },
@@ -64075,7 +64075,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 21676 events)",
-     "main_block": "111011111011",
+     "main_block": "011111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476743
@@ -64451,7 +64451,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.30..2.28)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 11,
      "steps": 68719476748
@@ -64898,7 +64898,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 12,
      "steps": 68719489923
@@ -65249,9 +65249,9 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 12,
+     "n_stages": 11,
      "steps": 68719529736
     }
    },
@@ -65632,8 +65632,8 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.07..2.88)",
-     "main_block": "001000100010",
+     "label": "irregular(ratios 1.07..3.11)",
+     "main_block": "0001",
      "k": 12,
      "n_stages": 9,
      "steps": 140835049131
@@ -65973,7 +65973,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 50000 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476741
@@ -66202,7 +66202,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 19386 events)",
-     "main_block": "111011101110",
+     "main_block": "0111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476761
@@ -66585,7 +66585,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476765
@@ -70380,9 +70380,9 @@
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
      "label": "irregular(ratios 0.00..202.33)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 24,
+     "n_stages": 23,
      "steps": 68719476766
     }
    },
@@ -71080,10 +71080,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "bounded(stage values 3..3)",
+     "label": "irregular(ratios 0.75..1.33)",
      "main_block": "000011100111",
      "k": 12,
-     "n_stages": 1138,
+     "n_stages": 1327,
      "steps": 68719476741
     }
    },
@@ -71795,9 +71795,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "bounded(stage values 2..2)",
-     "main_block": "111010111101",
+     "main_block": "010111101111",
      "k": 12,
-     "n_stages": 177,
+     "n_stages": 437,
      "steps": 68719476753
     }
    },
@@ -72171,7 +72171,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-4/3",
-     "main_block": "111111111111",
+     "main_block": "0111",
      "k": 12,
      "n_stages": 17,
      "steps": 68719579506
@@ -72548,7 +72548,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.18..2.49)",
-     "main_block": "100100100100",
+     "main_block": "001",
      "k": 12,
      "n_stages": 9,
      "steps": 166765517738
@@ -73302,10 +73302,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.18..16.09)",
-     "main_block": "110110110110",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 22,
      "steps": 68719476741
     }
    },
@@ -74783,10 +74783,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.96..3.20)",
-     "main_block": "110111011101",
+     "label": "irregular(ratios 1.83..2.89)",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 7,
      "steps": 2322197699973
     }
    },
@@ -75162,10 +75162,10 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "bounded(stage values 3..3)",
-     "main_block": "001000001001",
+     "label": "bounded(stage values 2..2)",
+     "main_block": "000000001001",
      "k": 12,
-     "n_stages": 20,
+     "n_stages": 244,
      "steps": 68719476744
     }
    },
@@ -75510,7 +75510,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "011011011011",
+     "main_block": "011",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476749
@@ -75825,10 +75825,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.00..2.00)",
+     "main_block": "001111111111",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 6,
      "steps": 68719476789
     }
    },
@@ -77275,10 +77275,10 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 0.36..5.11)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.59..2.56)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 18,
      "steps": 68719482584
     }
    },
@@ -77938,10 +77938,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "010001000100",
+     "label": "irregular(ratios 1.17..6.02)",
+     "main_block": "0001",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 7,
      "steps": 68719500880
     }
    },
@@ -78715,9 +78715,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.33..3.00)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 1724,
+     "n_stages": 1824,
      "steps": 68719476755
     }
    },
@@ -80298,7 +80298,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 29374 events)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476745
@@ -80614,10 +80614,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.13..2.85)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 1.11..1.74)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 20,
      "steps": 68719620175
     }
    },
@@ -81467,10 +81467,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.34)",
-     "main_block": "010001000100",
+     "label": "irregular(ratios 0.92..3.33)",
+     "main_block": "100010001000",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719821515
     }
    },
@@ -81761,7 +81761,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476745
@@ -82039,7 +82039,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.56..1.42)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 546,
      "steps": 68719484986
@@ -82399,10 +82399,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.25..2.98)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.15..6.59)",
+     "main_block": "010101010101",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 7,
      "steps": 68719591508
     }
    },
@@ -83985,7 +83985,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "irregular(ratios 0.56..1.40)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 9,
      "steps": 68719476737
@@ -84324,7 +84324,7 @@
      "label": "irregular(ratios 1.17..3.33)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719642674
     }
    },
@@ -84869,7 +84869,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.11..1.78)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 12,
      "steps": 68719482107
@@ -85296,7 +85296,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 32512 events)",
-     "main_block": "111011111011",
+     "main_block": "011111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719482038
@@ -85630,7 +85630,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476739
@@ -86007,7 +86007,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.00..3.05)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 11,
      "steps": 68719476748
@@ -86632,10 +86632,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 0.98..3.09)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 8,
      "steps": 68719476736
     }
    },
@@ -87341,10 +87341,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.33)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 0.67..2.00)",
+     "main_block": "011011011111",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 14,
      "steps": 68719476780
     }
    },
@@ -90734,7 +90734,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 38259 events)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719678478
@@ -91087,7 +91087,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "additive(+1)",
-     "main_block": "1101011010",
+     "main_block": "01011",
      "k": 10,
      "n_stages": 20,
      "steps": 68719476749
@@ -91390,7 +91390,7 @@
      "label": "bounded(stage values 3..3)",
      "main_block": "010101110111",
      "k": 12,
-     "n_stages": 37,
+     "n_stages": 220,
      "steps": 68719476748
     }
    },
@@ -92034,7 +92034,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "irregular(ratios 1.32..1.39)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 17,
      "steps": 68719692201
@@ -93572,10 +93572,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.08..5.25)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.92..2.03)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 27,
      "steps": 68719476752
     }
    },
@@ -94290,9 +94290,9 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "irregular(ratios 1.64..5.33)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 6,
      "steps": 68719476753
     }
    },
@@ -94944,10 +94944,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "label": "few-stages(4)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 2005767326690
     }
    },
@@ -95400,10 +95400,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.32..7.51)",
-     "main_block": "011011011011",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 14,
+     "n_stages": 23,
      "steps": 68719476759
     }
    },
@@ -97668,7 +97668,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "irregular(ratios 0.57..1.25)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 9,
      "steps": 68719476738
@@ -97971,7 +97971,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.11..1.78)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 15,
      "steps": 68719476746
@@ -98516,7 +98516,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476738
@@ -98816,7 +98816,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 21403 events)",
-     "main_block": "001101010011",
+     "main_block": "001100110101",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476756
@@ -99171,9 +99171,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.86..1.17)",
-     "main_block": "111111111111",
+     "main_block": "010101011111",
      "k": 12,
-     "n_stages": 305,
+     "n_stages": 759,
      "steps": 68719476754
     }
    },
@@ -99492,10 +99492,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.70..1.51)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.76..1.23)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 88,
+     "n_stages": 89,
      "steps": 68719479522
     }
    },
@@ -99885,10 +99885,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.38..1.07)",
-     "main_block": "110111011101",
+     "label": "additive(+1)",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 18,
+     "n_stages": 60,
      "steps": 68719476741
     }
    },
@@ -100206,7 +100206,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "001001001001",
+     "main_block": "001",
      "k": 12,
      "n_stages": 12,
      "steps": 68719615217
@@ -100580,10 +100580,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.90..3.33)",
-     "main_block": "100010001000",
+     "label": "irregular(ratios 0.94..3.34)",
+     "main_block": "001000100010",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719476749
     }
    },
@@ -100889,9 +100889,9 @@
     "sibling_majority_family": "F8-irregular-sweeper",
     "stage_scan": {
      "label": "irregular(ratios 0.86..1.17)",
-     "main_block": "111111111111",
+     "main_block": "011101111111",
      "k": 12,
-     "n_stages": 507,
+     "n_stages": 1577,
      "steps": 68719476737
     }
    },
@@ -101878,10 +101878,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..14.60)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.95..2.57)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 16,
      "steps": 68719484641
     }
    },
@@ -102639,7 +102639,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "110110110110",
+     "main_block": "011",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476755
@@ -102948,10 +102948,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.67..1.25)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.67..1.50)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 233,
+     "n_stages": 338,
      "steps": 68719476780
     }
    },
@@ -103271,10 +103271,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.75..1.67)",
+     "main_block": "000011",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 6,
      "steps": 68719476757
     }
    },
@@ -103621,7 +103621,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "011011011011",
+     "main_block": "011",
      "k": 12,
      "n_stages": 12,
      "steps": 68719665843
@@ -104007,9 +104007,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 12,
      "steps": 68719510705
     }
    },
@@ -104376,10 +104376,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(3)",
+     "label": "irregular(ratios 1.06..1.17)",
      "main_block": "100110011001",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 21,
      "steps": 68719476753
     }
    },
@@ -104977,10 +104977,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.89..1.45)",
-     "main_block": "1101011010",
+     "label": "irregular(ratios 0.89..2.32)",
+     "main_block": "01011",
      "k": 10,
-     "n_stages": 19,
+     "n_stages": 34,
      "steps": 68719480702
     }
    },
@@ -105457,9 +105457,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.90..3.67)",
-     "main_block": "001000100010",
+     "main_block": "100010001000",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719790803
     }
    },
@@ -105721,9 +105721,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.06..1.95)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 18,
+     "n_stages": 20,
      "steps": 68719476738
     }
    },
@@ -107375,7 +107375,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476752
@@ -107674,7 +107674,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "clean-x2",
-     "main_block": "000000000000",
+     "main_block": "01",
      "k": 12,
      "n_stages": 7,
      "steps": 68719810396
@@ -108359,7 +108359,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 5,
      "steps": 68719476752
@@ -108701,7 +108701,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.80..1.50)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 9,
      "steps": 68719476738
@@ -111966,10 +111966,10 @@
     ],
     "sibling_majority_family": "F5-cubic-multicounter",
     "stage_scan": {
-     "label": "irregular(ratios 0.93..1.08)",
-     "main_block": "010101010101",
+     "label": "bounded(stage values 1434..1573)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 168,
+     "n_stages": 627,
      "steps": 68719480283
     }
    },
@@ -112624,7 +112624,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 46006 events)",
-     "main_block": "11111111",
+     "main_block": "1",
      "k": 8,
      "n_stages": 1,
      "steps": 68719598389
@@ -112957,7 +112957,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 4,
      "steps": 68719528108
@@ -113264,7 +113264,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 22189 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719559843
@@ -113574,10 +113574,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(2)",
-     "main_block": "010101010101",
+     "label": "few-stages(3)",
+     "main_block": "0001",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 3,
      "steps": 68719476767
     }
    },
@@ -114208,10 +114208,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.24..5.01)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.08..2.51)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 14,
      "steps": 133690422616
     }
    },
@@ -114662,8 +114662,8 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.16..1.96)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.18..1.95)",
+     "main_block": "01",
      "k": 12,
      "n_stages": 10,
      "steps": 68719581464
@@ -115049,7 +115049,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719629354
@@ -115398,10 +115398,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "collatz-ratio-4/3^2",
-     "main_block": "010101010101",
+     "label": "collatz-ratio-4/3",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 18,
      "steps": 68719476765
     }
    },
@@ -115853,7 +115853,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 22189 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719535430
@@ -116469,7 +116469,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476756
@@ -116762,7 +116762,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.68..1.36)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 761,
      "steps": 68719478173
@@ -117147,10 +117147,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.67..1.39)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.83..1.11)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 233,
+     "n_stages": 251,
      "steps": 165737778720
     }
    },
@@ -117989,9 +117989,9 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "irregular(ratios 1.25..2.51)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719489723
     }
    },
@@ -118377,8 +118377,8 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.17..1.80)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.18..1.79)",
+     "main_block": "0111",
      "k": 12,
      "n_stages": 14,
      "steps": 105745301900
@@ -118851,7 +118851,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.78..1.48)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 34,
      "steps": 68719527274
@@ -119417,10 +119417,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.56..1.88)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.53..1.76)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 114,
+     "n_stages": 470,
      "steps": 68719476748
     }
    },
@@ -119871,10 +119871,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "irregular(ratios 2.67..3.37)",
-     "main_block": "111111111111",
+     "label": "few-stages(5)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 5,
      "steps": 68719578982
     }
    },
@@ -120553,7 +120553,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 5,
      "steps": 68719820014
@@ -121605,7 +121605,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-4/3",
-     "main_block": "010010010010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 17,
      "steps": 68719540812
@@ -121958,10 +121958,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.01..1.02)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.84..1.22)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 75,
+     "n_stages": 88,
      "steps": 68719479462
     }
    },
@@ -123430,7 +123430,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "additive(+1)",
-     "main_block": "1010110101",
+     "main_block": "01011",
      "k": 10,
      "n_stages": 20,
      "steps": 68719476740
@@ -124473,10 +124473,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.06..8.30)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.90..3.14)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 22,
      "steps": 17592187713570
     }
    },
@@ -124863,7 +124863,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 12,
      "steps": 68719730459
@@ -125260,10 +125260,10 @@
     ],
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "101101101101",
+     "label": "few-stages(2)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 2,
      "steps": 68719476749
     }
    },
@@ -125614,10 +125614,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.46..1.69)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 1.24..1.29)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 16,
+     "n_stages": 25,
      "steps": 68719476747
     }
    },
@@ -126966,7 +126966,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476736
@@ -127272,9 +127272,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.67..1.50)",
-     "main_block": "011011011011",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 83,
+     "n_stages": 171,
      "steps": 68719476751
     }
    },
@@ -127617,9 +127617,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.86..1.33)",
-     "main_block": "111111111111",
+     "main_block": "010111111111",
      "k": 12,
-     "n_stages": 266,
+     "n_stages": 596,
      "steps": 68719476745
     }
    },
@@ -127940,8 +127940,8 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.35..2.04)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.33..2.01)",
+     "main_block": "01",
      "k": 12,
      "n_stages": 8,
      "steps": 68719552620
@@ -128260,10 +128260,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "101010101010",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476755
     }
    },
@@ -128566,7 +128566,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 37576 events)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476742
@@ -128873,7 +128873,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 31731 events)",
-     "main_block": "111011111011",
+     "main_block": "011111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476737
@@ -129482,10 +129482,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.06..11.44)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.14..1.94)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 13,
      "steps": 68719476736
     }
    },
@@ -129805,7 +129805,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-4/3",
-     "main_block": "101010101010",
+     "main_block": "001",
      "k": 12,
      "n_stages": 17,
      "steps": 68719741589
@@ -130159,9 +130159,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "bounded(stage values 2..2)",
-     "main_block": "111001010010",
+     "main_block": "001010010111",
      "k": 12,
-     "n_stages": 22,
+     "n_stages": 23,
      "steps": 68719476747
     }
    },
@@ -130499,10 +130499,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.32..7.51)",
-     "main_block": "011011011011",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 21,
      "steps": 68719476737
     }
    },
@@ -133157,7 +133157,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 37036 events)",
-     "main_block": "111010111010",
+     "main_block": "010111",
      "k": 12,
      "n_stages": 1,
      "steps": 147870792363
@@ -134540,10 +134540,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.21..2.68)",
-     "main_block": "110110110110",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 15,
+     "n_stages": 23,
      "steps": 68719476748
     }
    },
@@ -136578,7 +136578,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 4,
      "steps": 68719476751
@@ -137338,9 +137338,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.00..1.50)",
-     "main_block": "011011011011",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 106,
+     "n_stages": 194,
      "steps": 68719476755
     }
    },
@@ -137654,9 +137654,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.90..3.67)",
-     "main_block": "001000100010",
+     "main_block": "100010001000",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719476736
     }
    },
@@ -138241,10 +138241,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.11..3.01)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.93..3.00)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 16,
      "steps": 388741415045
     }
    },
@@ -138648,7 +138648,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476742
@@ -138957,10 +138957,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.00..1.50)",
-     "main_block": "011011011011",
+     "label": "bounded(stage values 3..3)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 10,
      "steps": 68719476736
     }
    },
@@ -139254,10 +139254,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.81..1.36)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.66..1.23)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 140,
+     "n_stages": 149,
      "steps": 68719478713
     }
    },
@@ -139618,7 +139618,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476746
@@ -140289,10 +140289,10 @@
     ],
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
-     "label": "few-stages(2)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.67..2.00)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 6,
      "steps": 68719476741
     }
    },
@@ -140978,10 +140978,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.99..4.71)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.99..2.07)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 12,
      "steps": 68719476737
     }
    },
@@ -141401,10 +141401,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.90..3.45)",
-     "main_block": "100100100100",
+     "label": "irregular(ratios 1.00..3.83)",
+     "main_block": "001001001001",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719526377
     }
    },
@@ -141720,10 +141720,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.21..2.68)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 1.24..1.27)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 16,
+     "n_stages": 23,
      "steps": 68719476737
     }
    },
@@ -144453,10 +144453,10 @@
     ],
     "sibling_majority_family": "F5-cubic-multicounter",
     "stage_scan": {
-     "label": "irregular(ratios 0.78..1.30)",
-     "main_block": "101010101010",
+     "label": "bounded(stage values 1430..1572)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 171,
+     "n_stages": 645,
      "steps": 68719488276
     }
    },
@@ -144770,7 +144770,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.44..1.76)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 13,
      "steps": 68719493759
@@ -145143,7 +145143,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 5,
      "steps": 68719760806
@@ -145492,8 +145492,8 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.34..1.99)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.31..1.99)",
+     "main_block": "01",
      "k": 12,
      "n_stages": 10,
      "steps": 68719519073
@@ -145876,7 +145876,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476739
@@ -148844,10 +148844,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.67..1.50)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.86..1.17)",
+     "main_block": "010101011111",
      "k": 12,
-     "n_stages": 708,
+     "n_stages": 1321,
      "steps": 68719476745
     }
    },
@@ -149169,7 +149169,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 50000 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476748
@@ -149418,10 +149418,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.78..1.85)",
-     "main_block": "111110111110",
+     "label": "collatz-ratio-4/3",
+     "main_block": "010110110111",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 16,
      "steps": 68719476744
     }
    },
@@ -149770,7 +149770,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.04..2.28)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 10,
      "steps": 115802928075
@@ -150120,7 +150120,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 50000 events)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476758
@@ -150331,9 +150331,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.83..1.20)",
-     "main_block": "111111111111",
+     "main_block": "011011011111",
      "k": 12,
-     "n_stages": 347,
+     "n_stages": 1247,
      "steps": 68719476739
     }
    },
@@ -150696,7 +150696,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 53373 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476743
@@ -151007,7 +151007,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 31149 events)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476757
@@ -151330,10 +151330,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(1)",
-     "main_block": "010101010101",
+     "label": "few-stages(2)",
+     "main_block": "000101010101",
      "k": 12,
-     "n_stages": 1,
+     "n_stages": 2,
      "steps": 68719476739
     }
    },
@@ -151623,10 +151623,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.50..3.86)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.07..2.56)",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 10,
      "steps": 68719884380
     }
    },
@@ -151970,7 +151970,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 32548 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719565438
@@ -152317,7 +152317,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.85..1.19)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 644,
      "steps": 17592186089941
@@ -152744,7 +152744,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476740
@@ -153047,7 +153047,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "110110110110",
+     "main_block": "011",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476749
@@ -153363,10 +153363,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.40..2.78)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.40..1.67)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 11,
      "steps": 68719476750
     }
    },
@@ -154051,10 +154051,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.03..11.55)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.03..180.00)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 28,
+     "n_stages": 27,
      "steps": 68719476738
     }
    },
@@ -154435,9 +154435,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "bounded(stage values 3..3)",
-     "main_block": "101010100101",
+     "main_block": "001011010101",
      "k": 12,
-     "n_stages": 37,
+     "n_stages": 86,
      "steps": 68719476765
     }
    },
@@ -154766,10 +154766,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.71..4.35)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.63..2.01)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 23,
      "steps": 68719477542
     }
    },
@@ -156136,7 +156136,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 5,
      "steps": 68719820675
@@ -156503,10 +156503,10 @@
     ],
     "sibling_majority_family": "F4-drifting-engine",
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "111011101110",
+     "label": "few-stages(4)",
+     "main_block": "0011",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719977912
     }
    },
@@ -157172,10 +157172,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.11..2.02)",
-     "main_block": "010010010010",
+     "label": "irregular(ratios 1.00..1.33)",
+     "main_block": "001",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 50,
      "steps": 68719476763
     }
    },
@@ -157807,9 +157807,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.90..3.67)",
-     "main_block": "010001000100",
+     "main_block": "000100010001",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719973581
     }
    },
@@ -158102,7 +158102,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476748
@@ -158381,10 +158381,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.95..1.47)",
-     "main_block": "011101011101",
+     "label": "irregular(ratios 0.65..2.04)",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 36,
+     "n_stages": 86,
      "steps": 68719525813
     }
    },
@@ -158742,10 +158742,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.33)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.86..1.17)",
+     "main_block": "011101111111",
      "k": 12,
-     "n_stages": 519,
+     "n_stages": 1608,
      "steps": 68719476737
     }
    },
@@ -159768,7 +159768,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.05..1.11)",
-     "main_block": "011011011011",
+     "main_block": "011",
      "k": 12,
      "n_stages": 42,
      "steps": 68720100979
@@ -160483,10 +160483,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "101010101010",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476750
     }
    },
@@ -161584,9 +161584,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-4/3",
-     "main_block": "110110110110",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 17,
+     "n_stages": 16,
      "steps": 68719503045
     }
    },
@@ -161937,10 +161937,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.61..3.47)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 1.39..4.55)",
+     "main_block": "110110110110",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 7,
      "steps": 68719762943
     }
    },
@@ -162412,7 +162412,7 @@
      "label": "irregular(ratios 1.07..1.27)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 40,
+     "n_stages": 39,
      "steps": 17592187227691
     }
    },
@@ -162762,7 +162762,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 40224 events)",
-     "main_block": "011111011111",
+     "main_block": "011111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476768
@@ -165188,7 +165188,7 @@
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
      "label": "smooth(no stage jumps in 30101 events)",
-     "main_block": "010000010110",
+     "main_block": "000001011001",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476736
@@ -165610,7 +165610,7 @@
      "label": "irregular(ratios 1.07..1.23)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 43,
+     "n_stages": 42,
      "steps": 17592186440670
     }
    },
@@ -165960,10 +165960,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 0.43..3.00)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 15,
      "steps": 68719596919
     }
    },
@@ -166982,10 +166982,10 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.09..4.00)",
-     "main_block": "010111010111",
+     "label": "irregular(ratios 1.08..4.00)",
+     "main_block": "101011101011",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 6,
      "steps": 68719476757
     }
    },
@@ -167381,9 +167381,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.84..3.67)",
-     "main_block": "001000100010",
+     "main_block": "010001000100",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719649740
     }
    },
@@ -168041,10 +168041,10 @@
     ],
     "sibling_majority_family": "F8-irregular-sweeper",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.33)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.86..1.00)",
+     "main_block": "011101111111",
      "k": 12,
-     "n_stages": 547,
+     "n_stages": 1624,
      "steps": 68719476737
     }
    },
@@ -168400,9 +168400,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.00..3.01)",
-     "main_block": "100010001000",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 8,
      "steps": 68719867086
     }
    },
@@ -168720,10 +168720,10 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.84..2.02)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.84..2.00)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 7,
      "steps": 68719745968
     }
    },
@@ -169083,7 +169083,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 4,
      "steps": 68719476761
@@ -169402,7 +169402,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.62..1.42)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 744,
      "steps": 68719479679
@@ -169739,7 +169739,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.06..1.50)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 18,
      "steps": 68719539474
@@ -170644,7 +170644,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476744
@@ -170958,10 +170958,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.07..9.93)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.19..4.56)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 12,
+     "n_stages": 18,
      "steps": 68719476739
     }
    },
@@ -172069,8 +172069,8 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.09..3.58)",
-     "main_block": "001000100010",
+     "label": "irregular(ratios 1.11..2.62)",
+     "main_block": "000100010001",
      "k": 12,
      "n_stages": 8,
      "steps": 68719476749
@@ -173337,7 +173337,7 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "smooth(no stage jumps in 32927 events)",
-     "main_block": "101110101110",
+     "main_block": "010111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476765
@@ -173862,7 +173862,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476763
@@ -174186,7 +174186,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476764
@@ -174527,10 +174527,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "label": "few-stages(4)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719604911
     }
    },
@@ -175385,7 +175385,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476759
@@ -175689,7 +175689,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476737
@@ -176035,10 +176035,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.80..1.46)",
-     "main_block": "101111101111",
+     "label": "irregular(ratios 0.77..1.51)",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 12,
      "steps": 68719476880
     }
    },
@@ -177099,7 +177099,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.82..1.26)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 960,
      "steps": 192331288021
@@ -177481,9 +177481,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.86..1.29)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 2743,
+     "n_stages": 2763,
      "steps": 68719476739
     }
    },
@@ -178444,10 +178444,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.09..3.42)",
-     "main_block": "010010010010",
+     "label": "irregular(ratios 1.07..4.36)",
+     "main_block": "001",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 10,
      "steps": 127851806444
     }
    },
@@ -178845,7 +178845,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 5,
      "steps": 68719476752
@@ -179182,10 +179182,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.17..8.42)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.93..1.07)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 68,
      "steps": 68719476740
     }
    },
@@ -179502,7 +179502,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 35407 events)",
-     "main_block": "111110101111",
+     "main_block": "010111111111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476741
@@ -180261,7 +180261,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476742
@@ -180573,7 +180573,7 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "smooth(no stage jumps in 28681 events)",
-     "main_block": "010000010010",
+     "main_block": "000001001001",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476742
@@ -180933,7 +180933,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "001",
      "k": 12,
      "n_stages": 5,
      "steps": 68719497588
@@ -181250,10 +181250,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.93..1.09)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.83..1.12)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 217,
+     "n_stages": 261,
      "steps": 170983750785
     }
    },
@@ -182005,10 +182005,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.72..1.25)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 0.71..1.26)",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 13,
      "steps": 68719476783
     }
    },
@@ -182840,10 +182840,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.15..1.99)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.15..2.00)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 13,
      "steps": 68719550470
     }
    },
@@ -183145,10 +183145,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.27..2.50)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.34..2.50)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 14,
+     "n_stages": 28,
      "steps": 68719514671
     }
    },
@@ -183668,7 +183668,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.11..1.33)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 21,
      "steps": 68719561972
@@ -184370,7 +184370,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 35407 events)",
-     "main_block": "000011111110",
+     "main_block": "000001111111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476736
@@ -185048,10 +185048,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(4)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.50..1.53)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 4,
+     "n_stages": 14,
      "steps": 68719543224
     }
    },
@@ -185513,10 +185513,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.97..3.35)",
+     "label": "irregular(ratios 1.30..3.35)",
      "main_block": "001000100010",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719476736
     }
    },
@@ -186143,10 +186143,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.39..5.80)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.39..3.00)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 17,
      "steps": 199650305018
     }
    },
@@ -186974,9 +186974,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.73..1.42)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 154,
+     "n_stages": 153,
      "steps": 68719480820
     }
    },
@@ -187501,7 +187501,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "irregular(ratios 0.57..1.25)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 8,
      "steps": 68719476757
@@ -188283,10 +188283,10 @@
     ],
     "sibling_majority_family": "F5-cubic-multicounter",
     "stage_scan": {
-     "label": "irregular(ratios 0.93..1.10)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.71..1.38)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 174,
+     "n_stages": 630,
      "steps": 68719484433
     }
    },
@@ -188619,7 +188619,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.00..2.55)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 13,
      "steps": 17592186048342
@@ -188971,7 +188971,7 @@
      "label": "irregular(ratios 1.07..1.27)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 40,
+     "n_stages": 39,
      "steps": 17592188184629
     }
    },
@@ -189349,7 +189349,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 18917 events)",
-     "main_block": "110010101100",
+     "main_block": "001010110011",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476737
@@ -191390,10 +191390,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "101110101110",
+     "label": "few-stages(4)",
+     "main_block": "010111",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 4,
      "steps": 68719476746
     }
    },
@@ -191738,7 +191738,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476740
@@ -192169,7 +192169,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 30920 events)",
-     "main_block": "001000100010",
+     "main_block": "0001",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476740
@@ -192700,7 +192700,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 4,
      "steps": 68719476761
@@ -193037,10 +193037,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.33..2.67)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 1.33..2.66)",
+     "main_block": "001",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 10,
      "steps": 68719721662
     }
    },
@@ -193485,7 +193485,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476742
@@ -194175,7 +194175,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476750
@@ -194461,10 +194461,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(2)",
-     "main_block": "111111111111",
+     "label": "few-stages(3)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 3,
      "steps": 68719476745
     }
    },
@@ -194817,10 +194817,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "label": "few-stages(4)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719612885
     }
    },
@@ -195181,9 +195181,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.86..1.17)",
-     "main_block": "111111111111",
+     "main_block": "010101011111",
      "k": 12,
-     "n_stages": 570,
+     "n_stages": 1347,
      "steps": 68719476755
     }
    },
@@ -195541,10 +195541,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.08..28.91)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.07..18.66)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 24,
      "steps": 68719476758
     }
    },
@@ -197817,8 +197817,8 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.19..3.00)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.19..3.06)",
+     "main_block": "01",
      "k": 12,
      "n_stages": 11,
      "steps": 68719509578
@@ -198362,7 +198362,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476745
@@ -198716,7 +198716,7 @@
     "sibling_majority_family": "F4-drifting-engine",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "110111011101",
+     "main_block": "0011",
      "k": 12,
      "n_stages": 5,
      "steps": 68719629511
@@ -199048,9 +199048,9 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 12,
      "steps": 68719488823
     }
    },
@@ -199413,10 +199413,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.05..1.67)",
-     "main_block": "010010010010",
+     "label": "irregular(ratios 1.04..1.67)",
+     "main_block": "001",
      "k": 12,
-     "n_stages": 19,
+     "n_stages": 24,
      "steps": 68719476755
     }
    },
@@ -200187,10 +200187,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.80..1.33)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.83..1.25)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 16,
      "steps": 68719476751
     }
    },
@@ -204038,7 +204038,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476787
@@ -204465,7 +204465,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476754
@@ -204746,8 +204746,8 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.18..2.87)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.12..2.73)",
+     "main_block": "01",
      "k": 12,
      "n_stages": 8,
      "steps": 68719489206
@@ -205209,9 +205209,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.90..3.67)",
-     "main_block": "001000100010",
+     "main_block": "010001000100",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719973645
     }
    },
@@ -205486,10 +205486,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(4)",
-     "main_block": "010101010101",
+     "label": "few-stages(5)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 4,
+     "n_stages": 5,
      "steps": 68719476771
     }
    },
@@ -205822,10 +205822,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..1.33)",
-     "main_block": "110110110110",
+     "label": "bounded(stage values 20..21)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 77,
+     "n_stages": 234,
      "steps": 68719476748
     }
    },
@@ -207162,7 +207162,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.51..1.42)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 762,
      "steps": 68719477814
@@ -207611,9 +207611,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.83..1.33)",
-     "main_block": "111111111111",
+     "main_block": "010101011111",
      "k": 12,
-     "n_stages": 263,
+     "n_stages": 647,
      "steps": 68719476736
     }
    },
@@ -207940,10 +207940,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.38..6.05)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 0.59..2.15)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 26,
      "steps": 68719476738
     }
    },
@@ -208450,7 +208450,7 @@
      "label": "irregular(ratios 1.17..3.33)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719647551
     }
    },
@@ -208972,10 +208972,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "bounded(stage values 7..7)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.88..1.14)",
+     "main_block": "010111111111",
      "k": 12,
-     "n_stages": 190,
+     "n_stages": 466,
      "steps": 68719476742
     }
    },
@@ -209346,10 +209346,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "few-stages(2)",
-     "main_block": "101010101010",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 4,
      "steps": 68719476758
     }
    },
@@ -209733,10 +209733,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 2.00..2.48)",
-     "main_block": "111111111111",
+     "label": "clean-x2",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 7,
      "steps": 68719796666
     }
    },
@@ -211946,7 +211946,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.76..1.28)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 37,
      "steps": 68719598969
@@ -212622,7 +212622,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.70..1.14)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 10,
      "steps": 68719476738
@@ -212981,8 +212981,8 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.04..39.37)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 1.07..1.43)",
+     "main_block": "0111",
      "k": 12,
      "n_stages": 21,
      "steps": 68719476741
@@ -213389,7 +213389,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.33..2.67)",
-     "main_block": "101101101101",
+     "main_block": "001",
      "k": 12,
      "n_stages": 18,
      "steps": 17592190436183
@@ -213766,10 +213766,10 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.18..3.02)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.06..1.83)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 15,
      "steps": 189108473842
     }
    },
@@ -214638,10 +214638,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.17)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.75..1.17)",
+     "main_block": "010111111111",
      "k": 12,
-     "n_stages": 593,
+     "n_stages": 1463,
      "steps": 68719476747
     }
    },
@@ -214961,7 +214961,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 30660 events)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719503648
@@ -215277,10 +215277,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.06..1.54)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.13..1.29)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 15,
+     "n_stages": 18,
      "steps": 68719476738
     }
    },
@@ -216872,7 +216872,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.82..1.14)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 10,
      "steps": 68719476736
@@ -217183,10 +217183,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.46..1.69)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 1.24..1.29)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 15,
+     "n_stages": 25,
      "steps": 68719476736
     }
    },
@@ -218540,10 +218540,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(4)",
-     "main_block": "001000001000",
+     "label": "irregular(ratios 1.50..2.89)",
+     "main_block": "000001",
      "k": 12,
-     "n_stages": 4,
+     "n_stages": 10,
      "steps": 68719476746
     }
    },
@@ -219275,10 +219275,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.23..3.00)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.73..2.14)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 17,
      "steps": 218601106072
     }
    },
@@ -220119,7 +220119,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 2,
      "steps": 68719476760
@@ -220404,10 +220404,10 @@
     ],
     "sibling_majority_family": "F5-cubic-multicounter",
     "stage_scan": {
-     "label": "irregular(ratios 1.06..2.38)",
-     "main_block": "110110110110",
+     "label": "bounded(stage values 284..311)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 15,
+     "n_stages": 106,
      "steps": 68719480833
     }
    },
@@ -222479,10 +222479,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.21..2.68)",
-     "main_block": "110110110110",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 15,
+     "n_stages": 23,
      "steps": 68719476748
     }
    },
@@ -224523,10 +224523,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.06..2.95)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.17..3.33)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 11,
      "steps": 68719476757
     }
    },
@@ -224822,7 +224822,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 25029 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719773644
@@ -225115,7 +225115,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 24467 events)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719483932
@@ -225450,10 +225450,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.42..3.03)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 8,
      "steps": 17592189659254
     }
    },
@@ -226021,10 +226021,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.25..4.01)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.00..2.01)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 14,
+     "n_stages": 28,
      "steps": 1153820562537
     }
    },
@@ -226402,10 +226402,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(1)",
-     "main_block": "010101010101",
+     "label": "few-stages(2)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 1,
+     "n_stages": 2,
      "steps": 68719476747
     }
    },
@@ -226703,10 +226703,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(2)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.75..1.33)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 11,
      "steps": 68719476740
     }
    },
@@ -227177,10 +227177,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.89..1.14)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.73..1.38)",
+     "main_block": "010111111111",
      "k": 12,
-     "n_stages": 302,
+     "n_stages": 694,
      "steps": 68719476740
     }
    },
@@ -227535,7 +227535,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 50000 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719649565
@@ -227875,7 +227875,7 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "smooth(no stage jumps in 33777 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719728397
@@ -228498,8 +228498,8 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.72..1.43)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.63..1.45)",
+     "main_block": "01",
      "k": 12,
      "n_stages": 128,
      "steps": 68719482959
@@ -229214,7 +229214,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476745
@@ -229794,7 +229794,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.14..1.52)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 14,
      "steps": 68719476769
@@ -230178,7 +230178,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.50..1.20)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476758
@@ -230522,10 +230522,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.40..4.67)",
-     "main_block": "100110011001",
+     "label": "irregular(ratios 1.40..1.68)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 8,
+     "n_stages": 11,
      "steps": 161763990692
     }
    },
@@ -230817,7 +230817,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476751
@@ -231144,10 +231144,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.78..1.94)",
-     "main_block": "011111011111",
+     "label": "collatz-ratio-4/3",
+     "main_block": "010110110111",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 17,
      "steps": 68719476739
     }
    },
@@ -231483,10 +231483,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.03..3.34)",
-     "main_block": "010001000100",
+     "label": "irregular(ratios 1.15..3.34)",
+     "main_block": "100010001000",
      "k": 12,
-     "n_stages": 9,
+     "n_stages": 8,
      "steps": 68719655104
     }
    },
@@ -231811,7 +231811,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 12,
      "steps": 68719834062
@@ -232174,7 +232174,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476755
@@ -232494,7 +232494,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476753
@@ -232837,7 +232837,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 25294 events)",
-     "main_block": "110111111111",
+     "main_block": "011111111111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476739
@@ -233152,10 +233152,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.09..3.56)",
-     "main_block": "111010111010",
+     "label": "irregular(ratios 1.00..3.86)",
+     "main_block": "110101110101",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 6,
      "steps": 68719476754
     }
    },
@@ -233445,7 +233445,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "additive(+1)",
-     "main_block": "0111101111",
+     "main_block": "01111",
      "k": 10,
      "n_stages": 11,
      "steps": 68719476744
@@ -233782,7 +233782,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 30653 events)",
-     "main_block": "011111011111",
+     "main_block": "011111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719828996
@@ -234157,7 +234157,7 @@
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
      "label": "irregular(ratios 1.30..1.91)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 13,
      "steps": 68719476740
@@ -234574,7 +234574,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "101101101101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476744
@@ -235204,10 +235204,10 @@
     ],
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
-     "label": "few-stages(2)",
-     "main_block": "110111011101",
+     "label": "few-stages(3)",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 3,
      "steps": 68719476741
     }
    },
@@ -235550,7 +235550,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.80..1.50)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 294,
      "steps": 68719476740
@@ -235872,10 +235872,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "010101010101",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476741
     }
    },
@@ -236545,10 +236545,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.13..4.36)",
-     "main_block": "111011111011",
+     "label": "irregular(ratios 0.75..1.63)",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 6,
+     "n_stages": 17,
      "steps": 68719476737
     }
    },
@@ -237193,10 +237193,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.80..1.33)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.82..1.33)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 111,
+     "n_stages": 121,
      "steps": 68719481473
     }
    },
@@ -237569,7 +237569,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.75..1.34)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 328,
      "steps": 68719476775
@@ -237970,10 +237970,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.38..7.78)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.04..1.84)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 22,
      "steps": 68719482475
     }
    },
@@ -238496,7 +238496,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 4,
      "steps": 68719476740
@@ -238828,7 +238828,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 5,
      "steps": 68719476744
@@ -239192,7 +239192,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.47..1.45)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 649,
      "steps": 68719476762
@@ -239533,10 +239533,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.97..1.08)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.98..1.10)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 64,
+     "n_stages": 65,
      "steps": 68719476744
     }
    },
@@ -240235,7 +240235,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "011011011011",
+     "main_block": "011",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476761
@@ -240543,7 +240543,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 43304 events)",
-     "main_block": "10001110",
+     "main_block": "00011101",
      "k": 8,
      "n_stages": 1,
      "steps": 68719560954
@@ -241343,7 +241343,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 4,
      "steps": 68719622634
@@ -241644,7 +241644,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 13,
      "steps": 68719656616
@@ -241969,7 +241969,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "additive(+1)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 7,
      "steps": 68719476736
@@ -242275,7 +242275,7 @@
      "label": "smooth(no stage jumps in 32185 events)",
      "main_block": "110111110111",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 1,
      "steps": 68719774280
     }
    },
@@ -242886,7 +242886,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 34429 events)",
-     "main_block": "000100010001",
+     "main_block": "0001",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476746
@@ -243210,7 +243210,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 2,
      "steps": 68719476854
@@ -243532,10 +243532,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.33)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.86..1.17)",
+     "main_block": "011101111111",
      "k": 12,
-     "n_stages": 540,
+     "n_stages": 1484,
      "steps": 68719476750
     }
    },
@@ -243858,7 +243858,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-4/3",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 16,
      "steps": 68719476766
@@ -244230,7 +244230,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "additive(+1)",
-     "main_block": "001001001001",
+     "main_block": "001",
      "k": 12,
      "n_stages": 6,
      "steps": 68719476743
@@ -244625,10 +244625,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.70..1.25)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.80..1.25)",
+     "main_block": "010101011111",
      "k": 12,
-     "n_stages": 267,
+     "n_stages": 657,
      "steps": 68719476745
     }
    },
@@ -245292,10 +245292,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "010101010101",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476745
     }
    },
@@ -245952,7 +245952,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.75..1.33)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 6,
      "steps": 68719476742
@@ -246313,7 +246313,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476756
@@ -246597,10 +246597,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.83..1.37)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.93..1.13)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 18,
+     "n_stages": 69,
      "steps": 68719515781
     }
    },
@@ -246894,10 +246894,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "smooth(no stage jumps in 24029 events)",
-     "main_block": "111111111111",
+     "label": "few-stages(4)",
+     "main_block": "001111",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 4,
      "steps": 68719476751
     }
    },
@@ -248324,10 +248324,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.19..2.48)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 1.25..1.29)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 22,
      "steps": 68719476756
     }
    },
@@ -250454,7 +250454,7 @@
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
      "label": "irregular(ratios 1.48..2.52)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 8,
      "steps": 68719520154
@@ -251367,10 +251367,10 @@
     ],
     "sibling_majority_family": "F5-cubic-multicounter",
     "stage_scan": {
-     "label": "irregular(ratios 1.06..1.29)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 1.00..1.08)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 23,
+     "n_stages": 110,
      "steps": 68719478861
     }
    },
@@ -252115,10 +252115,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.91..3.34)",
+     "label": "irregular(ratios 0.94..3.34)",
      "main_block": "010001000100",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719563121
     }
    },
@@ -252398,10 +252398,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.85..1.08)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.87..1.20)",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 114,
+     "n_stages": 122,
      "steps": 146861531352
     }
    },
@@ -252826,7 +252826,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.00..1.24)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 28,
      "steps": 68719476737
@@ -253156,10 +253156,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.46..1.69)",
-     "main_block": "101101101101",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 17,
+     "n_stages": 25,
      "steps": 68719476744
     }
    },
@@ -254758,7 +254758,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 25029 events)",
-     "main_block": "101010101010",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719535342
@@ -255061,10 +255061,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.53..4.00)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.25..2.00)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 24,
+     "n_stages": 47,
      "steps": 2014521546750
     }
    },
@@ -256186,10 +256186,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.13..1.83)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.14..1.83)",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 10,
      "steps": 110559393344
     }
    },
@@ -256661,7 +256661,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 12,
      "steps": 68719526055
@@ -257335,7 +257335,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "101101101101",
+     "main_block": "011",
      "k": 12,
      "n_stages": 5,
      "steps": 68719609458
@@ -258256,9 +258256,9 @@
     "sibling_majority_family": "F8-irregular-sweeper",
     "stage_scan": {
      "label": "bounded(stage values 2..2)",
-     "main_block": "111001010010",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 24,
+     "n_stages": 59,
      "steps": 68719476746
     }
    },
@@ -258578,10 +258578,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.68)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.78..2.01)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 124,
+     "n_stages": 227,
      "steps": 17592186105427
     }
    },
@@ -259014,7 +259014,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "few-stages(5)",
-     "main_block": "110111110111",
+     "main_block": "011111",
      "k": 12,
      "n_stages": 5,
      "steps": 68719477009
@@ -260628,7 +260628,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 12,
      "steps": 68719773744
@@ -261040,10 +261040,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.85..3.34)",
-     "main_block": "010001000100",
+     "label": "irregular(ratios 0.94..3.34)",
+     "main_block": "001000100010",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 10,
      "steps": 68719630061
     }
    },
@@ -261372,10 +261372,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.32..7.51)",
-     "main_block": "011011011011",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 13,
+     "n_stages": 21,
      "steps": 68719476736
     }
    },
@@ -263550,7 +263550,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 20143 events)",
-     "main_block": "001101010011",
+     "main_block": "001100110101",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476748
@@ -266886,10 +266886,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.08..2.25)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.06..1.48)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 12,
+     "n_stages": 29,
      "steps": 68719711620
     }
    },
@@ -267205,7 +267205,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "irregular(ratios 0.62..1.40)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 7,
      "steps": 68719476740
@@ -267608,10 +267608,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.65..1.48)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.50..2.06)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 95,
+     "n_stages": 394,
      "steps": 68719485480
     }
    },
@@ -268432,10 +268432,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.93..5.59)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.00..3.25)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 21,
      "steps": 17592188219762
     }
    },
@@ -268901,10 +268901,10 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.09..4.00)",
-     "main_block": "010111010111",
+     "label": "irregular(ratios 1.08..4.00)",
+     "main_block": "101011101011",
      "k": 12,
-     "n_stages": 7,
+     "n_stages": 6,
      "steps": 68719476757
     }
    },
@@ -269644,10 +269644,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.76..2.10)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.73..2.10)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 35,
+     "n_stages": 78,
      "steps": 285883749534
     }
    },
@@ -270081,10 +270081,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.91..3.34)",
+     "label": "irregular(ratios 0.94..3.34)",
      "main_block": "010001000100",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719675832
     }
    },
@@ -270387,7 +270387,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476742
@@ -270682,9 +270682,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 1.25..2.01)",
-     "main_block": "111111111111",
+     "main_block": "0",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 10,
      "steps": 68719630857
     }
    },
@@ -271170,10 +271170,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.32..7.56)",
-     "main_block": "011011011011",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 14,
+     "n_stages": 24,
      "steps": 68719476769
     }
    },
@@ -273118,7 +273118,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "000000000000",
+     "main_block": "0",
      "k": 12,
      "n_stages": 12,
      "steps": 68719687210
@@ -273518,10 +273518,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..4.06)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.53..2.01)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 11,
+     "n_stages": 34,
      "steps": 68719630650
     }
    },
@@ -274417,10 +274417,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.91..3.33)",
-     "main_block": "100010001000",
+     "label": "irregular(ratios 0.94..3.34)",
+     "main_block": "001000100010",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719565378
     }
    },
@@ -276777,10 +276777,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "irregular(ratios 1.07..16.52)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.41..1.27)",
+     "main_block": "001",
      "k": 12,
-     "n_stages": 16,
+     "n_stages": 19,
      "steps": 68719476747
     }
    },
@@ -277493,8 +277493,8 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.36..11.73)",
-     "main_block": "110110110110",
+     "label": "irregular(ratios 0.02..15.01)",
+     "main_block": "101101101101",
      "k": 12,
      "n_stages": 6,
      "steps": 465218753721
@@ -277948,9 +277948,9 @@
     "sibling_majority_family": "F8-irregular-sweeper",
     "stage_scan": {
      "label": "bounded(stage values 2..2)",
-     "main_block": "111001010010",
+     "main_block": "011111",
      "k": 12,
-     "n_stages": 22,
+     "n_stages": 50,
      "steps": 68719476745
     }
    },
@@ -278271,10 +278271,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.81..1.23)",
-     "main_block": "011101110111",
+     "label": "irregular(ratios 0.85..2.05)",
+     "main_block": "0111",
      "k": 12,
-     "n_stages": 17,
+     "n_stages": 33,
      "steps": 68719480917
     }
    },
@@ -279061,7 +279061,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 14,
      "steps": 68719476782
@@ -279874,7 +279874,7 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "smooth(no stage jumps in 25028 events)",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
      "n_stages": 1,
      "steps": 68719513219
@@ -280141,7 +280141,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(2)",
-     "main_block": "1010101010",
+     "main_block": "01",
      "k": 10,
      "n_stages": 2,
      "steps": 68719476752
@@ -280484,7 +280484,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.94..1.50)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 40,
      "steps": 68719559149
@@ -280888,7 +280888,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 26547 events)",
-     "main_block": "101110101110",
+     "main_block": "010111",
      "k": 12,
      "n_stages": 1,
      "steps": 68719817483
@@ -281350,10 +281350,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.70..1.59)",
-     "main_block": "111111111111",
+     "label": "irregular(ratios 0.78..1.44)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 133,
+     "n_stages": 137,
      "steps": 68719480361
     }
    },
@@ -281746,7 +281746,7 @@
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
      "label": "few-stages(3)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 3,
      "steps": 68719476736
@@ -282110,9 +282110,9 @@
     "sibling_majority_family": "F8-irregular-sweeper",
     "stage_scan": {
      "label": "irregular(ratios 0.86..1.17)",
-     "main_block": "111111111111",
+     "main_block": "011101111111",
      "k": 12,
-     "n_stages": 508,
+     "n_stages": 1512,
      "steps": 68719476742
     }
    },
@@ -282433,7 +282433,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.79..1.40)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 33,
      "steps": 68719527289
@@ -282769,7 +282769,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "smooth(no stage jumps in 29790 events)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 1,
      "steps": 68719476737
@@ -283092,7 +283092,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.97..1.57)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 16,
      "steps": 68719494774
@@ -283462,7 +283462,7 @@
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111111111111",
+     "main_block": "01",
      "k": 12,
      "n_stages": 4,
      "steps": 68719884646
@@ -283733,10 +283733,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "011111100111",
+     "label": "irregular(ratios 1.00..1.50)",
+     "main_block": "001110111111",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 8,
      "steps": 68719476739
     }
    },
@@ -284072,10 +284072,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.75..1.33)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 6,
      "steps": 68719476749
     }
    },
@@ -284762,7 +284762,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(4)",
-     "main_block": "111110101111",
+     "main_block": "010111111111",
      "k": 12,
      "n_stages": 4,
      "steps": 68719476740
@@ -285711,10 +285711,10 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 3.00..3.32)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 3,
+     "n_stages": 8,
      "steps": 17592187677740
     }
    },
@@ -286137,10 +286137,10 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.37..8.24)",
-     "main_block": "110110110110",
+     "label": "collatz-ratio-5/4",
+     "main_block": "011",
      "k": 12,
-     "n_stages": 15,
+     "n_stages": 23,
      "steps": 68719476746
     }
    },
@@ -288438,10 +288438,10 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "few-stages(3)",
-     "main_block": "1010101010",
+     "label": "irregular(ratios 0.60..1.67)",
+     "main_block": "01",
      "k": 10,
-     "n_stages": 3,
+     "n_stages": 6,
      "steps": 68719476742
     }
    },
@@ -288802,7 +288802,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.67..1.17)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 10,
      "steps": 68719476739
@@ -289141,7 +289141,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "few-stages(1)",
-     "main_block": "0111101111",
+     "main_block": "01111",
      "k": 10,
      "n_stages": 1,
      "steps": 68719476743
@@ -289493,7 +289493,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "additive(+1)",
-     "main_block": "1111111111",
+     "main_block": "1",
      "k": 10,
      "n_stages": 8,
      "steps": 68719476746
@@ -290100,10 +290100,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.81..1.23)",
-     "main_block": "001100110011",
+     "label": "bounded(stage values 952..980)",
+     "main_block": "0011",
      "k": 12,
-     "n_stages": 17,
+     "n_stages": 251,
      "steps": 68719482483
     }
    },
@@ -290532,10 +290532,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.02..1.07)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 0.96..1.07)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 36,
+     "n_stages": 59,
      "steps": 68719479639
     }
    },
@@ -290925,9 +290925,9 @@
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
      "label": "irregular(ratios 0.84..3.67)",
-     "main_block": "001000100010",
+     "main_block": "010001000100",
      "k": 12,
-     "n_stages": 10,
+     "n_stages": 9,
      "steps": 68719649684
     }
    },
@@ -291207,7 +291207,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "irregular(ratios 0.80..1.85)",
-     "main_block": "111111111111",
+     "main_block": "1",
      "k": 12,
      "n_stages": 31,
      "steps": 68719476737
@@ -291556,10 +291556,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.73..1.38)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 0.75..1.22)",
+     "main_block": "010101010111",
      "k": 12,
-     "n_stages": 1828,
+     "n_stages": 2875,
      "steps": 68719476748
     }
    },
@@ -291879,10 +291879,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "101010101010",
+     "label": "few-stages(4)",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 5,
+     "n_stages": 4,
      "steps": 68719476748
     }
    },
@@ -292154,9 +292154,9 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "010101010101",
+     "main_block": "01",
      "k": 12,
-     "n_stages": 12,
+     "n_stages": 13,
      "steps": 68719658306
     }
    },
@@ -292558,7 +292558,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "101010101010",
+     "main_block": "1",
      "k": 12,
      "n_stages": 12,
      "steps": 68719661310
@@ -292883,7 +292883,7 @@
     "sibling_majority_family": null,
     "stage_scan": {
      "label": "collatz-ratio-3/2",
-     "main_block": "111111111111",
+     "main_block": "011",
      "k": 12,
      "n_stages": 12,
      "steps": 68719476750
@@ -293223,10 +293223,10 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(2)",
-     "main_block": "111111111111",
+     "label": "few-stages(4)",
+     "main_block": "1",
      "k": 12,
-     "n_stages": 2,
+     "n_stages": 4,
      "steps": 68719476740
     }
    },

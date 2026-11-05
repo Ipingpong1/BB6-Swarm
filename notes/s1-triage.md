@@ -644,3 +644,20 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   blocks. stage_scan.py now compares blocks by the rotation class of their minimal period (default;
   STAGE_SCAN_RAW_BLOCKS=1 for the old behaviour); tape share now uses k cells per count. Re-scan of all
   kept events running; `analysis/stage_scan.jsonl` is still the pre-change version until then.
+
+### 21:00–21:10 — stage scan v3 (both blockings, incomplete last visit dropped): a x5/4 group in F7
+- Rotation-class blocks alone lost stages for 174634 / 91443 (F1: there the phases ARE distinct stages,
+  7.6 = (3/2)^5), so stage_scan.py now evaluates raw AND rotation-class blocks and keeps the candidate with
+  the most stages (field `blocking`); the visit still running at the end of the window is incomplete and is no
+  longer used (it produced a spurious final ratio, e.g. 66704's 0.726). Calibration at 2^34 unchanged
+  (7/7 known x3/2, 0/14 false) and 18397's x4/3 is now found at 2^34. All 608 re-scanned from the kept
+  events -> `analysis/stage_scan.jsonl` (51 collatz-ratio labels; 31 of 36 phase-collatz machines agree).
+- New: 11 F7 machines (C42 / C53; 'windowed-sweep-rule:4/3~' tag on most) with a x5/4 stage ratio on the
+  011-class run: 42170, 66704, 72859, 95765, 117546, 127983, 133909, 139727, 155900, 178401, 181655 (+ 164391 and
+  123915 at 2^40 / identical values). 21-25 stages at 2^36, last ratios 1.2425-1.2541, counter = 25-37% of the
+  tape. My 20:55 'x5/4 does not hold' for 66704 / 164391 was an artefact of the raw blocks: re-scanned with
+  rotation classes, their 2^40 runs give 31 stages, last ratios 1.2493-1.2535, stage times x1.5625 = (5/4)^2.
+  Correction logged. Representatives of the 5 other distinct stage sequences running to 2^40 now.
+- 4905, 99408, 79385 (F2, 3/2 cell ratio) to 2^39: x1.500 stages interleaved with x1.59-1.83 stages
+  (4905: 1.504, 1.4995, 1.5009, 1.668, 1.588, 1.662, ..., 1.5001, 1.4999). Irregular by the rule; looks like a
+  residue-dependent CHOICE of multiplier. Not merged; noted as a lead.
