@@ -241,3 +241,22 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   (shapes with arithmetic constraints); s3 has a symbolic affine-exponent checker.  So I am not
   building a Presburger/symbolic CTL (that is s3's / s6's ground).  My distinct pieces: macro blocks,
   exact pushdown completion of the right side, SAT-learned left DFAs, the pumping test.
+
+### What the negative results do and do not mean (scope of every "0")
+- SAT "UNSAT" at sizes (n, m) is a complete negative for all sizes <= (n, m) (a solution can always be
+  padded by splitting a state, compatible with the BFS-order symmetry breaking), but ONLY for DFAs
+  normalised to d(0, 0-block) = 0 on both sides.  The checker accepts unnormalised DFAs; turning a
+  language into a padding-invariant one can enlarge its DFA, so this normalisation is a real (small)
+  restriction.  "TIMEOUT" attempts are not negatives.
+- Pushdown completion "NO_CERT" is exact for its left DFA with no normalisation: any CTL whose left
+  half is classified by that DFA must contain post*(start) of the abstraction, so none exists.
+  "TOO_BIG" (saturation over 2-3M transitions) is not a negative.
+- TNF "exhausted size s" = no certificate with <= s live states per side (+ dead sink) within the
+  defined-transition bound; budget-truncated searches say nothing beyond that.
+- Weighted, CEGAR and shape-DFA searches are heuristic: their "none" says nothing complete.
+- Every "0 found" depends on the machine list being parsed correctly: see the loader bug above (now
+  fixed and every DONE line reports ERROR attempts; all logs scanned).
+- 21883 (pumping-robust, simplest two-counter tape `0 1^a (01)^b 0`, later `1 (10)^53 1^52 (01)^10 0 0`):
+  full battery (pds n-gram k=1 j=12, n-gram+flag j=10, runs j=4, runs mod 2, k=2 n-gram j=5 / runs
+  j=3 at both alignments, both orientations; CEGAR 200 iterations both orientations; shape DFAs):
+  all fail.  CEGAR k=2 on 8002 / 14216 (200 iterations): DFA grows 1 -> 7 / 9 states, no convergence.
