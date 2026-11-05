@@ -446,3 +446,16 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   variants x orientations x 99 for every sweep.
 - Referee's current soundcheck_strong.py (fetched from swarm/s8-referee) on the export of every s8*
   attempt: **923/923 seen, 0 NONHALT, 0 violations.**
+
+### 13:28 -- outer-run left DFAs (pushdown completion): 0/608
+- Motivation from the lower-bound data: for ~11 of the N=1 bounds and e.g. 9516 (R, e=99, N=5),
+  165799, 8646, 8805, 12891, 103399 the pump-sensitive run is the OUTERMOST run on its side, which no
+  window family can see.  `pds_complete.outer_runs_dfa(k, nr, c, p, j)`: remembers the first nr runs
+  of equal blocks from the far end (length exact below c, then c + (len-c) mod p) x the last j blocks.
+  It refines the j-gram window, so it can only do better than plain n-grams.  Positive control 30/30.
+- Po_outer1c4p6 (k:j = 1:6, 1:10, 2:3), Po_outer2c4p6 (1:6, 2:2), Po_outer1c2p2 (1:8, 2:4, 3:2), both
+  orientations: **0/608**; 9,723 of 9,728 attempts exact NO_CERT (complete for those left DFAs with any
+  regular right side), 5 TOO_BIG.  Soundness (s8Po_*, 923 strong halters): 0 certificates.
+- Why it does not help (abs_cex on 9516 with outer1c4p6 j=8): the abstraction already lies after 61
+  macro steps with a 9-cell left part -- the cell that just left the window -- i.e. the same failure as
+  plain n-grams, before the outer run matters at all.
