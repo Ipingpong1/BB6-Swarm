@@ -124,3 +124,23 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   155226: the deterministic countdown x0 reaches 0 at ~1.4e10 steps (tape at 1.72e10:
   `0^2 (10)^41896 1^101406`), the transfer rule keeps running, and a regime change (width jump,
   left edge moves) follows at ~2.2e10 steps. Tracing that transition now.
+
+### 05:45–05:55 — windowed ratios, log-counter timing, macro-level Collatz, 155226 refill
+- Windowed coarse ratios (rotation-invariant segments, rates averaged over 24 same-shape sweep events;
+  `stable` = p20..p80 within 5% and within 2% of a small rational). Reproduces the exact ratios of the
+  known Cryptids (3/2, 3/2, 4/3) and 3292 (9/2). In F7 it finds stable ratios ≈8/3 (23 machines, incl.
+  the big sibling groups around 9129 and 13768) and ≈4/3 (12) -> clusters flagged
+  "POSSIBLY CRYPTID-LIKE (approximate)"; also ×2/×3/×4 integer groups.
+- Log counters (F3): record-burst start times. 14 machines double *exactly* (ratio 2.00, constant burst
+  size 2-4 cells) -> sub-cluster `doubling-records` (clean exponential counters: e.g. 14216, 70169,
+  97431, 98225, 48098, 53104/114206). The rest have irregular ratios (1.1-1.8, wide spread).
+  Record-anchor traces (`trace.c` anchor -2) of the clean ones show a long `1^n` end block gaining
+  3-5 cells per burst and an almost frozen interior where one small block grows by 1 per burst.
+- Macro-level Collatz: some machines with an *integer* sweep ratio (x3) have macro configurations
+  growing ×3/2 with parity cases (the ×3 sweep conversion is followed by a ÷2 one). Fits exact on >= 50%
+  of macro steps with growth within 2% of a non-integer p/q (q <= 4) -> moved to F1 with flag
+  "COLLATZ-LIKE (macro level)": 55875, 89542, 119593, 155226, 165234.
+- 155226 deep dive (see `analysis/deep_dives.md`): the deterministic countdown x0 reaches 0, the
+  transfer finishes at ~3.07e10 steps, and the grown block **refills the countdown with x0 ≈ 227085**
+  (tape `1^227085 0^2 (10)^385 1` at 3.09e10). Not halting; next decision point is astronomically far.
+  So "side counter strictly decreasing" is NOT evidence of halting by itself.

@@ -331,6 +331,31 @@ def compress_snap(s, maxlen=700):
         txt = txt[:maxlen // 2] + " ... " + txt[-maxlen // 2 + 50:]
     return st, toks, txt
 
+def burst_timing(d):
+    """Group record bursts (start times within 2% of each other) and measure ratios of successive group start
+    times; exact doubling (~2.0) indicates a clean exponential counter."""
+    b = (d.get("bursts_head") or []) + (d.get("bursts_tail") or [])
+    seen, bb = set(), []
+    for side, sz, t0 in sorted(b, key=lambda z: z[2]):
+        if t0 not in seen:
+            seen.add(t0)
+            bb.append((side, sz, t0))
+    groups = []
+    for side, sz, t0 in bb:
+        if groups and t0 - groups[-1][1] < 0.02 * t0:
+            groups[-1][1] = t0
+            groups[-1][2] += sz
+        else:
+            groups.append([t0, t0, sz])
+    gs = [g for g in groups if g[0] >= 2 ** 20]
+    rat = [gs[i + 1][0] / gs[i][0] for i in range(len(gs) - 1)]
+    f = {}
+    if len(rat) >= 4:
+        r = sorted(rat[-8:])
+        f["burst_time_ratio"] = {"median": round(r[len(r) // 2], 3), "min": round(r[0], 3), "max": round(r[-1], 3),
+                                 "n": len(rat), "last_sizes": [g[2] for g in gs[-6:]]}
+    return f
+
 def tape_features(d):
     f = {}
     snaps = d["snaps"]
@@ -466,6 +491,7 @@ def main():
         f.update(growth_features(d))
         f.update(record_features(d))
         f.update(tape_features(d))
+        f.update(burst_timing(d))
         f["unused_transitions"] = ["%s%d" % ("ABCDEF"[i // 2], i % 2) for i, u in enumerate(d["use"]) if u == 0]
         f["use_frac"] = [round(u / max(d["steps"], 1), 4) for u in d["use"]]
         f["canon"] = canon(d["machine"])

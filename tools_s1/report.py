@@ -45,7 +45,7 @@ FAMILY_TXT = {
 def family_of(f):
     dyn = f["dynf"]["dyn"]
     g = f.get("gbin")
-    if (f.get("cryptid_flag") or "").startswith("KNOWN") or dyn == "collatz-like":
+    if (f.get("cryptid_flag") or "").startswith("KNOWN") or dyn == "collatz-like" or f["dynf"].get("macro_collatz"):
         return "F1-cryptid-like"
     if dyn in ("multiplicative", "divisive"):
         return "F2-exponential-counter"
@@ -292,6 +292,12 @@ def main():
             verdict.append("exact macro map with non-decreasing side counters (candidate for an accelerated inductive proof)")
         if (r.get("growth_median") or 0) > 1.2:
             verdict.append("dominant counter grows x%.3f per macro step" % r["growth_median"])
+        g = r.get("growth_median")
+        if g and (r.get("n_macro") or 0) >= 8 and (r.get("exact_frac") or 0) >= 0.5:
+            ap = Fraction(g).limit_denominator(4)
+            if ap.denominator > 1 and abs(g - float(ap)) <= 0.02 * g:
+                f["dynf"]["macro_collatz"] = str(ap)
+                verdict.append("macro-level growth ≈ %s per macro step (non-integer) => Collatz-like at the macro level" % ap)
         f["dynf"]["macro_verdict"] = verdict
     adir = sys.argv[2]
     hold = [l.split() for l in open(sys.argv[3]) if l.strip()]
@@ -305,6 +311,12 @@ def main():
         sub = f["sub"]
         if f["family"] in ("F7-list-of-counters", "F8-irregular-sweeper") and f["dynf"].get("coarse_dyn"):
             sub = f["dynf"]["coarse_dyn"]
+        if f["family"] == "F3-log-counter":
+            bt = f.get("burst_time_ratio")
+            if bt and 1.9 <= bt["median"] <= 2.05 and bt["max"] - bt["min"] <= 0.4:
+                sub = "doubling-records"
+            elif bt:
+                sub = "irregular-record-timing"
         f["ckey"] = "%s|%s|%s|%s" % (f["family"], g, side, sub)
     # merge small clusters: drop structure, then side, then growth
     for level in range(3):
@@ -338,6 +350,9 @@ def main():
         elif len(wcoll) >= 0.5 * len(mem):
             cluster_flags[k] = "POSSIBLY CRYPTID-LIKE cluster: %d/%d members have a stable non-integer windowed transfer ratio (approximate measurement)." % (len(wcoll), len(mem))
     for f in feats.values():
+        if f["dynf"].get("macro_collatz") and not f.get("cryptid_flag") and f["dynf"]["dyn"] != "collatz-like":
+            f["cryptid_flag"] = "COLLATZ-LIKE (macro level): sweep rule %s but macro configurations grow by ≈%s per step" % (
+                (f["dynf"].get("transfer") or {}).get("ratio_exp"), f["dynf"]["macro_collatz"])
         if f["dynf"]["dyn"] == "collatz-like" and not f.get("cryptid_flag"):
             tr = f["dynf"].get("transfer") or {}
             f["cryptid_flag"] = "COLLATZ-LIKE (behavioural%s): sweep transfer ratio %s, delta %s" % (
@@ -423,6 +438,7 @@ def main():
                 "snapshots": f.get("snapshots"),
                 "dynamics": f.get("dynf"),
                 "pow2_frac": f.get("pow2_frac"),
+                "burst_time_ratio": f.get("burst_time_ratio"),
                 "block_classes": f.get("block_classes"),
                 "dominant_block_class": f.get("dominant_block_class"),
                 "max_phases": f.get("max_phases"),
@@ -481,6 +497,7 @@ def main():
         return ", ".join("`%s`" % f["id"] for m, f in sel) if sel else "(none)"
     known = [(m, f) for m, f in feats.items() if (f.get("cryptid_flag") or "").startswith("KNOWN")]
     coll = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "collatz-like" and not (f.get("cryptid_flag") or "").startswith("KNOWN") and f["dynf"].get("robust_late_start", True)]
+    mcoll = [(m, f) for m, f in feats.items() if f["dynf"].get("macro_collatz") and f["dynf"]["dyn"] != "collatz-like"]
     coll_unstable = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "collatz-like" and f["dynf"].get("robust_late_start") is False]
     bouncer = [(m, f) for m, f in feats.items() if f["family"] == "F6-bouncer-like"]
     provable = [(m, f) for m, f in feats.items() if any("accelerated inductive proof" in v for v in f["dynf"].get("macro_verdict", []))]
@@ -491,6 +508,7 @@ def main():
     L.append("## Triage recommendations (heuristic)\n")
     L.append("- **Known Cryptids — skip unless you have a genuinely new idea** (%d): %s" % (len(known), ids(known)))
     L.append("- **Collatz-like at the sweep level (non-integer transfer ratio) — likely Cryptid-like, low priority** (%d): %s" % (len(coll), ids(coll)))
+    L.append("  - plus machines whose sweep rule is integer/1:q but whose fitted macro configurations grow by a non-integer factor (≈3/2 etc.) — Collatz-like at the macro level (%d): %s" % (len(mcoll), ids(mcoll)))
     L.append("  - robustness: the transfer ratio was re-measured with tracing started at step 2^26 instead of 2^22; these %d Collatz-like labels were NOT stable (treat as uncertain): %s" % (len(coll_unstable), ids(coll_unstable)))
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
@@ -550,6 +568,10 @@ def main():
                                          max(al) if al else float("nan"), sorted(dens)[len(dens) // 2] if dens else float("nan"),
                                          ", ".join("%s ×%d" % kv for kv in sweeps.most_common())))
         hk = hyp.get(k) or hyp.get("%s|%s|%s" % (g, side, sub)) or {}
+        if sub == "doubling-records":
+            hk = {"long": "Record bursts (new cells) arrive at times that double almost exactly, with a constant number of new cells per burst: a clean exponential counter (each increment of a unary end-block or interior counter costs twice the previous). Typical record-time tapes: a long `1^n` block at the growing end that gains 3-5 cells per burst and a nearly frozen short interior (e.g. 14216, 70169, 97431). Should be amenable to an accelerated rule-based proof (the interior changes by a single block per burst)."}
+        elif sub == "irregular-record-timing":
+            hk = {"long": "Record bursts arrive at irregular time ratios (median 1.1-1.8, wide spread): not a single clean doubling counter. Possibly multi-digit counters with irregular carries, or exponential-time Collatz-like processes."}
         if sub.startswith("w-"):
             dtxt_w = {"w-1:1": "windowed coarse rule: 1:1 transfer between segments (shift-like)"}.get(sub)
             if not dtxt_w:

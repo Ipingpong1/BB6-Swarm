@@ -1,7 +1,8 @@
 // s1-triage tracer: emit macro-compressed tape snapshots at "sweep end" events.
 // Usage: trace <file of "id machine" [anchor]> <log2 max steps> <max events> [log2 start]
 // If a line has a third field (transition index 0..11 = state*2+read symbol), events are emitted each time
-// that transition fires (instead of at sweep ends): "rare transition anchors".
+// that transition fires (instead of at sweep ends): "rare transition anchors". Third field -2 = record
+// anchor: an event at every new tape cell (useful for counters, where each record is an overflow).
 // An event is emitted when the head stands on the leftmost (rightmost) visited cell after having been
 // >= 4 cells away from that edge since the previous event at that edge, after step 2^start.
 // Output per machine: one JSON line {"id","machine","events":[[t,side,state,head_off,"tokens"],...]}
@@ -67,6 +68,7 @@ int main(int argc, char **argv) {
     int nf = sscanf(line, "%63s %127s %d", idbuf, mbuf, &anchor);
     if (nf < 2) continue;
     if (nf < 3) anchor = -1;
+    if (anchor < -2) anchor = -1;
     Tr T[12];
     parse(mbuf, T);
     memset(tape, 0, TAPE_SIZE);
@@ -86,14 +88,17 @@ int main(int argc, char **argv) {
       pos += tr.d;
       st = tr.ns;
       t++;
-      if (pos < lmost) lmost = pos;
-      if (pos > rmost) rmost = pos;
+      int isrec = 0;
+      if (pos < lmost) { lmost = pos; isrec = -1; }
+      if (pos > rmost) { rmost = pos; isrec = 1; }
       if (pos < 2 || pos > TAPE_SIZE - 3) break;
       if (pos - lmost >= 4) awayL = 1;
       if (rmost - pos >= 4) awayR = 1;
       int side = 0;
       if (anchor >= 0) {
         if (tidx == anchor) side = 2;
+      } else if (anchor == -2) {
+        side = isrec;  // record anchor: every new cell
       } else if (pos == lmost && awayL) { side = -1; awayL = 0; }
       else if (pos == rmost && awayR) { side = 1; awayR = 0; }
       if (side) {
