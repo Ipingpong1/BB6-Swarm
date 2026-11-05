@@ -62,3 +62,11 @@ shapes (lists of counters / binary counters / irregular), so no finite pattern s
   learned template language can work for these two; their non-halting depends on a non-linear
   property of the counts they actually reach (both run doubling phases `c -> 2c+2` whose remainder
   decides the next phase).
+
+### 4. Variant TNG-mod (run-length classes carry length mod M once past K)
+Motivation: holdout 9074 (s1 cluster C16 "clean binary counter") has a long unary run `1^n`
+(n = 53, 57, 61, ... grows by 4) next to a digit region; capped tokens cannot see n mod 4.
+Implemented (`TNG(..., M)`: class = c if c < K else K + (c-K) mod M; DFA counts mod M past K).
+Result on 9074: (K,n,M) in (2,2,1..4), (3,2,4), (2,3,4), (3,3,4), (4,2,8), (3,2,12): all
+"halting word in learned language". Diagnosis: the residue of the unary run is not what lets the
+machine avoid halting (or not alone); the digit region's language is the obstacle.

@@ -30,8 +30,8 @@ def split_word(w):
     raise ValueError('no head')
 
 class TNG:
-    def __init__(self, n_states, K, n):
-        self.ns = n_states; self.K = K; self.n = n
+    def __init__(self, n_states, K, n, M=1):
+        self.ns = n_states; self.K = K; self.n = n; self.M = M
         self.SL = set(); self.SR = set(); self.SH = set()
         self.LH = set(); self.HP = set()   # (lctx,h) pairs and head-context prefixes
 
@@ -45,7 +45,17 @@ class TNG:
             j = len(u)
             while j > 0 and u[j - 1] == 0: j -= 1
             u = u[:j]
-        return tuple((x, min(c, self.K)) for x, c in runs(u))
+        return tuple((x, self.cls(c)) for x, c in runs(u))
+
+    def cls(self, c):
+        K, M = self.K, self.M
+        return c if c < K else K + (c - K) % M
+
+    def nxt(self, cl):
+        K, M = self.K, self.M
+        if cl < K - 1: return cl + 1
+        if cl == K - 1: return K
+        return K + (cl - K + 1) % M
 
     def add_word(self, w):
         u, h, v = split_word(w)
@@ -107,7 +117,7 @@ class TNG:
             if run is None:
                 return s if a == 0 else ('L', ctx, (1, 1))
             if run[0] == a:
-                return ('L', ctx, (a, min(run[1] + 1, K)))
+                return ('L', ctx, (a, self.nxt(run[1])))
             win = ctx + (run,)
             if win not in self.SL: return None
             return ('L', win[1:] if n > 1 else (), (a, 1))
@@ -117,7 +127,7 @@ class TNG:
             if run is None:
                 return ('R', lctx, h, first, rlast, cnt, (a, 1))
             if run[0] == a:
-                return ('R', lctx, h, first, rlast, cnt, (a, min(run[1] + 1, K)))
+                return ('R', lctx, h, first, rlast, cnt, (a, self.nxt(run[1])))
             r = self._complete_right((lctx, h, first, rlast, cnt), run)
             if r is None: return None
             return ('R',) + r + ((a, 1),)
@@ -181,13 +191,13 @@ def collect_words(m, steps, dense=3000, samples=3000):
             words.append(cur())
     return words, s.halted
 
-def decide(m, K, n, sim_steps=20000, max_iter=400, max_states=100000, words=None, verbose=False):
+def decide(m, K, n, sim_steps=20000, max_iter=400, max_states=100000, words=None, verbose=False, M=1):
     ns, T = parse(m)
     if words is None:
         words, halted = collect_words(m, sim_steps)
         if halted:
             return {'result': 'HALTS_IN_SIM'}
-    g = TNG(ns, K, n)
+    g = TNG(ns, K, n, M)
     for w in words: g.add_word(w)
     for it in range(max_iter):
         dfa = g.build(max_states)

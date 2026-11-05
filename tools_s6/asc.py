@@ -332,6 +332,7 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
     obs, status = concrete_run(T, k, max_macro=max_macro)
     if status == 'halt' and not ignore_halt: return {'result': 'HALTS_IN_SIM'}
     if status == 'too many shapes': return {'result': 'FAIL', 'reason': 'too many shapes observed', 'nodes': len(obs)}
+    max_nodes = min(max_nodes, max(200, 3 * len(obs)))
     init = (0, 'R', (), ())
     inv = {}            # shape -> set of constraints
     res = {}

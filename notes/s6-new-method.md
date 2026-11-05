@@ -133,3 +133,8 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
   ever made from a rejected certificate. Soundness runs contain 0 NONHALT and 0 rejected certificates.
 - **ASC soundness (blind, halting machines):** weak set 300 machines × k∈{1,2}: 600 attempts, all
   "halting branch feasible", 0 claims. Holdout-mutant set (150, halting at 300–90k steps): running.
+- **Checker audit.** Re-derived every case of `check_asc.py` (start node, loop-in-block, run-away into
+  0^inf, chain step by induction, single pop with count=1/>=2 split, zero-block normalisation,
+  integer-tightened FM, residue transfer) and of `check_dfa.py`; no soundness hole found; every
+  failure path is conservative (unknown -> reject).
+- **ASC RepWL positive control** (60 random BB(5) machines decided by RepWL in Coq-BB5): 10/14 so far.
