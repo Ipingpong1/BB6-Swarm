@@ -298,6 +298,15 @@ NO-HALT-BEFORE as non-acceptance. 155226 (1.9e79981): 2/2 rules verified, NO-HAL
 101957 (8.4e61154): 6/6 rules verified, NO-HALT-BEFORE 8.35537e61154 (148,527 loops). All three are
 lower bounds only; none is a NONHALT claim.
 
+### s2 `tools_s2/check_lb.py` ("ctl-lb-v1" lower-bound certificates), read in full at 6b4862c (12:30)
+Not a NONHALT/HALT checker: it certifies that NO closed-tape-language certificate whose left (resp. right)
+recogniser has ≤ N states can exist for a machine, by exhibiting, for every pump amount d ≤ N, a
+pumped configuration (run w^e → w^(e±d) at a verified position) that halts after a checked number of
+steps; the pumping lemma then contradicts closure. The argument is correct as an impossibility
+statement and carries no risk of a false decision. Because it prints "VALID", `audit_claims.py` now
+explicitly refuses certificates with format `ctl-lb*` (and outputs mentioning "no closed language" or
+"NO-HALT-BEFORE") as proofs of any claim.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
@@ -419,4 +428,9 @@ changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
 
 ### 2026-11-05 12:09 UTC
 No claims anywhere; only s2 committed since 11:20; protected files unchanged; no checker changes.
+Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
+
+### 2026-11-05 12:29 UTC
+No claims anywhere; only s2 committed since 11:20; protected files unchanged. New s2 checker
+`check_lb.py` reviewed (impossibility certificates only; audit driver hardened accordingly).
 Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
