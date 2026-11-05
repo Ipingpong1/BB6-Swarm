@@ -5509,11 +5509,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.40..2.01)",
+     "label": "irregular(ratios 1.43..2.00)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 9,
-     "steps": 68719529389
+     "n_stages": 13,
+     "steps": 17592189274379
     }
    },
    "features": {
@@ -10756,11 +10756,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "001001001001",
+     "label": "irregular(ratios 1.50..5.09)",
+     "main_block": "010010010010",
      "k": 12,
-     "n_stages": 5,
-     "steps": 68719797521
+     "n_stages": 8,
+     "steps": 17592186119550
     }
    },
    "features": {
@@ -11458,8 +11458,8 @@
      "label": "irregular(ratios 2.01..2.73)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 6,
-     "steps": 68719509050
+     "n_stages": 9,
+     "steps": 17592187284221
     }
    },
    "features": {
@@ -11809,11 +11809,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.11..3.01)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.35..3.12)",
+     "main_block": "010101010101",
      "k": 12,
-     "n_stages": 6,
-     "steps": 68719517612
+     "n_stages": 7,
+     "steps": 310887417740
     }
    },
    "features": {
@@ -12587,8 +12587,8 @@
      "label": "irregular(ratios 1.40..6.80)",
      "main_block": "100110011001",
      "k": 12,
-     "n_stages": 8,
-     "steps": 68719476739
+     "n_stages": 9,
+     "steps": 156933133124
     }
    },
    "features": {
@@ -13268,11 +13268,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(5)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.07..8.60)",
+     "main_block": "010101010101",
      "k": 12,
-     "n_stages": 5,
-     "steps": 68719483753
+     "n_stages": 8,
+     "steps": 17592186777360
     }
    },
    "features": {
@@ -14166,8 +14166,8 @@
      "label": "irregular(ratios 1.05..4.79)",
      "main_block": "001011001011",
      "k": 12,
-     "n_stages": 13,
-     "steps": 68719476755
+     "n_stages": 14,
+     "steps": 163029217921
     }
    },
    "features": {
@@ -15302,11 +15302,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.50)",
+     "label": "irregular(ratios 0.72..3.20)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 18,
-     "steps": 68719549253
+     "n_stages": 30,
+     "steps": 17592186212141
     }
    },
    "features": {
@@ -17856,7 +17856,7 @@
      "main_block": "100100100100",
      "k": 12,
      "n_stages": 8,
-     "steps": 68719476755
+     "steps": 158833900941
     }
    },
    "features": {
@@ -18657,7 +18657,7 @@
      "main_block": "111111111111",
      "k": 12,
      "n_stages": 15,
-     "steps": 68719476757
+     "steps": 183176245753
     }
    },
    "features": {
@@ -23536,8 +23536,8 @@
      "label": "irregular(ratios 0.22..5.86)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 10,
-     "steps": 68719478178
+     "n_stages": 11,
+     "steps": 129286500031
     }
    },
    "features": {
@@ -31417,7 +31417,7 @@
      "main_block": "101101101101",
      "k": 12,
      "n_stages": 5,
-     "steps": 68719476736
+     "steps": 210858763816
     }
    },
    "features": {
@@ -32634,11 +32634,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.69..1.41)",
+     "label": "irregular(ratios 0.74..1.31)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 136,
-     "steps": 68719477696
+     "n_stages": 846,
+     "steps": 17592186100056
     }
    },
    "features": {
@@ -36027,11 +36027,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.51..4.32)",
-     "main_block": "011011011011",
+     "label": "irregular(ratios 1.63..7.04)",
+     "main_block": "101101101101",
      "k": 12,
      "n_stages": 6,
-     "steps": 68719476741
+     "steps": 112766890555
     }
    },
    "features": {
@@ -38129,11 +38129,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.39)",
+     "label": "irregular(ratios 0.90..4.05)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 25,
-     "steps": 68719479249
+     "n_stages": 35,
+     "steps": 17592191928481
     }
    },
    "features": {
@@ -39058,11 +39058,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.40..4.01)",
+     "label": "irregular(ratios 0.47..5.99)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 11,
-     "steps": 68719476896
+     "n_stages": 12,
+     "steps": 218055579488
     }
    },
    "features": {
@@ -65625,8 +65625,8 @@
      "label": "irregular(ratios 1.07..2.88)",
      "main_block": "001000100010",
      "k": 12,
-     "n_stages": 8,
-     "steps": 68719476773
+     "n_stages": 9,
+     "steps": 140835049131
     }
    },
    "features": {
@@ -72539,8 +72539,8 @@
      "label": "irregular(ratios 1.18..2.49)",
      "main_block": "100100100100",
      "k": 12,
-     "n_stages": 7,
-     "steps": 68719615337
+     "n_stages": 9,
+     "steps": 166765517738
     }
    },
    "features": {
@@ -74770,11 +74770,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(4)",
+     "label": "irregular(ratios 1.96..3.20)",
      "main_block": "110111011101",
      "k": 12,
-     "n_stages": 4,
-     "steps": 68719700177
+     "n_stages": 6,
+     "steps": 2322197699973
     }
    },
    "features": {
@@ -79600,7 +79600,7 @@
      "main_block": "010101010101",
      "k": 12,
      "n_stages": 4,
-     "steps": 68719476745
+     "steps": 123883396177
     }
    },
    "features": {
@@ -94926,11 +94926,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "few-stages(4)",
+     "label": "few-stages(5)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 4,
-     "steps": 68719493498
+     "n_stages": 5,
+     "steps": 2005767326690
     }
    },
    "features": {
@@ -114193,7 +114193,7 @@
      "main_block": "010101010101",
      "k": 12,
      "n_stages": 8,
-     "steps": 68719492247
+     "steps": 133690422616
     }
    },
    "features": {
@@ -117122,11 +117122,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.90..1.31)",
+     "label": "irregular(ratios 0.67..1.39)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 169,
-     "steps": 68719476748
+     "n_stages": 233,
+     "steps": 165737778720
     }
    },
    "features": {
@@ -118355,7 +118355,7 @@
      "main_block": "101010101010",
      "k": 12,
      "n_stages": 14,
-     "steps": 68719476764
+     "steps": 105745301900
     }
    },
    "features": {
@@ -124445,11 +124445,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.90..7.37)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.06..8.30)",
+     "main_block": "010101010101",
      "k": 12,
-     "n_stages": 7,
-     "steps": 68719619535
+     "n_stages": 10,
+     "steps": 17592187713570
     }
    },
    "features": {
@@ -133126,11 +133126,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "smooth(no stage jumps in 25258 events)",
+     "label": "smooth(no stage jumps in 37036 events)",
      "main_block": "111010111010",
      "k": 12,
      "n_stages": 1,
-     "steps": 68719476746
+     "steps": 147870792363
     }
    },
    "features": {
@@ -138214,8 +138214,8 @@
      "label": "irregular(ratios 1.11..3.01)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 6,
-     "steps": 68719517529
+     "n_stages": 7,
+     "steps": 388741415045
     }
    },
    "features": {
@@ -149739,7 +149739,7 @@
      "main_block": "111111111111",
      "k": 12,
      "n_stages": 10,
-     "steps": 68719476753
+     "steps": 115802928075
     }
    },
    "features": {
@@ -152281,11 +152281,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.84..1.23)",
+     "label": "irregular(ratios 0.85..1.19)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 101,
-     "steps": 68719480189
+     "n_stages": 644,
+     "steps": 17592186089941
     }
    },
    "features": {
@@ -153645,8 +153645,8 @@
      "label": "irregular(ratios 1.07..4.58)",
      "main_block": "001011001011",
      "k": 12,
-     "n_stages": 13,
-     "steps": 68719476763
+     "n_stages": 14,
+     "steps": 154820563834
     }
    },
    "features": {
@@ -155594,11 +155594,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.82..2.99)",
+     "label": "irregular(ratios 1.11..4.00)",
      "main_block": "010010010010",
      "k": 12,
-     "n_stages": 6,
-     "steps": 68719621928
+     "n_stages": 9,
+     "steps": 17592186872866
     }
    },
    "features": {
@@ -162373,8 +162373,8 @@
      "label": "irregular(ratios 1.07..1.27)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 38,
-     "steps": 68719605895
+     "n_stages": 40,
+     "steps": 17592187227691
     }
    },
    "features": {
@@ -165571,8 +165571,8 @@
      "label": "irregular(ratios 1.07..1.23)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 41,
-     "steps": 68719639199
+     "n_stages": 43,
+     "steps": 17592186440670
     }
    },
    "features": {
@@ -177058,11 +177058,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.59..1.36)",
+     "label": "irregular(ratios 0.82..1.26)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 664,
-     "steps": 68719476764
+     "n_stages": 960,
+     "steps": 192331288021
     }
    },
    "features": {
@@ -178408,7 +178408,7 @@
      "main_block": "010010010010",
      "k": 12,
      "n_stages": 9,
-     "steps": 68719597991
+     "steps": 127851806444
     }
    },
    "features": {
@@ -181210,11 +181210,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.84..1.14)",
+     "label": "irregular(ratios 0.93..1.09)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 160,
-     "steps": 68719476762
+     "n_stages": 217,
+     "steps": 170983750785
     }
    },
    "features": {
@@ -186103,11 +186103,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.39..4.24)",
+     "label": "irregular(ratios 0.39..5.80)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 8,
-     "steps": 68719480532
+     "n_stages": 9,
+     "steps": 199650305018
     }
    },
    "features": {
@@ -188578,11 +188578,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..2.62)",
+     "label": "irregular(ratios 1.00..2.55)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 10,
-     "steps": 68719481991
+     "n_stages": 13,
+     "steps": 17592186048342
     }
    },
    "features": {
@@ -188931,8 +188931,8 @@
      "label": "irregular(ratios 1.07..1.27)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 38,
-     "steps": 68719655381
+     "n_stages": 40,
+     "steps": 17592188184629
     }
    },
    "features": {
@@ -213345,11 +213345,11 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.33..2.66)",
-     "main_block": "010010010010",
+     "label": "irregular(ratios 1.33..2.67)",
+     "main_block": "101101101101",
      "k": 12,
-     "n_stages": 13,
-     "steps": 68719478055
+     "n_stages": 18,
+     "steps": 17592190436183
     }
    },
    "features": {
@@ -213727,7 +213727,7 @@
      "main_block": "010101010101",
      "k": 12,
      "n_stages": 9,
-     "steps": 68719634002
+     "steps": 189108473842
     }
    },
    "features": {
@@ -219232,11 +219232,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.50..4.03)",
-     "main_block": "010101010101",
+     "label": "irregular(ratios 1.23..3.00)",
+     "main_block": "101010101010",
      "k": 12,
-     "n_stages": 8,
-     "steps": 68719565592
+     "n_stages": 9,
+     "steps": 218601106072
     }
    },
    "features": {
@@ -225407,11 +225407,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.42..3.00)",
+     "label": "few-stages(3)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 6,
-     "steps": 68719703597
+     "n_stages": 3,
+     "steps": 17592189659254
     }
    },
    "features": {
@@ -225981,8 +225981,8 @@
      "label": "irregular(ratios 0.25..4.01)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 13,
-     "steps": 68719529997
+     "n_stages": 14,
+     "steps": 1153820562537
     }
    },
    "features": {
@@ -228850,7 +228850,7 @@
      "main_block": "010101010101",
      "k": 12,
      "n_stages": 4,
-     "steps": 68719476770
+     "steps": 109428678376
     }
    },
    "features": {
@@ -230477,11 +230477,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.40..2.84)",
-     "main_block": "101010101010",
+     "label": "irregular(ratios 1.40..4.67)",
+     "main_block": "100110011001",
      "k": 12,
-     "n_stages": 7,
-     "steps": 68719476747
+     "n_stages": 8,
+     "steps": 161763990692
     }
    },
    "features": {
@@ -252350,11 +252350,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.85..1.36)",
+     "label": "irregular(ratios 0.85..1.08)",
      "main_block": "111111111111",
      "k": 12,
-     "n_stages": 90,
-     "steps": 68719476737
+     "n_stages": 114,
+     "steps": 146861531352
     }
    },
    "features": {
@@ -255013,11 +255013,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.25..4.01)",
+     "label": "irregular(ratios 0.53..4.00)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 21,
-     "steps": 68719505689
+     "n_stages": 24,
+     "steps": 2014521546750
     }
    },
    "features": {
@@ -256140,8 +256140,8 @@
      "label": "irregular(ratios 1.13..1.83)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 10,
-     "steps": 68719476758
+     "n_stages": 11,
+     "steps": 110559393344
     }
    },
    "features": {
@@ -258527,11 +258527,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.77..1.25)",
+     "label": "irregular(ratios 0.75..1.68)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 58,
-     "steps": 68719478568
+     "n_stages": 124,
+     "steps": 17592186105427
     }
    },
    "features": {
@@ -265120,7 +265120,7 @@
      "main_block": "000100010001",
      "k": 12,
      "n_stages": 3,
-     "steps": 68719914285
+     "steps": 151235296031
     }
    },
    "features": {
@@ -268379,11 +268379,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.93..3.84)",
+     "label": "irregular(ratios 0.93..5.59)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 8,
-     "steps": 68719509663
+     "n_stages": 10,
+     "steps": 17592188219762
     }
    },
    "features": {
@@ -269218,11 +269218,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.88..1.33)",
+     "label": "irregular(ratios 0.79..1.25)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 124,
-     "steps": 68719477511
+     "n_stages": 741,
+     "steps": 17592186068275
     }
    },
    "features": {
@@ -269591,11 +269591,11 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.01..1.27)",
+     "label": "irregular(ratios 0.76..2.10)",
      "main_block": "010101010101",
      "k": 12,
-     "n_stages": 29,
-     "steps": 68719521458
+     "n_stages": 35,
+     "steps": 285883749534
     }
    },
    "features": {
@@ -277439,11 +277439,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.02..15.01)",
-     "main_block": "101101101101",
+     "label": "irregular(ratios 0.36..11.73)",
+     "main_block": "110110110110",
      "k": 12,
      "n_stages": 6,
-     "steps": 68719814565
+     "steps": 465218753721
     }
    },
    "features": {
@@ -279449,11 +279449,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.06..1.19)",
+     "label": "irregular(ratios 1.07..1.19)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 38,
-     "steps": 68719704878
+     "n_stages": 39,
+     "steps": 17592188184659
     }
    },
    "features": {
@@ -285657,11 +285657,11 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "few-stages(5)",
+     "label": "few-stages(3)",
      "main_block": "101010101010",
      "k": 12,
-     "n_stages": 5,
-     "steps": 68719654049
+     "n_stages": 3,
+     "steps": 17592187677740
     }
    },
    "features": {

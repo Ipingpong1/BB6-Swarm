@@ -937,14 +937,15 @@ def main():
                      key=lambda x: idx.get(x[0], 0))
         newf1 = [(m, f) for m, f in new if f["family"].startswith("F1")]
         newo = [(m, f) for m, f in new if not f["family"].startswith("F1")]
-        L.append("  - **Shape-key-free stage scan** (`analysis/stage_scan.jsonl`, `tools_s1/stage_scan.py` on compact macro-sim phase events to 2^%s, %d machines; "
+        L.append("  - **Shape-key-free stage scan** (`analysis/stage_scan.jsonl`, `tools_s1/stage_scan.py` on compact macro-sim phase events to 2^36, %d machines%s; "
                  "stage = plateau of the LARGEST run's count, so a changing auxiliary structure no longer fragments the key; calibrated at 2^34: 7/7 known x3/2 machines found, 0/14 false): "
                  "by pre-check family — %s. "
                  "Agreement with the phase-level check: %d of %d phase-collatz machines are collatz-ratio here; the others (%d): %s. "
                  "Non-integer stage ratio here, not phase-collatz in `phase_level.jsonl`, already F1 — extra support for the F1 label (%d): %s. "
                  "**Non-integer stage ratio here, NOT F1 — new Collatz-like candidates, unverified (block counts are k-quantised unless `exact`)** (%d): %s. "
                  "Scan verdicts do not set families by themselves: a candidate outside F1 is re-run at longer range and merged into `phase_level.jsonl` only if the ratio holds (done so far: %s)." % (
-                     max((f["stage_scan"].get("steps") or 1).bit_length() - 1 for m, f in ssc), len(ssc),
+                     len(ssc), (lambda lg: "; %d F2 machines re-run further (150 s each, reaching 2^%d..2^%d; field `batch`) — no new non-integer ratio among them" % (
+                         len(lg), min(lg), max(lg)) if lg else "")([(f["stage_scan"].get("steps") or 1).bit_length() - 1 for m, f in ssc if f["stage_scan"].get("batch")]),
                      "; ".join("%s: %s" % (fam, " / ".join("%d %s" % (tab[(fam, c)], c) for c in cl_order if tab[(fam, c)])) for fam in fams),
                      len(agree), len(pc), len(dis), ", ".join("`%s` (%s)" % (f["id"], f["stage_scan"]["label"]) for m, f in dis) or "(none)",
                      len(newf1), ids(newf1),

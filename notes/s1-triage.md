@@ -597,3 +597,13 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   simulation relation would let one result settle both; not checked). The x4/3 counter is a 1-run holding 17%
   of the tape (rest ~7e4 irregular runs): weaker evidence than T083. Merged with that caveat in `note`;
   multiplicative sweep rule -> F1 (C05) by the existing rule. F1 83, F2 94.
+
+### 19:30–20:22 — F2 re-scan toward 2^44 (negative result)
+- Idea: 34042 looked irregular at 2^36 but clean x4/3 at 2^46, so slowly converging ratios may hide more
+  candidates. Re-ran all 94 current F2 machines with the stage scan toward 2^44, 150 s per machine
+  (`MACRO_TIMEOUT`; truncated event files are scanned up to their last complete event, field `truncated`).
+- Most F2 tapes do not compress well enough: 65 runs were cut by the timeout, typically at 2^35-2^37; only
+  ~25 got past 2^38 (21 reached 2^44); 8 rare-event log counters produced no output before the kill (stdio
+  buffer). No new non-integer stage ratio anywhere. 57 entries of `analysis/stage_scan.jsonl` whose re-run
+  went >= 1.5x further were replaced (field `batch`). Not worth extending: the remaining F2 machines need a
+  better accelerator, not more wall-clock.
