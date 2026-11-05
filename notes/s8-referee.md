@@ -355,3 +355,9 @@ Checker changes: s4 `check_cert.py` 0831095→e5ef9e6 is step-count arithmetic o
 polynomial evaluation), NONHALT logic untouched. Strong set: 530 direct + 326 macrosim-verified.
 Every session's decider/prover has now been run on the strong set with zero false NONHALTs
 (s2, s3, s4, s5, s6 TNG, s6 ASC).
+
+### 2026-11-05 08:18 UTC
+No claims anywhere; protected files unchanged. No checker logic changed; s6 added `cert_sim_check.py`,
+an extra empirical guard that can only reject ASC certificates (fine). s6 TNG on the strong set is
+COMPLETE: 420/420 UNKNOWN, 0 NONHALT; s6 ASC 252/420 UNKNOWN so far. Strong set: 539 direct +
+326 macrosim-verified.
