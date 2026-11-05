@@ -241,3 +241,32 @@ def unmirror_cert(cert_m, machine):
     st["side"] = {"L": "R", "R": "L"}[st.get("side", "L")]
     return {"format": "ctl-macro-v1", "machine": machine, "k": k, "start": st,
             "left": L, "right": R, "accept": acc}
+
+
+def runs_dfa(k, j, c):
+    """Left DFA whose state is the list of the last j maximal runs (block letter, count capped at c)
+    read so far (RepWL-style abstraction of the left half).  State 0 = one 'infinite' run of 0-blocks,
+    so d(0, 0) = 0."""
+    A = 1 << k
+    init = ((0, c),)
+    idx = {init: 0}
+    order = [init]
+    rows = []
+    i = 0
+    while i < len(order):
+        st = order[i]
+        row = []
+        for a in range(A):
+            if st[-1][0] == a:
+                ns = st[:-1] + ((a, min(c, st[-1][1] + 1)),)
+            else:
+                ns = (st + ((a, 1),))[-j:]
+            if ns not in idx:
+                idx[ns] = len(order)
+                order.append(ns)
+                if len(order) > 200000:
+                    raise MemoryError("runs_dfa too big")
+            row.append(idx[ns])
+        rows.append(row)
+        i += 1
+    return rows

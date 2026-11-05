@@ -76,3 +76,26 @@ Job: closed-tape-language (CTL / FAR-family) certificates, pushed beyond existin
   1 pds-only (needs a right DFA larger than enumerated), **0 completeness bugs, 0 invalid certs**.
   Certificates for mirrored machines are converted back (`unmirror_cert`): 219/219 valid on the
   original machine.
+
+### 06:55-07:35 -- pushdown completion sweeps, run-length DFAs, weighted (WFAR-style) macro CTL
+- P1 (pds_complete with n-gram left DFAs, exact pushdown right side, both orientations) running over
+  all holdouts; first 123 machines with the full 24-variant list (incl. (k,j) = (6,2), (4,3), (8,1)),
+  remaining 485 with the 21 cheaper variants (P1b). Results in the coverage table below once done.
+- Run-length left DFAs (`runs_dfa(k, j, c)`: last j runs of equal blocks, counts capped at c =
+  RepWL-style abstraction on ONE side, exact right side) on 8002 and 15252 (bouncer-like, F6,
+  tapes `1^a (01)^b 0^2 (10)^c 1`): all 32 attempts NO_CERT. Interpretation: these are two-counter
+  bouncers (8002: `(10)^a 1 (10)^b 1`, left run converts to `(01)^n` and the blocks merge); any regular
+  abstraction lets a run "end early", which reaches the halting transition (B1).  Non-regular
+  (counter) invariants look necessary for this kind of machine.
+- SAT scaling on the same two machines: k=2 n=m=5: UNSAT 2-5 s; n=m=6: UNSAT 17-128 s;
+  k=3 n=m=4, k=2 (8,4), k=4 n=m=3: UNSAT < 2 s.
+- MITM-WFAR (Iijil, github.com/Iijil1/MITMWFAR) is the existing counter-augmented member of the family:
+  cell-level weighted DFAs, weight-sum intervals per (head, left state, right state), sign-only
+  "special sets", search over base DFAs with one +-1 weighted transition pair.
+  New here: **weighted macro CTL** (`wctl-macro-v1`): same idea over k-cell blocks with absolute
+  alignment; per-state exact weight ranges (Bellman-Ford min/max path weight, +-inf on cycles) instead
+  of sign-only special sets. `tools_s2/check_wctl.py` (standalone checker; uses check_ctl's semantics
+  functions), `tools_s2/wctl_lib.py` (interval fixpoint with widening), `tools_s2/wsweep.py`.
+  `test_wchecker.py` (one-directional: checker VALID => brute force up to N blocks finds no violation):
+  400 trials: 302 valid certificates confirmed, 597/604 mutated certificates rejected (7 accepted
+  mutants confirmed harmless by brute force), **0 bugs**.  Positive control: 41/60 random non-halters.

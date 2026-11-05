@@ -28,6 +28,8 @@ def fam_ngram(k, j):
 
 
 FAMILIES["ngram"] = fam_ngram
+FAMILIES["runs3"] = lambda k, j: pds_complete.runs_dfa(k, j, 3)
+FAMILIES["runs5"] = lambda k, j: pds_complete.runs_dfa(k, j, 5)
 
 
 def work(args):
