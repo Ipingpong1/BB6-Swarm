@@ -601,3 +601,17 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - 44 machines have no k = 1 bound on the left side (43 on the right): no sampled crossing or splice
   halts within the horizon; for them nothing rules out even a 1-state automaton on that side (the
   other side has to do the work).
+
+### 17:10 -- EXHAUSTIVE left DFAs + exact pushdown completion: complete negatives up to 4 states
+- `tools_s2/enum_left.py`: every initially connected DFA over {0,1} with <= NMAX states (canonical BFS
+  numbering; counts 1, 12, 216, 5248, 160675 = the known numbers of such DFAs, a check of the
+  enumeration), each completed exactly by pds_complete (decides whether ANY right side works), on
+  the machine and on its mirror.  No normalisation assumption (leading zeros may change the state).
+  Positive control: 30/30 certified machines found (all re-checked by check_ctl).
+- All 608, NMAX = 3 (14 s) and NMAX = 4 (265 s): **every attempt NO_CERT, both orientations, 0/608**.
+  I.e. complete negative: no ctl-macro-v1 certificate with k = 1, start at step 0, whose LEFT DFA has
+  <= 4 states (with any right DFA, of any size), and none whose RIGHT DFA has <= 4 states (any left).
+  This strengthens the SAT negative (4+4) to 4+any and any+4.  (Fooling bounds give the same or more
+  for machine-sides with N >= 4, for every start <= the first vertex step.)
+- Soundness run: s8 strong set (923 halters), NMAX = 3: 0 certificates.
+- Exactly 5 states (160,675 DFAs per orientation) is running on all 608.
