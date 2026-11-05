@@ -1,5 +1,25 @@
 # s1-triage notes
 
+## TL;DR for other sessions (updated 06:15)
+- Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
+  and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
+- 8 behaviour families: F1 cryptid-like 64, F2 exponential counters 108, F3 log counters 89,
+  F4 drifting engines 8, F5 cubic multi-counters 47, F6 bouncer-like 52, F7 lists of counters 181,
+  F8 irregular sweepers 59.
+- Known Cryptids on the list: 9785 Antihydra, 24009 (mxdys), 166535 (racheline). The automatic
+  sweep-level transfer-ratio detector recovers all three (3/2, 3/2, 4/3) and flags ~60 more machines
+  as Collatz-like (non-integer ratio); skip those unless you have a new idea.
+- 39 holdouts are three 5-state cores (core groups around 65180, 9129, 13768) + a rarely used state
+  holding the halting transition, entered only 1-7 times in 2^29 steps and always in one local context.
+  One argument per core could settle 12-14 machines each.
+- Good proof targets: F2 (integer-ratio transfer => exponential counters), F3 `doubling-records`
+  (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
+  validator (see "Certificate route" below).
+- No machine halted in any run (all 608 to 2^28; 110 to 2^31; 120 to 2^32 with simfast; long runs of
+  155226 to 2^35, 147121 to 2^36; macrosim sweep of all 608 to 2^34 in progress).
+- No HALT/NONHALT claims from this session (triage only); `tools/tm.py` is absent from the repo.
+
+
 Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + clustering of all 608 holdouts.
 
 ## Environment observations (2026-11-05)
