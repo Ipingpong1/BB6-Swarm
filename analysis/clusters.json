@@ -2325,7 +2325,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
-   "cryptid_flag": "KNOWN CRYPTID: Antihydra (Collatz-like, wiki.bbchallenge.org/wiki/Antihydra; sligocki validator test_antihydra)",
+   "cryptid_flag": "KNOWN CRYPTID: Antihydra (Collatz-like; sligocki validator test_antihydra; nickdrozd CRYPTIDS set)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -114698,7 +114698,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
-   "cryptid_flag": "KNOWN CRYPTID: racheline 'probviously halting' BB(6) Cryptid (sligocki validator test_62_racheline_halt_cryptid; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)",
+   "cryptid_flag": "KNOWN CRYPTID: Lucy's Moonlight (nickdrozd/busy-beaver-stuff test/prog_data.py CRYPTIDS set: MOONLIGHT); also sligocki validator test_62_racheline_halt_cryptid ('probviously halting'; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",

@@ -34,7 +34,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 9146	1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---	F2-exponential-counter	C04	SQRT	0.491	25092	268435456	1side	few-counters	multiplicative	2			01	
 9169	1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LC---	F3-log-counter	C14	LOGB	0.031	229	2147483648	2side	irregular	irregular-dyn			S04	01	
 9516	1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---	F5-cubic-multicounter	C22	CBRT	0.34	2325	268435456	2side	few-counters	weak-transfer	116/229			01	
-9785	1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA	F1-cryptid-like	C01	SQRT	0.493	22802	268435456	1side	few-counters	collatz-like	3/2			1	KNOWN CRYPTID: Antihydra (Collatz-like, wiki.bbchallenge.org
+9785	1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA	F1-cryptid-like	C01	SQRT	0.493	22802	268435456	1side	few-counters	collatz-like	3/2			1	KNOWN CRYPTID: Antihydra (Collatz-like; sligocki validator t
 10442	1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD	F5-cubic-multicounter	C24	CBRT	0.412	12487	268435456	skew	few-counters	conservative	1			1	
 10642	1RB1RD_1LC0LE_1LD0LB_0RB0RA_1RD1LF_0LC---	F2-exponential-counter	C10	SQRT	0.504	19536	268435456	skew	few-counters	divisive	1/2			01	
 10681	1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---	F2-exponential-counter	C05	SQRT	0.514	26531	268435456	1side	many-irregular-exponents	multiplicative	2			01	
@@ -567,7 +567,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 165799	1RB---_1RC0LE_1RD1RF_1LB0LB_0RD0LD_0RC0RA	F6-bouncer-like	C28	SQRT	0.532	39593	268435456	1side	many-irregular-exponents	conservative	1			000001	
 166072	1RB0LD_0RC---_0LD0RF_1LE1LD_0LA0RD_0RB1RA	F5-cubic-multicounter	C22	CBRT	0.321	1898	268435456	2side	few-counters	weak-transfer	5/3	w-1:1		0011	
 166286	1RB1LB_1RC0RD_0LA1RE_0RF1LC_1LA0RB_---1LC	F6-bouncer-like	C27	SQRT	0.491	14724	268435456	1side	few-counters	conservative	1			0111	
-166535	1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA	F1-cryptid-like	C01	SQRT	0.496	37642	268435456	1side	few-counters	collatz-like	4/3			01	KNOWN CRYPTID: racheline 'probviously halting' BB(6) Cryptid
+166535	1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA	F1-cryptid-like	C01	SQRT	0.496	37642	268435456	1side	few-counters	collatz-like	4/3			01	KNOWN CRYPTID: Lucy's Moonlight (nickdrozd/busy-beaver-stuff
 166700	1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB	F2-exponential-counter	C05	SQRT	0.501	40010	268435456	1side	many-irregular-exponents	multiplicative	2			01	
 166820	1RB1RA_1RC1LB_1LD0RA_1LB0LE_1LF1LD_---0LD	F5-cubic-multicounter	C22	CBRT	0.334	2590	268435456	2side	few-counters	irregular-dyn		c-conservative		1	
 167030	1RB1RE_1RC0RF_1LD1RA_1LB1LD_1RC0RC_---0LD	F8-irregular-sweeper	C50	SQRT	0.46	37160	268435456	2side	one-big-block	weak-transfer	3/2			1	

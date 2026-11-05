@@ -235,3 +235,6 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   counters with record-anchored traces (2^16..2^32): only 58-185 record events per machine and the
   exact shapes keep changing, so no clean rule except additive ones for 48098 (+2 per 2 records) and
   168016. Dead end for an automatic approach; these need per-machine work (rule sets for a validator).
+- Cryptid cross-check extended to nickdrozd/busy-beaver-stuff (399 six-state machine strings in its
+  tests): only the same three holdouts match. Its `CRYPTIDS` set names 166535 **Lucy's Moonlight**
+  (`MOONLIGHT`) and 9785 Antihydra; 24009 appears there in a backward-reasoning "halt" test set.

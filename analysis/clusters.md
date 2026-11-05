@@ -111,7 +111,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 ## Cryptid flags
 
 - `1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC` (id 3292, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]
-- `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785, C01): KNOWN CRYPTID: Antihydra (Collatz-like, wiki.bbchallenge.org/wiki/Antihydra; sligocki validator test_antihydra)
+- `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785, C01): KNOWN CRYPTID: Antihydra (Collatz-like; sligocki validator test_antihydra; nickdrozd CRYPTIDS set)
 - `1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE` (id 12189, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/2, delta [0, 0, 0, 0, 0, 0, -2, 5]
 - `1RB0LC_0LC1RF_1LE1RD_0RC1RC_0LA1LA_---1RA` (id 13743, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -4, 0]
 - `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (id 17454, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]
@@ -171,7 +171,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 - `1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA` (id 158007, C03): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
 - `1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE` (id 159080, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]
 - `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` (id 165234, C01): COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
-- `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA` (id 166535, C01): KNOWN CRYPTID: racheline 'probviously halting' BB(6) Cryptid (sligocki validator test_62_racheline_halt_cryptid; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)
+- `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA` (id 166535, C01): KNOWN CRYPTID: Lucy's Moonlight (nickdrozd/busy-beaver-stuff test/prog_data.py CRYPTIDS set: MOONLIGHT); also sligocki validator test_62_racheline_halt_cryptid ('probviously halting'; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)
 - `1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB` (id 170561, C02): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
 - `1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD` (id 173433, C02): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0, 0, 0, 0]
 - `1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA` (id 174634, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2, 0]

@@ -10,9 +10,9 @@ import json, math, re, sys, collections
 KNOWN_CRYPTIDS = {
     # Sources: sligocki/busy-beaver (github, cloned 2026-11-05) rust/src/validator.rs test names/comments,
     # Machines/6x2-Antihydra, Code/Tape_Pattern_Sim.py. Matching is done after canonicalisation (canon()).
-    "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA": "KNOWN CRYPTID: Antihydra (Collatz-like, wiki.bbchallenge.org/wiki/Antihydra; sligocki validator test_antihydra)",
+    "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA": "KNOWN CRYPTID: Antihydra (Collatz-like; sligocki validator test_antihydra; nickdrozd CRYPTIDS set)",
     "1RB1RA_0RC1RC_1LD0LF_0LE1LE_1RA0LB_---0LC": "KNOWN CRYPTID: mxdys 'probviously halting' BB(6) Cryptid (sligocki validator test_62_mxdys_halt_cryptid1; C(a,b,c) = $ 1^2a+1 C> 0^2b 1^c 01 $)",
-    "1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA": "KNOWN CRYPTID: racheline 'probviously halting' BB(6) Cryptid (sligocki validator test_62_racheline_halt_cryptid; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)",
+    "1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA": "KNOWN CRYPTID: Lucy's Moonlight (nickdrozd/busy-beaver-stuff test/prog_data.py CRYPTIDS set: MOONLIGHT); also sligocki validator test_62_racheline_halt_cryptid ('probviously halting'; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)",
     "1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE": "STUDIED: example machine in sligocki Code/Tape_Pattern_Sim.py with pattern '0^inf 1^a 10^b C> 1^c 0^inf' (cryptid status unknown here)",
 }
 

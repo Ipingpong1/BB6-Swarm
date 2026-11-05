@@ -8,7 +8,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
 
 - `1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC` (id 3292, C01) ratio **9/2**, delta [0, -2, 9] on blocks of length [1, 3, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]
     - shape `1^n 0^1 1^3 011^n 1^n 0^1 1^2 0^1 1^1` (side 1, state A)
-- `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 1, 1]; KNOWN CRYPTID: Antihydra (Collatz-like, wiki.bbchallenge.org/wiki/Antihydra; sligocki vali
+- `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 1, 1]; KNOWN CRYPTID: Antihydra (Collatz-like; sligocki validator test_antihydra; nickdrozd CRYPT
     - shape `1^n 0^1 1^n 0^1 1^n 0^1` (side 1, state A)
     - macro map (q=2, exact 84% over 18 macro steps, growth x1.503): x1≡0 (mod 2): x1' = 3/2*x1 + 3  [8/8 exact]
     - side counters: x1≡0: x0' = 0*x1 + 1*x0 + -1 [8/8]; x1≡1: x0' = 0*x1 + 1*x0 + 2 [9/9]; x1≡1: x2' = 0*x1 + 0*x2 + 4 [9/9]; x1≡1: x1' = 3/2*x1 + 1*x2 + -1/2 [9/9, full affine]
@@ -196,7 +196,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=3, exact 6% over 37 macro steps, growth x0.9816): x0≡0 (mod 3): x0' = 5/6*x0 + 19687/10  [0/14 exact]; x0≡1 (mod 3): x0' = 3/7*x0 + 15733/12  [0/11 exact]; x0≡2 (mod 3): x0' = 9/11*x0 + 14639/3  [0/11 exact]
     - side counters: x0≡0: x1' = 2/11*x0 + 3/8*x1 + 6718/11 [0/14]; x0≡1: x1' = 2/5*x0 + 22/9*x1 + -11552/5 [0/11]; x0≡1: x2' = 0*x0 + -1/12*x2 + 74/9 [0/11]; x0≡2: x1' = 7/6*x0 + 1/3*x1 + -585 [0/11]; x0≡2: x2' = 0*x0 + 1/10*x2 + 55/9 [0/11]; x0≡0: x2' = 1/3*x2 + 6 [6/14, full affine]
     - reading: side-counter random walk (Antihydra-like)
-- `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA` (id 166535, C01) ratio **4/3**, delta [-3, 4] on blocks of length [1, 2]; KNOWN CRYPTID: racheline 'probviously halting' BB(6) Cryptid (sligocki validator test_62_r
+- `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA` (id 166535, C01) ratio **4/3**, delta [-3, 4] on blocks of length [1, 2]; KNOWN CRYPTID: Lucy's Moonlight (nickdrozd/busy-beaver-stuff test/prog_data.py CRYPTIDS se
     - shape `1011^3 1^n 01^n` (side 1, state A)
     - macro map (q=3, exact 28% over 14 macro steps, growth x2.6829): x1≡0 (mod 3): x1' = 8/3*x1 + 25  [4/4 exact]; x1≡1 (mod 3): x1' = 8/3*x1 + 43/3  [3/3 exact]; x1≡2 (mod 3): x1' = 11/9*x1 + 663/2  [0/6 exact]
     - side counters: x1≡0: x0' = 0*x1 + 1*x0 + -2 [4/4]; x1≡2: x0' = 13/5*x1 + 2/3*x0 + 5311/4 [0/6]
