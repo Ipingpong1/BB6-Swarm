@@ -146819,7 +146819,7 @@
     "weak-transfer",
     "unary-list(3268 entries, median 5)",
     "same-table-as(18397; T071)",
-    "phase-irregular(plateaus:clean-ratio-1.345, additive-rules)"
+    "phase-collatz(plateaus:clean-ratio-1.335)"
    ],
    "id": "176216",
    "cluster": "C39",
@@ -146834,7 +146834,7 @@
      "18397"
     ]
    },
-   "cryptid_flag": null,
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 4/3) but stage totals grow by a constant \u22484/3 per stage (plateaus:clean-ratio-1.335)",
    "label_checks": {
     "multi_rule_sweep_ratios": null,
     "matched_same_table_siblings": [
@@ -147070,23 +147070,33 @@
      "alpha_late": 0.469
     },
     "phase_level": {
-     "phase_class": "phase-irregular",
-     "phase_ratio": null,
-     "stage_label": "plateaus:clean-ratio-1.345",
-     "stage_spread": 0.0406,
-     "rule_label": "additive-rules",
+     "phase_class": "phase-collatz",
+     "phase_ratio": "4/3",
+     "stage_label": "plateaus:clean-ratio-1.335",
+     "stage_spread": 0.0028,
+     "rule_label": "no-simple-rule",
      "plateau_ratios": [
-      1.317,
-      1.3716,
-      1.3422,
-      1.3448
+      1.3595,
+      1.3331,
+      1.3409,
+      1.3371,
+      1.3386,
+      1.3369,
+      1.3336,
+      1.337,
+      1.3352,
+      1.3338,
+      1.3348,
+      1.3353,
+      1.3332,
+      1.334
      ],
      "main_key": {
       "type": "coarse",
       "side": -1,
       "state": "*",
-      "shape": "011111^n 1^n 1^n 1^n 1^n 1^n",
-      "n": 25
+      "shape": "011111011111^n",
+      "n": 93
      }
     },
     "late_stats": {

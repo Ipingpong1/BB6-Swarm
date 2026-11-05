@@ -595,7 +595,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 175626	1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RA---	F7-list-of-counters	C40	SQRT	0.522	33443	268435456	1side	many-irregular-exponents	irregular-dyn		c-7/3?		001	
 175628	1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA	F1-cryptid-like	C02	SQRT	0.509	32673	268435456	1side	few-counters	multiplicative	3			01	COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but st
 176107	1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD	F1-cryptid-like	C05	SQRT	0.501	20523	268435456	1side	few-counters	divisive	1/3			1	COLLATZ-LIKE (phase level): sweep ratio 1/3 (cells 4/3) but 
-176216	1RB1LD_0LC1RC_1RA1RD_1LE0RB_---1LF_0LC0LA	F7-list-of-counters	C39	SQRT	0.502	22646	268435456	1side	few-counters	weak-transfer	3			011111111111	
+176216	1RB1LD_0LC1RC_1RA1RD_1LE0RB_---1LF_0LC0LA	F7-list-of-counters	C39	SQRT	0.502	22646	268435456	1side	few-counters	weak-transfer	3			011111111111	COLLATZ-LIKE (phase level): sweep ratio 3 (cells 4/3) but st
 178401	1RB1RD_1LC0RE_1LD1LC_1RA0LB_0RD0RF_0RD---	F7-list-of-counters	C53	SQRT	0.489	19044	268435456	1side	few-counters	weak-transfer	2/3	c-2/3?	S14	1	
 179721	1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA	F1-cryptid-like	C02	SQRT	0.518	16306	268435456	1side	few-counters	multiplicative	3			011	COLLATZ-LIKE (phase level): sweep ratio 3 (cells 1) but stag
 179725	1RB0RF_1RC0LD_1RD0RA_1LB1LE_0LB0RE_0RD---	F2-exponential-counter	C10	SQRT	0.512	19379	268435456	2side	few-counters	multiplicative	2			011	

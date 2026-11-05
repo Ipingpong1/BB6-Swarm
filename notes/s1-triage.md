@@ -1,9 +1,9 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 13:40)
+## TL;DR for other sessions (updated 16:25)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
-- 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7).
+- 8 behaviour families (59 clusters): cryptid like 79, exponential counter 98, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7; 16:10: 175628 F2 -> F1).
 - Known Cryptids on the list: 9785 Antihydra, 24009 (mxdys), 166535 (racheline). The automatic
   sweep-level transfer-ratio detector recovers all three (3/2, 3/2, 4/3) and flags ~60 more machines
   as Collatz-like (non-integer ratio), split by resemblance (antihydra-like / countdown-with-refills /
@@ -31,8 +31,14 @@
   machines are phase-clean (an integer x2/x4 rule on a coordinate: 15252 x0' = 2 x0 + 14, 16113, 16609,
   37988, 49956, 59536, 107208, 139315); the earlier "24 phase-clean" included 16 additive labels that
   were the net gain of one running countdown, not stage growth (see the 13:22-13:35 log entry).
-- **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (incl. Antihydra and
-  24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
+- **Collatz-like candidates found by the macro simulator (16:10):** 175628 (was F2): exact k=2 stage map to
+  2^48, x' = (3x + c)/2 with c set by x mod 2 and the leading auxiliary counter (table in
+  `analysis/deep_dives.md`; `analysis/stage_maps/175628_k2.tsv`) -> F1. 18397 (F7): stage totals x4/3 over 14
+  plateaus to 2^40 at its natural 12-cell block (flagged, not moved; its same-table sibling 176216 is being
+  checked). Not in our known-Cryptid list; may be known elsewhere. Macro phase verdicts for the other 380
+  phase-unknown machines are in `analysis/phase_macro.jsonl` but are block-quantised and NOT used.
+- **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (13 after the 14:31 macro
+  runs: + 38519, 66128; incl. Antihydra and 24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
   149506 was an artefact, corrected 13:30: its "additive(+8)" was one countdown's net gain per step.)
   See clusters.md "F1 labels with independent doubt signals" before skipping an F1 machine.
 - **Label noise (12:45):** same-table siblings in the same late regime disagree on family in 38 of 266
@@ -536,3 +542,14 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Calibration at 2^34 (22 machines): 7/7 known x3/2 -> collatz-ratio-3/2, 0/14 false; 18397 not converged at
   2^34; 166535 floods. Normal macrosim output and full phase output byte-identical to before (regression).
 - Launched on all 608 to 2^36 (394 direct-unknown first; 4 jobs).
+- 16:23: 176216 (18397's matched same-table sibling, T071) at k=12 (natural: 17 runs vs 5743 at k=6) to
+  2^38: 15 plateaus, ratios 1.360, 1.333, 1.341, 1.337, 1.339, 1.337, 1.334, 1.337, 1.335, 1.334, 1.335, 1.335,
+  1.333, 1.334 -> phase-collatz x4/3 (its 2^32 direct trace had read 'irregular', clean-ratio 1.345 but spread
+  > 1.5% in the early stages). Its sweep rule is 3 cells -> 4 cells, so the stage ratio is that transfer's
+  cell ratio, applied over the whole counter; the x mod 3 remainder must then matter. Both T071 members are
+  F7 by structure and stay there (no multiplicative sweep rule, coarse key), flagged COLLATZ-LIKE. 6 records
+  in phase_level.jsonl now carry a `source` (macro-sim); the report lists them.
+- Stage-scan batch observations so far: log-growth machines (2336, 5088) give only 6-19 events in 2^36
+  (they rarely reach the tape edge): 'few-stages' is correct there. Counts that drain and refill give
+  stage ratios of exactly 1.0 (696, 1309): needs a 'bounded' label rather than 'irregular' (to do on the
+  kept events after the batch).
