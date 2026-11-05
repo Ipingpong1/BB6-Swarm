@@ -1,0 +1,1097 @@
+#!/usr/bin/env python3
+"""
+s4-acceleration: macro-machine / run-length-encoded accelerated TM simulator with
+proven acceleration rules.
+
+Design (own implementation; ideas from Marxen-Buntrock macro machines and
+S. Ligocki's Proof_System in sligocki/busy-beaver, which I read but did not run):
+
+ * Base TM: 2 symbols, states A..F, format "1RB1RF_1LC1LB_...", '---' = undefined (halt).
+ * Macro machine with block size k: tape = blocks of k cells. Head sits between blocks
+   and faces a direction. A macro transition (q, d, b) simulates the base TM inside block b,
+   entered from the left (d=R) or right (d=L), until it leaves the block.
+ * Tape = two stacks (left, right) of [symbol, count]; bottom of each = [0, INF].
+ * Chain step: if (q,d,b) -> (b', q, d) (same state and direction) the whole run b^n is
+   crossed at once, writing b'^n behind (valid for every n by induction on n).
+ * Rules: when a local stripped configuration (state, dir, nearest R blocks on each side,
+   counts abstracted to 1 / '+' / inf) repeats with the same loop delta, we try to PROVE a
+   rule by symbolic simulation: counts >= 2 in the window become x_i + c_i (x_i >= 0), the
+   macro machine is run symbolically for the same number of loops; reading beyond the window
+   is a failure (so the rule is independent of the rest of the tape); a count can only be
+   decremented when it is provably >= 1. If the final window has the same stripped shape and
+   every count is x_i + c_i + d_i (constant d_i) we have a Diff rule valid for all x_i >= 0.
+   Level-1 rules are tightened (min counts lowered to what the proof actually used).
+ * Rule application: n = max number of applications keeping every count >= its minimum;
+   counts += n*d, steps += sum over the n applications of the (polynomial) step formula.
+   If no count decreases and the window does not depend on unbounded context, the rule
+   applies forever -> INFINITE (reported as a lead, separate certificate needed).
+ * Recursive (level>=2) rules: the symbolic simulator may itself apply already-proven rules
+   to symbolic configurations when the number of applications is an affine expression.
+"""
+import sys, math, time
+from fractions import Fraction
+
+INF = math.inf
+L, R = 0, 1
+
+# ---------------------------------------------------------------- base TM
+
+def parse_tm(s):
+    rows = s.strip().split('_')
+    tm = []
+    for row in rows:
+        tr = []
+        for i in range(0, len(row), 3):
+            t = row[i:i+3]
+            if t[2] in '-Z' or t[0] == '-':
+                tr.append(None)
+            else:
+                tr.append((int(t[0]), R if t[1] == 'R' else L, ord(t[2]) - 65))
+        tm.append(tr)
+    return tm
+
+# ---------------------------------------------------------------- affine / poly
+
+class Aff:
+    """const + sum coeff*var, vars are ints (ids). Immutable-ish."""
+    __slots__ = ('c', 't')
+    def __init__(self, c=0, t=None):
+        self.c = c
+        self.t = t if t is not None else {}
+    @staticmethod
+    def var(v, c=0):
+        return Aff(c, {v: 1})
+    def __add__(self, o):
+        if isinstance(o, Aff):
+            t = dict(self.t)
+            for v, a in o.t.items():
+                na = t.get(v, 0) + a
+                if na: t[v] = na
+                else: t.pop(v, None)
+            return Aff(self.c + o.c, t)
+        return Aff(self.c + o, dict(self.t))
+    __radd__ = __add__
+    def __sub__(self, o):
+        return self + (o * -1 if isinstance(o, Aff) else -o)
+    def __mul__(self, k):
+        assert not isinstance(k, Aff)
+        if k == 0: return Aff(0, {})
+        return Aff(self.c * k, {v: a * k for v, a in self.t.items()})
+    __rmul__ = __mul__
+    def is_const(self):
+        return not self.t
+    def nonneg_coeffs(self):
+        return all(a > 0 for a in self.t.values())
+    def always_ge(self, m):
+        return self.nonneg_coeffs() and self.c >= m
+    def eval(self, env):
+        return self.c + sum(a * env[v] for v, a in self.t.items())
+    def subst(self, sub):
+        """sub: var -> Aff or int"""
+        r = Aff(self.c, {})
+        for v, a in self.t.items():
+            if v in sub:
+                r = r + sub[v] * a
+            else:
+                r = r + Aff(0, {v: a})
+        return r
+    def __repr__(self):
+        s = ' + '.join(('%s*x%d' % (a, v) if a != 1 else 'x%d' % v) for v, a in sorted(self.t.items()))
+        if self.c or not s:
+            s = (s + ' + ' if s else '') + str(self.c)
+        return s
+    def key(self):
+        return (self.c, tuple(sorted(self.t.items())))
+
+
+def to_aff(x):
+    return x if isinstance(x, Aff) else Aff(x, {})
+
+
+class Poly:
+    """Polynomial with Fraction coefficients. monomial = tuple(sorted((var, pow)))"""
+    __slots__ = ('m',)
+    def __init__(self, m=None):
+        self.m = m if m is not None else {}
+    @staticmethod
+    def const(c):
+        return Poly({(): Fraction(c)} if c else {})
+    @staticmethod
+    def from_aff(a):
+        a = to_aff(a)
+        m = {}
+        if a.c: m[()] = Fraction(a.c)
+        for v, k in a.t.items():
+            m[((v, 1),)] = Fraction(k)
+        return Poly(m)
+    def __add__(self, o):
+        if not isinstance(o, Poly): o = Poly.from_aff(o)
+        m = dict(self.m)
+        for k, v in o.m.items():
+            nv = m.get(k, 0) + v
+            if nv: m[k] = nv
+            else: m.pop(k, None)
+        return Poly(m)
+    __radd__ = __add__
+    def __mul__(self, o):
+        if not isinstance(o, Poly):
+            if isinstance(o, Aff): o = Poly.from_aff(o)
+            else:
+                if o == 0: return Poly()
+                return Poly({k: v * o for k, v in self.m.items()})
+        m = {}
+        for k1, v1 in self.m.items():
+            for k2, v2 in o.m.items():
+                d = dict(k1)
+                for var, p in k2:
+                    d[var] = d.get(var, 0) + p
+                k = tuple(sorted(d.items()))
+                nv = m.get(k, 0) + v1 * v2
+                if nv: m[k] = nv
+                else: m.pop(k, None)
+        return Poly(m)
+    __rmul__ = __mul__
+    def pow(self, e):
+        r = Poly.const(1)
+        for _ in range(e): r = r * self
+        return r
+    def subst(self, sub):
+        """sub: var -> Poly/Aff/int"""
+        r = Poly()
+        for k, c in self.m.items():
+            term = Poly.const(c)
+            for var, p in k:
+                if var in sub:
+                    s = sub[var]
+                    if not isinstance(s, Poly): s = Poly.from_aff(to_aff(s))
+                    term = term * s.pow(p)
+                else:
+                    term = term * Poly({((var, p),): Fraction(1)})
+            r = r + term
+        return r
+    def eval(self, env):
+        tot = Fraction(0)
+        for k, c in self.m.items():
+            t = c
+            for var, p in k:
+                t *= env[var] ** p
+            tot += t
+        return tot
+    def degree_in(self, var):
+        d = 0
+        for k in self.m:
+            for v, p in k:
+                if v == var: d = max(d, p)
+        return d
+    def __repr__(self):
+        if not self.m: return '0'
+        parts = []
+        for k, c in sorted(self.m.items()):
+            mon = '*'.join(('x%d' % v if p == 1 else 'x%d^%d' % (v, p)) for v, p in k)
+            parts.append(str(c) + ('*' + mon if mon else ''))
+        return ' + '.join(parts)
+
+# Faulhaber: sum_{k=0}^{n-1} k^j as polynomial in n (list of Fraction coeffs, index = power)
+_FAUL = {}
+def faulhaber(j):
+    if j in _FAUL: return _FAUL[j]
+    # Use recurrence via binomial: sum_{k=0}^{n-1} k^j = (1/(j+1)) sum_{i=0}^{j} C(j+1,i) B_i n^{j+1-i}
+    B = bernoulli(j)
+    coeffs = [Fraction(0)] * (j + 2)
+    for i in range(j + 1):
+        coeffs[j + 1 - i] += Fraction(math.comb(j + 1, i)) * B[i] / (j + 1)
+    _FAUL[j] = coeffs
+    return coeffs
+
+_BERN = [Fraction(1)]
+def bernoulli(n):
+    # B_1 = -1/2 convention (sum_{k=0}^{n-1})
+    while len(_BERN) <= n:
+        m = len(_BERN)
+        s = Fraction(0)
+        for k in range(m):
+            s += Fraction(math.comb(m + 1, k)) * _BERN[k]
+        _BERN.append(-s / (m + 1))
+    return _BERN[:n + 1]
+
+def poly_sum_over(P, kvar, n):
+    """sum_{kvar=0}^{n-1} P, n is Poly/Aff/int. Returns Poly."""
+    if not isinstance(n, Poly): n = Poly.from_aff(to_aff(n))
+    # group P by power of kvar
+    groups = {}
+    for k, c in P.m.items():
+        p = 0; rest = []
+        for v, e in k:
+            if v == kvar: p = e
+            else: rest.append((v, e))
+        groups.setdefault(p, Poly())
+        groups[p] = groups[p] + Poly({tuple(rest): c})
+    res = Poly()
+    for p, coefP in groups.items():
+        fc = faulhaber(p)
+        S = Poly()
+        npow = Poly.const(1)
+        for i, c in enumerate(fc):
+            if i > 0: npow = npow * n
+            if c: S = S + npow * c
+        res = res + coefP * S
+    return res
+
+def int_sum_steps(P, env_start, diffs, n):
+    """Concrete: sum_{k=0}^{n-1} P(env_start + k*diffs). P poly over rule vars."""
+    if n == 0: return 0
+    # substitute var -> start + k*d, as poly in single var K
+    K = -1
+    sub = {}
+    for v in env_start:
+        sub[v] = Poly({(): Fraction(env_start[v])} if env_start[v] else {}) + Poly({((K, 1),): Fraction(diffs.get(v, 0))} if diffs.get(v, 0) else {})
+    Q = P.subst(sub)
+    # Q is poly in K only
+    tot = Fraction(0)
+    for k, c in Q.m.items():
+        p = k[0][1] if k else 0
+        fc = faulhaber(p)
+        s = sum(cf * n ** i for i, cf in enumerate(fc))
+        tot += c * s
+    assert tot.denominator == 1, tot
+    return int(tot)
+
+# ---------------------------------------------------------------- macro machine
+
+class Macro:
+    def __init__(self, tm, k):
+        self.tm = tm
+        self.k = k
+        self.ns = len(tm)
+        self.cache = {}
+        self.bound = 2 * k * self.ns * (1 << k) + 10
+
+    def trans(self, q, d, b):
+        key = (q, d, b)
+        r = self.cache.get(key)
+        if r is not None: return r
+        k = self.k
+        cells = [(b >> i) & 1 for i in range(k)]
+        p = 0 if d == R else k - 1
+        steps = 0
+        tm = self.tm
+        while 0 <= p < k:
+            t = tm[q][cells[p]]
+            steps += 1
+            if t is None:
+                # halt: the undefined transition counts as a step; write 1 (convention)
+                cells[p] = 1
+                nb = sum(c << i for i, c in enumerate(cells))
+                r = ('HALT', nb, q, p, steps)
+                self.cache[key] = r
+                return r
+            w, mv, nq = t
+            cells[p] = w
+            p += 1 if mv == R else -1
+            q = nq
+            if steps > self.bound:
+                r = ('LOOP',)
+                self.cache[key] = r
+                return r
+        nb = sum(c << i for i, c in enumerate(cells))
+        r = (nb, q, R if p == k else L, steps)
+        self.cache[key] = r
+        return r
+
+    def sym_str(self, b):
+        return ''.join(str((b >> i) & 1) for i in range(self.k))
+
+# ---------------------------------------------------------------- rules
+
+class Rule:
+    """Diff rule on a local window.
+    state q, dir d; win[side] = list of (sym, kind, val) nearest-first, where
+      kind 'c' = fixed count val (int or INF), kind 'v' = variable block with var id val.
+    mins[var] = minimum count; diffs[var] = constant change; steps = Poly over vars
+    (var value = actual count - min, i.e. rule vars are offsets).
+    """
+    def __init__(self, q, d, win, mins, diffs, steps, loops, level, name):
+        self.q, self.d, self.win = q, d, win
+        self.mins, self.diffs, self.steps = mins, diffs, steps
+        self.loops, self.level, self.name = loops, level, name
+        self.uses = 0
+        self.dec = [v for v, dd in diffs.items() if dd < 0]
+        self.infinite = not self.dec
+        self.width = (len(win[0]), len(win[1]))
+
+    def describe(self, mac):
+        def blk(b):
+            sym, kind, val = b
+            s = mac.sym_str(sym)
+            if kind == 'c':
+                return '%s^%s' % (s, 'inf' if val == INF else val)
+            return '%s^(x%d+%d)' % (s, val, self.mins[val])
+        left = ' '.join(blk(b) for b in reversed(self.win[0]))
+        right = ' '.join(blk(b) for b in self.win[1])
+        st = chr(65 + self.q)
+        head = ('<%s' % st) if self.d == L else ('%s>' % st)
+        diffs = ', '.join('x%d%+d' % (v, dd) for v, dd in sorted(self.diffs.items()))
+        return 'Rule %s (level %d, %d loops): %s %s %s  ::  %s  steps=%s' % (
+            self.name, self.level, self.loops, left, head, right, diffs or '(none)', self.steps)
+
+
+def strip_blk(b):
+    c = b[1]
+    if c == 1: return (b[0], 1)
+    if c == INF: return (b[0], -1)
+    return (b[0], 0)
+
+def strip_sym(b):
+    c = b[1]
+    if isinstance(c, Aff):
+        return (b[0], 0)
+    if c == 1: return (b[0], 1)
+    if c == INF: return (b[0], -1)
+    return (b[0], 0)
+
+# ---------------------------------------------------------------- simulator
+
+class ProofFail(Exception):
+    pass
+
+class Sim:
+    RADII = (1, 2, 3, 4, 6)
+
+    def __init__(self, tm, k, recursive=True, max_level=4, verbose=False):
+        self.tm = tm
+        self.mac = Macro(tm, k)
+        self.k = k
+        self.left = [[0, INF]]
+        self.right = [[0, INF]]
+        self.q = 0
+        self.d = R
+        self.steps = 0
+        self.loops = 0
+        self.status = 'RUNNING'
+        self.rules = {}
+        self.shapes = []
+        self.rule_list = []
+        self.past = {}
+        self.recursive = recursive
+        self.max_level = max_level
+        self.verbose = verbose
+        self.nvar = 0
+        self.failed_proofs = 0
+        self.rule_apps = 0
+        self.halt_info = None
+        self.log = []          # application log (rule name, n) for certificates
+        self.fails = {}
+        self.keep_log = False
+
+    # ---- concrete tape ops
+    @staticmethod
+    def push(stack, sym, n):
+        top = stack[-1]
+        if top[0] == sym:
+            top[1] += n
+        else:
+            stack.append([sym, n])
+
+    def step(self):
+        """One macro step (with chain). Returns False if stopped."""
+        if self.d == R:
+            rd, wr = self.right, self.left
+        else:
+            rd, wr = self.left, self.right
+        top = rd[-1]
+        tr = self.mac.trans(self.q, self.d, top[0])
+        self.loops += 1
+        if tr[0] == 'HALT':
+            _, nb, q, p, s = tr
+            self.steps += s
+            self.status = 'HALT'
+            self.halt_info = (nb, q, p)
+            # finalize tape: replace one copy of top by nb
+            if top[1] != INF and top[1] == 1:
+                rd.pop()
+            elif top[1] != INF:
+                top[1] -= 1
+            rd.append([nb, 1])
+            return False
+        if tr[0] == 'LOOP':
+            self.status = 'INF_INBLOCK'
+            return False
+        nb, nq, nd, s = tr
+        if nq == self.q and nd == self.d:
+            n = top[1]
+            if n == INF:
+                self.status = 'INF_SWEEP'
+                return False
+            rd.pop()
+            self.push(wr, nb, n)
+            self.steps += n * s
+        else:
+            if top[1] != INF:
+                if top[1] == 1: rd.pop()
+                else: top[1] -= 1
+            if nd == self.d:
+                self.push(wr, nb, 1)
+            else:
+                self.push(rd, nb, 1)
+            self.q, self.d = nq, nd
+            self.steps += s
+        return True
+
+    def keys(self):
+        q, d = self.q, self.d
+        lf, rt = self.left, self.right
+        res = []
+        nl, nr = len(lf), len(rt)
+        for r in self.RADII:
+            kl = tuple(strip_blk(lf[-i]) for i in range(1, min(r, nl) + 1))
+            kr = tuple(strip_blk(rt[-i]) for i in range(1, min(r, nr) + 1))
+            res.append((r, (q, d, kl, kr)))
+            if nl <= r and nr <= r:
+                break
+        return res
+
+    def window_counts(self, r):
+        lf, rt = self.left, self.right
+        return (tuple(lf[-i][1] for i in range(1, min(r, len(lf)) + 1)),
+                tuple(rt[-i][1] for i in range(1, min(r, len(rt)) + 1)))
+
+    @staticmethod
+    def count_diff(a, b):
+        if len(a[0]) != len(b[0]) or len(a[1]) != len(b[1]): return None
+        out = []
+        for x, y in zip(a[0] + a[1], b[0] + b[1]):
+            if x == INF or y == INF:
+                if x != y: return None
+                out.append(0)
+            else:
+                out.append(y - x)
+        return tuple(out)
+
+    # ---- rule matching (concrete)
+    def match_concrete(self, rule):
+        """Return env (var -> offset value) or None."""
+        env = {}
+        for side, stack in ((L, self.left), (R, self.right)):
+            win = rule.win[side]
+            if len(win) > len(stack): return None
+            for i, (sym, kind, val) in enumerate(win):
+                b = stack[-1 - i]
+                if b[0] != sym: return None
+                if kind == 'c':
+                    if b[1] != val: return None
+                else:
+                    if b[1] == INF: return None
+                    m = rule.mins[val]
+                    if b[1] < m: return None
+                    env[val] = b[1] - m
+        return env
+
+    def apply_concrete(self, rule, env):
+        if rule.infinite:
+            self.status = 'INF_RULE'
+            self.inf_rule = rule
+            return False
+        n = None
+        for v in rule.dec:
+            dd = -rule.diffs[v]
+            nv = env[v] // dd + 1
+            if n is None or nv < n: n = nv
+        # steps
+        st = int_sum_steps(rule.steps, env, rule.diffs, n)
+        # rewrite window
+        for side, stack in ((L, self.left), (R, self.right)):
+            win = rule.win[side]
+            del stack[len(stack) - len(win):]
+            for sym, kind, val in reversed(win):
+                if kind == 'c':
+                    cnt = val
+                else:
+                    cnt = rule.mins[val] + env[val] + n * rule.diffs.get(val, 0)
+                if cnt == 0: continue
+                if stack and stack[-1][0] == sym:
+                    stack[-1][1] += cnt
+                else:
+                    stack.append([sym, cnt])
+        self.steps += st
+        self.loops += 1
+        self.rule_apps += 1
+        rule.uses += 1
+        if self.keep_log:
+            self.log.append((rule.name, n, self.steps))
+        return True
+
+    def try_rules(self, keys):
+        lf, rt = self.left, self.right
+        nl, nr = len(lf), len(rt)
+        q, d = self.q, self.d
+        rules = self.rules
+        for a, b in self.shapes:
+            if a > nl or b > nr: continue
+            key = (q, d, tuple(strip_blk(lf[-i]) for i in range(1, a + 1)),
+                   tuple(strip_blk(rt[-i]) for i in range(1, b + 1)))
+            rule = rules.get(key)
+            if rule is not None:
+                env = self.match_concrete(rule)
+                if env is not None:
+                    return rule, env
+        return None, None
+
+    # ---- main loop
+    def run(self, max_loops=10**12, time_limit=10.0, max_steps=None):
+        t0 = time.time()
+        check = 0
+        hl = []; hr = []
+        hbase = self.loops
+        while self.status == 'RUNNING':
+            keys = self.keys()
+            rule, env = self.try_rules(keys)
+            if rule is not None:
+                hl.append(len(self.left) - len(rule.win[L])); hr.append(len(self.right) - len(rule.win[R]))
+                if not self.apply_concrete(rule, env):
+                    break
+                if not self.recursive:
+                    self.past.clear()
+                continue
+            # log for rule detection
+            hl.append(len(self.left)); hr.append(len(self.right))
+            for r, key in keys:
+                cv = self.window_counts(r)
+                pc = self.past.get(key)
+                if pc is None:
+                    self.past[key] = [self.loops, None, cv, None]
+                    continue
+                delta = self.loops - pc[0]
+                dv = self.count_diff(pc[2], cv)
+                if pc[1] != delta or pc[3] != dv or dv is None:
+                    pc[0] = self.loops; pc[1] = delta; pc[2] = cv; pc[3] = dv
+                    continue
+                t0l = pc[0]
+                pc[0] = self.loops; pc[2] = cv
+                fk = (r, key, delta)
+                if self.fails.get(fk, 0) >= 2:
+                    continue
+                # touched-extent precheck (avoid proofs that would hit the window wall)
+                i0 = t0l - hbase
+                if i0 < 0:
+                    continue
+                nlh = len(self.left); nrh = len(self.right)
+                dl = nlh - min(hl[i0:]) + 1
+                dr = nrh - min(hr[i0:]) + 1
+                if (dl > r and nlh > r) or (dr > r and nrh > r):
+                    continue
+                newrule = self.prove(r, key, delta)
+                if newrule is not None:
+                    break
+                self.fails[fk] = self.fails.get(fk, 0) + 1
+            if self.status != 'RUNNING':
+                break
+            # rule just proven? apply on next iteration
+            if not self.step():
+                break
+            check += 1
+            if check >= 2000:
+                check = 0
+                if time.time() - t0 > time_limit: break
+                if self.loops > max_loops: break
+                if max_steps is not None and self.steps > max_steps: break
+                if len(self.past) > 200000 or len(hl) > 400000:
+                    self.past.clear()
+                    hl = []; hr = []
+                    hbase = self.loops
+        return self.status
+
+    # ---- proving
+    def new_var(self):
+        self.nvar += 1
+        return self.nvar
+
+    def prove(self, r, key, delta):
+        fixed = set()
+        for attempt in range(4):
+            res = self.prove1(r, key, delta, fixed)
+            if isinstance(res, set):
+                if not res: return None
+                fixed |= res
+                continue
+            return res
+        return None
+
+    def prove1(self, r, key, delta, fixed_pos):
+        q0, d0 = self.q, self.d
+        # build symbolic window from the concrete configuration
+        win = [[], []]
+        start_cnt = {}
+        pos_of_var = {}
+        for side, stack in ((L, self.left), (R, self.right)):
+            n = min(r, len(stack))
+            for i in range(n):
+                b = stack[-1 - i]
+                if b[1] == 1 or b[1] == INF or (side, i) in fixed_pos:
+                    win[side].append((b[0], 'c', b[1]))
+                else:
+                    v = self.new_var()
+                    start_cnt[v] = b[1]
+                    pos_of_var[v] = (side, i)
+                    win[side].append((b[0], 'v', v))
+        try:
+            res = self.attempt(q0, d0, win, start_cnt, delta)
+        except ProofFail as e:
+            self.failed_proofs += 1
+            if self.verbose:
+                print('  proof fail r=%d delta=%d: %s' % (r, delta, e))
+            if len(e.args) > 1:
+                return set(pos_of_var[v] for v in e.args[1] if v in pos_of_var and start_cnt[v] <= 4)
+            return None
+        if res is None:
+            self.failed_proofs += 1
+            return None
+        win, start_cnt, diffs, steps, minc, notight, level = res
+        mins = {}
+        for v, c0 in start_cnt.items():
+            if level == 1 and v not in notight:
+                mins[v] = max(1, c0 - minc.get(v, c0))
+            else:
+                mins[v] = c0
+        # steps currently in terms of x (start count = x + c0); rule var y = count - mins
+        sub = {v: Aff.var(v, mins[v] - start_cnt[v]) for v in start_cnt}
+        steps = steps.subst(sub)
+        # meta rules / untightened vars: try to re-prove with smaller start counts
+        if any(mins[v] > 1 for v in mins) and (level > 1 or notight):
+            trial = {v: 1 for v in mins}
+            for it in range(40):
+                try:
+                    res2 = self.attempt(q0, d0, win, trial, delta)
+                except ProofFail as e:
+                    res2 = None
+                    changed = False
+                    if len(e.args) > 1:
+                        for v in e.args[1]:
+                            if v in trial and trial[v] < mins[v]:
+                                trial[v] = min(mins[v], max(trial[v] * 2, trial[v] + 1))
+                                changed = True
+                    if changed: continue
+                    break
+                if res2 is None: break
+                win2, sc2, diffs2, steps2, minc2, nt2, lvl2 = res2
+                if win2 != win or diffs2 != diffs: break
+                mins = dict(trial)
+                steps = steps2   # start count = x + trial => rule var = x
+                level = lvl2
+                break
+        dz = {v: dd for v, dd in diffs.items() if dd != 0}
+        for mon in steps.m:
+            for (var, p) in mon:
+                if var not in start_cnt:
+                    raise AssertionError('steps depend on trimmed var')
+        rule = Rule(q0, d0, [tuple(win[0]), tuple(win[1])], mins, dz, steps, delta, level,
+                    '%d' % (len(self.rule_list) + 1))
+        self.add_rule(rule)
+        self.past.clear()
+        if self.verbose:
+            print('  ' + rule.describe(self.mac))
+        return rule
+
+    @staticmethod
+    def trial_mins(mins):
+        vs = sorted(mins)
+        yield {v: 1 for v in vs}
+        yield {v: min(mins[v], 2) for v in vs}
+        cur = dict(mins)
+        for _ in range(6):
+            cur = {v: max(1, c // 2) for v, c in cur.items()}
+            yield dict(cur)
+            if all(c == 1 for c in cur.values()): break
+
+    def add_rule(self, rule):
+        win = rule.win
+        rkey = (rule.q, rule.d, tuple(strip_blk([s, val if kind == 'c' else 2]) for s, kind, val in win[0]),
+                tuple(strip_blk([s, val if kind == 'c' else 2]) for s, kind, val in win[1]))
+        self.rules[rkey] = rule
+        shp = (len(win[0]), len(win[1]))
+        if shp not in self.shapes:
+            self.shapes.append(shp)
+            self.shapes.sort(key=lambda s: -(s[0] + s[1]))
+        self.rule_list.append(rule)
+
+    def attempt(self, q0, d0, win, start_cnt, delta):
+        """Symbolically run `delta` loops from window `win` with var blocks x_v + start_cnt[v].
+        Returns (trimmed win, start_cnt, diffs, steps, minc, notight, level) or None; may raise ProofFail."""
+        symstack = [[], []]
+        for side in (L, R):
+            symstack[side] = [[sym, Aff.var(val, start_cnt[val]) if kind == 'v' else val]
+                              for sym, kind, val in reversed(win[side])]
+        q1, d1, stacks, steps, minc, notight, level, untouched = self.sym_run(q0, d0, symstack, delta, start_cnt)
+        if (q1, d1) != (q0, d0):
+            return None
+        win = [list(win[0]), list(win[1])]
+        for side in (L, R):
+            u = untouched[side]
+            if u > 0:
+                win[side] = win[side][:len(win[side]) - u]
+                stacks[side] = stacks[side][u:]
+        used = set(v for side in (L, R) for (_, kind, v) in win[side] if kind == 'v')
+        sc = {v: c for v, c in start_cnt.items() if v in used}
+        diffs = {}
+        for side in (L, R):
+            st = stacks[side]
+            w = win[side]
+            if len(st) != len(w):
+                return None
+            for i, (sym, kind, val) in enumerate(w):
+                b = st[-1 - i]
+                if b[0] != sym:
+                    return None
+                c = b[1]
+                if kind == 'c':
+                    if isinstance(c, Aff) or c != val:
+                        return None
+                else:
+                    if not isinstance(c, Aff) or set(c.t.keys()) != {val} or c.t[val] != 1:
+                        return None
+                    diffs[val] = c.c - sc[val]
+        return win, sc, diffs, steps, minc, notight, level
+
+    def sym_run(self, q, d, stacks, nloops, start_cnt):
+        """Symbolic macro simulation for nloops loops. stacks[side]: list bottom->top of [sym, cnt]
+        cnt int / INF / Aff. Raises ProofFail."""
+        mac = self.mac
+        steps = Poly()
+        minc = dict(start_cnt)  # var -> min const seen in single-var coeff-1 counts
+        notight = set()
+        level = 1
+        loops = 0
+        untouched = [len(stacks[L]), len(stacks[R])]
+        def push(stack, sym, n):
+            if stack and stack[-1][0] == sym:
+                side = L if stack is stacks[L] else R
+                if len(stack) - 1 < untouched[side]: untouched[side] = len(stack) - 1
+                a = stack[-1][1]
+                if a == INF or n == INF:
+                    stack[-1][1] = INF
+                else:
+                    stack[-1][1] = a + n if not (isinstance(a, int) and isinstance(n, int)) else a + n
+            else:
+                stack.append([sym, n])
+        while loops < nloops:
+            # try sub-rules
+            if self.recursive and loops > 0:
+                app = self.sym_try_rules(q, d, stacks, untouched)
+                if app is not None:
+                    st, lvl = app
+                    steps = steps + st
+                    level = max(level, lvl + 1)
+                    loops += 1
+                    notight.update(start_cnt.keys())
+                    continue
+            rd = stacks[R] if d == R else stacks[L]
+            wr = stacks[L] if d == R else stacks[R]
+            if not rd:
+                raise ProofFail('wall')
+            rside = R if d == R else L
+            if len(rd) - 1 < untouched[rside]: untouched[rside] = len(rd) - 1
+            top = rd[-1]
+            tr = mac.trans(q, d, top[0])
+            loops += 1
+            if tr[0] == 'HALT' or tr[0] == 'LOOP':
+                raise ProofFail('halt/loop in proof')
+            nb, nq, nd, s = tr
+            c = top[1]
+            if nq == q and nd == d:
+                if c == INF:
+                    raise ProofFail('inf chain')
+                rd.pop()
+                push(wr, nb, c)
+                steps = steps + Poly.from_aff(to_aff(c)) * s
+                if isinstance(c, Aff):
+                    for v in c.t:
+                        notight.add(v) if len(c.t) > 1 or c.t[v] != 1 else None
+            else:
+                if c != INF:
+                    if isinstance(c, Aff):
+                        if not c.always_ge(1):
+                            raise ProofFail('count may be 0', list(c.t.keys()))
+                        c2 = c - 1
+                        if len(c2.t) == 1 and list(c2.t.values())[0] == 1:
+                            v = next(iter(c2.t))
+                            if c2.c < minc[v]: minc[v] = c2.c
+                        else:
+                            notight.update(c2.t.keys())
+                        top[1] = c2
+                    else:
+                        if c == 1: rd.pop()
+                        else: top[1] = c - 1
+                if nd == d:
+                    push(wr, nb, 1)
+                else:
+                    push(rd, nb, 1)
+                q, d = nq, nd
+                steps = steps + s
+            # multi-var counts disable tightening for involved vars
+            for stck in stacks:
+                for b in stck:
+                    cc = b[1]
+                    if isinstance(cc, Aff) and (len(cc.t) > 1 or any(a != 1 for a in cc.t.values())):
+                        notight.update(cc.t.keys())
+        return q, d, stacks, steps, minc, notight, level, untouched
+
+    def sym_try_rules(self, q, d, stacks, untouched):
+        """Try to apply a proven rule to a symbolic configuration.
+        Returns (steps Poly, level) and mutates stacks, or None."""
+        nl, nr = len(stacks[L]), len(stacks[R])
+        for a, b in self.shapes:
+            if a > nl or b > nr: continue
+            kl = tuple(strip_sym(stacks[L][-i]) for i in range(1, a + 1))
+            kr = tuple(strip_sym(stacks[R][-i]) for i in range(1, b + 1))
+            rule = self.rules.get((q, d, kl, kr))
+            if rule is None or rule.level >= self.max_level:
+                continue
+            res = self.sym_apply(rule, stacks)
+            if res is not None:
+                untouched[L] = min(untouched[L], nl - a - 1)
+                untouched[R] = min(untouched[R], nr - b - 1)
+                return res, rule.level
+        return None
+
+    def sym_apply(self, rule, stacks):
+        if rule.infinite:
+            return None
+        env = {}
+        for side in (L, R):
+            win = rule.win[side]
+            st = stacks[side]
+            if len(win) > len(st): return None
+            for i, (sym, kind, val) in enumerate(win):
+                b = st[-1 - i]
+                if b[0] != sym: return None
+                c = b[1]
+                if kind == 'c':
+                    if isinstance(c, Aff) or c != val: return None
+                else:
+                    if c == INF: return None
+                    m = rule.mins[val]
+                    ca = to_aff(c)
+                    if not ca.always_ge(m): return None
+                    env[val] = ca - m
+        # number of applications n (affine)
+        n = None
+        for v in rule.dec:
+            dd = -rule.diffs[v]
+            e = env[v]
+            if e.is_const():
+                nv = Aff(e.c // dd + 1)
+            elif dd == 1:
+                nv = e + 1
+            else:
+                if all(a % dd == 0 for a in e.t.values()):
+                    nv = Aff(e.c // dd + 1, {x: a // dd for x, a in e.t.items()})
+                else:
+                    return None
+            if n is None:
+                n = nv
+            else:
+                diff = nv - n
+                if diff.always_ge(0):
+                    pass
+                elif (n - nv).always_ge(0):
+                    n = nv
+                else:
+                    return None
+        # steps = sum_{k=0}^{n-1} P(env + k*d)
+        K = ('k',)
+        Kv = -7
+        sub = {}
+        for v in env:
+            sub[v] = Poly.from_aff(env[v]) + Poly({((Kv, 1),): Fraction(rule.diffs.get(v, 0))} if rule.diffs.get(v, 0) else {})
+        P = rule.steps.subst(sub)
+        S = poly_sum_over(P, Kv, n)
+        # rewrite
+        for side in (L, R):
+            win = rule.win[side]
+            st = stacks[side]
+            del st[len(st) - len(win):]
+            for sym, kind, val in reversed(win):
+                if kind == 'c':
+                    cnt = val
+                else:
+                    cnt = env[val] + rule.mins[val] + n * rule.diffs.get(val, 0)
+                    if cnt.is_const():
+                        cnt = cnt.c
+                        if cnt == 0: continue
+                        if cnt < 0: raise ProofFail('negative')
+                    elif not cnt.nonneg_coeffs():
+                        raise ProofFail('neg coeff')
+                if st and st[-1][0] == sym:
+                    a = st[-1][1]
+                    st[-1][1] = INF if (a == INF or cnt == INF) else a + cnt
+                else:
+                    st.append([sym, cnt])
+        return S
+
+    # ---- reporting
+    def tape_str(self, maxblocks=40):
+        mac = self.mac
+        def b2s(b):
+            s = mac.sym_str(b[0])
+            return '%s^%s' % (s, 'inf' if b[1] == INF else b[1])
+        lf = [b2s(b) for b in self.left]
+        rt = [b2s(b) for b in reversed(self.right)]
+        st = chr(65 + self.q)
+        head = ('<%s' % st) if self.d == L else ('%s>' % st)
+        s = lf + [head] + rt
+        if len(s) > maxblocks:
+            s = s[:maxblocks // 2] + ['...'] + s[-maxblocks // 2:]
+        out = ' '.join(s)
+        if len(out) > 2000: out = out[:1000] + ' ... ' + out[-1000:]
+        return out
+
+    def ones(self):
+        tot = 0
+        for st in (self.left, self.right):
+            for b in st:
+                if b[1] != INF:
+                    tot += bin(b[0]).count('1') * b[1]
+        return tot
+
+
+def run_machine(tmstr, k, time_limit=5.0, recursive=True, verbose=False, max_steps=None):
+    tm = parse_tm(tmstr)
+    sim = Sim(tm, k, recursive=recursive, verbose=verbose)
+    st = sim.run(time_limit=time_limit, max_steps=max_steps)
+    return sim
+
+# ---------------------------------------------------------------- direct sim + block finder
+
+def direct(tm, nsteps, size=1 << 16):
+    """Direct simulation on a bytearray. Returns (tape, origin, head, state, steps, lastmove, status)."""
+    tape = bytearray(size)
+    pos = size // 2
+    origin = pos
+    q = 0
+    steps = 0
+    lastmove = R
+    lo = hi = pos
+    while steps < nsteps:
+        t = tm[q][tape[pos]]
+        if t is None:
+            return tape, origin, pos, q, steps + 1, lastmove, 'HALT', lo, hi
+        w, mv, q = t
+        tape[pos] = w
+        if mv == R:
+            pos += 1; lastmove = R
+            if pos > hi:
+                hi = pos
+                if pos >= len(tape) - 1:
+                    return tape, origin, pos, q, steps + 1, lastmove, 'OVERFLOW', lo, hi
+        else:
+            pos -= 1; lastmove = L
+            if pos < lo:
+                lo = pos
+                if pos <= 0:
+                    return tape, origin, pos, q, steps + 1, lastmove, 'OVERFLOW', lo, hi
+        steps += 1
+    return tape, origin, pos, q, steps, lastmove, 'RUNNING', lo, hi
+
+def compress_runs(cells, k, o):
+    """number of RLE runs of the cell list chunked in k-blocks starting at offset o"""
+    runs = 0
+    prev = None
+    n = len(cells)
+    i = o
+    while i + k <= n:
+        b = bytes(cells[i:i + k])
+        if b != prev:
+            runs += 1; prev = b
+        i += k
+    return runs
+
+def find_blocks(tm, nsteps=200000, kmax=12, top=6):
+    tape, origin, pos, q, steps, lm, status, lo, hi = direct(tm, nsteps)
+    if status != 'RUNNING':
+        return [(1, 0, 0)], status
+    cells = tape[lo - 24: hi + 25]
+    base = lo - 24
+    cands = []
+    for k in range(1, kmax + 1):
+        best = None
+        for o in range(k):
+            r = compress_runs(cells, k, o)
+            if best is None or r < best[0]:
+                best = (r, o)
+        # offset relative to origin: block grid positions p with (p - origin) % k == off
+        off = (base + best[1] - origin) % k
+        nchunks = max(1, (len(cells) - best[1]) // k)
+        cands.append((best[0] / nchunks * (1 + 0.01 * k), k, off))
+    cands.sort()
+    return [(k, off, sc) for sc, k, off in cands[:top]], status
+
+def sim_from_direct(tm, k, off, nsteps_min, recursive=True, verbose=False):
+    """Run direct sim >= nsteps_min steps until the head enters a block of grid (k, off)
+    at its boundary, then build a macro Sim from that configuration."""
+    size = 1 << 16
+    tape = bytearray(size)
+    pos = size // 2
+    origin = pos
+    q = 0
+    steps = 0
+    lo = hi = pos
+    while True:
+        t = tm[q][tape[pos]]
+        if t is None:
+            sim = Sim(tm, k, recursive=recursive, verbose=verbose)
+            sim.status = 'HALT'; sim.steps = steps + 1
+            return sim
+        w, mv, q = t
+        tape[pos] = w
+        pos += 1 if mv == R else -1
+        steps += 1
+        lo = min(lo, pos); hi = max(hi, pos)
+        if pos <= k + 1 or pos >= size - k - 2:
+            raise RuntimeError('direct tape overflow in sim_from_direct')
+        if steps >= nsteps_min:
+            rel = (pos - origin - off) % k
+            if (mv == R and rel == 0) or (mv == L and rel == k - 1):
+                break
+    sim = Sim(tm, k, recursive=recursive, verbose=verbose)
+    sim.q = q
+    sim.d = mv
+    # block containing pos starts at bstart
+    if mv == R:
+        first_right = pos
+    else:
+        first_right = pos + 1
+    # blocks to the right: start at first_right, step k, until beyond hi
+    def blk(p):
+        return sum(tape[p + i] << i for i in range(k))
+    right = [[0, INF]]
+    lefts = [[0, INF]]
+    p = first_right
+    rb = []
+    while p <= hi + k:
+        rb.append(blk(p)); p += k
+    while rb and rb[-1] == 0: rb.pop()
+    for b in reversed(rb):
+        Sim.push(right, b, 1)
+    p = first_right - k
+    lb = []
+    while p + k - 1 >= lo - k:
+        lb.append(blk(p)); p -= k
+    while lb and lb[-1] == 0: lb.pop()
+    for b in reversed(lb):
+        Sim.push(lefts, b, 1)
+    sim.left, sim.right = lefts, right
+    sim.steps = steps
+    return sim
+
+
+if __name__ == '__main__':
+    tmstr = sys.argv[1]
+    k = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    tl = float(sys.argv[3]) if len(sys.argv) > 3 else 5
+    sim = run_machine(tmstr, k, tl, verbose='-v' in sys.argv)
+    print('status', sim.status, 'steps', sim.steps if sim.steps < 10**30 else '~10^%d' % (len(str(sim.steps)) - 1),
+          'loops', sim.loops, 'rules', len(sim.rule_list), 'apps', sim.rule_apps, 'failed', sim.failed_proofs)
+    if sim.status == 'HALT':
+        print('ones', sim.ones())
+    print(sim.tape_str())
+    for rl in sim.rule_list[:30]:
+        print(rl.describe(sim.mac))
