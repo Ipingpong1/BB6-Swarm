@@ -575,6 +575,22 @@ def main():
     for fam in sorted(FAMILY_TXT):
         L.append("| %s | %d | %s |" % (fam, sum(1 for f in feats.values() if f["family"] == fam), FAMILY_TXT[fam][0]))
     L.append("")
+    lsf = [(m, f) for m, f in feats.items() if f.get("long_snapshots")]
+    if lsf:
+        L.append("### Long-time structure check (macro-sim snapshots at 2^30, 2^32, 2^34, 2^36)\n")
+        L.append("Independent of the 2^28-2^31 features used for the families. `tokens@2^36` = number of tokens of the block-compressed tape; "
+                 "`token growth` = exponent of the token count vs t over 2^30..2^36 (≈0: fixed register structure; >0.3: the description itself grows, e.g. a growing list); "
+                 "`stable shape` = same sequence of big-token base blocks at 2^32, 2^34, 2^36. Only tapes with <= 400 runs per side are fully described.\n")
+        L.append("| family | n | fully described | median tokens@2^36 | median token growth | token growth < 0.05 | token growth > 0.3 | stable shape |\n|---|---|---|---|---|---|---|---|")
+        for fam in sorted(FAMILY_TXT):
+            sel = [f["long_snapshots"] for m, f in lsf if f["family"] == fam]
+            if not sel:
+                continue
+            nt = sorted(x["n_tokens"][-1] for x in sel)
+            tg = sorted(x.get("token_growth") for x in sel if x.get("token_growth") is not None)
+            L.append("| %s | %d | %d | %d | %s | %d | %d | %d |" % (fam, len(sel), sum(1 for x in sel if not x.get("any_elided")), nt[len(nt) // 2], ("%.2f" % tg[len(tg) // 2]) if tg else "-",
+                                                         sum(1 for x in tg if x < 0.05), sum(1 for x in tg if x > 0.3), sum(1 for x in sel if x.get("shape_stable"))))
+        L.append("")
     L.append("## Clusters\n")
     L.append("| cluster | size | key | hypothesis (short) |\n|---|---|---|---|")
     for k in order:
@@ -672,9 +688,12 @@ def main():
         L.append("  - entered in the main loop (entries grow like t^>=0.9; halting depends on which symbol is under the head at those entries) — %d machines." % len(main_loop))
         r1 = [(m, f) for m, f in rare1 if f.get("late_stats")]
         newv = [(m, f) for m, f in r1 if sum(h["visits"][-1] for h in f["late_stats"]["halting_visits"]) > f["near_halt"]["visits_to_halting_state"]]
-        L.append("  - of the %d single-context rare near-halt machines, %d have more entries by 2^%d than by 2^29: %s (their extra entries' contexts are not checked here)." % (
-            len(r1), len(newv), w1, ", ".join("`%s` (%d→%d)" % (f["id"], f["near_halt"]["visits_to_halting_state"], sum(h["visits"][-1] for h in f["late_stats"]["halting_visits"]))
-                                               for m, f in sorted(newv, key=lambda x: idx.get(x[0], 0))) or "(none)"))
+        def nb(f):
+            c = f["late_stats"].get("halting_entry_block_contexts") or {}
+            return c.get("new_after_first_snapshot")
+        L.append("  - of the %d single-context rare near-halt machines, %d have more entries by 2^%d than by 2^29: %s. (n new) = block-level entry contexts (entry state, side, %s-cell block) first seen after 2^%d; block alignment varies, so a new block context is not necessarily a new cell-level context." % (
+            len(r1), len(newv), w1, ", ".join("`%s` (%d→%d; %s new)" % (f["id"], f["near_halt"]["visits_to_halting_state"], sum(h["visits"][-1] for h in f["late_stats"]["halting_visits"]), nb(f))
+                                               for m, f in sorted(newv, key=lambda x: idx.get(x[0], 0))) or "(none)", "k", w0))
     L.append("- **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).")
     nfit = sum(1 for f in feats.values() if f["dynf"].get("macro_fit"))
     exact = [(m, f) for m, f in feats.items() if (f["dynf"].get("macro_fit") or {}).get("exact_frac", 0) >= 0.99]

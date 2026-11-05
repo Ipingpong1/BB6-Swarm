@@ -26,7 +26,8 @@ typedef struct { uint32_t nb; uint8_t ns, exitdir, valid, halted; uint32_t steps
 static MRes *cache;
 // per cache entry: how many times the macro transition was applied (chain steps count n) and the start time of
 // its last application; per-transition use counts / last-use times are derived from these (tr_stats).
-static uint64_t *ehits, *elast;
+static uint64_t *ehits, *elast, *efirst;
+static int hdef[12];   // 1 for the defined transition of a state that also holds a halting transition
 
 static int parse(const char *s) {
   for (int st = 0; st < 6; st++)
@@ -36,6 +37,7 @@ static int parse(const char *s) {
       if (p[0] == '-' || p[2] < 'A' || p[2] > 'F') { t->w = 1; t->d = 1; t->ns = HALT; }
       else { t->w = p[0] - '0'; t->d = p[1] == 'R' ? 1 : -1; t->ns = p[2] - 'A'; }
     }
+  for (int i = 0; i < 12; i++) hdef[i] = T[i].ns != HALT && T[i ^ 1].ns == HALT;
   return 0;
 }
 
@@ -101,6 +103,7 @@ static int sim_step(Sim *S, uint64_t step_limit) {
   MRes m = macro(S->st, S->dir, blk);
   size_t ei = ((size_t)S->st * 2 + S->dir) << K | blk;
   S->macro_steps++;
+  if (!ehits[ei]) efirst[ei] = S->steps;
   if (m.halted) { ehits[ei]++; elast[ei] = S->steps; S->status = m.halted; S->steps += m.steps; return 1; }
   if (m.ns == S->st && m.exitdir == S->dir && avail > 1 && front->n) {
     // chain step over the whole run (but not past step_limit by more than one run)
@@ -201,7 +204,29 @@ static void fprint_stats(FILE *f, int json) {
   for (int i = 0; i < 12; i++) fprintf(f, "%s%llu", i ? "," : "", (unsigned long long)use[i]);
   fprintf(f, json ? "],\"last\":[" : " last=");
   for (int i = 0; i < 12; i++) fprintf(f, "%s%llu", i ? "," : "", (unsigned long long)last[i]);
-  if (json) fprintf(f, "]");
+  if (json) {
+    // block-level contexts of entries into a state holding a halting transition: macro transitions (entry state,
+    // entry side, k-cell block) whose simulation uses that state's defined transition
+    fprintf(f, "],\"hctx\":[");
+    int first = 1;
+    size_t ne = (size_t)12 << K;
+    for (size_t e = 0; e < ne; e++) {
+      if (!ehits[e]) continue;
+      MRes *c = &cache[e];
+      int u = 0;
+      for (int i = 0; i < 12; i++) if (hdef[i] && c->use[i]) u += c->use[i];
+      if (!u) continue;
+      int st = (int)(e >> K) / 2, dir = (int)(e >> K) % 2;
+      uint32_t blk = (uint32_t)(e & (((size_t)1 << K) - 1));
+      char b[40];
+      for (int j = 0; j < K; j++) b[j] = '0' + ((blk >> j) & 1);
+      b[K] = 0;
+      fprintf(f, "%s[\"%c\",%d,\"%s\",%d,%llu,%llu,%llu]", first ? "" : ",", "ABCDEF"[st], dir, b, u,
+              (unsigned long long)ehits[e], (unsigned long long)efirst[e], (unsigned long long)elast[e]);
+      first = 0;
+    }
+    fprintf(f, "]");
+  }
 }
 
 static void reset_cache(void) {
@@ -209,6 +234,7 @@ static void reset_cache(void) {
   memset(cache, 0, sizeof(MRes) * ne);
   memset(ehits, 0, sizeof(uint64_t) * ne);
   memset(elast, 0, sizeof(uint64_t) * ne);
+  memset(efirst, 0, sizeof(uint64_t) * ne);
 }
 
 static void read_machines(const char *fn, char ids[][64], char ms[][128], int *nm) {
@@ -231,6 +257,7 @@ int main(int argc, char **argv) {
   cache = malloc(sizeof(MRes) * 12 * ((size_t)1 << 12));
   ehits = malloc(sizeof(uint64_t) * 12 * ((size_t)1 << 12));
   elast = malloc(sizeof(uint64_t) * 12 * ((size_t)1 << 12));
+  efirst = malloc(sizeof(uint64_t) * 12 * ((size_t)1 << 12));
   int check = strcmp(argv[1], "check") == 0;
   if (autok) {
     // usage: macrosim auto file <log2 probe steps> <log2 max steps>

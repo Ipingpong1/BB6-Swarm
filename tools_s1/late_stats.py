@@ -11,6 +11,10 @@ Per machine (-> analysis/transition_stats.jsonl):
   late_unused         transitions used at some point but not in (first snapshot, last snapshot] (transient-only)
   late_core           the table with halting, never-used and transient-only transitions replaced by '---'
   late_core_canon     late_core canonicalised over all state permutations and L/R mirror (lexicographic min)
+  halting_entry_block_contexts  macro transitions (entry state, side, k-cell block) during which the halting state
+                      is entered: count, how many were applied after the first snapshot, how many first appeared after
+                      it, and the top 8 by entries. Block alignment varies, so one cell-level context can appear as
+                      several block contexts (an upper bound on distinct contexts at block granularity).
 Groups of identical late_core_canon (>= 2 machines) -> analysis/late_core_groups.json.
 Usage: python3 late_stats.py <out dir with out*.txt and snap*.jsonl> analysis/
 """
@@ -56,7 +60,7 @@ def main():
                 s = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            snaps[s["machine"]].append({"t": s["t"], "use": s["use"], "last": s["last"]})
+            snaps[s["machine"]].append({"t": s["t"], "use": s["use"], "last": s["last"], "hctx": s.get("hctx")})
     rows = []
     for m, F in final.items():
         S = sorted(snaps.get(m, []), key=lambda x: x["t"])
@@ -76,6 +80,14 @@ def main():
                 e = round(math.log(max(v[-1], 1) / v[0]) / math.log(S[-1]["t"] / S[0]["t"]), 3)
             hv.append({"state": "ABCDEF"[s], "halting_symbol": r, "visits": v, "last_visit": S[-1]["last"][i],
                        "visits_in_window": v[-1] - v[0], "visit_exponent": e})
+        hc = S[-1].get("hctx") if S[-1].get("hctx") is not None else (S[-2].get("hctx") if len(S) >= 2 else None)
+        ctx = None
+        if hc is not None:
+            t0 = S[0]["t"]
+            # [entry state, entry side (1 = from the left), k-cell block, halting-state entries per application, applications, first, last]
+            ctx = {"n_block_contexts": len(hc), "active_after_first_snapshot": sum(1 for x in hc if x[6] > t0),
+                   "new_after_first_snapshot": sum(1 for x in hc if x[5] > t0),
+                   "top": sorted(hc, key=lambda x: -x[3] * x[4])[:8]}
         first = S[0]
         unused = [i for i in range(12) if S[-1]["use"][i] > 0 and S[-1]["use"][i] == first["use"][i]] if len(S) >= 2 else []
         Tc = dict(T)
@@ -84,7 +96,7 @@ def main():
                 Tc[(i // 2, i % 2)] = None
         core = fmt(Tc)
         rows.append({"id": F["id"], "machine": m, "t": F["t"], "snapshot_t": [x["t"] for x in S],
-                     "use": [x["use"] for x in S], "last": F["last"], "halting_visits": hv,
+                     "use": [x["use"] for x in S], "last": F["last"], "halting_visits": hv, "halting_entry_block_contexts": ctx,
                      "late_unused": ["ABCDEF"[i // 2] + str(i % 2) for i in unused],
                      "never_used": ["ABCDEF"[i // 2] + str(i % 2) for i in range(12) if S[-1]["use"][i] == 0 and T[(i // 2, i % 2)] is not None],
                      "late_core": core, "late_core_states": len({i // 2 for i in range(12) if Tc[(i // 2, i % 2)] is not None}),

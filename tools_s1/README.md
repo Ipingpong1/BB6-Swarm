@@ -32,9 +32,9 @@ Other tools (each file has a usage line in its header):
 
 Long runs (all 608 to 2^36, ~1.5-2 h on 4 cores):
 ```
-gcc -O2 -o tools_s1/macrosim3 tools_s1/macrosim.c
+gcc -O2 -o tools_s1/macrosim4 tools_s1/macrosim.c
 for k in 0 1 2 3; do MACROSIM_STATS=1 MACROSIM_SNAP=s36/snap$k.jsonl MACROSIM_SNAP_FROM=30 \
-  tools_s1/macrosim3 auto s36/in$k.txt 24 36 > s36/out$k.txt & done; wait
+  tools_s1/macrosim4 auto s36/in$k.txt 24 36 > s36/out$k.txt & done; wait
 python3 tools_s1/long_growth.py analysis/clusters.json m34/out*.txt s36/out*.txt > analysis/long_runs.json
 python3 tools_s1/late_stats.py s36 analysis
 python3 tools_s1/snap_features.py s36/snap*.jsonl > analysis/snapshots.jsonl

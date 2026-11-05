@@ -143,7 +143,8 @@ def main():
             res["exp_growth_min"] = min(flat)
         # token-count growth per x4 time over the whole range
         nt = res["n_tokens"]
-        if len(nt) >= 2 and nt[0] > 0:
+        res["any_elided"] = any(s["elided_runs"] for s in snaps)
+        if len(nt) >= 2 and nt[0] > 0 and not res["any_elided"]:
             res["token_growth"] = round(math.log(max(nt[-1], 1) / max(nt[0], 1), 4) / math.log(snaps[-1]["t"] / snaps[0]["t"], 4), 3)
         res["snapshots"] = [{k: v for k, v in s.items() if not k.startswith("_")} for s in snaps]
         print(json.dumps(res))
