@@ -331,6 +331,37 @@ def compress_snap(s, maxlen=700):
         txt = txt[:maxlen // 2] + " ... " + txt[-maxlen // 2 + 50:]
     return st, toks, txt
 
+def unary_list(d):
+    """Fraction of the final tape made of '1^a 0' entries (a >= 2, single 0 separators); entry stats and the
+    largest modulus m such that all entries are congruent mod m."""
+    s = d["snaps"][-1]
+    runs = s["runs"]
+    if not runs or -1 in runs:
+        return {}
+    c = s["first"]
+    cells = sum(runs)
+    vals = []
+    covered = 0
+    for i, r in enumerate(runs):
+        sym = c ^ (i & 1)
+        if sym == 1 and r >= 2 and i + 1 < len(runs) and runs[i + 1] == 1:
+            vals.append(r)
+            covered += r + 1
+    f = {}
+    if cells and vals:
+        frac = covered / cells
+        g = 0
+        for v in vals:
+            g = math.gcd(g, v - vals[0])
+        cnt = collections.Counter(vals)
+        top = cnt.most_common(1)[0][1] / len(vals)
+        f["unary_list"] = {"frac": round(frac, 3), "n": len(vals), "distinct": len(cnt), "top_value_frac": round(top, 3),
+                           "genuine": frac >= 0.4 and len(vals) >= 10 and len(cnt) >= 4 and top < 0.7,
+                           "median": sorted(vals)[len(vals) // 2],
+                           "max": max(vals), "common_modulus": g, "residue": (vals[0] % g) if g else None,
+                           "sample": vals[:20]}
+    return f
+
 def burst_timing(d):
     """Group record bursts (start times within 2% of each other) and measure ratios of successive group start
     times; exact doubling (~2.0) indicates a clean exponential counter."""
@@ -492,6 +523,7 @@ def main():
         f.update(record_features(d))
         f.update(tape_features(d))
         f.update(burst_timing(d))
+        f.update(unary_list(d))
         f["unused_transitions"] = ["%s%d" % ("ABCDEF"[i // 2], i % 2) for i, u in enumerate(d["use"]) if u == 0]
         f["use_frac"] = [round(u / max(d["steps"], 1), 4) for u in d["use"]]
         f["canon"] = canon(d["machine"])

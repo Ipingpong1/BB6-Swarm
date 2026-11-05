@@ -331,6 +331,8 @@ def main():
         sub = f["sub"]
         if f["family"] in ("F7-list-of-counters", "F8-irregular-sweeper") and f["dynf"].get("coarse_dyn"):
             sub = f["dynf"]["coarse_dyn"]
+        if f["family"] == "F8-irregular-sweeper" and (f.get("unary_list") or {}).get("genuine"):
+            sub = "unary-list"
         if f["family"] == "F3-log-counter":
             bt = f.get("burst_time_ratio")
             if bt and 1.9 <= bt["median"] <= 2.05 and bt["max"] - bt["min"] <= 0.4:
@@ -408,6 +410,10 @@ def main():
             t.append("power-of-two-exponents(nested-binary/fractal?)")
         if (f.get("n_nested_groups") or 0) >= 3:
             t.append("nested-repetition")
+        ul = f.get("unary_list") or {}
+        if ul.get("genuine"):
+            t.append("unary-list(%d entries, median %d%s)" % (ul["n"], ul["median"],
+                     (", all ≡%d mod %d" % (ul["residue"], ul["common_modulus"])) if ul.get("common_modulus", 0) > 1 else ""))
         nhf = f.get("near_halt")
         if nhf and nhf["visits_to_halting_state"] <= 50:
             t.append("rare-near-halt(%d visits, %d context%s)" % (nhf["visits_to_halting_state"], nhf["distinct_local_contexts"],
@@ -464,6 +470,7 @@ def main():
                 "pow2_frac": f.get("pow2_frac"),
                 "burst_time_ratio": f.get("burst_time_ratio"),
                 "near_halt": f.get("near_halt"),
+                "unary_list": f.get("unary_list"),
                 "block_classes": f.get("block_classes"),
                 "dominant_block_class": f.get("dominant_block_class"),
                 "max_phases": f.get("max_phases"),
@@ -622,6 +629,8 @@ def main():
                                          max(al) if al else float("nan"), sorted(dens)[len(dens) // 2] if dens else float("nan"),
                                          ", ".join("%s ×%d" % kv for kv in sweeps.most_common())))
         hk = hyp.get(k) or hyp.get("%s|%s|%s" % (g, side, sub)) or {}
+        if sub == "unary-list":
+            hk = {"long": "The tape is mostly a list of unary numbers `1^a 0 1^b 0 ...` with small, varying entries (often all odd, or of the form 4k+3 / 2^k-1, e.g. 75625 `3 7 11 15 3 11 7 ...`). Hypothesis: a queue / tag-system-like process or a binary-carry ('ruler') sequence written in unary; each sweep rewrites a few entries near the active end. Worth checking whether the entry sequence follows a simple substitution rule."}
         if sub == "doubling-records":
             hk = {"long": "Record bursts (new cells) arrive at times that double almost exactly, with a constant number of new cells per burst: a clean exponential counter (each increment of a unary end-block or interior counter costs twice the previous). Typical record-time tapes: a long `1^n` block at the growing end that gains 3-5 cells per burst and a nearly frozen short interior (e.g. 14216, 70169, 97431). Should be amenable to an accelerated rule-based proof (the interior changes by a single block per burst)."}
         elif sub == "irregular-record-timing":

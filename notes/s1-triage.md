@@ -196,3 +196,11 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   steps and keeps the k with the fewest macro steps; ~8x faster than simfast on typical holdouts, up to
   ~8000x on some (2090: 5.4e5 macro steps for 4.3e9 TM steps).
 - Running all 608 to 2^34 = 1.7e10 steps with macrosim auto (halting sweep).
+
+### 06:15–06:25 — unary lists
+- New feature `unary_list`: share of the final tape made of `1^a 0` entries (a >= 2). "Genuine" lists
+  (>= 40% of the tape, >= 10 entries, >= 4 distinct values, most common value < 70%) are found in 63
+  machines (26 F8, 17 F7, 11 F3, 6 F6, ...). Many have structured entries: all odd, ≡ 3 mod 4, or
+  2^k-1 (75625 `3 7 11 15 3 11 7 3 ...`, 24506, 126123) -> ruler/binary-carry-like sequences written in
+  unary, or queue/tag-system processes. F8 now has `unary-list` sub-clusters (C49, C50).
+- Sibling pair 41157/141594 holds a descending list `324 10824 104 1555 974 965 283 219 148 64 14 7 6 4`.
