@@ -56,3 +56,15 @@
 {"id": "15252", "machine": "1RB0LF_1LC0LD_1RD1LB_---1RE_0RA1RE_1LA0LE", "nmax": 5, "orig": {"status": "NONE", "secs": 0.04, "nodes": 439}, "mirror": {"status": "NONE", "secs": 0.06, "nodes": 664}}
 {"id": "15414", "machine": "1RB---_0RC0LD_1LB1RC_0LE0LF_1RD1LE_1RF1RA", "nmax": 5, "orig": {"status": "NONE", "secs": 0.19, "nodes": 1745}, "mirror": {"status": "NONE", "secs": 0.12, "nodes": 1692}}
 {"id": "16113", "machine": "1RB0LC_1RC1RF_1LD0RA_1LE0LD_1RC0LA_0LA---", "nmax": 5, "orig": {"status": "NONE", "secs": 0.17, "nodes": 1657}, "mirror": {"status": "NONE", "secs": 0.67, "nodes": 3484}}
+{"id": "16554", "machine": "1RB0RD_1RC0RA_0LA0LE_1LC1RF_1LA1LC_0RB---", "nmax": 5, "orig": {"status": "NONE", "secs": 2.3, "nodes": 13591}, "mirror": {"status": "NONE", "secs": 0.32, "nodes": 1951}}
+{"id": "16609", "machine": "1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LD---", "nmax": 5, "orig": {"status": "NONE", "secs": 0.48, "nodes": 5216}, "mirror": {"status": "NONE", "secs": 0.02, "nodes": 112}}
+{"id": "16925", "machine": "1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB", "nmax": 5, "orig": {"status": "NONE", "secs": 1.83, "nodes": 11733}, "mirror": {"status": "NONE", "secs": 0.02, "nodes": 383}}
+{"id": "17454", "machine": "1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA", "nmax": 5, "orig": {"status": "NONE", "secs": 0.22, "nodes": 1977}, "mirror": {"status": "NONE", "secs": 4.58, "nodes": 12738}}
+{"id": "17826", "machine": "1RB0LD_1RC0RB_1LA0RD_1LA0RE_1RF---_0LC0LF", "nmax": 5, "orig": {"status": "NONE", "secs": 3.22, "nodes": 17114}, "mirror": {"status": "NONE", "secs": 1.98, "nodes": 11242}}
+{"id": "18046", "machine": "1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC", "nmax": 5, "orig": {"status": "NONE", "secs": 0.2, "nodes": 1787}, "mirror": {"status": "NONE", "secs": 0.43, "nodes": 3363}}
+{"id": "18251", "machine": "1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RA---", "nmax": 5, "orig": {"status": "NONE", "secs": 0.24, "nodes": 1887}, "mirror": {"status": "NONE", "secs": 0.32, "nodes": 2374}}
+{"id": "18358", "machine": "1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_---0RE", "nmax": 5, "orig": {"status": "NONE", "secs": 0.32, "nodes": 2923}, "mirror": {"status": "NONE", "secs": 0.37, "nodes": 3365}}
+{"id": "18397", "machine": "1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB", "nmax": 5, "orig": {"status": "NONE", "secs": 0.0, "nodes": 70}, "mirror": {"status": "NONE", "secs": 0.06, "nodes": 662}}
+{"id": "18495", "machine": "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RD---", "nmax": 5, "orig": {"status": "NONE", "secs": 0.38, "nodes": 2468}, "mirror": {"status": "NONE", "secs": 1.25, "nodes": 4860}}
+{"id": "19219", "machine": "1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RD", "nmax": 5, "orig": {"status": "NONE", "secs": 0.05, "nodes": 854}, "mirror": {"status": "NONE", "secs": 0.05, "nodes": 410}}
+{"id": "19442", "machine": "1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD", "nmax": 5, "orig": {"status": "NONE", "secs": 0.3, "nodes": 2651}, "mirror": {"status": "NONE", "secs": 0.07, "nodes": 828}}
