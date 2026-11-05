@@ -138,6 +138,22 @@ than s2's checker (24/28 vs 8/28): expected and sound — my checker verifies th
 own terms, while s2's checker additionally rejects certificates containing spurious tuples whose head
 symbol halts under the mutated machine (stricter, fine).
 
+### s6 `tools_s6/check_asc.py` (affine schema closure: shapes of block runs + linear constraints), read in full at a38196b
+Nodes = (state, facing dir, left runs, right runs) with counts ≥ 1 and linear constraints; one macro
+step per node: in-block halt → FAIL; in-block loop or sweep into 0^∞ in the same state/direction →
+non-halting; chain over a whole run (count kept symbolic); otherwise peel one copy with the exhaustive
+split count = 1 | count ≥ 2. Successor shape must be a listed node and its constraints (incl. ≥ 1) must
+be entailed, proven by Fourier–Motzkin over the rationals with gcd tightening (sound for integers;
+blow-up → "not proven", conservative). Placement of the rewritten block (behind vs in front of the head)
+checked for all four (dir, exit) combinations — correct. Zero blocks next to 0^∞ absorbed — correct.
+Verdict: **no loophole found by reading**.
+
+### Deciders run on the strong set (06:37–06:45)
+* s4 `pipeline.py` (race 1 s, main 6 s): 388 HALT, 32 RUNNING, **0 NONHALT**; all 388 reported step
+  counts equal my exact counts (386 in the set + 2 re-simulated). Strong evidence for s4's accelerator.
+* s2 `find_ctl_sat.py` (k=1..2, DFA sizes 2–3, budget 20000) on 40 machines: all UNSAT, 0 certificates.
+* s6 `run_tng.py` (TNG, sim 20000): 148/420 so far, all UNKNOWN, 0 NONHALT.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
