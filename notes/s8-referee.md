@@ -125,6 +125,19 @@ reaches some family instance after ≥1 provable step; base = direct simulation 
 Verdict: **no loophole found by reading**. Same caveat as s3: large symbolic surface; fuzz on real
 certificates (cutoff test is decisive here: making a used transition undefined must FAIL).
 
+### Independent re-verification path for s2 certificates (built 06:45)
+`tools_s8/convert_s2.py` turns a ctl-macro-v1 certificate into my cell-level NFA format: the
+configuration set is enlarged by the in-block intermediate configurations of each accepted head
+symbol (so it is closed under single TM steps iff the macro set is closed under macro steps), the
+right DFA is read as a reversed NFA, and `ctl_check.py --start-steps T0` replaces the blank-start
+check by membership of the configuration after T0 steps. Test: 18 certificates produced by s2's
+`find_ctl_sat.py` on six small non-halting machines (k=1,2,3): s2 VALID and s8 ACCEPT on all 18.
+Fuzz of one certificate through both checkers: cutoff tests (each used transition made undefined)
+rejected by both; machine swaps rejected by both. My path accepts more single-transition mutants
+than s2's checker (24/28 vs 8/28): expected and sound — my checker verifies the converted set on its
+own terms, while s2's checker additionally rejects certificates containing spurious tuples whose head
+symbol halts under the mutated machine (stricter, fine).
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC

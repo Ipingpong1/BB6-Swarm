@@ -101,7 +101,7 @@ def config_closure(N):
     if start & accept: acc.add(P)
     return NFA(N.n + 2, [P], sorted(acc), trans)
 
-def check(cert, limit=2_000_000, verbose=True):
+def check(cert, limit=2_000_000, verbose=True, start_steps=0):
     tr, ns = parse_machine(cert['machine'])
     nf = cert['nfa']
     N = config_closure(NFA(nf['n'], nf['start'], nf['accept'], nf['trans']))
@@ -132,11 +132,25 @@ def check(cert, limit=2_000_000, verbose=True):
     report('P: L0⊆L', ok, wit)
     if not ok: return ('UNVERIFIED' if ok is None else 'REJECT'), f'L0⊆L fails: {wit}'
     # (S) start: some 0^i A 0^j in L — search the NFA for a path 0*A0* to accept.
+    #     With start_steps=T0 > 0: simulate T0 steps instead (must not halt) and require that word in L.
+    if start_steps:
+        tape = {}; pos = 0; st = 'A'
+        for _ in range(start_steps):
+            t = tr[(st, tape.get(pos, 0))]
+            if t is None: return 'REJECT', f'machine halts within the {start_steps} start steps'
+            w, d, s2 = t; tape[pos] = w; pos += 1 if d == 'R' else -1; st = s2
+        lo = min(list(tape) + [pos]); hi = max(list(tape) + [pos])
+        word = ''.join(str(tape.get(i, 0)) for i in range(lo, pos)) + st + ''.join(str(tape.get(i, 0)) for i in range(pos, hi + 1))
+        S = N.start
+        for x in word: S = N.step(S, x)
+        found = N.accepts_set(S)
+        report(f'S: config after {start_steps} steps ∈ L', found, None if found else word)
+        if not found: return 'REJECT', f'configuration after {start_steps} steps not in L: {word}'
     S = N.start
     seenS = set()
     found = False
     stack = [(S, 0)]
-    while stack:
+    while stack and not start_steps:
         S, phase = stack.pop()
         if (S, phase) in seenS: continue
         seenS.add((S, phase))
@@ -146,8 +160,9 @@ def check(cert, limit=2_000_000, verbose=True):
         if phase == 0:
             SA = N.step(S, 'A')
             if SA: stack.append((SA, 1))
-    report('S: start∈L', found, None)
-    if not found: return 'REJECT', 'start configuration not in L'
+    if not start_steps:
+        report('S: start∈L', found, None)
+        if not found: return 'REJECT', 'start configuration not in L'
     # (H) no halting words: for undefined (s,b): L ∩ Σ* s b Σ* = ∅ ; for b=0 also L ∩ Σ* s = ∅
     for (s, b), t in tr.items():
         if t is not None: continue
@@ -224,9 +239,12 @@ def main():
     limit = 2_000_000; verbose = True
     if '--limit' in args: i = args.index('--limit'); limit = int(args[i+1]); del args[i:i+2]
     if '-q' in args: verbose = False; args.remove('-q')
+    start_steps = 0
+    if '--start-steps' in args: i = args.index('--start-steps'); start_steps = int(args[i+1]); del args[i:i+2]
     cert = json.load(open(args[0]) if args else sys.stdin)
+    start_steps = start_steps or int(cert.get('start_steps', 0))
     if verbose: print('machine', cert['machine'], 'nfa states', cert['nfa']['n'])
-    v, why = check(cert, limit, verbose)
+    v, why = check(cert, limit, verbose, start_steps)
     print(v, why)
     sys.exit({'ACCEPT': 0, 'REJECT': 1}.get(v, 2))
 
