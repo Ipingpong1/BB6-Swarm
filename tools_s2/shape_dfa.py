@@ -69,7 +69,12 @@ def sample_shapes(machine, T=200000, every=97, mirror=False):
     return shapes
 
 
-def shapes_to_dfa(shapes, max_states=20000):
+MAX_STATES = 20000
+
+
+def shapes_to_dfa(shapes, max_states=None):
+    if max_states is None:
+        max_states = MAX_STATES
     # NFA: state 0 = start (0-loop for leading zeros); trie over tokens
     trans = {}   # (state, bit) -> set(states)
     nxt = [1]

@@ -19,6 +19,8 @@ def variant_key(r, name):
     if "n" in r and "m" in r and "j" not in r:            # SAT sweep
         return "SAT k=%d n=%d m=%d side=%s%s" % (r["k"], r["n"], r["m"], r.get("side", "L"),
                                                  "" if r.get("normalized", True) else " (no d(0,0)=0 normalisation)")
+    if r.get("family") == "shape" and "T" in r:           # shape_sweep
+        return "shape-DFA k=1 T=%d every=%d j=%d maxstates=%d" % (r["T"], r["every"], r["j"], r["maxstates"])
     if "family" in r:                                     # pds sweeps
         return "PDS %s k=%d j=%d" % (r["family"], r["k"], r["j"])
     if "jl" in r:                                         # weighted

@@ -105,6 +105,7 @@ def complete(machine, k, left, start_steps=0, side="L", max_trans=3_000_000, wan
         return mid[key]
 
     halted = None
+    left_seen = set()   # diagnostic only: left-DFA states of P-states that were processed
     while trans:
         t = trans.pop()
         if t in rel:
@@ -122,6 +123,8 @@ def complete(machine, k, left, start_steps=0, side="L", max_trans=3_000_000, wan
             continue
         ss, rem = divmod(p, nst * 2)
         qq, sd_ = divmod(rem, 2)
+        if p < NP:
+            left_seen.add(ss)
         if g == BOT:
             m = midstate(p, 0)
             trans.append((p, 0, m))
@@ -156,7 +159,7 @@ def complete(machine, k, left, start_steps=0, side="L", max_trans=3_000_000, wan
                     for p3 in eps_in.get(m, []):
                         trans.append((p3, a2, x))
     if halted is not None:
-        return "NO_CERT", {"halting_head": halted, "rel": len(rel)}
+        return "NO_CERT", {"halting_head": halted, "rel": len(rel), "left_seen": left_seen}
     if not want_cert:
         return "OK", {"rel": len(rel)}
     # --- right DFA: subset construction on the reversed automaton (non-P states only)
