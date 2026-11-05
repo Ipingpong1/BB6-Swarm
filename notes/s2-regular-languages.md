@@ -11,8 +11,10 @@ Job: closed-tape-language (CTL / FAR-family) certificates, pushed beyond existin
 - 4 cores, 15 GB RAM. pysat (CaDiCaL 1.9.5 / Glucose) installed via pip.
 
 ## Log
+(Section times are UTC, taken from the commit times. An earlier version of these headers had
+estimated times that ran ahead of the real clock; corrected at 07:08.)
 
-### 05:58-06:25 -- certificate format, checker, differential tests
+### 05:58-06:11 -- certificate format, checker, differential tests
 - Reference: cloned bbchallenge/bbchallenge-deciders (decider-finite-automata-reduction, by
   Justin Blanchard / UncombedCoconut; mitm_dfa credits djmati1111 and Mateon1). Its README gives
   the standard search space: `direct` prover = left DFA up to ~9 states + arbitrary NFA right side,
@@ -40,7 +42,7 @@ Job: closed-tape-language (CTL / FAR-family) certificates, pushed beyond existin
 - `tools_s2/gen_halters.c`: random 6-state machines halting after >= 1000 (and >= 1e5) steps,
   replacing the missing tm.py soundset.
 
-### 06:25-06:55 -- tests, soundness sets, first sweeps
+### 06:11-06:32 -- tests, soundness sets, first sweeps
 - Differential checker test finished: **5,461 random certificates, 0 disagreements** checker vs brute
   force (2,862 valid / 2,599 invalid; seeds 11-14, k=1..3, 1-3 state DFAs).
 - SAT finder completeness test (`test_finder_complete.py`): exhaustive enumeration of all DFA pairs
@@ -77,7 +79,7 @@ Job: closed-tape-language (CTL / FAR-family) certificates, pushed beyond existin
   Certificates for mirrored machines are converted back (`unmirror_cert`): 219/219 valid on the
   original machine.
 
-### 06:55-07:35 -- pushdown completion sweeps, run-length DFAs, weighted (WFAR-style) macro CTL
+### 06:32-06:43 -- pushdown completion sweeps, run-length DFAs, weighted (WFAR-style) macro CTL
 - P1 (pds_complete with n-gram left DFAs, exact pushdown right side, both orientations) running over
   all holdouts; first 123 machines with the full 24-variant list (incl. (k,j) = (6,2), (4,3), (8,1)),
   remaining 485 with the 21 cheaper variants (P1b). Results in the coverage table below once done.
@@ -100,7 +102,7 @@ Job: closed-tape-language (CTL / FAR-family) certificates, pushed beyond existin
   400 trials: 302 valid certificates confirmed, 597/604 mutated certificates rejected (7 accepted
   mutants confirmed harmless by brute force), **0 bugs**.  Positive control: 41/60 random non-halters.
 
-### 07:35-08:05 -- P1 results (pushdown completion, n-gram left DFAs): 0/608
+### 06:43-06:52 -- P1 results (pushdown completion, n-gram left DFAs): 0/608
 Every attempt is exact for its left DFA (post* is complete), so NO_CERT = "no certificate with this
 left DFA and ANY regular right side exists".  Both orientations (mirror), start sides L and R for k>1.
 P1 = first 123 machines with all 24 variants; P1b = the other 485 machines without (4,3), (6,2), (8,1).
@@ -133,7 +135,7 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   exhausted.  On 8002 / 279, 100k nodes exhaust size 4-5 (k=1), 3 (k=2,3), 2-3 (k=4), 1-3 (k=6,8).
 - T1 sweep (k = 2, 3, 4, 6; 15k nodes per search) running.
 
-### 08:05-08:45 -- diagnostics: WHY regular abstractions fail on the holdouts
+### 06:52-07:01 -- diagnostics: WHY regular abstractions fail on the holdouts
 - `tools_s2/abs_cex.py`: shortest abstract counterexample (BFS over the pushdown abstraction with
   explicit bounded stacks) for a fixed left DFA, replayed against the REAL run; reports the first step
   where the abstract left state / guessed block differs from reality.  (Fixed a first version that only
@@ -163,7 +165,7 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - Positive-control re-verification: all 178 certificates VALID under check_ctl; the background
   sim_member re-simulation of all 178 hit the tool time limit and was killed (not completed).
 
-### 08:45-09:30 -- CEGAR (counterexample-guided left-DFA learning)
+### 07:01-07:07 -- CEGAR (counterexample-guided left-DFA learning)
 - `tools_s2/cegar.py`: left DFA -> pds_complete -> if NO_CERT: shortest abstract counterexample (BFS),
   first "lie" vs the real run gives a pair (real left word U, spurious U' = shortest word to the guessed
   predecessor state + guessed block) mapped to the same state; learn the SMALLEST DFA separating all
