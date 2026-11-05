@@ -94,7 +94,7 @@ def main():
             except Exception: continue
             if 'nfa' not in cert: continue
         tr, _ = C.parse_machine(m)
-        N = C.NFA(cert['nfa']['n'], cert['nfa']['start'], cert['nfa']['accept'], cert['nfa']['trans'])
+        N = C.config_closure(C.NFA(cert['nfa']['n'], cert['nfa']['start'], cert['nfa']['accept'], cert['nfa']['trans']))
         with contextlib.redirect_stdout(io.StringIO()):
             v, why = C.check(cert, limit=200000, verbose=False)
         if v == 'ACCEPT':

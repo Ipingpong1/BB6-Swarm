@@ -7,7 +7,9 @@ Certificate (JSON file or stdin):
 Alphabet: "0","1" (tape symbols) and "A".."F" (the TM state, written immediately LEFT of the
 head cell).  A word  u s v  (u,v in {0,1}*, s a state letter) denotes the configuration
    tape = 0^inf u [head on first symbol of v, or on a blank if v is empty] 0^inf,  TM in state s.
-The certificate language L must satisfy (all checked exactly, by automata constructions):
+The certificate NFA is first replaced by one for ALL representatives of its configurations
+(0* · {w : some zero-padding of w is in L} · 0*), which has the same configuration set; then
+the language L must satisfy (all checked exactly, by automata constructions):
   (P) padding closure: 0L ⊆ L and L0 ⊆ L
   (S) start: L ∩ 0* A 0* ≠ ∅
   (H) no halting word: for every undefined (s,b): L ∩ Σ* s b Σ* = ∅ (and L ∩ Σ* s = ∅ if b=0)
@@ -71,10 +73,38 @@ def inclusion(M_start, M_accept, M_step, N, limit):
                     seen.add(nxt); parent[nxt] = ((ms, S), x); work.append(nxt)
     return True, None
 
+def config_closure(N):
+    """Return an NFA for ALL representatives of the configurations of L(N):
+    0* · {w : ∃i,j 0^i w 0^j ∈ L(N)} · 0*.  Same configuration set as L(N) (sound), and now every
+    configuration in the set has every zero-padding of its word in the language, so membership of an
+    image word is exactly membership of its configuration."""
+    # start' = states reachable from start via 0*; accept' = states reaching accept via 0*
+    start = set(N.start); work = list(start)
+    while work:
+        q = work.pop()
+        for q2 in N.d.get((q, '0'), ()):
+            if q2 not in start: start.add(q2); work.append(q2)
+    accept = set(N.accept); changed = True
+    while changed:
+        changed = False
+        for (q, x), S in N.d.items():
+            if x == '0' and q not in accept and S & accept: accept.add(q); changed = True
+    P, Z = N.n, N.n + 1
+    trans = [[q, x, q2] for (q, x), S in N.d.items() for q2 in S]
+    for q in start:
+        for (qq, x), S in N.d.items():
+            if qq == q:
+                for q2 in S: trans.append([P, x, q2])
+    trans.append([P, '0', P]); trans.append([Z, '0', Z])
+    for q in accept: trans.append([q, '0', Z])
+    acc = set(accept) | {Z}
+    if start & accept: acc.add(P)
+    return NFA(N.n + 2, [P], sorted(acc), trans)
+
 def check(cert, limit=2_000_000, verbose=True):
     tr, ns = parse_machine(cert['machine'])
     nf = cert['nfa']
-    N = NFA(nf['n'], nf['start'], nf['accept'], nf['trans'])
+    N = config_closure(NFA(nf['n'], nf['start'], nf['accept'], nf['trans']))
     used_states = STATES[:ns]
     alphabet = SYM + list(used_states)
     # sanity: certificate must not use state letters outside the machine
