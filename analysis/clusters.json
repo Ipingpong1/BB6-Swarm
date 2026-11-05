@@ -588,6 +588,7 @@
    "cluster": "C25",
    "cluster_key": "F4-drifting-engine|LIN|1side|huge-tape",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -745,6 +746,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -993,6 +995,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]",
    "features": {
     "steps": 268435456,
@@ -1255,6 +1258,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -1466,6 +1470,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -1755,6 +1760,7 @@
    "cluster": "C25",
    "cluster_key": "F4-drifting-engine|LIN|1side|huge-tape",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -1920,6 +1926,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -2500,6 +2507,7 @@
    "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -2724,6 +2732,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "KNOWN CRYPTID: Antihydra (Collatz-like; sligocki validator test_antihydra; nickdrozd CRYPTIDS set)",
    "features": {
     "steps": 268435456,
@@ -2977,6 +2986,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -3619,6 +3629,7 @@
    "cluster": "C52",
    "cluster_key": "F7-list-of-counters|*|*|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -4118,6 +4129,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -4424,6 +4436,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -4646,6 +4659,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -5158,6 +5172,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -6189,6 +6204,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -6405,6 +6421,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -6626,6 +6643,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]",
    "features": {
     "steps": 268435456,
@@ -6890,6 +6908,7 @@
    "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -7699,6 +7718,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -7929,6 +7949,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [9, -2]",
    "features": {
     "steps": 268435456,
@@ -8204,6 +8225,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -8406,6 +8428,7 @@
    "cluster": "C30",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|many-irregular-exponents",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -8694,6 +8717,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -8932,6 +8956,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -9151,6 +9176,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -9596,6 +9622,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -9823,6 +9850,7 @@
    "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -10186,6 +10214,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -10761,6 +10790,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]",
    "features": {
     "steps": 268435456,
@@ -11045,6 +11075,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -11477,6 +11508,7 @@
    "cluster": "C13",
    "cluster_key": "F2-exponential-counter|LOGB|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -11854,6 +11886,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -12509,6 +12542,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]",
    "features": {
     "steps": 268435456,
@@ -12837,6 +12871,7 @@
    "cluster": "C10",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -13308,6 +13343,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -13586,6 +13622,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -13869,6 +13906,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -14442,6 +14480,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -14709,6 +14748,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -15198,6 +15238,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -15440,6 +15481,7 @@
    "cluster": "C36",
    "cluster_key": "F6-bouncer-like|SQRT|skew|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -15989,6 +16031,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -16214,6 +16257,7 @@
    "cluster": "C14",
    "cluster_key": "F2-exponential-counter|SQRT|2side|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -16684,6 +16728,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [0, -3, 2]",
    "features": {
     "steps": 268435456,
@@ -16982,6 +17027,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -19318,6 +19364,7 @@
    "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -21266,6 +21313,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -21464,6 +21512,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -21703,6 +21752,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -22751,6 +22801,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, 0, 0, -4, 6]",
    "features": {
     "steps": 268435456,
@@ -23067,6 +23118,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by \u22483/2 per step",
    "features": {
     "steps": 268435456,
@@ -23375,6 +23427,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-3, 4]",
    "features": {
     "steps": 268435456,
@@ -23629,6 +23682,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -23853,6 +23907,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -24072,6 +24127,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -25884,6 +25940,7 @@
    "cluster": "C28",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -26114,6 +26171,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -26337,6 +26395,7 @@
    "cluster": "C34",
    "cluster_key": "F6-bouncer-like|SQRT|2side|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -26680,6 +26739,7 @@
    "cluster": "C51",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -26907,6 +26967,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -28422,6 +28483,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -28652,6 +28714,7 @@
    "cluster": "C16",
    "cluster_key": "F2-exponential-counter|SQRT|skew|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -29391,6 +29454,7 @@
    "cluster": "C04",
    "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 7/2, delta [6, 1, -2, 0]",
    "features": {
     "steps": 268435456,
@@ -29677,6 +29741,7 @@
    "cluster": "C59",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -29931,6 +29996,7 @@
    "cluster": "C18",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -30279,6 +30345,7 @@
    "cluster": "C04",
    "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/2, delta [3, -2]",
    "features": {
     "steps": 268435456,
@@ -30529,6 +30596,7 @@
    "cluster": "C10",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -31212,6 +31280,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -31437,6 +31506,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -31666,6 +31736,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]",
    "features": {
     "steps": 268435456,
@@ -31932,6 +32003,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -32224,6 +32296,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -32477,6 +32550,7 @@
    "cluster": "C30",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|many-irregular-exponents",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -32841,6 +32915,7 @@
    "cluster": "C11",
    "cluster_key": "F2-exponential-counter|SQRT|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -33444,6 +33519,7 @@
    "cluster": "C57",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -33697,6 +33773,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -33951,6 +34028,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -34153,6 +34231,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -34409,6 +34488,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by \u22483/2 per step",
    "features": {
     "steps": 268435456,
@@ -34723,6 +34803,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -35331,6 +35412,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -35632,6 +35714,7 @@
    "cluster": "C11",
    "cluster_key": "F2-exponential-counter|SQRT|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -36331,6 +36414,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -36576,6 +36660,7 @@
    "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -36799,6 +36884,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]",
    "features": {
     "steps": 268435456,
@@ -37073,6 +37159,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -37284,6 +37371,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -37524,6 +37612,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -37734,6 +37823,7 @@
    "cluster": "C28",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -37986,6 +38076,7 @@
    "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -38207,6 +38298,7 @@
    "cluster": "C59",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -39524,6 +39616,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -43075,6 +43168,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -43390,6 +43484,7 @@
    "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -43624,6 +43719,7 @@
    "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -43877,6 +43973,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -44116,6 +44213,7 @@
    "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -44370,6 +44468,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -44577,6 +44676,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -44882,6 +44982,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -45120,6 +45221,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -45347,6 +45449,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 3]",
    "features": {
     "steps": 268435456,
@@ -45601,6 +45704,7 @@
    "cluster": "C29",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -45931,6 +46035,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -46185,6 +46290,7 @@
    "cluster": "C04",
    "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/4, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 2, 1]",
    "features": {
     "steps": 2147483648,
@@ -46558,6 +46664,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -46772,6 +46879,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -47148,6 +47256,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -47435,6 +47544,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]",
    "features": {
     "steps": 268435456,
@@ -47694,6 +47804,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -48027,6 +48138,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -49778,6 +49890,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -50003,6 +50116,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -50271,6 +50385,7 @@
    "cluster": "C29",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -50541,6 +50656,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -50937,6 +51053,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -51148,6 +51265,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -51477,7 +51595,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.501)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -51863,6 +51982,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -52085,6 +52205,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -52324,6 +52445,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -52556,6 +52678,7 @@
    "cluster": "C28",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -52813,6 +52936,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -53078,6 +53202,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -53301,6 +53426,7 @@
    "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -53542,6 +53668,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [2, -2, 1]",
    "features": {
     "steps": 268435456,
@@ -53843,6 +53970,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -54297,6 +54425,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -54513,6 +54642,7 @@
    "cluster": "C31",
    "cluster_key": "F5-cubic-multicounter|CBRT|1side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -54818,6 +54948,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -2, -2]",
    "features": {
     "steps": 268435456,
@@ -55146,6 +55277,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 8/5, delta [-5, 8]",
    "features": {
     "steps": 268435456,
@@ -55466,6 +55598,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -55683,6 +55816,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by \u22483/2 per step",
    "features": {
     "steps": 268435456,
@@ -55978,6 +56112,7 @@
    "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -56715,6 +56850,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -57014,6 +57150,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]",
    "features": {
     "steps": 268435456,
@@ -57349,7 +57486,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.501)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -57707,7 +57845,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.500)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -58093,6 +58232,7 @@
    "cluster": "C15",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -58531,6 +58671,7 @@
    "cluster": "C25",
    "cluster_key": "F4-drifting-engine|LIN|1side|huge-tape",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -58690,6 +58831,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -58971,6 +59113,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -62670,6 +62813,7 @@
    "cluster": "C11",
    "cluster_key": "F2-exponential-counter|SQRT|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -63204,6 +63348,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -63426,6 +63571,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -63673,6 +63819,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -63962,6 +64109,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -64262,7 +64410,8 @@
    "cluster": "C05",
    "cluster_key": "F1-cryptid-like|SQRT|*|*",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 1/3 (cells 4/3) but stage totals grow by a constant \u22484/3 per stage (clean-ratio-1.334)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -64652,6 +64801,7 @@
    "cluster": "C14",
    "cluster_key": "F2-exponential-counter|SQRT|2side|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -65114,6 +65264,7 @@
    "cluster": "C15",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -65570,6 +65721,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -66981,6 +67133,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -67414,6 +67567,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -67687,6 +67841,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -67913,6 +68068,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -69273,6 +69429,7 @@
    "cluster": "C36",
    "cluster_key": "F6-bouncer-like|SQRT|skew|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -69822,6 +69979,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -70317,6 +70475,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -70614,6 +70773,7 @@
    "cluster": "C26",
    "cluster_key": "F4-drifting-engine|*|*|*",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -71425,6 +71585,7 @@
    "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -71767,6 +71928,7 @@
    "cluster": "C29",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -72024,6 +72186,7 @@
    "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -72264,6 +72427,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 5/2, delta [0, 0, 0, 0, 0, 0, -2, 5]",
    "features": {
     "steps": 268435456,
@@ -73009,6 +73173,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -73229,6 +73394,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -73428,6 +73594,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -73714,6 +73881,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -74055,6 +74223,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -74690,6 +74859,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -74995,6 +75165,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -75245,6 +75416,7 @@
    "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -75714,6 +75886,7 @@
    "cluster": "C31",
    "cluster_key": "F5-cubic-multicounter|CBRT|1side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -76032,6 +76205,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -76293,6 +76467,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "KNOWN CRYPTID: mxdys 'probviously halting' BB(6) Cryptid (sligocki validator test_62_mxdys_halt_cryptid1; C(a,b,c) = $ 1^2a+1 C> 0^2b 1^c 01 $)",
    "features": {
     "steps": 268435456,
@@ -76591,6 +76766,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -76956,6 +77132,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -77180,6 +77357,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -77611,6 +77789,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -77822,6 +78001,7 @@
    "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -81127,6 +81307,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -81393,6 +81574,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -81603,6 +81785,7 @@
    "cluster": "C56",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -81857,6 +82040,7 @@
    "cluster": "C57",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -82092,6 +82276,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -82554,6 +82739,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -82774,6 +82960,7 @@
    "cluster": "C34",
    "cluster_key": "F6-bouncer-like|SQRT|2side|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -83075,6 +83262,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -83484,6 +83672,7 @@
    "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -84112,6 +84301,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -84403,6 +84593,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -84619,6 +84810,7 @@
    "cluster": "C11",
    "cluster_key": "F2-exponential-counter|SQRT|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -85126,6 +85318,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -86973,6 +87166,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -87199,6 +87393,7 @@
    "cluster": "C24",
    "cluster_key": "F3-log-counter|*|*|*",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -87430,6 +87625,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -87881,6 +88077,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -88082,6 +88279,7 @@
    "cluster": "C51",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -88309,6 +88507,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -88561,6 +88760,7 @@
    "cluster": "C31",
    "cluster_key": "F5-cubic-multicounter|CBRT|1side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -88879,6 +89079,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -89130,7 +89331,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.500)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -89529,6 +89731,7 @@
    "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -89736,6 +89939,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -89991,6 +90195,7 @@
    "cluster": "C17",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -90415,6 +90620,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -90632,6 +90838,7 @@
    "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -91029,6 +91236,7 @@
    "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -91238,6 +91446,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -91478,6 +91687,7 @@
    "cluster": "C57",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -91731,6 +91941,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -91985,7 +92196,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.500)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -92407,6 +92619,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -92695,6 +92908,7 @@
    "cluster": "C51",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -92897,6 +93111,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -93123,6 +93338,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -93493,6 +93709,7 @@
    "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -93684,6 +93901,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -95267,6 +95485,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -95492,6 +95711,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -95769,6 +95989,7 @@
    "cluster": "C57",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -96017,6 +96238,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -96268,6 +96490,7 @@
    "cluster": "C34",
    "cluster_key": "F6-bouncer-like|SQRT|2side|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -99433,6 +99656,7 @@
    "cluster": "C29",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -99683,6 +99907,7 @@
    "cluster": "C58",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -99935,6 +100160,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -100156,6 +100382,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]",
    "features": {
     "steps": 268435456,
@@ -100374,6 +100601,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -100614,6 +100842,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -100884,6 +101113,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -101092,6 +101322,7 @@
    "cluster": "C14",
    "cluster_key": "F2-exponential-counter|SQRT|2side|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -101712,6 +101943,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -102020,6 +102252,7 @@
    "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -102397,6 +102630,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-3, 4, 0]",
    "features": {
     "steps": 268435456,
@@ -102757,6 +102991,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -102997,6 +103232,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -103201,6 +103437,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -103414,6 +103651,7 @@
    "cluster": "C30",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|many-irregular-exponents",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -103719,6 +103957,7 @@
    "cluster": "C12",
    "cluster_key": "F2-exponential-counter|CBRT|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -104194,6 +104433,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -104687,6 +104927,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -104987,6 +105228,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -105547,6 +105789,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -106044,6 +106287,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -106388,6 +106632,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]",
    "features": {
     "steps": 268435456,
@@ -106643,6 +106888,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -106870,6 +107116,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]",
    "features": {
     "steps": 268435456,
@@ -107115,6 +107362,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -107750,7 +107998,8 @@
    "cluster": "C05",
    "cluster_key": "F1-cryptid-like|SQRT|*|*",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 2 (cells 4/3) but stage totals grow by a constant \u22484/3 per stage (plateaus:clean-ratio-1.335)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -108172,6 +108421,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -108459,6 +108709,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -108741,6 +108992,7 @@
    "cluster": "C59",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -108994,6 +109246,7 @@
    "cluster": "C34",
    "cluster_key": "F6-bouncer-like|SQRT|2side|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -109294,6 +109547,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -109567,6 +109821,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -109843,6 +110098,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -110051,6 +110307,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -110597,7 +110854,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.501)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -111019,6 +111277,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -111265,6 +111524,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -112528,6 +112788,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -112742,6 +113003,7 @@
    "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -112966,6 +113228,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -113220,6 +113483,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -113466,6 +113730,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -113682,6 +113947,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -113919,6 +114185,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -114439,6 +114706,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -114670,6 +114938,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -115132,6 +115401,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -115386,6 +115656,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -117463,6 +117734,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -117875,6 +118147,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -118426,6 +118699,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -119467,6 +119741,7 @@
    "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -121416,6 +121691,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -121679,6 +121955,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, -3, 0]",
    "features": {
     "steps": 268435456,
@@ -121989,6 +122266,7 @@
    "cluster": "C34",
    "cluster_key": "F6-bouncer-like|SQRT|2side|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -122212,6 +122490,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -122400,6 +122679,7 @@
    "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -122633,6 +122913,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -123209,6 +123490,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -123423,6 +123705,7 @@
    "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -123643,6 +123926,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -123929,6 +124213,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -124167,6 +124452,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -124420,6 +124706,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -124686,6 +124973,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -124917,6 +125205,7 @@
    "cluster": "C36",
    "cluster_key": "F6-bouncer-like|SQRT|skew|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -125267,6 +125556,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -125488,6 +125778,7 @@
    "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -127437,6 +127728,7 @@
    "cluster": "C11",
    "cluster_key": "F2-exponential-counter|SQRT|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -128291,6 +128583,7 @@
    "cluster": "C29",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -128526,6 +128819,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by \u22483/2 per step",
    "features": {
     "steps": 268435456,
@@ -128823,6 +129117,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "KNOWN CRYPTID: Lucy's Moonlight (nickdrozd/busy-beaver-stuff test/prog_data.py CRYPTIDS set: MOONLIGHT); also sligocki validator test_62_racheline_halt_cryptid ('probviously halting'; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)",
    "features": {
     "steps": 268435456,
@@ -129070,6 +129365,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -129375,6 +129671,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -131515,6 +131812,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -131763,6 +132061,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0, 0, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -132103,6 +132402,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -132357,6 +132657,7 @@
    "cluster": "C25",
    "cluster_key": "F4-drifting-engine|LIN|1side|huge-tape",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -132519,6 +132820,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -132785,6 +133087,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -133227,6 +133530,7 @@
    "cluster": "C25",
    "cluster_key": "F4-drifting-engine|LIN|1side|huge-tape",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -133367,6 +133671,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -133662,6 +133967,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -133901,6 +134207,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -134155,6 +134462,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -134375,6 +134683,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -134781,6 +135090,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -135050,6 +135360,7 @@
    "cluster": "C18",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -135456,6 +135767,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -135688,6 +136000,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -135927,6 +136240,7 @@
    "cluster": "C11",
    "cluster_key": "F2-exponential-counter|SQRT|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -136313,6 +136627,7 @@
    "cluster": "C15",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -136745,6 +137060,7 @@
    "cluster": "C16",
    "cluster_key": "F2-exponential-counter|SQRT|skew|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -137272,6 +137588,7 @@
    "cluster": "C52",
    "cluster_key": "F7-list-of-counters|*|*|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -137503,6 +137820,7 @@
    "cluster": "C36",
    "cluster_key": "F6-bouncer-like|SQRT|skew|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -138275,6 +138593,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -138776,6 +139095,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]",
    "features": {
     "steps": 268435456,
@@ -139044,6 +139364,7 @@
    "cluster": "C26",
    "cluster_key": "F4-drifting-engine|*|*|*",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -139262,6 +139583,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -139547,6 +139869,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 0, 3, -3, 1]",
    "features": {
     "steps": 268435456,
@@ -140071,6 +140394,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -140292,6 +140616,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -140498,6 +140823,7 @@
    "cluster": "C51",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -140762,6 +141088,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -141014,6 +141341,7 @@
    "cluster": "C34",
    "cluster_key": "F6-bouncer-like|SQRT|2side|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -141304,6 +141632,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -141543,6 +141872,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -141772,6 +142102,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -142273,6 +142604,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -142479,6 +142811,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -143199,7 +143532,8 @@
    "cluster": "C05",
    "cluster_key": "F1-cryptid-like|SQRT|*|*",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 4 (cells 4/3) but stage totals grow by a constant \u22484/3 per stage (plateaus:clean-ratio-1.334)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -143639,6 +143973,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 5/4, delta [2, 0, -8, 8]",
    "features": {
     "steps": 268435456,
@@ -143998,6 +144333,7 @@
    "cluster": "C10",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -144364,6 +144700,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -144824,6 +145161,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -145054,6 +145392,7 @@
    "cluster": "C60",
    "cluster_key": "F8-irregular-sweeper|*|*|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -145285,6 +145624,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -145481,6 +145821,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -146523,6 +146864,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -147003,6 +147345,7 @@
    "cluster": "C10",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -147371,6 +147714,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -147832,6 +148176,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -148344,6 +148689,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -148644,6 +148990,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -148853,6 +149200,7 @@
    "cluster": "C15",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -149290,6 +149638,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -149542,6 +149891,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -149767,6 +150117,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -150035,6 +150386,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -150282,6 +150634,7 @@
    "cluster": "C28",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -150534,6 +150887,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]",
    "features": {
     "steps": 268435456,
@@ -150792,6 +151146,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -151259,6 +151614,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -151475,6 +151831,7 @@
    "cluster": "C59",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -152480,6 +152837,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -152723,6 +153081,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -153751,6 +154110,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -154203,6 +154563,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -154452,6 +154813,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -154693,6 +155055,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]",
    "features": {
     "steps": 268435456,
@@ -154931,6 +155294,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 5/4, delta [8, 0, -8, 0, 2, 0]",
    "features": {
     "steps": 268435456,
@@ -155381,6 +155745,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -155612,6 +155977,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -155850,6 +156216,7 @@
    "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -156844,6 +157211,7 @@
    "cluster": "C12",
    "cluster_key": "F2-exponential-counter|CBRT|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -157301,6 +157669,7 @@
    "cluster": "C56",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -158196,6 +158565,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -158730,6 +159100,7 @@
    "cluster": "C24",
    "cluster_key": "F3-log-counter|*|*|*",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -158979,6 +159350,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -159211,6 +159583,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -159451,6 +159824,7 @@
    "cluster": "C29",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -159792,6 +160166,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -160013,6 +160388,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -160265,6 +160641,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-6, 8]",
    "features": {
     "steps": 268435456,
@@ -160502,6 +160879,7 @@
    "cluster": "C12",
    "cluster_key": "F2-exponential-counter|CBRT|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -161010,6 +161388,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -161233,6 +161612,7 @@
    "cluster": "C34",
    "cluster_key": "F6-bouncer-like|SQRT|2side|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -161978,6 +162358,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -162196,6 +162577,7 @@
    "cluster": "C10",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -162897,6 +163279,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]",
    "features": {
     "steps": 268435456,
@@ -163159,6 +163542,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -163408,6 +163792,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -163647,6 +164032,7 @@
    "cluster": "C35",
    "cluster_key": "F6-bouncer-like|SQRT|*|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -163936,6 +164322,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, -2, 3]",
    "features": {
     "steps": 268435456,
@@ -164296,6 +164683,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -164516,6 +164904,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -164738,6 +165127,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -165433,6 +165823,7 @@
    "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -165653,6 +166044,7 @@
    "cluster": "C04",
    "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/5, delta [-3, 4, -2]",
    "features": {
     "steps": 268435456,
@@ -166066,6 +166458,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -166403,6 +166796,7 @@
    "cluster": "C60",
    "cluster_key": "F8-irregular-sweeper|*|*|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -166645,6 +167039,7 @@
    "cluster": "C29",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -166897,6 +167292,7 @@
    "cluster": "C12",
    "cluster_key": "F2-exponential-counter|CBRT|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -167266,6 +167662,7 @@
    "cluster": "C10",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -167633,6 +168030,7 @@
    "cluster": "C35",
    "cluster_key": "F6-bouncer-like|SQRT|*|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -168140,6 +168538,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -169481,6 +169880,7 @@
    "cluster": "C58",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -169741,6 +170141,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -170084,6 +170485,7 @@
    "cluster": "C35",
    "cluster_key": "F6-bouncer-like|SQRT|*|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -170527,6 +170929,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -170775,6 +171178,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 4, -3, 0, 0, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -171118,6 +171522,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -171388,6 +171793,7 @@
    "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -171606,6 +172012,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]",
    "features": {
     "steps": 268435456,
@@ -171821,6 +172228,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -172077,6 +172485,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]",
    "features": {
     "steps": 268435456,
@@ -172316,6 +172725,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -172572,6 +172982,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -174771,6 +175182,7 @@
    "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -175496,6 +175908,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -175753,6 +176166,7 @@
    "cluster": "C26",
    "cluster_key": "F4-drifting-engine|*|*|*",
    "family": "F4-drifting-engine",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -175986,7 +176400,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.500)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -176381,6 +176796,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -176750,6 +177166,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -176976,6 +177393,7 @@
    "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -180415,6 +180833,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -180650,6 +181069,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -181000,6 +181420,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -181210,6 +181631,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -181564,6 +181986,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -181768,6 +182191,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -182031,6 +182455,7 @@
    "cluster": "C58",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -183279,6 +183704,7 @@
    "cluster": "C30",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|many-irregular-exponents",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -183603,6 +184029,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -183859,6 +184286,7 @@
    "cluster": "C17",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -184515,6 +184943,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -184930,6 +185359,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -185217,6 +185647,7 @@
    "cluster": "C04",
    "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]",
    "features": {
     "steps": 2147483648,
@@ -185513,6 +185944,7 @@
    "cluster": "C31",
    "cluster_key": "F5-cubic-multicounter|CBRT|1side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -187648,6 +188080,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -187912,6 +188345,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -188163,6 +188597,7 @@
    "cluster": "C13",
    "cluster_key": "F2-exponential-counter|LOGB|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -188537,6 +188972,7 @@
    "cluster": "C16",
    "cluster_key": "F2-exponential-counter|SQRT|skew|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -189064,6 +189500,7 @@
    "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -189419,6 +189856,7 @@
    "cluster": "C16",
    "cluster_key": "F2-exponential-counter|SQRT|skew|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -190354,6 +190792,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -190606,6 +191045,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -190817,6 +191257,7 @@
    "cluster": "C05",
    "cluster_key": "F1-cryptid-like|SQRT|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -191630,6 +192071,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -191857,6 +192299,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -192158,6 +192601,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -192369,6 +192813,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -193656,6 +194101,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -194285,6 +194731,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -195275,6 +195722,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -195469,6 +195917,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -195767,6 +196216,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -195993,6 +196443,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -196223,6 +196674,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -196856,6 +197308,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -197084,6 +197537,7 @@
    "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -199032,6 +199486,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -199257,6 +199712,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -199472,6 +199928,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -199722,6 +200179,7 @@
    "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -200364,6 +200822,7 @@
    "cluster": "C14",
    "cluster_key": "F2-exponential-counter|SQRT|2side|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -200871,6 +201330,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -201100,6 +201560,7 @@
    "cluster": "C13",
    "cluster_key": "F2-exponential-counter|LOGB|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -201623,6 +202084,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -201910,6 +202372,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -202163,6 +202626,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -202714,6 +203178,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -203013,6 +203478,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -203365,6 +203831,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -203556,6 +204023,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -203784,6 +204252,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -4, 0]",
    "features": {
     "steps": 268435456,
@@ -204083,6 +204552,7 @@
    "cluster": "C17",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -204437,6 +204907,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -204827,6 +205298,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -205066,6 +205538,7 @@
    "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -205293,6 +205766,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -205523,7 +205997,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.501)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -205926,6 +206401,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -206146,6 +206622,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -206417,6 +206894,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -206646,6 +207124,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -206865,6 +207344,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -207126,6 +207606,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -207413,6 +207894,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -207854,6 +208336,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -208070,6 +208553,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -208309,6 +208793,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -208579,6 +209064,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -208832,6 +209318,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -209068,6 +209555,7 @@
    "cluster": "C28",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -209344,6 +209832,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -209917,6 +210406,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -210219,6 +210709,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -210531,6 +211022,7 @@
    "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -210964,6 +211456,7 @@
    "cluster": "C24",
    "cluster_key": "F3-log-counter|*|*|*",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -211209,6 +211702,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -211500,6 +211994,7 @@
    "cluster": "C30",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|many-irregular-exponents",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -211761,6 +212256,7 @@
    "cluster": "C28",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -212375,6 +212871,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -212612,6 +213109,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -212969,6 +213467,7 @@
    "cluster": "C60",
    "cluster_key": "F8-irregular-sweeper|*|*|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -213231,6 +213730,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [-3, 5]",
    "features": {
     "steps": 268435456,
@@ -213462,6 +213962,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]",
    "features": {
     "steps": 268435456,
@@ -213707,6 +214208,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -213918,6 +214420,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -214138,6 +214641,7 @@
    "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -214385,6 +214889,7 @@
    "cluster": "C56",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -214638,6 +215143,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -214860,6 +215366,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -215115,6 +215622,7 @@
    "cluster": "C07",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -215567,6 +216075,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -215849,6 +216358,7 @@
    "cluster": "C54",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -216136,6 +216646,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -216355,6 +216866,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -216568,6 +217080,7 @@
    "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -216833,6 +217346,7 @@
    "cluster": "C17",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -217214,6 +217728,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -217426,6 +217941,7 @@
    "cluster": "C52",
    "cluster_key": "F7-list-of-counters|*|*|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -217634,6 +218150,7 @@
    "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -218968,6 +219485,7 @@
    "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -220995,6 +221513,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -221376,6 +221895,7 @@
    "cluster": "C30",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|many-irregular-exponents",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -221714,6 +222234,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -222016,6 +222537,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -222253,6 +222775,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -222464,6 +222987,7 @@
    "cluster": "C12",
    "cluster_key": "F2-exponential-counter|CBRT|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -222973,6 +223497,7 @@
    "cluster": "C35",
    "cluster_key": "F6-bouncer-like|SQRT|*|*",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -223217,6 +223742,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -224731,6 +225257,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -224937,6 +225464,7 @@
    "cluster": "C11",
    "cluster_key": "F2-exponential-counter|SQRT|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -225426,6 +225954,7 @@
    "cluster": "C28",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -225700,6 +226229,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -225978,6 +226508,7 @@
    "cluster": "C08",
    "cluster_key": "F2-exponential-counter|SQRT|1side|many-irregular-exponents",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -226534,7 +227065,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.501)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -226919,6 +227451,7 @@
    "cluster": "C22",
    "cluster_key": "F3-log-counter|LOG|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -227149,6 +227682,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -227374,6 +227908,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -227892,6 +228427,7 @@
    "cluster": "C56",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -228146,6 +228682,7 @@
    "cluster": "C18",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -228608,6 +229145,7 @@
    "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -230134,7 +230672,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.501)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -230559,6 +231098,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -230790,6 +231330,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -232870,6 +233411,7 @@
    "cluster": "C57",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -233139,6 +233681,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -233345,6 +233888,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -233556,6 +234100,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -233810,6 +234355,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -234039,6 +234585,7 @@
    "cluster": "C15",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -234452,6 +234999,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -235714,6 +236262,7 @@
    "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -235932,6 +236481,7 @@
    "cluster": "C24",
    "cluster_key": "F3-log-counter|*|*|*",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -236260,6 +236810,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -236615,6 +237166,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -237078,6 +237630,7 @@
    "cluster": "C12",
    "cluster_key": "F2-exponential-counter|CBRT|*|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -237723,6 +238276,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -238024,6 +238578,7 @@
    "cluster": "C18",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": "STUDIED: example machine in sligocki Code/Tape_Pattern_Sim.py with pattern '0^inf 1^a 10^b C> 1^c 0^inf' (cryptid status unknown here)",
    "features": {
     "steps": 268435456,
@@ -238415,6 +238970,7 @@
    "cluster": "C16",
    "cluster_key": "F2-exponential-counter|SQRT|skew|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -238887,6 +239443,7 @@
    "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -239115,6 +239672,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -239331,6 +239889,7 @@
    "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -239708,6 +240267,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -241557,6 +242117,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by \u22487/3 per step",
    "features": {
     "steps": 268435456,
@@ -241865,6 +242426,7 @@
    "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -242659,6 +243221,7 @@
    "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -242866,6 +243429,7 @@
    "cluster": "C56",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -244479,6 +245043,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -244755,6 +245320,7 @@
    "cluster": "C05",
    "cluster_key": "F1-cryptid-like|SQRT|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -245376,6 +245942,7 @@
    "cluster": "C14",
    "cluster_key": "F2-exponential-counter|SQRT|2side|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -245965,6 +246532,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -246217,6 +246785,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -246587,6 +247156,7 @@
    "cluster": "C43",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -246842,6 +247412,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]",
    "features": {
     "steps": 268435456,
@@ -247175,6 +247746,7 @@
    "cluster": "C10",
    "cluster_key": "F2-exponential-counter|SQRT|2side|phase-irregular",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -247542,6 +248114,7 @@
    "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -247734,6 +248307,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -248003,6 +248577,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]",
    "features": {
     "steps": 268435456,
@@ -248330,6 +248905,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -248721,6 +249297,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -249025,6 +249602,7 @@
    "cluster": "C23",
    "cluster_key": "F3-log-counter|LOG|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -249290,6 +249868,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -249543,6 +250122,7 @@
    "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -249809,6 +250389,7 @@
    "cluster": "C56",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -250062,6 +250643,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]",
    "features": {
     "steps": 268435456,
@@ -250319,6 +250901,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [5, -3]",
    "features": {
     "steps": 268435456,
@@ -250517,6 +251100,7 @@
    "cluster": "C24",
    "cluster_key": "F3-log-counter|*|*|*",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -250784,6 +251368,7 @@
    "cluster": "C20",
    "cluster_key": "F3-log-counter|LOGB|skew|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -251034,6 +251619,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/5, delta [-5, 7, 0, 0]",
    "features": {
     "steps": 268435456,
@@ -251308,6 +251894,7 @@
    "cluster": "C58",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -251558,6 +252145,7 @@
    "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -251811,6 +252399,7 @@
    "cluster": "C40",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -252030,6 +252619,7 @@
    "cluster": "C06",
    "cluster_key": "F2-exponential-counter|SQRT|1side|phase-clean",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -252518,6 +253108,7 @@
    "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -254337,6 +254928,7 @@
    "cluster": "C33",
    "cluster_key": "F6-bouncer-like|SQRT|1side|many-irregular-exponents",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -254642,6 +255234,7 @@
    "cluster": "C04",
    "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]",
    "features": {
     "steps": 2147483648,
@@ -254933,6 +255526,7 @@
    "cluster": "C13",
    "cluster_key": "F2-exponential-counter|LOGB|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -255250,6 +255844,7 @@
    "cluster": "C13",
    "cluster_key": "F2-exponential-counter|LOGB|skew|*",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -255626,6 +256221,7 @@
    "cluster": "C21",
    "cluster_key": "F3-log-counter|LOG|skew|doubling-records",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -255832,6 +256428,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -256069,6 +256666,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -256423,6 +257021,7 @@
    "cluster": "C27",
    "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
    "family": "F5-cubic-multicounter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -256717,6 +257316,7 @@
    "cluster": "C38",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -256926,6 +257526,7 @@
    "cluster": "C03",
    "cluster_key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]",
    "features": {
     "steps": 268435456,
@@ -257198,6 +257799,7 @@
    "cluster": "C53",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -257451,6 +258053,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -257653,6 +258256,7 @@
    "cluster": "C01",
    "cluster_key": "F1-cryptid-like|SQRT|1side|few-counters",
    "family": "F1-cryptid-like",
+   "family_before_phase_check": null,
    "cryptid_flag": "COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2, 0]",
    "features": {
     "steps": 268435456,
@@ -257976,6 +258580,7 @@
    "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
    "family": "F2-exponential-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -258332,7 +258937,8 @@
    "cluster": "C02",
    "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "family": "F1-cryptid-like",
-   "cryptid_flag": null,
+   "family_before_phase_check": "F2-exponential-counter",
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 1) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.500)",
    "features": {
     "steps": 268435456,
     "growth": "SQRT",
@@ -258709,6 +259315,7 @@
    "cluster": "C19",
    "cluster_key": "F3-log-counter|LOGB|2side|irregular-record-timing",
    "family": "F3-log-counter",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 2147483648,
@@ -258981,6 +259588,7 @@
    "cluster": "C32",
    "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
    "family": "F6-bouncer-like",
+   "family_before_phase_check": null,
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,

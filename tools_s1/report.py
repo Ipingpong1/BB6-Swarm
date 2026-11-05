@@ -361,6 +361,10 @@ def main():
         side = f.get("side", "?")
         g = f.get("gbin", "?")
         f["family"] = family_of(f)
+        ph0 = f.pop("phase", None)
+        f["family0"] = family_of(f)          # family without the phase-level check
+        if ph0 is not None:
+            f["phase"] = ph0
         sub = f["sub"]
         if f["family"] in ("F7-list-of-counters", "F8-irregular-sweeper") and f["dynf"].get("coarse_dyn"):
             sub = f["dynf"]["coarse_dyn"]
@@ -411,12 +415,18 @@ def main():
             cluster_flags[k] = "CRYPTID-LIKE cluster: %d/%d members Collatz-like at sweep level%s%s." % (
                 len(coll), len(mem), (", contains known Cryptid(s) " + ", ".join(f["id"] for f in known)) if known else "",
                 ("; resemblance by macro-step side counters: " + ", ".join("%s ×%d" % kv for kv in rs.most_common())) if rs else "")
+        elif k.split("|")[3].startswith("phase-x"):
+            cluster_flags[k] = "CRYPTID-LIKE cluster: all %d members grow by a constant non-integer factor (%s) per stage at the phase level (Antihydra-type x -> 3x/2 structure)." % (len(mem), k.split("|")[3][len("phase-x"):])
         elif len(wcoll) >= 0.5 * len(mem):
             cluster_flags[k] = "POSSIBLY CRYPTID-LIKE cluster: %d/%d members have a stable non-integer windowed transfer ratio (approximate measurement)." % (len(wcoll), len(mem))
     for f in feats.values():
         if f["dynf"].get("macro_collatz") and not f.get("cryptid_flag") and f["dynf"]["dyn"] != "collatz-like":
             f["cryptid_flag"] = "COLLATZ-LIKE (macro level): sweep rule %s but macro configurations grow by ≈%s per step" % (
                 (f["dynf"].get("transfer") or {}).get("ratio_exp"), f["dynf"]["macro_collatz"])
+        ph = f.get("phase") or {}
+        if ph.get("phase_class") == "phase-collatz" and not f.get("cryptid_flag"):
+            f["cryptid_flag"] = "COLLATZ-LIKE (phase level): sweep ratio %s (cells %s) but stage totals grow by a constant ≈%s per stage (%s)" % (
+                (f["dynf"].get("transfer") or {}).get("ratio_exp"), (f["dynf"].get("transfer") or {}).get("ratio_cells"), ph.get("phase_ratio"), ph.get("stage_label"))
         if f["dynf"]["dyn"] == "collatz-like" and not f.get("cryptid_flag"):
             tr = f["dynf"].get("transfer") or {}
             f["cryptid_flag"] = "COLLATZ-LIKE (behavioural%s): sweep transfer ratio %s, delta %s" % (
@@ -500,6 +510,7 @@ def main():
             "cluster": cid[f["ckey"]],
             "cluster_key": f["ckey"],
             "family": f["family"],
+            "family_before_phase_check": f["family0"] if f.get("family0") != f["family"] else None,
             "cryptid_flag": f.get("cryptid_flag"),
             "features": {
                 "steps": f["steps"],
@@ -676,11 +687,12 @@ def main():
         byc = collections.defaultdict(list)
         for m, f in phs:
             byc[f["phase"]["phase_class"]].append((m, f))
-        L.append("  - **Phase-level check of the sweep-level 'exponential counters'** (all %d machines that had an integer sweep ratio; shape-change trace to 2^32, `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. "
+        famc = collections.Counter((f.get("family0") or f["family"])[:2] for m, f in phs)
+        L.append("  - **Phase-level check** (%d machines traced: %s by their pre-check family; shape-change trace to 2^32, `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. "
                  "**Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio (moved to F1) (%d): %s. "
                  "Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (%d): %s. "
                  "**Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (%d): %s. Too few stages in 2^32 steps to tell (%d)." % (
-                     len(phs), len(byc["phase-collatz"]), ", ".join("`%s` (x%s)" % (f["id"], f["phase"]["phase_ratio"]) for m, f in sorted(byc["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
+                     len(phs), ", ".join("%s %d" % kv for kv in sorted(famc.items())), len(byc["phase-collatz"]), ", ".join("`%s` (x%s)" % (f["id"], f["phase"]["phase_ratio"]) for m, f in sorted(byc["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
                      len(byc["phase-clean"]), ids(byc["phase-clean"]), len(byc["phase-irregular"]), ids(byc["phase-irregular"]), len(byc["phase-unknown"])))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
