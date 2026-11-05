@@ -52,7 +52,7 @@ checked by `tools_s6/check_asc.py`.
 shapes (lists of counters / binary counters / irregular), so no finite pattern set was learned.
 
 ### Interim results on holdouts
-- TNG: 232 + (part 2 running) machines processed, **0 closed**; failure reason for every
+- TNG: **608/608 processed, 0 closed** (pass 1 complete); failure reason for every
   (machine, parameter) pair: "halting word in learned language" (the least TNG-closed language
   containing the data contains a halting configuration) or CEGAR budget.
 - ASC: running on the 217 bounded-shape machines; so far 0 closed.
