@@ -18,4 +18,26 @@ for i in 0 1 2 3; do awk "NR%4==$i" holdout.txt > in$i.txt; tools_s1/sim3 in$i.t
 python3 tools_s1/analyze.py OUT part*.jsonl
 python3 tools_s1/report.py OUT/features_raw.json analysis holdout.txt 28
 ```
+Other tools (each file has a usage line in its header):
+- `trace.c` + `trace_analyze.py`: sweep-end / anchor-event traces -> transfer rules, coarse/windowed ratios.
+- `macro_fit.py`: per-residue affine macro-map fits. `near_halt.py`: visits to the halting state.
+- `simfast.c`: lean direct simulator (halting check + widths), ~180M steps/s.
+- `macrosim.c`: macro-machine simulator (k-cell blocks, run-length tape, chain steps). Modes `run`, `check`
+  (compares against direct simulation; 0 mismatches on all 608 for k = 1-6, 8, 12) and `auto` (picks k).
+  In `auto` mode, `MACROSIM_STATS=1` appends exact per-transition use counts and last-use times, and
+  `MACROSIM_SNAP=<file>` writes a JSON tape snapshot at every even power of two from 2^`MACROSIM_SNAP_FROM`
+  (both validated against direct simulation on 48 snapshots of 12 machines).
+- `long_growth.py`, `late_stats.py`, `snap_features.py`: turn macrosim output into `analysis/long_runs.json`,
+  `transition_stats.jsonl` + `late_core_groups.json`, `snapshots.jsonl`.
+
+Long runs (all 608 to 2^36, ~1.5-2 h on 4 cores):
+```
+gcc -O2 -o tools_s1/macrosim3 tools_s1/macrosim.c
+for k in 0 1 2 3; do MACROSIM_STATS=1 MACROSIM_SNAP=s36/snap$k.jsonl MACROSIM_SNAP_FROM=30 \
+  tools_s1/macrosim3 auto s36/in$k.txt 24 36 > s36/out$k.txt & done; wait
+python3 tools_s1/long_growth.py analysis/clusters.json m34/out*.txt s36/out*.txt > analysis/long_runs.json
+python3 tools_s1/late_stats.py s36 analysis
+python3 tools_s1/snap_features.py s36/snap*.jsonl > analysis/snapshots.jsonl
+```
+
 Nothing here proves anything; it is triage only. No HALT/NONHALT claims are made from it.

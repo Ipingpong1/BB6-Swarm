@@ -22,8 +22,11 @@ typedef struct { uint8_t w, ns; int8_t d; } Tr;
 static Tr T[12];
 static int K;
 // macro cache: [state][dir][block] -> packed result
-typedef struct { uint32_t nb; uint8_t ns, exitdir, valid, halted; uint32_t steps; } MRes;
+typedef struct { uint32_t nb; uint8_t ns, exitdir, valid, halted; uint32_t steps; uint16_t use[12], lastoff[12]; } MRes;
 static MRes *cache;
+// per cache entry: how many times the macro transition was applied (chain steps count n) and the start time of
+// its last application; per-transition use counts / last-use times are derived from these (tr_stats).
+static uint64_t *ehits, *elast;
 
 static int parse(const char *s) {
   for (int st = 0; st < 6; st++)
@@ -48,6 +51,8 @@ static MRes macro(int st, int dir, uint32_t blk) {
     int r = (b >> pos) & 1;
     Tr t = T[st * 2 + r];
     if (t.ns == HALT) { res.halted = 1; break; }
+    res.use[st * 2 + r]++;
+    res.lastoff[st * 2 + r] = (uint16_t)steps;
     if (t.w) b |= 1u << pos; else b &= ~(1u << pos);
     pos += t.d;
     st = t.ns;
@@ -94,17 +99,20 @@ static int sim_step(Sim *S, uint64_t step_limit) {
     avail = front->r[front->n - 1].cnt;
   }
   MRes m = macro(S->st, S->dir, blk);
+  size_t ei = ((size_t)S->st * 2 + S->dir) << K | blk;
   S->macro_steps++;
-  if (m.halted) { S->status = m.halted; S->steps += m.steps; return 1; }
+  if (m.halted) { ehits[ei]++; elast[ei] = S->steps; S->status = m.halted; S->steps += m.steps; return 1; }
   if (m.ns == S->st && m.exitdir == S->dir && avail > 1 && front->n) {
     // chain step over the whole run (but not past step_limit by more than one run)
     uint64_t n = avail;
+    ehits[ei] += n; elast[ei] = S->steps + (n - 1) * m.steps;
     front->n--;
     push(back, m.nb, n);
     S->steps += (uint64_t)m.steps * n;
     return 0;
   }
   // single block
+  ehits[ei]++; elast[ei] = S->steps;
   if (front->n) { if (--front->r[front->n - 1].cnt == 0) front->n--; }
   if (m.exitdir == S->dir) push(back, m.nb, 1);   // passed through: block now behind the head
   else push(front, m.nb, 1);                       // bounced: block stays in front, head turns
@@ -143,6 +151,7 @@ static char *expand(Sim *S, long *headpos, long *len) {
 // [cells, count] where cells is the k-cell block as a 0/1 string. dir=1: head on the first cell of "right",
 // moving right ("A>"); dir=0: head on the last cell of "left", moving left ("<A").
 static FILE *snapf;
+static void fprint_stats(FILE *f, int json);
 static long snap_runs = 400;
 static void dump_runs(FILE *f, Run *r, long n, long from, long to, int step) {
   int first = 1;
@@ -164,8 +173,42 @@ static void snapshot(Sim *S, const char *id, const char *m) {
   dump_runs(snapf, S->L.r, nl, el, nl, 1);               // bottom (far left) .. top (next to head)
   fprintf(snapf, "],\"right\":[");
   dump_runs(snapf, S->R.r, nr, nr - 1, er - 1, -1);      // top (next to head) .. bottom (far right)
-  fprintf(snapf, "]}\n");
+  fprintf(snapf, "]");
+  fprint_stats(snapf, 1);
+  fprintf(snapf, "}\n");
   fflush(snapf);
+}
+
+// exact per-transition use counts and 1-based index of the last use (0 = never used) for the run so far
+static void tr_stats(uint64_t use[12], uint64_t last[12]) {
+  memset(use, 0, 12 * sizeof(uint64_t)); memset(last, 0, 12 * sizeof(uint64_t));
+  size_t ne = (size_t)12 << K;
+  for (size_t e = 0; e < ne; e++) {
+    if (!ehits[e]) continue;
+    MRes *c = &cache[e];
+    for (int i = 0; i < 12; i++)
+      if (c->use[i]) {
+        use[i] += ehits[e] * c->use[i];
+        uint64_t l = elast[e] + c->lastoff[i] + 1;
+        if (l > last[i]) last[i] = l;
+      }
+  }
+}
+static void fprint_stats(FILE *f, int json) {
+  uint64_t use[12], last[12];
+  tr_stats(use, last);
+  fprintf(f, json ? ",\"use\":[" : " use=");
+  for (int i = 0; i < 12; i++) fprintf(f, "%s%llu", i ? "," : "", (unsigned long long)use[i]);
+  fprintf(f, json ? "],\"last\":[" : " last=");
+  for (int i = 0; i < 12; i++) fprintf(f, "%s%llu", i ? "," : "", (unsigned long long)last[i]);
+  if (json) fprintf(f, "]");
+}
+
+static void reset_cache(void) {
+  size_t ne = (size_t)12 << K;
+  memset(cache, 0, sizeof(MRes) * ne);
+  memset(ehits, 0, sizeof(uint64_t) * ne);
+  memset(elast, 0, sizeof(uint64_t) * ne);
 }
 
 static void read_machines(const char *fn, char ids[][64], char ms[][128], int *nm) {
@@ -186,6 +229,8 @@ int main(int argc, char **argv) {
   int autok = strcmp(argv[1], "auto") == 0;
   K = autok ? 12 : atoi(argv[3]);
   cache = malloc(sizeof(MRes) * 12 * ((size_t)1 << 12));
+  ehits = malloc(sizeof(uint64_t) * 12 * ((size_t)1 << 12));
+  elast = malloc(sizeof(uint64_t) * 12 * ((size_t)1 << 12));
   int check = strcmp(argv[1], "check") == 0;
   if (autok) {
     // usage: macrosim auto file <log2 probe steps> <log2 max steps>
@@ -202,7 +247,7 @@ int main(int argc, char **argv) {
       int bestk = 1; uint64_t bestm = ~0ULL;
       for (unsigned q = 0; q < sizeof ks / sizeof ks[0]; q++) {
         K = ks[q];
-        memset(cache, 0, sizeof(MRes) * 12 * ((size_t)1 << K));
+        reset_cache();
         Sim S; sim_init(&S);
         while (S.steps < probe && !sim_step(&S, probe)) {}
         uint64_t score = S.status ? 0 : S.macro_steps;
@@ -211,7 +256,7 @@ int main(int argc, char **argv) {
         if (S.status) break;
       }
       K = bestk;
-      memset(cache, 0, sizeof(MRes) * 12 * ((size_t)1 << K));
+      reset_cache();
       Sim S; sim_init(&S);
       if (snapf) {
         int c = snap_from;
@@ -223,9 +268,11 @@ int main(int argc, char **argv) {
         }
       }
       while (S.steps < lim && !sim_step(&S, lim)) {}
-      printf("%s %s k=%d status=%d steps=%llu macro_steps=%llu width_cells=%llu lmat=%llu rmat=%llu runs=%ld\n", ids[mi], ms[mi], K,
+      printf("%s %s k=%d status=%d steps=%llu macro_steps=%llu width_cells=%llu lmat=%llu rmat=%llu runs=%ld", ids[mi], ms[mi], K,
              S.status, (unsigned long long)S.steps, (unsigned long long)S.macro_steps,
              (unsigned long long)((S.matL + S.matR) * K), (unsigned long long)S.matL * K, (unsigned long long)S.matR * K, S.L.n + S.R.n);
+      if (getenv("MACROSIM_STATS")) { fflush(stdout); fprint_stats(stdout, 0); }
+      printf("\n");
       free(S.L.r); free(S.R.r);
       fflush(stdout);
     }
@@ -233,7 +280,7 @@ int main(int argc, char **argv) {
   }
   for (int mi = 0; mi < nm; mi++) {
     parse(ms[mi]);
-    memset(cache, 0, sizeof(MRes) * 12 * ((size_t)1 << K));
+    reset_cache();
     Sim S;
     sim_init(&S);
     if (!check) {

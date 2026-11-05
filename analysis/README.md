@@ -13,6 +13,10 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 | `collatz_robustness.json` | Transfer ratio for every F1 machine measured with tracing started at 2^22 and at 2^26. |
 | `near_halt.jsonl` | For the 103 machines that enter their halting state <= 1000 times in 2^28 steps: every visit (time, local tape context) up to 2^29 steps. |
 | `core_groups.json` | Groups of machines that agree on all frequently used transitions (differ only in rarely used ones). |
+| `long_runs.json` | Every machine run to 2^34 and 2^36 with the validated macro simulator (`tools_s1/macrosim.c`): status (none halted), steps, width, `alpha_long` over [2^28, 2^36], `alpha_late` over [2^34, 2^36]. |
+| `transition_stats.jsonl` | Exact per-transition use counts at 2^30, 2^32, 2^34, 2^36 and the time of each transition's last use; entries into the halting state (count per snapshot, last entry, growth exponent); transitions unused after 2^30 (`late_unused`); the `late_core` table. |
+| `late_core_groups.json` | Machines that run the same table (up to renaming/mirror) after 2^30. |
+| `snapshots.jsonl` | Run-length / block-compressed tapes at 2^30, 2^32, 2^34, 2^36 (`tape`, head shown as `A>` / `<A`; tapes with > 400 runs per side keep only the 400 runs nearest the head), token counts, shape stability, exponent growth (`tools_s1/snap_features.py`). |
 | `kmeans_check.md` | Unsupervised cross-check of the families. |
 | `deep_dives.md` | Machine-specific long runs (e.g. 155226 countdown + refill), and validation on known Cryptids. |
 | `cluster_hypotheses.json` | Hand-written hypothesis texts used by the report (keyed by `growth|side|structure`). |
@@ -35,4 +39,6 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 ## Quick lookups
 - All Collatz-like: `grep -P "\tF1-" analysis/machines.tsv`
 - Siblings of a machine: `clusters.json` -> `machines[m].sibling_group`, members in `meta.sibling_groups`.
-- A machine's tape snapshots: `clusters.json` -> `machines[m].features.snapshots`.
+- A machine's tape snapshots: `clusters.json` -> `machines[m].features.snapshots` (2^28 detailed sim) and
+  `machines[m].features.long_snapshots` (2^30..2^36 macro sim); or `grep '"id": "25239"' analysis/snapshots.jsonl`.
+- Halting-state entries up to 2^36: `grep '"id": "9129"' analysis/transition_stats.jsonl`.

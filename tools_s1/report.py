@@ -285,6 +285,14 @@ def main():
     for m, f in feats.items():
         if m in lr:
             f["long_run"] = lr[m]
+    for fn, key in (("/transition_stats.jsonl", "late_stats"), ("/snapshots.jsonl", "long_snapshots")):
+        try:
+            for line in open(adir + fn):
+                r = json.loads(line)
+                if r["machine"] in feats:
+                    feats[r["machine"]][key] = r
+        except FileNotFoundError:
+            pass
     nh = {}
     try:
         for line in open(adir + "/near_halt.jsonl"):
@@ -453,6 +461,19 @@ def main():
         if nhf and nhf["visits_to_halting_state"] <= 50:
             t.append("rare-near-halt(%d visits, %d context%s)" % (nhf["visits_to_halting_state"], nhf["distinct_local_contexts"],
                                                                 "" if nhf["distinct_local_contexts"] == 1 else "s"))
+        ls = f.get("late_stats")
+        if ls:
+            lg = lambda x: round(math.log2(x))
+            w0, w1 = lg(ls["snapshot_t"][0]), lg(ls["snapshot_t"][-1])
+            for hv in ls["halting_visits"]:
+                if hv["visits_in_window"] == 0:
+                    t.append("halting-state-silent(%s not entered in 2^%d..2^%d; last entry at t=%d)" % (hv["state"], w0, w1, hv["last_visit"]))
+                elif hv["visit_exponent"] is not None and hv["visit_exponent"] < 0.3:
+                    t.append("halting-state-sparse(%s: %d entries in 2^%d..2^%d, exponent %.2f)" % (hv["state"], hv["visits_in_window"], w0, w1, hv["visit_exponent"]))
+            if ls["late_unused"]:
+                t.append("transient-transitions(%s unused in 2^%d..2^%d)" % (",".join(ls["late_unused"]), w0, w1))
+            if ls["late_core_states"] < 6:
+                t.append("late-core-%d-states" % ls["late_core_states"])
         if g in ("LOG", "LOGB") or dyn == "multiplicative":
             t.append("counter-like")
         return t
@@ -507,6 +528,8 @@ def main():
                 "near_halt": f.get("near_halt"),
                 "unary_list": f.get("unary_list"),
                 "long_run": f.get("long_run"),
+                "late_stats": ({k: v for k, v in f["late_stats"].items() if k not in ("machine", "id")} if f.get("late_stats") else None),
+                "long_snapshots": ({k: v for k, v in f["long_snapshots"].items() if k not in ("machine", "id")} if f.get("long_snapshots") else None),
                 "block_classes": f.get("block_classes"),
                 "dominant_block_class": f.get("dominant_block_class"),
                 "max_phases": f.get("max_phases"),
@@ -633,6 +656,25 @@ def main():
                      if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20], key=lambda x: -x[0])
     silent = [(m, f) for r, m, f in silent if r >= 100]
     L.append("  - of these, halting state silent for >= 100x its last visit time (last visit at t, no visit up to 2^29 >= 100 t) (%d): %s. E.g. 9129 visited its halting state F only at t=40900 and t=612167 and never again up to 2^33 = 8.6e9 steps (same for 13768, 25839, 65180 up to 2^33): after the transient they run as 5-state cores, and the open question is whether the rare transition into F ever fires again." % (len(silent), ids(silent)))
+    lsm = [(m, f) for m, f in feats.items() if f.get("late_stats")]
+    if lsm:
+        t0 = min(f["late_stats"]["snapshot_t"][0] for m, f in lsm)
+        t1 = min(f["late_stats"]["t"] for m, f in lsm)
+        w0, w1 = round(math.log2(t0)), round(math.log2(t1))
+        sil = [(m, f) for m, f in lsm if any(h["visits_in_window"] == 0 for h in f["late_stats"]["halting_visits"])]
+        spa = [(m, f) for m, f in lsm if (m, f) not in sil and any(h["visit_exponent"] is not None and h["visit_exponent"] < 0.3 for h in f["late_stats"]["halting_visits"])]
+        main_loop = [(m, f) for m, f in lsm if all((h["visit_exponent"] or 0) >= 0.9 for h in f["late_stats"]["halting_visits"]) and f["late_stats"]["halting_visits"]]
+        L.append("- **Halting-state entries up to 2^%d (exact counts from the macro simulator, `analysis/transition_stats.jsonl`)**. Entries to the state holding the halting transition = uses of that state's other transition. "
+                 "Halting state **never entered in (2^%d, 2^%d]** (%d): %s." % (w1, w0, w1, len(sil), ", ".join(
+                     "`%s` (last t=%d)" % (f["id"], min(h["last_visit"] for h in f["late_stats"]["halting_visits"] if h["visits_in_window"] == 0))
+                     for m, f in sorted(sil, key=lambda x: idx.get(x[0], 0))) or "(none)"))
+        L.append("  - entered, but sparsely (entries grow slower than t^0.3 over the window) (%d): %s" % (len(spa), ids(spa)))
+        L.append("  - entered in the main loop (entries grow like t^>=0.9; halting depends on which symbol is under the head at those entries) — %d machines." % len(main_loop))
+        r1 = [(m, f) for m, f in rare1 if f.get("late_stats")]
+        newv = [(m, f) for m, f in r1 if sum(h["visits"][-1] for h in f["late_stats"]["halting_visits"]) > f["near_halt"]["visits_to_halting_state"]]
+        L.append("  - of the %d single-context rare near-halt machines, %d have more entries by 2^%d than by 2^29: %s (their extra entries' contexts are not checked here)." % (
+            len(r1), len(newv), w1, ", ".join("`%s` (%d→%d)" % (f["id"], f["near_halt"]["visits_to_halting_state"], sum(h["visits"][-1] for h in f["late_stats"]["halting_visits"]))
+                                               for m, f in sorted(newv, key=lambda x: idx.get(x[0], 0))) or "(none)"))
     L.append("- **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).")
     nfit = sum(1 for f in feats.values() if f["dynf"].get("macro_fit"))
     exact = [(m, f) for m, f in feats.items() if (f["dynf"].get("macro_fit") or {}).get("exact_frac", 0) >= 0.99]
@@ -673,6 +715,25 @@ def main():
         for g in cg["groups"]:
             fams = collections.Counter(feats[id2m[i]]["family"] for i in g if i in id2m)
             L.append("| %d | %s | %s |" % (len(g), ", ".join("%s ×%d" % kv for kv in fams.most_common()), " ".join("`%s`" % i for i in g)))
+        L.append("")
+    try:
+        lcg = json.load(open(adir + "/late_core_groups.json"))
+    except FileNotFoundError:
+        lcg = None
+    if lcg and lcg.get("groups"):
+        id2m = {f["id"]: m for m, f in feats.items()}
+        w = lcg.get("window") or [None, None]
+        L.append("## Late-core groups\n")
+        L.append("Machines whose tables agree, up to state renaming and L/R mirror, on every transition actually used in the late window "
+                 "(2^%s, 2^%s] (exact use counts from the macro simulator; halting, never-used and transient-only transitions masked). "
+                 "Members run the same table in the long run, but from different configurations, so this is a hint for sharing a proof technique, not an equivalence. "
+                 "%d groups, %d machines.\n" % (round(math.log2(w[0])) if w[0] else "?", round(math.log2(w[1])) if w[1] else "?",
+                                                  len(lcg["groups"]), sum(len(g["members"]) for g in lcg["groups"])))
+        L.append("| size | core states | families | late core (canonical) | members |\n|---|---|---|---|---|")
+        for g in lcg["groups"]:
+            fams = collections.Counter(feats[id2m[i]]["family"] for i in g["members"] if i in id2m)
+            L.append("| %d | %d | %s | `%s` | %s |" % (len(g["members"]), g["states"], ", ".join("%s ×%d" % kv for kv in fams.most_common()),
+                                                     g["late_core_canon"], " ".join("`%s`" % i for i in g["members"])))
         L.append("")
     if dup_groups:
         L.append("## Behavioural duplicate groups\n")
@@ -753,6 +814,10 @@ def main():
             L.append("- `%s` (id %s; alpha %s; width %s; %s)" % (m, f["id"], f.get("alpha"), f.get("final_width"), f.get("side_pattern")))
             for d, t in (f.get("snapshots") or [])[-2:]:
                 L.append("    - %s: `%s`" % (d, t[:400]))
+            lsn = (f.get("long_snapshots") or {}).get("snapshots") or []
+            if lsn:
+                q = lsn[-1]
+                L.append("    - t=%d≈2^%d (macro sim)%s: `%s`" % (q["t"], round(q["log2t"]), " [only the 400 runs nearest the head on each side]" if q["elided_runs"] else "", q["tape"][:400]))
         L.append("")
         L.append("<details><summary>all members</summary>\n")
         L.append(", ".join("`%s`" % f["id"] for m, f in members))
