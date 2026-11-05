@@ -88,7 +88,7 @@ def rule_label(rules):
         return "rule-x%d" % a.numerator
     return "rule-%s" % a
 
-def phase_class(stage, rule):
+def phase_class(stage, rule, spread=None):
     """phase-collatz: stage totals grow by a constant NON-integer simple ratio p/q (q <= 4, within 1%);
     phase-clean: constant integer ratio / constant increment of the totals, or an integer-slope (>= 2) rule on
     a coordinate; phase-unknown: too few stages; phase-irregular: otherwise."""
@@ -96,7 +96,8 @@ def phase_class(stage, rule):
     if lab.startswith("clean-ratio-"):
         r = float(lab[len("clean-ratio-"):])
         fr = Fraction(r).limit_denominator(4)
-        if fr.denominator > 1 and abs(r - float(fr)) <= 0.01 * r:
+        # strict: stable to 1.5% and within 0.5% of a simple non-integer fraction
+        if fr.denominator > 1 and abs(r - float(fr)) <= 0.005 * r and (spread is None or spread <= 0.015):
             return "phase-collatz", str(fr)
     if lab.startswith(("clean-x", "additive")) or (rule or "").startswith("rule-x"):
         return "phase-clean", None
@@ -124,6 +125,8 @@ def stage_label(tot):
         return "few-stages(%d)" % len(P), P
     return raw, P
 
+LAST = {}
+
 def _label(tot):
     """Label the growth of the main-key totals: clean-xK (constant integer ratio), clean-ratio-r (constant
     non-integer ratio), additive(+c) (constant difference), slow-drift (ratios ~1), irregular, or few-phases."""
@@ -145,7 +148,9 @@ def _label(tot):
         ks = [round(math.log(x) / math.log(base)) for x in r]
         if all(k >= 1 and abs(x - base ** k) <= 0.01 * x for x, k in zip(r, ks)) and sum(1 for k in ks if k == 1) * 2 >= len(ks):
             k1 = [x for x, k in zip(r, ks) if k == 1]
-            med, spread = sorted(k1)[len(k1) // 2], 0.0
+            med = sorted(k1)[len(k1) // 2]
+            spread = (max(k1) - min(k1)) / med
+    LAST["spread"], LAST["median"] = spread, med
     if spread <= 0.05:
         k = round(med)
         if k >= 2 and abs(med - k) <= 0.03 * med:
@@ -192,15 +197,19 @@ def main():
             out["total_ratios"] = r[-40:]
             out["coord_rules"] = coord_rules(mc)
             out["rule_label"] = rule_label(out["coord_rules"])
+            LAST.clear()
             out["stage_label"], P = stage_label(tot)
-            out["phase_class"], out["phase_ratio"] = phase_class(out["stage_label"], out["rule_label"])
+            out["stage_spread"] = round(LAST["spread"], 4) if "spread" in LAST else None
+            out["phase_class"], out["phase_ratio"] = phase_class(out["stage_label"], out["rule_label"], out["stage_spread"])
             out["plateau_totals"] = P[-20:]
             out["plateau_ratios"] = [round(b / a, 4) for a, b in zip(P, P[1:]) if a > 0][-20:]
             out["other_keys"] = [{"side": k[0], "state": "ABCDEF"[k[1]] if k[1] >= 0 else "*", "n": len(v),
                                   "shape": " ".join(b + ("^n" if c is None else "^%d" % c) for b, c in k[2])[:200]} for k, v in ranked[1:6]]
         if out.get("macro_configs"):
             out["n_macro_configs"] = len(out["macro_configs"])
-            out["macro_configs"] = out["macro_configs"][-100:]   # rules above use all of them
+            out["macro_configs"] = out["macro_configs"][-30:]   # rules above use all of them
+            if max(len(v) for t, v in out["macro_configs"]) > 40:
+                out["macro_configs"], out["macro_configs_omitted"] = None, "more than 40 coordinates"
         print(json.dumps(out))
 
 if __name__ == "__main__":

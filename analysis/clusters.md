@@ -17,6 +17,21 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 | F7-list-of-counters | 181 | Lists of counters (sqrt growth) |
 | F8-irregular-sweeper | 59 | Irregular sweepers |
 
+### Long-time structure check (macro-sim snapshots at 2^30, 2^32, 2^34, 2^36)
+
+Independent of the 2^28-2^31 features used for the families. `tokens@2^36` = number of tokens of the block-compressed tape; `token growth` = exponent of the token count vs t over 2^30..2^36 (≈0: fixed register structure; >0.3: the description itself grows, e.g. a growing list); `stable shape` = same sequence of big-token base blocks at 2^32, 2^34, 2^36. Only tapes with <= 400 runs per side are fully described.
+
+| family | n | fully described | median tokens@2^36 | median token growth | token growth < 0.05 | token growth > 0.3 | stable shape |
+|---|---|---|---|---|---|---|---|
+| F1-cryptid-like | 78 | 75 | 8 | 0.00 | 58 | 0 | 12 |
+| F2-exponential-counter | 99 | 69 | 33 | 0.05 | 36 | 0 | 6 |
+| F3-log-counter | 89 | 89 | 48 | 0.05 | 42 | 0 | 1 |
+| F4-drifting-engine | 8 | 5 | 33 | 0.04 | 3 | 0 | 0 |
+| F5-cubic-multicounter | 45 | 42 | 12 | 0.00 | 37 | 0 | 6 |
+| F6-bouncer-like | 49 | 25 | 29 | 0.03 | 16 | 0 | 1 |
+| F7-list-of-counters | 181 | 117 | 49 | 0.05 | 57 | 0 | 0 |
+| F8-irregular-sweeper | 59 | 1 | 1255 | -0.08 | 1 | 0 | 0 |
+
 ## Clusters
 
 | cluster | size | key | hypothesis (short) |
@@ -106,11 +121,16 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
   - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (10): `12189`, `16609`, `20053`, `24009`, `37988`, `59536`, `92633`, `139315`, `147121`, `155226`
 - **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (0): (none)
 - **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (98): `279`, `2090`, `3006`, `4905`, `5088`, `5788`, `8084`, `8754`, `9146`, `10681`, `12600`, `15053`, `16113`, `16609`, `21328`, `25239`, `25899`, `26350`, `26463`, `26895`, `28830`, `29825`, `30875`, `32883`, `33818`, `34042`, `34590`, `37988`, `39511`, `40254`, `40600`, `41677`, `41716`, `42011`, `46435`, `48016`, `54407`, `55861`, `55875`, `56057`, `59536`, `65140`, `67956`, `69875`, `71252`, `71372`, `75404`, `79385`, `80070`, `82614`, `84927`, `86275`, `89542`, `89641`, `91338`, `92948`, `93459`, `95984`, `97059`, `97509`, `99408`, `101957`, `103746`, `107543`, `108865`, `111805`, `113170`, `118323`, `119593`, `121010`, `124060`, `126204`, `131976`, `132148`, `132224`, `134470`, `139315`, `140963`, `147335`, `147837`, `150065`, `152108`, `152969`, `154700`, `154944`, `155226`, `159749`, `160156`, `162010`, `162730`, `165234`, `166700`, `168752`, `175628`, `179721`, `179725`, `180047`, `180438`
-  - **Phase-level check** (113 machines traced: F2 113 by their pre-check family; shape-change trace to 2^32, `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. **Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio (moved to F1) (14): `21328` (x3/2), `30875` (x4/3), `53125` (x3/2), `65944` (x3/2), `82614` (x3/2), `92948` (x3/2), `107543` (x4/3), `121010` (x3/2), `126128` (x3/2), `134470` (x3/2), `160156` (x3/2), `162473` (x3/2), `176107` (x4/3), `179721` (x3/2). Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (24): `5788`, `10642`, `11019`, `15252`, `16113`, `16554`, `16609`, `26895`, `29825`, `32304`, `37988`, `41677`, `46435`, `49956`, `59536`, `100726`, `107208`, `132224`, `139315`, `147837`, `154944`, `163738`, `180047`, `180438`. **Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (37): `279`, `4905`, `12600`, `25239`, `26350`, `26463`, `32883`, `34042`, `34590`, `36670`, `40254`, `40600`, `54407`, `55861`, `56057`, `65140`, `67956`, `68273`, `69875`, `71252`, `71372`, `77933`, `84927`, `91338`, `95984`, `97059`, `101957`, `103746`, `108865`, `113170`, `131976`, `132148`, `136824`, `147335`, `150065`, `152108`, `154700`. Too few stages in 2^32 steps to tell (38).
+  - **Phase-level check** (447 machines traced: F2 113, F5 45, F6 49, F7 181, F8 59 by their pre-check family; shape-change trace to 2^32, `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. **Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio, stable to < 1.5% (moved to F1 when the sweep rule is a clean integer transfer or the main shape is exact) (15): `21328` (x3/2), `30875` (x4/3), `45924` (x4/3; NOT moved: coarse shape key, F7), `53125` (x3/2), `65944` (x3/2), `82614` (x3/2), `92948` (x3/2), `107543` (x4/3), `121010` (x3/2), `126128` (x3/2), `134470` (x3/2), `160156` (x3/2), `162473` (x3/2), `176107` (x4/3), `179721` (x3/2). Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (46): `5788`, `8646`, `10642`, `11019`, `15252`, `16113`, `16554`, `16609`, `26895`, `29825`, `32304`, `37988`, `39050`, `41157`, `41677`, `46435`, `49413`, `49956`, `50372`, `58767`, `59536`, `65826`, `66813`, `67137`, `68184`, `69753`, `91503`, `92170`, `95765`, `100296`, `100726`, `107208`, `123029`, `124651`, `127123`, `132224`, `133909`, `139315`, `141118`, `141594`, `147837`, `154944`, `163738`, `180047`, `180438`, `181655`. **Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (116): `279`, `4608`, `4905`, `6741`, `9516`, `12600`, `14847`, `15414`, `16925`, `18046`, `21494`, `21883`, `25221`, `25239`, `25358`, `25624`, `26127`, `26350`, `26463`, `30773`, `32883`, `34042`, `34590`, `35160`, `35717`, `36498`, `36670`, `40254`, `40600`, `40644`, `44840`, `45361`, `48815`, `50923`, `51709`, `52677`, `54407`, `54596`, `55861`, `56057`, `59397`, `60274`, `60575`, `65140`, `66058`, `67879`, `67956`, `68273`, `68358`, `69417`, `69875`, `71252`, `71372`, `72270`, `73071`, `74982`, `75094`, `75248`, `77294`, `77933`, `78424`, `84927`, `87254`, `91338`, `95029`, `95916`, `95984`, `96519`, `97059`, `100684`, `101395`, `101957`, `103746`, `103901`, `104518`, `104920`, `105740`, `108865`, `110453`, `113170`, `114265`, `116372`, `118184`, `122192`, `125689`, `126530`, `128933`, `131324`, `131976`, `132148`, `133227`, `136824`, `137602`, `138104`, `139325`, `140043`, `144461`, `147101`, `147121`, `147335`, `149707`, `149962`, `150065`, `152108`, `154101`, `154700`, `161169`, `164326`, `166072`, `166286`, `166820`, `167198`, `169745`, `175040`, `176216`, `181043`. Too few stages in 2^32 steps to tell (270).
 - **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (49): `1309`, `4608`, `8002`, `9123`, `14847`, `16925`, `18251`, `19219`, `25358`, `34090`, `35717`, `39050`, `44531`, `44742`, `44840`, `50372`, `60438`, `65826`, `67879`, `70977`, `72026`, `73584`, `75248`, `82139`, `87254`, `91503`, `92170`, `95029`, `98520`, `104518`, `106698`, `110703`, `110862`, `113677`, `127123`, `127566`, `130302`, `133227`, `135376`, `144461`, `157488`, `157503`, `157647`, `165799`, `166286`, `167198`, `174393`, `175040`, `181063`
 - **Rare near-halt machines: the state holding the halting transition is entered <= 20 times in 2^29 steps, always in the SAME local tape context** — the whole halting question reduces to 'is that state only ever entered in this context?'; candidates for a halting-context invariant proof (and the big sibling groups S01-S03 are all of this kind; members differ only in the rarely-used state) (42): `9129`, `12989`, `13768`, `18495`, `19849`, `25702`, `25839`, `26817`, `34517`, `45197`, `58579`, `59221`, `59893`, `65180`, `67596`, `67635`, `69987`, `72107`, `79009`, `93836`, `94115`, `95020`, `95740`, `95904`, `97237`, `97302`, `99697`, `114051`, `114464`, `115768`, `121010`, `132708`, `134083`, `136458`, `156951`, `159639`, `160156`, `164766`, `168729`, `170624`, `172498`, `173562`
 - Rare near-halt machines with several entry contexts (27): `2327`, `9169`, `17454`, `21328`, `21561`, `53104`, `58362`, `60779`, `61234`, `64715`, `65140`, `66280`, `67116`, `70169`, `70273`, `82614`, `92948`, `98225`, `103424`, `104936`, `114206`, `114477`, `122751`, `134470`, `139516`, `152797`, `155226`
-  - of these, halting state silent for >= 100x its last visit time (last visit at t, no visit up to 2^29 >= 100 t) (12): `9129`, `53104`, `58579`, `67116`, `70169`, `93836`, `98225`, `114206`, `114464`, `114477`, `152797`, `155226`. E.g. 9129 visited its halting state F only at t=40900 and t=612167 and never again up to 2^33 = 8.6e9 steps (same for 13768, 25839, 65180 up to 2^33): after the transient they run as 5-state cores, and the open question is whether the rare transition into F ever fires again.
+  - of these, halting state silent for >= 100x its last visit time (last visit at t, no visit up to 2^29 >= 100 t) (12): `9129`, `53104`, `58579`, `67116`, `70169`, `93836`, `98225`, `114206`, `114464`, `114477`, `152797`, `155226`. **Silence is not permanent**: 9129 entered F at t=40,900 and 612,167, then not up to 2^33 = 8.6e9, but again at t≈4.74e10 (exact counts from the 2^36 macro run; 9129: 3 entries by 2^36, last at t=47427372048; 13768: 5 entries by 2^36, last at t=18747305091). The rare transition into the halting state keeps firing at rapidly growing intervals, so the halting question for these machines is whether one of these ever-rarer entries happens in a different context — a Cryptid-like structure, not a transient.
+- **Halting-state entries up to 2^36 (exact counts from the macro simulator, `analysis/transition_stats.jsonl`)**. Entries to the state holding the halting transition = uses of that state's other transition. Halting state **never entered in (2^30, 2^36]** (15): `12989` (last t=6436653), `25839` (last t=6437978), `37401` (last t=1031882850), `64715` (last t=946140497), `65140` (last t=8289914), `65180` (last t=408344718), `72107` (last t=166846792), `95020` (last t=210851137), `97302` (last t=408346603), `99697` (last t=570334322), `114051` (last t=166846796), `115768` (last t=166848681), `131953` (last t=669385042), `132708` (last t=210849252), `152797` (last t=733498799).
+  - entered, but sparsely (entries grow slower than t^0.3 over the window) (83): `696`, `2327`, `5380`, `7085`, `9129`, `9169`, `13768`, `14847`, `16113`, `17454`, `18046`, `18495`, `19849`, `21328`, `21561`, `22262`, `25702`, `26463`, `26817`, `29824`, `34517`, `38215`, `41677`, `43701`, `45197`, `51101`, `53104`, `58362`, `58579`, `58953`, `59221`, `59893`, `60779`, `61234`, `66280`, `67116`, `67596`, `67635`, `69987`, `70169`, `70273`, `72232`, `75404`, `75625`, `79009`, `82614`, `82928`, `92948`, `93836`, `94115`, `95740`, `95904`, `97237`, `103424`, `104936`, `111363`, `113824`, `114206`, `114464`, `114477`, `119593`, `121010`, `122751`, `125234`, `130046`, `133258`, `134083`, `134470`, `136458`, `139516`, `140108`, `144803`, `155590`, `156951`, `159639`, `160156`, `162730`, `164766`, `168729`, `170624`, `172498`, `173562`, `173888`
+  - entered in the main loop (entries grow like t^>=0.9; halting depends on which symbol is under the head at those entries) — 340 machines.
+  - of the 42 single-context rare near-halt machines, 33 have more entries by 2^36 than by 2^29: `9129` (2→3; 1 new), `13768` (3→5; 2 new), `18495` (3→5; 2 new), `19849` (3→5; 2 new), `25702` (3→4; 1 new), `26817` (3→7; 3 new), `34517` (20→22; 0 new), `45197` (3→4; 1 new), `58579` (2→3; 1 new), `59221` (3→5; 2 new), `59893` (7→8; 0 new), `67596` (6→7; 1 new), `67635` (4→7; 3 new), `69987` (7→8; 0 new), `79009` (4→7; 3 new), `93836` (2→3; 1 new), `94115` (3→5; 1 new), `95740` (3→7; 3 new), `95904` (2→3; 0 new), `97237` (2→3; 0 new), `99697` (3→4; 0 new), `114464` (2→3; 1 new), `121010` (19→25; 0 new), `134083` (3→6; 2 new), `136458` (4→7; 3 new), `156951` (7→8; 0 new), `159639` (4→7; 3 new), `160156` (20→26; 1 new), `164766` (7→8; 0 new), `168729` (3→4; 1 new), `170624` (5→12; 5 new), `172498` (5→6; 1 new), `173562` (5→12; 5 new). (n new) = block-level entry contexts (entry state, side, k-cell block) first seen after 2^30; block alignment varies, so a new block context is not necessarily a new cell-level context.
+- **Same-table groups (exact, `analysis/same_table_groups.json`)**: 335 machines (130 groups) share their full transition table — including the halting transitions — with at least one other holdout, up to state renaming and L/R mirror; they differ only in the start state. The 608 holdouts are only **403 distinct tables**. A start-independent invariant (closed tape language / CTL-style certificate) for a table that contains all its members' initial configurations settles the whole group. 243 of 298 member pairs are in the same behaviour family (different start states can lead to different long-run behaviour). Sizes: 5×2, 4×12, 3×45, 2×71. See the table below.
 - **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).
 - Macro-map fitting: 66 transfer-rule machines had >= 8 macro steps observed; 1 have a fitted per-residue affine macro map that is exact on >= 99% of observed steps: `155226` (see `dynamics.md`; empirical fits, not proofs).
 - **Clean log growth (constant cells per doubling of time; binary-counter-like) — try counter-specific methods (FAR/CPS with larger windows, carry-rule induction)** (39): `3919`, `4320`, `9074`, `14216`, `17826`, `22247`, `23933`, `28035`, `32161`, `39952`, `48098`, `49767`, `51101`, `53104`, `56057`, `60498`, `65140`, `65692`, `66280`, `67116`, `70169`, `74449`, `83189`, `85227`, `95121`, `97431`, `98225`, `111363`, `112145`, `113824`, `114206`, `114477`, `123390`, `124655`, `128126`, `132322`, `139327`, `163594`, `168016`
@@ -134,6 +154,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 - `1RB0LA_1LC0RD_0LD1LA_1LF0RE_1LB1RE_1RD---` (id 34517, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 - `1RB1LF_0RC1RD_1LA1LD_1LE0RA_---1LC_0LA1LA` (id 35366, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]
 - `1RB1RF_1LC1RD_1LA1LC_1RA0RE_1RD1LA_---0LE` (id 38519, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+- `1RB0LE_1RC1RE_0RD1RC_1LA0LB_1LF0RB_---1LD` (id 45924, C40): COLLATZ-LIKE (phase level): sweep ratio 4 (cells 2) but stage totals grow by a constant ≈4/3 per stage (plateaus:clean-ratio-1.334)
 - `1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC---` (id 47099, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [-3, 5]
 - `1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_---1LB` (id 48709, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]
 - `1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB` (id 48788, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [0, -3, 2]
@@ -197,6 +218,143 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 - `1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA` (id 174634, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2, 0]
 - `1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD` (id 176107, C05): COLLATZ-LIKE (phase level): sweep ratio 1/3 (cells 4/3) but stage totals grow by a constant ≈4/3 per stage (clean-ratio-1.334)
 - `1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA` (id 179721, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 1) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.500)
+
+## Same-table groups (identical tables, different start state)
+
+Exact table comparison (no simulation). `start` = the member's start state in the reference table. 130 groups, 335 machines, 403 distinct tables among the 608 holdouts.
+
+| group | reference table | members (start state) | families |
+|---|---|---|---|
+| T001 | `0LB---_1RC0LD_1RD0RB_1LB0LE_1LF0RC_1RE1LA` | `14847`(B) `54407`(C) `71372`(E,mirror) `157647`(D,mirror) `166700`(F) | F2×3, F6×2 |
+| T002 | `0LB1LC_1RD0RD_1RE0LA_1LA---_1RF1RE_1RB0RC` | `50114`(D,mirror) `121862`(F) `126123`(B) `139893`(C) `155803`(E) | F8×3, F7×2 |
+| T003 | `0LB---_1RC0LD_1RD0RB_1LB0LE_1LF0RC_1LD1LA` | `4608`(E,mirror) `44840`(B) `93459`(D,mirror) `95984`(C) | F6×2, F2×2 |
+| T004 | `0LB0LC_1LD0RC_0RB0LE_1LF0LA_1RC---_1RB1LA` | `5788`(B,mirror) `26895`(F) `49413`(E) `58767`(D,mirror) | F2×2, F7×2 |
+| T005 | `0LB---_1RC1RD_1RD1RC_1LE0RB_1LF1LE_1LA0LD` | `7085`(C) `58953`(D,mirror) `75625`(F,mirror) `144803`(B) | F8×4 |
+| T006 | `0LB0LC_1LC1LD_1RE1LA_1LF0RD_1RB1RE_1LB---` | `9074`(E) `20489`(B,mirror) `44966`(D,mirror) `98843`(F,mirror) | F3×4 |
+| T007 | `1LB---_1LC0RD_1LE1LB_1RB1RF_1LF0LA_1LD0LB` | `10690`(B,mirror) `67840`(D) `92022`(E,mirror) `156554`(F,mirror) | F7×4 |
+| T008 | `0LB1LC_1LD0RE_1LB---_1LF1LA_1RD1RF_1RB0RE` | `16609`(E) `37988`(B,mirror) `59536`(F) `139315`(D,mirror) | F2×4 |
+| T009 | `0LB0LC_1LD1LE_1LB0RD_1RC0RA_1LB1LF_1LA---` | `17454`(F,mirror) `58362`(B,mirror) `103424`(D) `104936`(C,mirror) | F1×4 |
+| T010 | `0LB---_1LC0LD_1RE1LB_1LB0LA_1RF0RE_1RB0RB` | `29824`(D,mirror) `37401`(B,mirror) `130046`(E) `155590`(F) | F3×4 |
+| T011 | `0LB0LC_1LD1LE_1LA0RF_1RC0RD_1LA---_1RD0LE` | `32883`(D) `40600`(B,mirror) `103746`(C,mirror) `131976`(F) | F2×4 |
+| T012 | `0LB---_1LC1LB_1RD0LE_1RE1RC_1RA0RF_0RC1RF` | `36364`(D) `63327`(C) `83242`(E) `99431`(B,mirror) | F8×3, F7×1 |
+| T013 | `0LB0LC_1LD0RE_1LF---_0LF1LB_1RB0RA_1LE1LA` | `47099`(B,mirror) `78977`(C,mirror) `116343`(F,mirror) `145615`(E) | F1×4 |
+| T014 | `0LB---_1LC1LB_1RD0LE_1RE1RC_1RA0RF_0RC0RF` | `50436`(D) `117546`(E) `123029`(B,mirror) `123915`(C) | F7×4 |
+| T015 | `0LB---_1RC0LD_1LE0RB_1LB0LE_1LF0RE_1LD1LA` | `3006`(C,mirror) `75404`(F,mirror) `122192`(B) | F2×2, F7×1 |
+| T016 | `0LB---_1LC1RC_1LD1RE_1RB1LF_1LE0RB_0LC0LA` | `3292`(C,mirror) `22465`(D) `126070`(B,mirror) | F1×3 |
+| T017 | `0LB---_1LC0LC_1RD0RE_1LF0RC_1RB1LA_1LA1LD` | `8002`(F,mirror) `10442`(C) `95029`(B,mirror) | F6×2, F5×1 |
+| T018 | `0LB---_1LC0LD_1RD0LE_0RE0RD_1LF0RB_0LB0LA` | `9129`(E,mirror) `45197`(B,mirror) `93836`(C) | F7×3 |
+| T019 | `0LB---_1LC0LD_0RD0RE_1LB0LF_1RD1RC_1RC1LA` | `10642`(E) `16554`(D,mirror) `32304`(B,mirror) | F2×3 |
+| T020 | `0LB1LB_1LC0RD_1LD0LA_1RE0LF_1RB1RE_1LA---` | `12600`(D) `152108`(E) `168752`(F,mirror) | F2×3 |
+| T021 | `0LB0LA_1RC0LD_0RD0RE_1RF0RA_1LF---_1LA0RB` | `12989`(F,mirror) `25839`(B) `67596`(D) | F7×3 |
+| T022 | `0LB0LA_1RC0LD_0RD0RE_1RF0RA_1RA---_1LA0RB` | `13768`(D) `69987`(B) `156951`(F,mirror) | F7×3 |
+| T023 | `0LB---_1RC1LD_1RE0RB_1RD0LF_0RF1RB_1RA1LB` | `18046`(C) `103901`(F) `180268`(B) | F7×3 |
+| T024 | `0LB---_1LC0RD_1LE0LA_1LA1RE_0RD0RF_0RC1RF` | `18251`(B,mirror) `106698`(C,mirror) `174393`(D,mirror) | F6×3 |
+| T025 | `---0LB_1LC1RD_1LE0LC_1LC0RF_1LF1LA_1RB0RF` | `18358`(D,mirror) `125786`(C,mirror) `154101`(E,mirror) | F4×2, F7×1 |
+| T026 | `0LB---_1LC0RD_0LD0LA_1LE0LF_1RF0LB_0RB0RF` | `18495`(D,mirror) `25702`(E) `94115`(B,mirror) | F7×3 |
+| T027 | `0LB0RC_1RD0LA_1LA---_1RE0LF_1RF1RB_1RA0RD` | `19442`(C,mirror) `23154`(B) `115779`(D) | F7×3 |
+| T028 | `0LB---_0LC0LB_1RD0LE_0RE0RA_1RF0RB_1LB0RC` | `19849`(E) `26817`(F,mirror) `95740`(C) | F7×3 |
+| T029 | `0LB0LA_1RC1RD_1RB1LE_1LA0RD_1LF0LC_1RD---` | `21328`(F) `119593`(E,mirror) `160156`(D,mirror) | F1×3 |
+| T030 | `0LB0LA_1RC0LD_0RD1RE_1RF0RA_1RA---_1LA0RB` | `21561`(E) `114051`(F,mirror) `115768`(B) | F7×3 |
+| T031 | `0LB---_1LC0LD_1RE1LB_1LB1LA_1RF0RE_0LD0RB` | `22262`(D,mirror) `113824`(B,mirror) `131953`(E) | F3×3 |
+| T032 | `0LB0RC_1RD0LA_1LA---_1RE1RD_1RF0RB_1RA1LE` | `24506`(C,mirror) `54866`(D) `76942`(F) | F8×3 |
+| T033 | `---0LB_1LC1LB_1RD0RA_1LB1RE_1RC1RF_1RD0RD` | `28031`(B,mirror) `103931`(C) `167030`(E) | F8×2, F7×1 |
+| T034 | `0LB0RC_1RD0LE_1RA0RB_1LB0RA_1LD1LF_1LA---` | `29687`(F,mirror) `102105`(D,mirror) `105641`(B) | F7×3 |
+| T035 | `0LB---_1RC0LD_1RD0RB_1LB0LE_1LF0RC_1RC1LA` | `37843`(B) `84927`(D,mirror) `86275`(C) | F2×2, F7×1 |
+| T036 | `0LB0RA_1RC1LD_1RE1LF_1RF---_1LC1LA_1LA0LF` | `39511`(B) `42011`(C) `97509`(F,mirror) | F2×3 |
+| T037 | `---0LB_1LC1RD_1LE0RB_1LF0LA_0LD1LC_0RB1RF` | `42170`(D,mirror) `160345`(C,mirror) `164391`(B,mirror) | F7×3 |
+| T038 | `0LB0RC_1LD0LE_1RA1RC_1RA---_1LF0RB_1LA1LE` | `42815`(F,mirror) `54596`(C) `135173`(B,mirror) | F8×3 |
+| T039 | `---0LB_0LC0RA_1LD1LC_1RE0LD_1RB0RF_0RD1RF` | `46435`(C,mirror) `91503`(D) `180438`(E) | F2×2, F6×1 |
+| T040 | `0LB0RC_1RD0LA_1LA---_1RE0RA_1RF0RB_1RA1LE` | `48565`(B) `55079`(C,mirror) `139962`(D) | F8×3 |
+| T041 | `0LB---_0LC0LD_1RE0RF_1LF0LC_1RD1RE_1LA0RC` | `48815`(F,mirror) `96519`(D,mirror) `104518`(C) | F7×1, F8×1, F6×1 |
+| T042 | `---0LB_1LA0RC_1LD1RE_1LE0RF_1RC0LD_1RD1RB` | `50372`(D,mirror) `87254`(F) `167198`(C,mirror) | F6×3 |
+| T043 | `0LB---_1LC1LB_1RD0LE_1RE1RC_1RA0RF_0RC1LA` | `56722`(B,mirror) `126068`(C) `157718`(D) | F1×2, F8×1 |
+| T044 | `0LB0LC_0RD0RE_1LE0LF_1LD1RA_1RB0LC_1LC---` | `59397`(E) `108865`(F,mirror) `118323`(C,mirror) | F2×2, F7×1 |
+| T045 | `0LB0LA_1RC0LD_0RD0RE_1RF0RA_1RB---_1LA0RB` | `65180`(F,mirror) `97302`(B) `172498`(D) | F7×3 |
+| T046 | `0LB---_1LC0RD_1RB1LE_1LF1RF_1LB1LA_0LC0RB` | `65352`(E,mirror) `76238`(C) `119197`(D,mirror) | F1×3 |
+| T047 | `0LB---_1RC1LD_1LB0RE_0LC1LA_1RF1LD_1LD0RC` | `65944`(B) `126128`(E) `162473`(C,mirror) | F1×3 |
+| T048 | `0LB---_1LC0RD_1LE1LB_1RF0LA_1RF0LD_1RB1RF` | `66704`(B,mirror) `95765`(E) `139727`(C,mirror) | F7×3 |
+| T049 | `0LB---_1LC1LB_1RD0LE_1RE1RC_1LB0RF_0RC0RA` | `67137`(E,mirror) `127983`(D) `155900`(C) | F7×3 |
+| T050 | `0LB0LA_1RC0LD_0RD1RE_1RF0RA_1RC---_1LA0RB` | `67635`(F,mirror) `79009`(B) `95904`(D) | F7×3 |
+| T051 | `0LB0LC_1RC0LD_0RE0RB_1LB0LF_1LF0RB_1LA---` | `67879`(F,mirror) `98520`(D,mirror) `122390`(E,mirror) | F6×2, F1×1 |
+| T052 | `0LB---_1LC0RD_1RB0LE_0RF0RC_0LD1LA_1LB1RF` | `67956`(B,mirror) `126204`(C) `162730`(F,mirror) | F2×3 |
+| T053 | `0LB---_0LC0LD_1LE1RA_0RF0RD_1RD0LF_1LB0RC` | `69016`(C,mirror) `70490`(E) `123261`(F,mirror) | F7×3 |
+| T054 | `0LB---_1LC0LD_1RE1LF_1LB1LA_1RF0RF_0LD0RE` | `75094`(D,mirror) `100684`(B,mirror) `164326`(E) | F5×3 |
+| T055 | `---1LB_1RC0LD_0RE1RB_1RF1LF_1RD1RC_1LA0LB` | `88925`(E) `127908`(D) `132972`(B) | F8×3 |
+| T056 | `0LB---_0LC1LA_1LD0LE_1RE0LF_0RF0RE_1LB0RC` | `95020`(F,mirror) `132708`(D) `134083`(C,mirror) | F7×3 |
+| T057 | `0LB---_0RC0RB_1LD0RE_0LE1LA_1LF0LB_1RB0LC` | `97237`(E,mirror) `136458`(C,mirror) `159639`(F) | F7×3 |
+| T058 | `0LB---_1LC0RD_0LD0LC_1RE0LF_0RF0RA_1RB0RC` | `99697`(F) `170624`(B,mirror) `173562`(D) | F7×3 |
+| T059 | `---0LB_1RC0LD_1LD0RE_1RB1LF_1RA0RB_1LB1LD` | `101395`(C,mirror) `105740`(D) `149962`(B) | F7×3 |
+| T060 | `0LB0LA_1LC1RD_1RE0LA_1RC0RF_0LD0RC_1RB---` | `1309`(B,mirror) `75248`(D) | F6×2 |
+| T061 | `---1LB_0LC1LC_0LD0LB_1LE0LA_1RF0RE_1LB1RE` | `2090`(F,mirror) `154944`(E) | F2×2 |
+| T062 | `0LB1RA_1RC0LC_1RD1LE_1LE0RE_1LF0RD_1LA---` | `3389`(D,mirror) `66567`(B) | F7×2 |
+| T063 | `1LB---_1RC0LD_1RE0RC_1LB1LD_1RF0RB_1RA1LD` | `5380`(F) `173888`(E) | F7×2 |
+| T064 | `0LB---_1RC0RD_1RE0RB_1LE1LA_0LF0LC_0LB1LD` | `8754`(B) `124060`(D,mirror) | F2×2 |
+| T065 | `1LB---_1LC1RB_1LD1LE_1LF0LF_1LA0RE_1RB1LD` | `9123`(F) `60438`(B,mirror) | F6×2 |
+| T066 | `0LB0RB_1RC0LD_1LE0RC_1LB---_0LF1LB_0RB1LA` | `9146`(B) `10681`(C,mirror) | F2×2 |
+| T067 | `---1LB_1RC1LD_1LE0RF_1LC0LA_1RD0RC_0RE0LD` | `11019`(D,mirror) `36670`(C,mirror) | F2×2 |
+| T068 | `0LB---_0LC0RD_1LE1LD_1RF0LA_0RB1LC_1RE0RF` | `11596`(D) `110703`(F) | F7×1, F6×1 |
+| T069 | `---1LB_1LC1LD_1RE0LE_0RE1LA_1LB1RF_1LC0RB` | `12692`(E,mirror) `24566`(C) | F7×2 |
+| T070 | `0LB---_1RC0LD_1RD1RA_1LE0RB_1LF0LE_1RD0LB` | `16113`(B) `26463`(F) | F2×2 |
+| T071 | `---1LB_0LC0LD_1RD1RE_1RF1LE_1LA0RF_0LC1RC` | `18397`(C) `176216`(D) | F7×2 |
+| T072 | `---1LB_1LC0RD_1RE0LE_1LC1LF_1LD1RB_0RE1LA` | `19219`(E,mirror) `44531`(D,mirror) | F6×2 |
+| T073 | `0LB0LC_0LD0LE_1LB0RF_1LF0RA_1LA---_1RC0RF` | `21494`(E,mirror) `142609`(F) | F7×2 |
+| T074 | `0LB---_1RC0LD_1LD0RC_0LE1LF_0RB1LA_1LC1LB` | `21606`(C,mirror) `74449`(B) | F3×2 |
+| T075 | `---1LB_1RC0LB_1RD1RE_1LF0RE_1RC0RD_0LA1RE` | `21851`(E) `71111`(C) | F7×2 |
+| T076 | `0LB0LC_1LD1RD_1LE0RF_1LF---_1LA0LE_1RC1RF` | `25733`(F) `129932`(C,mirror) | F7×2 |
+| T077 | `0LB0LC_0LD0RE_1RE1RB_1RC0RF_1LF---_1LA1RD` | `26350`(E,mirror) `132148`(C) | F2×2 |
+| T078 | `1LB---_1LC0RD_1LE1LE_1RC1RB_1LF1LA_1RD0LC` | `27795`(E,mirror) `43527`(A,mirror) | F3×2 |
+| T079 | `0LB0RC_0RD1LE_0RD1RB_1RA0LF_1LA0LE_1LD---` | `29537`(E,mirror) `129771`(D) | F7×2 |
+| T080 | `---0LB_1LC0RD_0LE0LC_1RB0RD_1RE1RF_1LA0LF` | `29825`(D) `147837`(B,mirror) | F2×2 |
+| T081 | `0LB0RC_0LA1RD_1LE0RB_1LE---_1RF0LC_1RA0RF` | `30773`(D,mirror) `114265`(F) | F7×2 |
+| T082 | `0LB1RC_1RD0LD_1LA1LE_1RA0LC_1LF0RE_1LC---` | `33448`(B) `76289`(E,mirror) | F5×2 |
+| T083 | `---1LB_1RC1RD_1LA0RB_1LE0LC_1RC1LF_0LE0LD` | `34042`(E) `132224`(D,mirror) | F2×2 |
+| T084 | `0LB---_0LC1LA_1LD1LB_0RE0LA_1RF1RD_1LD0RD` | `34590`(E) `37222`(F,mirror) | F2×1, F7×1 |
+| T085 | `---1LB_1LA0LC_1LD0RE_1RE0LB_1RF1RD_1RC1RF` | `35069`(C,mirror) `172044`(E) | F7×2 |
+| T086 | `0LB---_1LC0RD_1LE0LD_1LA0RE_1RB0RF_0LB1RB` | `36703`(D,mirror) `87181`(E) | F7×2 |
+| T087 | `---1LB_0LC0RB_1RD1LD_1RE1LA_1RB0LF_0LB1LF` | `38215`(E) `111363`(C) | F3×2 |
+| T088 | `---1LB_1LC1LD_1RE0LF_1LA0LC_1RD0RC_0RB1LE` | `39050`(E) `92170`(B,mirror) | F6×2 |
+| T089 | `---1LB_0LC1LD_1LA1RC_1LE0RF_1LF0LD_1RC1RD` | `39952`(E,mirror) `133770`(D,mirror) | F3×2 |
+| T090 | `---0LB_1LC0RD_1LD1LB_0RE0RA_0RC0RF_1RB1RE` | `40254`(C,mirror) `91338`(B,mirror) | F2×2 |
+| T091 | `1LB---_1RC0LC_1RD0LB_1LC0RE_1RF1RE_1RC1RA` | `44149`(C) `104106`(B) | F7×2 |
+| T092 | `0LB---_1LC0LB_0LD0LE_1RF1RA_1LB0RF_1RE0RD` | `45361`(F) `85142`(B,mirror) | F7×2 |
+| T093 | `0LB---_1RC1RD_1LE0RB_0RC0LD_1LB0LF_1LC0LA` | `48016`(B) `179725`(F,mirror) | F2×2 |
+| T094 | `---1LB_1LC0LB_0LD0RE_1RB1LA_1RF1RE_1RC1LF` | `48098`(B,mirror) `168016`(E) | F3×2 |
+| T095 | `0LB---_1LC1LA_1RD0LD_1LB0RE_0RD0RF_1RE1RD` | `48788`(C) `141950`(D,mirror) | F1×2 |
+| T096 | `0LB1LA_1RC1LD_1RE---_1LA0RA_1LC1RF_1RD0RE` | `49956`(F) `147121`(E,mirror) | F2×1, F5×1 |
+| T097 | `---1LB_1RC0RC_1LD1RB_1LA0LE_0LF1LE_1LB1LD` | `50378`(B) `148224`(F,mirror) | F7×2 |
+| T098 | `---1LB_1RC1LD_1RD0LE_0LF0RD_0LD1LE_1RB1LA` | `51101`(F) `72232`(B) | F3×2 |
+| T099 | `0LA1RB_0RC---_1RD0RE_1LE0RF_0LF0LE_1RA0LC` | `54516`(F) `144992`(C) | F7×2 |
+| T100 | `0LB---_1RC0RD_1LD0RE_0LE0LD_1RF0LB_0RB0RA` | `59221`(B) `59893`(C,mirror) | F7×2 |
+| T101 | `---1LB_1LC0LB_1LD1LE_1RE1RC_0LA1RF_1RF0RD` | `60575`(B,mirror) `154700`(D) | F7×1, F2×1 |
+| T102 | `---1LB_1LC0RD_0LE0RE_0RE0LF_1RB1RF_1LA1RE` | `66058`(B,mirror) `175040`(E) | F7×1, F6×1 |
+| T103 | `---0LB_1LC0LD_1RE1LB_1LE1LB_0LF0RE_1RC1LA` | `68358`(D,mirror) `72270`(B,mirror) | F5×2 |
+| T104 | `---1LB_1RC0LD_1RD0RE_1RE0LD_1LA1RF_1RC0RF` | `69417`(F) `169745`(D) | F5×2 |
+| T105 | `1LB---_1RC0RB_1LD0LC_1RE0LF_1LB0RD_1LE0LA` | `69718`(D) `112382`(F,mirror) | F8×2 |
+| T106 | `0LB---_1LC0RD_0LE1LB_1RB0RF_1LD1LA_0LB0RE` | `71717`(D) `149064`(B,mirror) | F7×2 |
+| T107 | `0LB---_1LC0RD_1LE1LC_0RE1RA_1RF0LB_1RB1RE` | `72859`(E) `133909`(B,mirror) | F7×2 |
+| T108 | `---1LB_1RC0RC_1LD1RB_1LA0LE_0LF1LE_1RB1LD` | `73071`(B) `117020`(F) | F7×2 |
+| T109 | `---0LB_1LC1LB_1RD0RA_1LB1RE_1RC1RF_0RD0LE` | `73584`(C) `129887`(B,mirror) | F6×1, F7×1 |
+| T110 | `---1LB_1LC0RD_1LE1LF_1RB0RF_1RB1RC_0RA0LC` | `74982`(D) `132695`(C,mirror) | F7×2 |
+| T111 | `1LB---_1RC1RB_1LD0RB_1LE0LD_1LF0LC_1LA1RB` | `78071`(F,mirror) `111043`(D,mirror) | F7×2 |
+| T112 | `0LB0RC_1RA0RD_1RE0LF_1RF---_0RA1RB_1LC0LE` | `79385`(C) `99408`(D) | F2×2 |
+| T113 | `---0LB_1LC1LB_0RD0LE_1RF1RD_1LE0LF_1LA1RC` | `81504`(B,mirror) `92364`(D) | F8×2 |
+| T114 | `0LB0LA_1RC1RD_1RB1LE_1LA0RD_1LF0LC_1LA---` | `82614`(F,mirror) `92948`(E,mirror) | F1×2 |
+| T115 | `1LB---_1LC0LD_1RE0LF_1LB1LA_1RF0RF_1LB0RE` | `83065`(C) `131775`(B,mirror) | F7×2 |
+| T116 | `0LB0RC_1LD0RE_1LE1LA_0LC1LF_1RB0RA_1LD---` | `87823`(F,mirror) `89727`(C,mirror) | F7×2 |
+| T117 | `0LB0LA_1RB0RC_1LA1RD_1RE0RC_1RC1RF_1RD---` | `98225`(E) `140108`(F) | F3×2 |
+| T118 | `0LB0LC_1RC0LD_0RE0RF_1LA---_1LD0RC_0LA0RB` | `100726`(E,mirror) `163738`(B) | F2×2 |
+| T119 | `---1LB_1RC0LB_1RD1LC_1LC1RE_1RF0RD_1LA1LF` | `104840`(C) `124655`(D,mirror) | F3×2 |
+| T120 | `0LB---_0LC0LA_1LD0RE_1RF1LF_1RC1LB_1LB0RC` | `104920`(F,mirror) `149506`(D) | F7×1, F1×1 |
+| T121 | `0LB---_1LC1LB_1LD0RE_1RC1LA_1RC1RF_0LD0RC` | `107251`(D) `124153`(C,mirror) | F7×1, F8×1 |
+| T122 | `0LB1RC_1LD1LE_1LE0RA_1LF1LA_1LB0RE_1RC---` | `108051`(C,mirror) `139327`(D,mirror) | F3×2 |
+| T123 | `---0LB_1LC1RD_1LE1LF_1LA0RC_1RB1LD_0RB1LE` | `110862`(C,mirror) `157488`(B,mirror) | F6×2 |
+| T124 | `0LB1LC_1LD0LE_1LB---_1RF1LA_1LA0RD_1RB0RF` | `112769`(F) `152969`(B,mirror) | F1×1, F2×1 |
+| T125 | `0LB---_1RC0LD_0RD1RA_1RE0RF_1LF0RB_0LB0LF` | `114464`(B) `168729`(D) | F7×2 |
+| T126 | `0LB0LA_1RC1RD_1RB1LE_1LA0RD_1LF0LC_1RB---` | `121010`(D,mirror) `134470`(E,mirror) | F1×2 |
+| T127 | `0LB0RA_0RC0LD_1RE0LA_1LC1LF_1LB0RA_1LE---` | `122751`(E,mirror) `139516`(F,mirror) | F3×2 |
+| T128 | `---1LB_1LC1LD_1RE0LD_1RC1LB_1RA0RF_1LE0RC` | `125689`(F,mirror) `144461`(B,mirror) | F7×1, F6×1 |
+| T129 | `0LB0RA_1RC1LD_1RA---_1LE1LF_1LA0LF_0RB0LC` | `128426`(C) `162010`(D,mirror) | F3×1, F2×1 |
+| T130 | `---0LB_1LC1RD_1LE0LF_1RE1LA_1RF0LD_0RB0RE` | `145349`(C,mirror) `158007`(B,mirror) | F1×2 |
 
 ## Sibling groups (transition tables differ in <= 2 entries)
 
@@ -274,6 +432,23 @@ Machines that agree on every transition used more than 1000 times in 2^28 steps 
 | 2 | F2-exponential-counter ×1, F3-log-counter ×1 | `150065` `163183` |
 | 2 | F3-log-counter ×2 | `22262` `29824` |
 
+## Late-core groups
+
+Machines whose tables agree, up to state renaming and L/R mirror, on every transition actually used in the late window (2^30, 2^36] (exact use counts from the macro simulator; halting, never-used and transient-only transitions masked). Members run the same table in the long run, but from different configurations, so this is a hint for sharing a proof technique, not an equivalence. Of 129 such groups, those that are exactly a same-table group (identical full tables) are omitted here; 10 groups, 32 machines remain: these share their late table only because transient-only or never-used transitions are masked.
+
+| size | core states | families | late core (canonical) | members |
+|---|---|---|---|---|
+| 10 | 5 | F7-list-of-counters ×10 | `------_0LC---_1LD0LE_1RE0LF_0RF0RE_1LB0RC` | `12989` `25839` `65180` `72107` `95020` `97302` `99697` `114051` `115768` `132708` |
+| 4 | 6 | F3-log-counter ×3, F2-exponential-counter ×1 | `1LB---_1LC---_1LD1RC_1RE1LF_1RC0RE_1LA0LD` | `95121` `150065` `163183` `163594` |
+| 3 | 6 | F3-log-counter ×3 | `0LB---_1LC0LD_1RE1LB_1LB0LA_1RF0RE_1RB0RB` | `29824` `130046` `155590` |
+| 3 | 6 | F7-list-of-counters ×3 | `---1LB_1LC0LD_---1LE_0LA1LD_1RF0RF_1LB1RE` | `50378` `73071` `148224` |
+| 2 | 6 | F5-cubic-multicounter ×2 | `---1LB_0LA1RC_0RD1RC_1RB1RE_1LF0LC_---1LE` | `21883` `149707` |
+| 2 | 5 | F3-log-counter ×2 | `------_---0LC_1RD0RE_1LF1RC_1RC---_1LB0LF` | `37401` `131953` |
+| 2 | 6 | F3-log-counter ×2 | `---1LB_---1LC_1LD0LC_0LA0RE_1RF1RE_1RD1LF` | `48098` `54294` |
+| 2 | 5 | F2-exponential-counter ×1, F3-log-counter ×1 | `------_0LC0LB_1RC0RD_1LB1RE_1RF0RD_1RD---` | `65140` `152797` |
+| 2 | 6 | F1-cryptid-like ×2 | `---1LB_---1LC_1LA0RD_1RE1LF_1RC1RC_0LD1LD` | `151747` `159080` |
+| 2 | 6 | F7-list-of-counters ×2 | `0LB---_1LC0RD_0LD0LC_1RE0LF_0RF0RA_1RB0RC` | `170624` `173562` |
+
 ## Behavioural duplicate groups
 
 Machines with identical width trajectory and identical final tape statistics (likely the same behaviour on the reachable part of the table; one proof may cover the group):
@@ -298,12 +473,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC` (id 3292; alpha 0.492; width 22400; one-sided-R)
     - recR t=134218590 st=C head=15515 w=15516: `1^15 (011)^580 1^13758 0^3`
     - final t=268435456 st=A head=7624 w=22400: `1^3 (011)^1466 1^3222 0^2 (101)^4925`
+    - t=68719476778≈2^36 (macro sim): `1^3 (011)^37120 0 1^161756 0 1^2 D> (011)^30707 01`
 - `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785; alpha 0.493; width 22802; one-sided-R)
     - recR t=134221986 st=B head=15845 w=15846: `1^15 0 1^3202 0 1^12626 0`
     - final t=268435456 st=A head=13069 w=22802: `1^14 0 1^6719 0 1^16066 0`
+    - t=68719596928≈2^36 (macro sim): `1^19 0 1^154185 0 1^215515 A> 1^6`
 - `1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE` (id 12189; alpha 0.496; width 24345; one-sided-R)
     - recR t=134331092 st=A head=19040 w=19041: `(011)^7 (010011)^175 0 (101)^6 (001101)^1598 (011)^5 (010011)^1391 0^2`
     - final t=268435456 st=F head=19625 w=24345: `(011010)^3 (110100)^352 1^2 0 (101)^6 (001101)^1336 (011)^3152 (01)^3 (110101)^786`
+    - t=68719620175≈2^36 (macro sim): `11010 1^2 0 (101)^5 10 (100110)^20 (101)^6 0^2 1^2 01 (001101)^22 (011)^4 (011010)^558 (110)^4 (110100)^25232 1^2 0 (101)^3 <B (010111)^43766 0101`
 
 <details><summary>all members</summary>
 
@@ -318,12 +496,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE` (id 21328; alpha 0.505; width 30435; one-sided-L)
     - recR t=57946148 st=B head=13890 w=13891: `1^13885 0 1^3 0^2`
     - final t=268435456 st=D head=72 w=30435: `1^72 0^28692 1^3 (01)^833 1^2`
+    - t=68719834062≈2^36 (macro sim): `1^428662 D> 1^3 0 (10)^35268 101 0^3 1`
 - `1RB0RE_0LC1LE_0RD1LD_1RA1LF_1LC0RA_0LB---` (id 53125; alpha 0.495; width 18786; one-sided-R)
     - recR t=134247798 st=A head=13090 w=13091: `01 0^6 1 (010)^5 0^3362 1 0^3 (100)^3233 0^2`
     - final t=268435456 st=E head=8380 w=18786: `01 0^5 1 (010)^6 0^6716 1 0^3 (100)^544 0^3 (110)^3468 1`
+    - t=68719615217≈2^36 (macro sim): `1 0^2 1 (010)^8 01 0^150455 1 <E (101)^50744`
 - `1RB1LC_1LA0RD_0LB1LF_1RE1LC_1LC0RB_0LA---` (id 65944; alpha 0.493; width 22161; one-sided-L)
     - recR t=152308767 st=D head=15937 w=15938: `(010)^5312 0^2`
     - final t=268435456 st=B head=8618 w=22161: `(010)^2873 (011)^3348 1^3498`
+    - t=68719665843≈2^36 (macro sim): `1 <C (110)^89759 1^92968 0 1^2`
 
 <details><summary>all members</summary>
 
@@ -338,12 +519,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC---` (id 21160; alpha 0.467; width 9496; one-sided-R)
     - recR t=148274211 st=A head=7576 w=7577: `001001 0^3 (100)^57 10 1^2 (001)^7 0^3 (100)^99 10 1^2 (001)^1453 0 1^2 (001)^394 0 1^2 (001)^15 0^3 (100)^150 10 1^2 (001)^339 0^2`
     - final t=268435456 st=C head=7905 w=9496: `001001 0^3 (100)^57 10 1^2 (001)^61 0^3 (100)^45 10 1^2 (001)^1453 0 1^2 (001)^394 0 1^2 (001)^166 0 1^2 (001)^5 0^3 (100)^333 10 1^2 (001)^109 010 1^2 (001)^364 0^3 1^3 (001)^17 (011)^145 01`
+    - t=68719476763≈2^36 (macro sim): `(010)^8 (001)^52 0 1^2 (001)^107 0 1^2 (001)^199 001001 0^3 1 0^2 (100)^1248 1001 0^2 10 1^2 0^2 (100)^392 1 0^2 10 1^2 0^2 1 0^2 (100)^164 10 1^2 001 0^2 1 0^2 (100)^336 10 1^2 001 0^2 1 0^2 (100)^836 10 1^2 001 0^2 1 0^2 (100)^6756 (010)^3344 <C 10 1^2 001 0^2 1 0^2 (100)^2163 101 0^2 1^2 001 0^2 1 0^2 (100)^41795 101 0^2 1^2 001 0^2 1 0^2 (100)^12212 1 0^3 1^3 0^2 1 0^2 (100)^260 (101)^4849`
 - `1RB0LA_1LC0RD_0LD1LA_1LF0RE_1LB1RE_1RD---` (id 34517; alpha 0.457; width 19578; one-sided-L)
     - recL t=134227689 st=A head=0 w=12416: `0^2 1^7 (011111)^643 1^5 0^3 (111110)^1303 0^16 1^10 (01111100)^5 0^6 1^10 0 1^5 0^3 (111110)^23 0 0^3 1^5 0^4 1^10 0 1^5 0^3 1 1^4 0 1^5 0^11 1^10 01 1^4 0 1^5 0^6 1^5 0^4 1^5 0 1^10 0^4 1^10 0 1^5 0^3 (111110)^13 1^10 0^3 (111110)^4 0 0^4 1^5 0^6 1 1^4 01 1^4 0^7 1^5 0^8 1^10 0 1^5 0^3 1^5 0 1^10 0^4 1^10 0 1^5 0^10 1 1^4 00 1^5 0^5 1 1^4 0^3 1^5 0^8 1^10 0 1^5 0^3 (111110)^8 0^9 1^15 0^3 1^5`
     - final t=268435456 st=A head=3769 w=19578: `(10)^3 (110)^337 101 0^2 1^7 (001111)^457 (111101)^162 1^9 0^3 (111110)^173 0^263 1^5 0^3 1^10 0^5 (11111000)^68 0^5 1^10 0 1^5 0^3 (111110)^141 0^5 1111101 1^4 0 1^10 (01111100)^563 0^6 1^10 0 1^5 0^3 (111110)^1134 0^4 1^5 0^9 1^10 (01111100)^5 0^6 1^10 0 1^5 0^3 (111110)^23 0 0^3 1^5 0^4 1^10 0 1^5 0^3 1 1^4 0 1^5 0^11 1^10 01 1^4 0 1^5 0^6 1^5 0^4 1^5 0 1^10 0^4 1^10 0 1^5 0^3 (111110)^13 1^10 `
+    - t=68719476737≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `10 1^2 0 (011110)^880 <A 1^2 0^2 1^5 0 1^2 (111011)^6434 1^3 0 1^5 0^5 1^5 0 1^4 (101111)^37424 1 0^1642 1^5 0000 1^5 0^5 (11111000)^411 0^5 1^10 0 1^5 0^3 1^5 0 (111110)^824 1^5 0^5 1^5 0^1698 1^5 0000 1^5 0^5 (11111000)^161 1^4`
 - `1RB1RF_1RC0LD_1LB1RA_1RE1LE_0RC0LB_0RB---` (id 65352; alpha 0.501; width 23933; one-sided-R)
     - recR t=134238837 st=B head=17199 w=17200: `10 1^1379 0 1^2754 0 1^13062 0`
     - final t=268435456 st=E head=18224 w=23933: `10 1^39 0 1^1795 0 1^9478 0 1^6909 (001)^1902 0`
+    - t=68719604911≈2^36 (macro sim): `1^138 0 1^128354 <D (001)^81767 01`
 
 <details><summary>all members</summary>
 
@@ -358,12 +542,15 @@ Growth: *; median alpha 0.33 (range 0.11–0.64). Median tape density (fraction 
 - `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492; alpha 0.328; width 2930; bursty)
     - recR t=137351812 st=D head=2652 w=2653: `1^485 (01)^1083 10`
     - final t=268435456 st=C head=1283 w=2930: `1^328 0^2 (10)^476 1^3 (01)^40 0^2 (101)^521`
+    - t=68719488969≈2^36 (macro sim): `1^1447 <D (01)^7569 0^2 10 1^2 (011)^776 0110 1^2 (01)^1322 0^2 (101)^855`
 - `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770; alpha 0.363; width 6387; one-sided-R)
     - recR t=134235580 st=B head=4621 w=4622: `(01)^828 0^3 (10)^1475 (01)^4 0^3 10`
     - final t=268435456 st=B head=2143 w=6387: `(01)^309 0^3 (10)^760 01 0^2 (10)^2115 (01)^6`
+    - t=68719476815≈2^36 (macro sim): `(10)^31095 0^2 (10)^1500 <C 1 0^2 (10)^43386 0^3 1`
 - `1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD` (id 97525; alpha 0.323; width 2738; alternating-burst)
     - recR t=136385147 st=C head=2161 w=2162: `1^3 0 1^314 (01)^921 0^2`
     - final t=268435456 st=A head=683 w=2738: `1^515 (01)^84 (10)^399 1^1257`
+    - t=68719480820≈2^36 (macro sim): `1^2882 (01)^2229 A> 1010 1^10382`
 
 <details><summary>all members</summary>
 
@@ -378,12 +565,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_---1LA` (id 30875; alpha 0.501; width 23857; one-sided-L)
     - recR t=70421731 st=D head=12806 w=12807: `0 (101)^4268 0^2`
     - final t=268435456 st=D head=2066 w=23857: `(101)^689 (011)^5808 01 0^2 1^4359 0 1^2`
+    - t=68719503045≈2^36 (macro sim): `10 1^2 0 1^2 <E (011)^21279 01 0^2 1^319209 0 1^17 0 1^2`
 - `1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA---` (id 107543; alpha 0.504; width 24876; one-sided-L)
     - recR t=147626627 st=B head=18555 w=18556: `(101)^6185 0`
     - final t=268435456 st=C head=22595 w=24876: `(101)^7532 (001)^590 0^5 (10)^242 (010)^4 0^4 10101`
+    - t=68719540812≈2^36 (macro sim): `10 1^2 0 1^2 (011)^68532 B> (10)^82714 1^2 0101`
 - `1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD` (id 126068; alpha 0.434; width 22720; bursty)
     - recR t=238711692 st=B head=20668 w=20669: `(100)^1142 (10)^3 0 1^6861 (00111)^607 (001)^4 1^6 ([(00111)^3 1^4])^13 0^2 1^3 (001)^4 1^10 (001)^3 1^8 001111111 0^2 1^7 0^2 1^5 (001)^3 1^8 (001)^3 1^4 00111 0^2 1^7 0011 1^3 001 0^2 1^5 (001)^3 1^8 (001)^3 1^6 (001)^3 1^26 (001)^3 1^8 0^2 1^5 (001)^3 1^8 (001)^4 1^6 (001)^3 1^10 001 0^2 1^9 00 1^3 0^2 1^9 (001)^3 1^8 (001)^3 1^10 00100111 0^2 1 ... 11)^3 1^10 (00111)^3 1^4 (001)^3 1^4 00 1^3 0`
     - final t=268435456 st=A head=13252 w=22720: `(100)^1459 (10)^3 0 1^8763 (00111)^20 001 0^2 1 (10110)^587 (110)^3 (10)^3 (11010)^3 (10101)^4 ([(01011)^3 (01)^4 (10101)^3])^4 010 1^2 0 (101)^5 (01)^5 (101)^3 (010101011)^3 (01011)^3 (01)^12 (10101)^3 (01)^4 (101)^3 0101010 1^2 (01)^4 (10101)^5 0110 1^2 0 (101)^4 0101010 1^2 (01)^4 (10101)^5 010 1^2 0 (101)^4 (01)^3 (10101)^3 (01)^4 (101)^4 (01)^ ...  1^2 (01)^3 (101)^3 0 (101)^4 0101010 1^2 (01`
+    - t=68719476747≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1 0^2 (100)^24732 10 (10011)^882 1 0^2 1 <A (11010)^960`
 
 <details><summary>all members</summary>
 
@@ -402,12 +592,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LD---_0RA0RD` (id 5788; alpha 0.502; width 39945; one-sided-L)
     - recL t=134262544 st=A head=0 w=26611: `0^2 (10)^3 (0010)^5407 (10)^3 (0010)^70 0^4 (1000)^508 10 1^2 (0100)^498 (0001)^163 0^4 1`
     - final t=268435456 st=D head=10376 w=39945: `1^6 (0111)^2592 0 1^2 0^4 (1000)^1427 1 (0100)^5161 010 1^2 (0100)^150 0 1^2 (0001)^486 0^5 (1000)^163 01`
+    - t=68719500880≈2^36 (macro sim): `1^6 0 1^3 (0111)^23481 0 1^9 01 (1101)^1374 110 1^3 0 1^9 0 1^3 0 1^3 (0111)^148254 F> (10)^3 0^2 1 0^2 (0100)^32613 01 0^3 101 0^3 1 (0001)^7516 0^3 101 0^2 (0100)^4431 010001 0^3 (10)^4 0^2 1 0^3 1 (0001)^342 (01)^3 0^3 1 0^2 (0100)^114 0^2 1`
 - `1RB0LF_1LC0LD_1RD1LB_---1RE_0RA1RE_1LA0LE` (id 15252; alpha 0.493; width 17243; one-sided-L)
     - recR t=140301316 st=A head=14260 w=14261: `1^5655 (01)^4302 0^2`
     - final t=268435456 st=B head=12554 w=17243: `1^10764 (01)^895 (10)^1491 1^1707`
+    - t=68719529389≈2^36 (macro sim): `10101 <F (01)^124464 0 1^72136 (01)^3 0 (10)^712 1^15515`
 - `1RB0LC_1RC1RF_1LD0RA_1LE0LD_1RC0LA_0LA---` (id 16113; alpha 0.509; width 24199; one-sided-L)
     - recR t=121343621 st=B head=13969 w=13970: `(110)^4656 10`
     - final t=268435456 st=C head=15191 w=24199: `(101)^3245 (110)^1818 1^3 (001)^1931 (100)^1071 1`
+    - t=68719621928≈2^36 (macro sim): `110 1^2 0 1^2 (011)^86740 C> (010)^29904 (100)^34576 1001 0^2 1^2 0^2 10 (010)^10092 01 0^2 1^2 001 0^2 1 (001)^4908`
 
 <details><summary>all members</summary>
 
@@ -422,12 +615,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC` (id 279; alpha 0.5; width 34996; one-sided-L)
     - recL t=134246159 st=D head=0 w=22959: `0 1^3 (011)^1774 (1011)^1776 (111010)^503 (1110)^1855 (0111)^18 (1011)^4 101`
     - final t=268435456 st=C head=13408 w=34996: `(100)^3256 (10)^1820 1^4 (0111)^1668 0 (1011)^3706 (0111)^17 0^2 (1110)^4 1`
+    - t=68719700177≈2^36 (macro sim): `(100)^67148 1001 0^2 10101 <B (1101)^52731 110 1^3 0 1^5 (0111)^16383 0^2 (1110)^15 1^4 (0111)^4 01`
 - `1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 4905; alpha 0.497; width 25711; one-sided-R)
     - recR t=134259252 st=F head=17667 w=17668: `(0111)^764 (01)^7305 0^2`
     - final t=268435456 st=D head=10644 w=25711: `(0111)^1544 (01)^2234 0^2 (10)^1019 1^3 0 1^2 0^2 (10)^6509 1`
+    - t=68719884380≈2^36 (macro sim): `(0111)^996 (01)^18012 (10)^160638 F> (10)^4 1`
 - `1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD` (id 25239; alpha 0.571; width 13617; one-sided-L)
     - recR t=145395063 st=B head=13613 w=13614: `1^3404 0 1^10207 0^2`
     - final t=268435456 st=B head=2230 w=13617: `1^1619 0 1^609 0 1^9565 0 1^1821`
+    - t=68719476748≈2^36 (macro sim): `1^20733 0 1^22338 B> 1^106128 0 1^52626`
 
 <details><summary>all members</summary>
 
@@ -442,12 +638,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RE_1RC0RA_0LD0LB_0LA1LE_1LC1LF_0LA---` (id 8754; alpha 0.485; width 38366; bursty)
     - recR t=134259354 st=C head=22798 w=22799: `(10)^471 1^2 (01)^4098 (10)^4098 1^2 (01)^18 (10)^260 1^2 (01)^261 (10)^20 1^2 (01)^8 (10)^9 1^2 (01)^7 (10)^6 1^2 (01)^6 (10)^6 1^2 (01)^6 (10)^6 1^2 (01)^9 (1010101)^600 10 1^2 0`
     - final t=268435456 st=C head=16104 w=38366: `(10)^8052 (01)^1867 (10)^790 1^3 0 1^2 (01)^4096 110 1^2 (01)^16 110 1^2 (01)^258 110 1^2 (01)^259 110 1^2 (01)^18 110 1^2 (01)^6 110 1^2 (01)^7 110 1^2 (01)^5 ([110 1^2 (01)^4])^5 110 1^2 (01)^7 (1101101)^1070 1^2 0`
+    - t=68719476849≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(10)^26775 1^2 (01)^4658 (10)^1586 1^2 (01)^1842 (10)^1330 1^2 (01)^1074 (10)^1074 1^2 (01)^1074 (10)^1074 1^2 (01)^1073 0 1^2 (01)^4 0 (10)^1837 1^2 (01)^304 010 1^2 (01)^3 0 (10)^300 1010 1^2 (01)^306 ..(37 tokens).. (10)^306 1^2 (01)^306 (10)^306 1^2 (01)^305 0 1^2 (01)^4 0 (10)^301 1^2 (01)^304 010 1^2 (01)^3 0 (10)^300 1010 1^2 (01)^306 (10)^306 1^2 0101 (01)^304 1010 (10)^304 1^2 (01)^306 1 `
 - `1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---` (id 10681; alpha 0.514; width 26531; one-sided-R)
     - recR t=134250417 st=F head=18496 w=18497: `(101)^335 0^2 (10)^858 1^2 (01)^2628 1^2 (01)^4250 (10)^1006 0^2`
     - final t=268435456 st=A head=15753 w=26531: `(101)^765 1^2 (01)^3056 (101)^1177 0^2 (10)^1467 1^2 (01)^5825 0^2 1`
+    - t=68719476770≈2^36 (macro sim): `1 (011)^432 (10)^73260 (101)^27689 0^2 (10)^3 1 (01)^31588 1010 (10)^35777 01 D> (01)^48574 0^2 1`
 - `1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD` (id 25899; alpha 0.529; width 24681; one-sided-L)
     - recR t=69834012 st=F head=11352 w=11353: `(101)^2673 (110)^992 1^3 (011)^107 (101)^11 0`
     - final t=268435456 st=F head=11493 w=24681: `(101)^3831 1^3 (011)^2800 (101)^319 (110)^367 1^6 (011)^153 (101)^437 (110)^31 1^6 (011)^117 (101)^19 1^5 (011)^67 (101)^35 1^5 (011)^42 01`
+    - t=68719476736≈2^36 (macro sim): `(101)^57967 1^2 0 (110)^2269 1^3 0 1^2 0 1^2 (011)^13535 0^2 1 B> (110)^12012 1^6 0 1^2 0 1^2 (011)^18183 1^3 (101)^5991 1^3 (110)^980 1^3 (011)^499 1^4 0110 1^2 01 (101)^239 1^3 (110)^484 1^2 0 1^6 0 1^2 (011)^168 (101)^124 1^5 0110 1^2 0 (110)^27 1^3 (011)^35 1^3 (101)^43`
 
 <details><summary>all members</summary>
 
@@ -462,12 +661,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB` (id 2090; alpha 0.501; width 38850; one-sided-R)
     - recR t=134226472 st=C head=28392 w=28393: `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^6 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^36 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01 ... 2 (01)^229 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0`
     - final t=268435456 st=E head=14644 w=38850: `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^6 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^36 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01 ... (01)^229 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2`
+    - t=68719703597≈2^36 (macro sim): `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 ..(923 tokens).. 0^2 1^2 (01)^1506 0^2 1^4242 0^2 1^2 (01)^3560 0^3 (10)^3 1 (01)^6354 0101 0^2 10 1^1516 0^2 1^2 (01)^33478 0101 0^3 10101 (01)^2268 0^2 10 1^87974 0^2 1^2 (01)^76739 101 <E 1^263918`
 - `1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---` (id 9146; alpha 0.491; width 25092; one-sided-L)
     - recR t=125211268 st=B head=17059 w=17060: `1 0^2 (10)^5680 (010)^1891 (10)^11 0^2`
     - final t=268435456 st=B head=14932 w=25092: `1 0^2 (10)^4799 (01)^5335 0^2 (101)^1599 (01)^11`
+    - t=68719476745≈2^36 (macro sim): `1 0^2 (10)^3 1 (01)^56238 <E (10)^20195 1^2 (01)^36666 0101 0^2 10 1^2 01 (101)^25476 10 1^2 (01)^21008 1010 (10)^36798 1 0^2 (10)^4 1 (01)^22800 (10)^11 0101`
 - `1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD` (id 28830; alpha 0.443; width 16152; one-sided-L)
     - recR t=217067139 st=A head=16145 w=16146: `1^12982 (01)^1581 0^2`
     - final t=268435456 st=D head=4913 w=16152: `1^2244 0^2 (10)^1575 1^10756`
+    - t=68719509050≈2^36 (macro sim): `1^4512 0^2 1 (01)^39450 B> 10 1^251358`
 
 <details><summary>all members</summary>
 
@@ -482,12 +684,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RA_1LC0RE_0LD0LB_1LA1LF_1RA0LF_1LC---` (id 32883; alpha 0.507; width 40004; bursty)
     - recR t=151753657 st=A head=30877 w=30878: `(10)^7755 (01)^2671 0^2 (10)^909 (01)^675 0^2 (10)^1567 (01)^225 0^2 (10)^1483 (01)^39 0^2 (10)^7 0 (10)^5 (01)^6 (10)^92 0`
     - final t=268435456 st=A head=5156 w=40004: `(10)^2578 (01)^8078 (10)^4121 1^2 (01)^426 0^2 (10)^1158 (01)^1406 (10)^387 (01)^1428 (10)^143 (01)^250 (10)^9 1^2 (01)^15`
+    - t=68719605895≈2^36 (macro sim): `1010 (10)^164319 1^2 0101 <C (10)^69792 1^2 (01)^20697 1010 (10)^22461 (01)^11398 0^2 (10)^8164 (01)^14440 1010 (10)^1665 (01)^718 0^2 (10)^608 0101 (01)^1636 1010 (10)^153 (01)^441 (10)^45 1^2 0101 0^2 (10)^14 (01)^13 (10)^3 1`
 - `1RB0LF_1LC0LA_1RA0RD_---1RE_1LA1RC_0LB0RC` (id 36670; alpha 0.501; width 20102; alternating-burst)
     - recR t=134256945 st=B head=13216 w=13217: `(010110)^76 (101100)^2109 10 1^2 (010110)^11 10 1^2 0^4 (101100)^4 0^2 1^2 0`
     - final t=268435456 st=B head=11004 w=20102: `(010110)^1380 10 1^2 0^4 (101100)^453 (01)^4516 0^4 (10)^5 1^3 (01)^9 00 0^2 1 0^4 (10)^7 0^3 101`
+    - t=68719476755≈2^36 (macro sim): `10 1^2 0^2 10 (110010)^770 1^2 010 1^2 0^4 1 (011001)^33566 <B (10)^53735 101 0^2 (10)^4 0^3 (10)^14 1^3 (01)^17 1^2 01`
 - `1RB1RF_1LC0LB_1RE0LD_1LB0RF_0RA0RC_1RE---` (id 40600; alpha 0.507; width 40004; bursty)
     - recR t=134233670 st=C head=29253 w=29254: `(10)^92 1^2 (01)^5 0^2 1010 1^2 (01)^10 (10)^29 1^2 (01)^1493 (10)^195 1^2 (01)^1597 (10)^585 1^2 (01)^999 (10)^2401 1^2 (01)^7211 0^2`
     - final t=268435456 st=B head=30004 w=40004: `(10)^15 1^2 (01)^9 (10)^250 (01)^143 (10)^1428 (01)^387 (10)^1406 (01)^1158 0^2 (10)^426 (01)^4123 (10)^5655 1^2 (01)^4999`
+    - t=68719639199≈2^36 (macro sim): `1 (01)^3 (10)^13 (01)^14 0^2 1010 1^2 0101 (01)^42 0 1^2 (01)^4 0 (10)^436 0101 (01)^153 (10)^1638 (01)^608 0^2 (10)^718 0101 (01)^1665 (10)^14439 1 0^2 (10)^4 1 (01)^8159 0^2 (10)^11398 0101 (01)^22458 0101 0^2 (10)^20698 1^2 (01)^69795 1 <D (01)^164319`
 
 <details><summary>all members</summary>
 
@@ -502,12 +707,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RD_1LC0LE_1LD0LB_0RB0RA_1RD1LF_0LC---` (id 10642; alpha 0.504; width 19536; bursty)
     - recR t=71962406 st=D head=13827 w=13828: `(10)^6908 1^2 0101 0^2 1010`
     - final t=268435456 st=B head=3475 w=19536: `(10)^1736 1^2 0^2 (10)^6893 01 0^3 1^2 (001)^4 (1001)^401 (01)^6 0^2 1 0^616 1^2 001 0^2 1 0^3 11 0^2 1^2 0^2 1`
+    - t=68719476750≈2^36 (macro sim): `(10)^3 1 (01)^6395 1 B> (01)^134541 1 0^2 101 (0011)^31833 0^2 (10)^3 1 0^6340 1^2 001 0^2 1 0^3 11 0^2 1^2 0^2 1 0^4400 1^2 001 0^2 1 0^3 11 0^2 1^2 0^2 1 0^566 1^2 001 0^2 1 0^3 11 0^2 1^2 0^2 1`
 - `1RB1RA_0LC1RF_0LD1LD_1LE1LC_0RB0RA_---1RE` (id 41677; alpha 0.474; width 25866; alternating-burst)
     - recR t=134236434 st=B head=14680 w=14681: `0 (1101)^1572 1^10 ([0 1^15])^103 0 1^11 0 1^27 ([0 1^63])^40 0 1^31 0 1^175 ([0 1^255])^5 0 1^207 0 1^239 0 1^519 0 1^235 0 1^1440 0`
     - final t=268435456 st=D head=16763 w=25866: `0 (1101)^2293 1^10 ([0 1^15])^103 0 1^11 0 1^27 ([0 1^63])^32 0 1^57 0 1^26 ([0 1^255])^7 0 1^127 0 1^703 0 1^1023 0 1^1023 0 1^99 0 1^683 0 1^7404 0`
+    - t=68719493498≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^11 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 1^15 0 ..(403 tokens).. 0 1^958 0 1^1023 0 1^1023 0 1^1023 0 1^1023 0 1^758 0 1^1062 0 1^2899 0 1^4795 0 1^16383 0 1^10955 0 1^21723 0 1^23051 0 1^169947 0 1^62690 A> 1^5`
 - `1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RC---` (id 75404; alpha 0.561; width 43517; bursty)
     - recR t=134218634 st=B head=27929 w=27930: `(101001100)^128 (10)^10 ([0 1^2 0^2 (10)^14])^295 0 1^2 0^2 (10)^10 (01)^22 0^2 ([1^2 0^2 (10)^62 0])^85 1^2 0^2 (10)^254 0 1^2 0^2 (10)^80 1^2 (01)^698 0^2 1^2 0^2 (10)^1022 0 1^2 0^2 (10)^928 0`
     - final t=268435456 st=B head=24225 w=43517: `(101001100)^128 (10)^10 ([0 1^2 0^2 (10)^14])^295 0 1^2 0^2 (10)^10 (01)^22 0^2 ([1^2 0^2 (10)^62 0])^83 1^2 0^3 (10)^254 0 1^2 0^2 (10)^95 1^2 (01)^633 0^2 1^2 0^2 (10)^279 (01)^3815 (10)^8 1^2 (01)^5822`
+    - t=68719505689≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `01 0^2 1^2 0^2 1010 (10)^60 0 1^2 0^2 (10)^3 1 (01)^58 0^2 1^2 0^2 (10)^62 0 1^2 0^2 1 (01)^61 0^2 1^2 0^2 1010 (10)^60 0 1^2 0^2 (10)^3 ..(824 tokens).. 1^2 0^2 1 (01)^1021 0^2 1^2 0^2 1010 (10)^1020 0 1^2 0^2 (10)^3 1 (01)^1018 0^2 1^2 0^2 (10)^209 1 0^2 (10)^4 1 (01)^2951 (10)^1194 0 1^2 0^2 (10)^4 1 <D (10)^16380 1^2 (01)^16384 (10)^16384 1^2 0101 (01)^16380 010 1^2 (01)^3 0 (10)^16380 1^2 (01`
 
 <details><summary>all members</summary>
 
@@ -522,12 +730,15 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 - `1RB1LD_0RC0RF_1LC0LA_0LE1LD_1LA---_0RB0LF` (id 68273; alpha 0.346; width 2995; bursty)
     - recR t=134864011 st=C head=2389 w=2390: `1^15 0^2 1^788 0^2 1^1581 0^2`
     - final t=268435456 st=D head=2085 w=2995: `1^4 0^2 1^332 0^2 1^268 0^3 1^1843 0 1^540`
+    - t=68719476764≈2^36 (macro sim): `1^88 0^2 1^1868 0^3 1^1149 C> 1^13256 0 1^3742`
 - `1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB` (id 71252; alpha 0.331; width 1891; alternating-burst)
     - recR t=134252434 st=B head=1486 w=1487: `1^254 0 1^1003 0 1^224 0^2 10`
     - final t=268435456 st=F head=1341 w=1891: `1^512 0 1^827 0 1^2 0 1^478 (011)^23`
+    - t=68719476737≈2^36 (macro sim): `1^880 0 1^5600 <D 1^2 0 1^3296 0 (110)^716 1^2`
 - `1RB0LA_0RC0RF_0RD0RA_1LD0LE_0LA1LE_---1LB` (id 77933; alpha 0.331; width 2465; alternating-burst)
     - recR t=135146986 st=A head=1980 w=1981: `(10)^803 (01)^186 0^3`
     - final t=268435456 st=C head=2093 w=2465: `(10)^308 (01)^679 1^118 0^2 1^7 0 1^363`
+    - t=68719476762≈2^36 (macro sim): `1 (01)^2001 0^2 1010 (10)^4327 1^152 D> 1^688 0 1^2505`
 
 <details><summary>all members</summary>
 
@@ -542,12 +753,15 @@ Growth: tape width ~ log(t) on average but with irregular bursts (some doublings
 - `1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_---1RA` (id 5088; alpha 0.118; width 428; bursty)
     - recR t=458789050 st=D head=314 w=315: `1 0^7 (1000)^6 0^24 1 0^3 1^25 0000 0^3 1 0^7 1 0^3 1^9 (0001)^5 1^24 0^11 (1000)^6 1^37 0^3 1^13 0 0^2 1^9 0^3 1^37 0^3 1^9 0^6`
     - final t=2147483648 st=A head=105 w=428: `1 0^15 1 0^3 1 0^7 1 0^3 1 0^11 (1000)^5 0^12 (10000000)^3 1^5 0 1^3 (01)^4 1 1^3 010 1^5 (01)^6 1^20 010 1^17 010 1^5 (01)^3 1 1^3 0 1^5 (01)^3 1^8 0 (101111)^3 101011 1^3 0 1^5 (01)^7 1^12 011 1^3 (01111101)^3 1^8 010 1^5 (01)^7 1 1^3 0 1^5 (01)^3 (111101)^4 (01)^14 1 1^3 0 1^5 (01)^4 1^3`
+    - t=68719476740≈2^36 (macro sim): `1 0^7 (1000)^3 0^12 1 0^3 1 0^11 1 0^7 1 0^23 1 0^7 (1000)^4 1 D> 1^2 0 1^13 010 1^17 010 1^5 (01)^12 1^16 0 (101111)^3 (10)^3 1^9 0 (101111)^3 1010 1^5 (01)^3 1^12 0 1^13 011 1^3 (01111101)^3 1^16 (01)^7 1^4 0 1^5 (01)^3 (111101)^4 (01)^14 1^4 0 1^5 (01)^4 1^3`
 - `1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE` (id 33818; alpha 0.064; width 328; bursty)
     - recR t=1454378945 st=A head=324 w=325: `(01111)^7 011 (0110)^8 1^3 001100110 1^4 0 1^2 0^2 11011110110 1^4 0 1^2 0 1^3 (0011)^13 0 1^4 0 1^2 0^2 1^2 0 1^3 00 1^2 0^2 110 1^4 0 1^3 0 (1101)^5 1^2 0^2 110 1^4 (0111)^23 010`
     - final t=2147483648 st=D head=231 w=328: `(01111)^7 011 (0110)^8 1^3 00 1^2 0^2 110 1^4 0110111011110110 1^4 (01101110)^3 (1110)^4 0 1^2 0 1^3 00 1^2 0^2 1101110 1^4 0 1^2 0 1^3 (0011)^3 0 1^4 0 1^3 0 1^2 0 1^3 00 1^2 0^2 (1101)^4 1^3 0 (1001)^3 1 0^3 1 0^2 1^2 0001000100110011 0^3 100110011 0^3 1 0^2 1^2 (0001)^5 0^2 1^2 0^3 10011 0^2 1^2 0^3 1`
+    - t=68719476754≈2^36 (macro sim): `(11110)^7 11 (0110)^5 (1110)^4 01101110 1^4 0110111011110110 1^4 0 1^2 0 1^3 00 1^2 0^2 (1101)^3 (1100)^3 1101 1^2 0^2 1^2 0 1^3 00 1^2 0^2 110 1^4 011011100 1^2 0 1^3 0^2 110 1^4 0 1^3 0 1^2 0^2 1101 1^2 0 1^3 00 1^2 0^2 1101110 1^4 0 1^2 B> 11 0^3 1 0^2 1^2 000100010011 0^2 1^2 0^3 (1001)^3 10001 0^2 1^2 0^3 (1001)^3 (1000)^3 (1001)^3 100010011 0^3 1 0^2 1^2 0^3 1 0^3 1`
 - `1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF0LE_1RA---` (id 150065; alpha 0.063; width 237; bursty)
     - recR t=1301550658 st=D head=182 w=183: `1^2 (01)^21 1^14 (01)^10 1 1^9 0 1^11 010 1^5 010 1^71 0`
     - final t=2147483648 st=A head=108 w=237: `1^2 (01)^21 1^16 0 1^3 (01)^4 1 1^3 010 1^5 (01)^4 1^2 010 1^5 (01)^3 1^4 00001 0^9 1 0^14 (1000000000)^3 0^5 (10000)^4 0^5 1 0^24 1 0^9 1`
+    - t=68719476738≈2^36 (macro sim): `1^2 (01)^20 1^2 0 1^5 (01)^3 1^2 010 1^7 011 1^3 010 1^5 (01)^3 1^8 010 1^5 0 1^3 010 1^7 E> 1 0^4 1 0^9 (10000)^3 0^5 1 0^14 1 0^19 1 0^4 1 0^9 (10000)^3 0^15 1 0^14 1 0^4 1`
 
 <details><summary>all members</summary>
 
@@ -562,12 +776,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE---` (id 3006; alpha 0.47; width 39461; bursty)
     - recR t=134222822 st=D head=21547 w=21548: `(101001100)^1894 (10)^14 0 1^2 0^2 (10)^73 0 1^2 0^2 (10)^213 0 1^2 0^2 (10)^1022 0 1^2 0^2 (10)^486 0 1^2 0^2 (10)^430 0`
     - final t=268435456 st=A head=36591 w=39461: `(101001100)^1832 101 0^3 ([(10)^14 0 1^2 0^2])^266 (10)^14 0 1^2 0^3 ([(10)^62 0 1^2 0^2])^10 (10)^254 0 1^2 0^2 (10)^1213 0 1^2 0^2 (10)^3423 0 1^2 0^2 (10)^100 1^2 (01)^1434`
+    - t=68719529997≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(10)^60 1 0^2 1^2 0^2 10101 (01)^59 0^2 1^2 0^2 (10)^62 0 1^2 0 (01)^60 0101 0^2 1^2 0^2 (10)^61 1 0^2 1^2 0^2 10101 (01)^59 0^2 1^2 0^2 (10)^62 ..(802 tokens).. (01)^3984 0101 0^2 (10)^421 0 1^2 0 (01)^4104 010 1^2 (01)^3 0 (10)^49102 0 1^2 0 (01)^65532 0101 0^2 1^2 0^2 (10)^65533 1 0^2 1^2 0^2 (10)^6 0 1^2 0^2 <E (01)^40977`
 - `1RB1RE_1LC0RA_1LA0LD_1LB0LF_0RB0LE_0LA---` (id 48016; alpha 0.511; width 20868; bursty)
     - recR t=134232910 st=A head=14863 w=14864: `(010011010)^249 (010)^538 (011)^217 (010)^912 0 1^2 (010)^2539 0^2`
     - final t=268435456 st=A head=6544 w=20868: `(010011010)^278 (010)^856 (011)^491 010 1^2 (001)^46 (011)^811 (01)^3 (101)^1239 (110)^2675 1`
+    - t=68719476755≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(110100100)^532 (100)^4428 <E (101)^12075 1 0^2 (101)^25422 1^2 0 (110)^61812 1^2 01`
 - `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RA1LF_0LC---` (id 86275; alpha 0.469; width 33928; alternating-burst)
     - recR t=134267640 st=C head=22942 w=22943: `(10)^33 1^2 (01)^1816 (10)^83 1^2 (01)^403 (10)^83 1^2 (01)^90 ([(10)^43 1^2 (01)^11])^4 (10)^43 1^2 (01)^6 (1010101)^2482 (10)^3 0`
     - final t=268435456 st=A head=11392 w=33928: `(10)^35 1^2 (01)^253 (10)^1205 1^2 (01)^253 (10)^270 ([1^2 (01)^125 (10)^37])^4 1^2 (01)^125 (10)^18 1^2 (01)^13 1 ([(01)^5 (10)^13 11])^150 (01)^5 (10)^12 1100 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 ... 10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^`
+    - t=68719492247≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(10)^38778 1^2 (01)^203 0 1^2 (01)^4 0 (10)^13590 1^2 (01)^8507 (10)^30859 1^2 (01)^4 <C (10)^8501 0 1^2 0^2 (10)^4 1 (01)^30852 0^2 1^2 0^2 (10)^8505 0 1^2 0^2 (10)^3 1 (01)^9336 0^2 1^2 0^2 (10)^483 1 0^2 1^2 0^2 10101 (01)^294 0^2 1^2 0^2 ..(666 tokens).. 0^2 (10)^33 0 1^2 0^2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 1010`
 
 <details><summary>all members</summary>
 
@@ -582,12 +799,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RD_1RC0LF_1LA0LB_---1RE_1LB1RA_0LC0RA` (id 11019; alpha 0.499; width 19808; alternating-burst)
     - recR t=134288151 st=B head=14205 w=14206: `(010110)^1855 (101100)^496 10 1^2 (010110)^13 10 1^2 0^2 1011010 1^2 010`
     - final t=268435456 st=B head=7156 w=19808: `(010110)^977 10 1^2 0^4 (101100)^214 10 1^2 (01)^6284 0^4 (10)^25 0 0^2 1 0^4 (10)^7 0^3 101`
+    - t=68719476763≈2^36 (macro sim): `10 1^2 0^2 1 (011001)^33676 0 1^2 010 1^2 0^4 (101100)^7156 <B (10)^4 1 (01)^35472 0101 0^2 (10)^31 0^3 (10)^13 0^3 (10)^5 1^3 0^4 101`
 - `1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE` (id 46435; alpha 0.497; width 26152; alternating-burst)
     - recR t=134235916 st=B head=18637 w=18638: `0^3 11 0^2 1^3 (001)^314 111001 0^2 1^3 (001)^906 (11100)^2990 1^5 0^2`
     - final t=268435456 st=E head=2125 w=26152: `0111001 0^2 1^3 (001)^703 1^9 (01011)^4804 01`
+    - t=68719496304≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(100)^1329 1^3 (10011)^6018 A> 1^2 01`
 - `1RB0LE_1RC---_0RD0RE_1LE0RB_0LA0LF_0RC0LD` (id 100726; alpha 0.493; width 17090; alternating-burst)
     - recR t=134303536 st=D head=11900 w=11901: `1^9370 0 0^2 1 0^3 1^2513 0001 0^3 1 0^3`
     - final t=268435456 st=D head=10246 w=17090: `1^202 0^3 1^10037 011 0^2 1^2 (0001)^1707 01 0^3 101 0^4 1`
+    - t=68719914285≈2^36 (macro sim): `1^2 <A (0001)^46993 0^3 10 1^3 (0001)^22440 0^3 10 1^3 0 1^2`
 
 <details><summary>all members</summary>
 
@@ -602,12 +822,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LE---` (id 12600; alpha 0.499; width 16280; bursty)
     - recR t=156708755 st=B head=12888 w=12889: `(1110)^2434 1^13 0 1^3 0 1^1263 0 1^3 0 1^9 (0111)^328 1^5 0 1^3 0 1^8 01110111101 1^2 0 1^6 (0111)^126 1^3 0`
     - final t=268435456 st=D head=867 w=16280: `(1110)^216 0 1^7 (01001111)^456 1101 0^2 1^2 01 0^2 1^7 (01001111)^102 01 0^2 11101 0^2 111 1^2 01 0^2 1^7 (01001111)^1084 1^2 01 0^2 101 0^2 1^1620 0101 0^2 1^5 (01001111)^49 01 0^2 11101 0^2 111101 0^2 111 1^2 01 0^2 1^7 (01001111)^17 01 0^2 1^3 01 0^2 1^5 0 1^2 01`
+    - t=68719476738≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^3 0 (1110)^27058 1^3 010 1^2 B> 0^2 (11010011)^599 1^2 01 0^2`
 - `1RB0LC_1LA0RE_0LD0LB_1RA1LD_0RC1RF_0RA---` (id 67956; alpha 0.489; width 38247; bursty)
     - recR t=134241583 st=E head=24832 w=24833: `(011)^10 ([0^2 110 1^2 (01)^3 (101)^12 1])^126 0^2 110 1^2 (01)^3 (101)^52 ([1 0^2 110 1^2 (01)^3 (101)^50])^11 1 0^2 110 1^2 (01)^3 (101)^23 1 0^2 (110)^113 0110 ([1^2 (01)^3 (101)^240 1 0^2 110])^13 1^2 (01)^3 (101)^690 1 0^2 110 1^2 (01)^3 (101)^1488 1 0^2`
     - final t=268435456 st=A head=36877 w=38247: `(011)^10 ([0^2 110 1^2 (01)^3 (101)^12 1])^110 0^2 110 1^2 (01)^3 10110 1^3 (011)^30 ([0^2 110 1^2 (01)^3 (101)^50 1])^15 0^2 110 1^2 (01)^3 (101)^250 ([1 0^2 110 1^2 (01)^3 (101)^240])^21 1 0^2 110 1^2 (01)^3 (101)^150 1 0^2 (110)^428 0110 ([1^2 (01)^3 (101)^1190 1 0^2 110])^3 1^2 (01)^3 (101)^28 (010)^456 01`
+    - t=68719476736≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `0 1^2 0^2 110 1^2 (01)^3 (101)^12 1 0^2 110 1^2 (01)^3 (101)^12 1 0^2 110 1^2 (01)^3 (101)^12 1 0^2 110 1^2 (01)^3 (101)^12 1 0^2 110 1^2 (01)^3 ..(895 tokens).. (01)^3 10 1^2 0 1^2 (011)^5936 0110 1^2 0^2 110 1^2 (01)^3 10 1^2 0 (110)^5939 0110 1^2 (01)^3 (101)^5877 10 1^3 0110 1^2 0 (110)^288 0110 1^2 (01)^3 (101)^32628 A> (010)^60236 01`
 - `1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC` (id 113170; alpha 0.435; width 8871; bursty)
     - recR t=139214162 st=B head=4937 w=4938: `(01)^1625 (10)^844`
     - final t=268435456 st=C head=1104 w=8871: `(01)^229 0^2 (10)^321 1^4 (01)^1263 0^2 (10)^2618 1`
+    - t=68719521458≈2^36 (macro sim): `1010 (10)^54 1010 1^2 (01)^32643 B> (10)^4 0101 (01)^8243`
 
 <details><summary>all members</summary>
 
@@ -622,12 +845,15 @@ Growth: *; median alpha 0.10 (range 0.07–0.52). Median tape density (fraction 
 - `1RB1LC_0RC0RB_1LD0LA_1LE---_1LF1RA_1LA1LC` (id 15053; alpha 0.087; width 306; bursty)
     - recR t=1356705491 st=C head=178 w=179: `1 0^8 (10000)^3 0^15 10000100000 0^4 1 0^9 1 0^4 1 0^55 1^52 0^2`
     - final t=2147483648 st=B head=122 w=306: `10000100000 0^4 1 0^9 (10000)^3 0^5 1 0^19 (10000)^3 0^5 100001 0^9 1 0^20 10 1^8 010 1^5 0 1^7 (01)^3 1^2 0 1^7 0 1^3 0 1^5 (01)^9 1^2 (01)^4 1^2 0 1^7 (01)^3 110 1^3 (01)^15 1^2 0 1^23 (01)^13 1`
+    - t=68719476758≈2^36 (macro sim): `1 0^19 (10000)^4 0^5 1 0^4 1 0^14 100000 0^4 1 0^9 1 (0000100000)^3 0^9 1 B> 1^5 0 1^13 (01)^3 1101110 1^5 01110 1^3 010 1^5 0 1^9 (01)^3 11010 1^3 (01)^4 1^2 0 1^7 (01)^3 110 1^3 (01)^15 1^2 0 1^23 (01)^13 1`
 - `1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB` (id 56057; alpha 0.074; width 254; alternating-burst)
     - recL t=1449644218 st=C head=0 w=253: `(01)^26 1^10 0 1^13 0111110 1^11 0 1^23 (01)^3 1^4 0 1^11 (01)^3 1^22 (011111)^13 1^7`
     - final t=2147483648 st=C head=55 w=254: `1^2 0^2 1^10 0^4 1^4 0^10 1^4 0^2 1^8 0^4 110 1^2 0 1^19 010 (111110111111)^3 1^5 (01)^3 1^4 0 1^13 010 1^23 (011111)^3 1^12 0 1^5 0 1^35 0 1^12`
+    - t=68719476737≈2^36 (macro sim): `1^4 0^2 1^2 0^8 111111 0^2 1^6 0^2 1^4 0^4 1^2 0^2 1^6 0^4 1^4 0 1^2 <A 1^8 (011111)^3 1^6 (01)^3 1^10 011 1^5 0 1^7 0 (101111)^5 11111110 1^7 011 1^3 010 1^5 (01)^3 1111011 1^9 0 1^11 (01)^3 1^4 0 1^11 (011111)^3 (01)^3 1^12 010 1^5 0 1^11 0 1^5 0 1^11 (011111)^3 1^6 0 1^17 (011111)^4 1`
 - `1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RA---` (id 65140; alpha 0.095; width 176; bursty)
     - recR t=1484865028 st=E head=173 w=174: `1^2 (01)^10 1101010 1^3 (01)^3 1^6 01110 1^3 (01)^4 1^34 010 1^76 0`
     - final t=2147483648 st=B head=93 w=176: `1^2 (01)^10 1101010 1^3 (01)^3 1^10 (01)^4 1^10 010111011 (10)^3 1^7 (01)^3 1^4 0^11 (100)^3 0^9 1 0^5 1 0^8 (100)^3 0^3 1 0^8 (100)^3 0^3 1`
+    - t=68719476742≈2^36 (macro sim): `1^2 (01)^10 1^2 (01)^3 1^6 0 1^3 0 (101111)^3 10 (1011)^4 1^5 0 1^7 01 B> 1^5 0^8 1001 0^2 1 0^5 (100)^3 (000100)^3 0^9 1 0^5 1 0^11 1 0^5 (100)^3 0^3 1`
 
 <details><summary>all members</summary>
 
@@ -642,12 +868,15 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 - `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC` (id 8084; alpha 0.34; width 2572; alternating-burst)
     - recR t=135090625 st=A head=2041 w=2042: `1^385 (01)^827 1 0^2`
     - final t=268435456 st=B head=1181 w=2572: `1^1177 0101 0^2 (10)^425 1^539`
+    - t=68719480189≈2^36 (macro sim): `1^4025 01 <B (01)^3138 0 1^6002`
 - `1RB1RD_0LC1RA_1RA1LC_0RB1LE_1RF0LD_---0RE` (id 70028; alpha 0.336; width 2686; alternating-burst)
     - recR t=134633678 st=B head=2118 w=2119: `(10)^382 1^1353 0^2`
     - final t=268435456 st=E head=1356 w=2686: `(10)^278 1^802 (01)^591 1^145 0`
+    - t=68719477696≈2^36 (macro sim): `101 (01)^435 0 1^14837 B> 1^1202`
 - `1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA` (id 90097; alpha 0.352; width 4594; alternating-burst)
     - recR t=135301432 st=B head=3705 w=3706: `1^6 (01)^1217 1^1264 0^2`
     - final t=268435456 st=A head=2706 w=4594: `1^6 (01)^669 1^1364 (01)^579 1^726 01`
+    - t=68719478568≈2^36 (macro sim): `1^6 (01)^2234 0 1^15615 A> (10)^4 1^8570 01`
 
 <details><summary>all members</summary>
 
@@ -666,12 +895,15 @@ Growth: tape width ~ log(t) on average but with irregular bursts (some doublings
 - `1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LA---` (id 2327; alpha 0.048; width 203; alternating-burst)
     - recR t=1329663278 st=E head=195 w=196: `101 0^2 (110)^4 010 1^2 0^2 101 0^2 1^2 01001 0^3 101 0^2 1^2 0^2 (10)^6 (01)^13 0^2 (10)^31 0 (10)^5 (01)^11 0^2 (10)^5 0`
     - final t=2147483648 st=A head=79 w=203: `101 0^2 110 1^2 0^2 101 0^2 1^2 (010)^3 (011)^4 01 0^3 10 1^2 (01)^9 (10)^6 1^2 (0001)^3 0 1^2 0001 0^3 (10)^9 001010100 (01)^5 0^3 (10)^7 1^2 0^3 (10)^3 1^2 0001 0^3 (10)^5 0^2 10 1^2 0001 0^3 101`
+    - t=68719476754≈2^36 (macro sim): `101 0^2 110 1^2 01 0^3 101 0^3 100100101001 0^3 1010010001 0^2 101 0^3 10 (01)^3 0^2 10101 E> (10)^3 0^2 (10)^3 1^2 0^3 (10)^5 001 0^3 10 1^2 (01)^4 0001 0^3 (10)^3 1^2 01 (0100)^5 (01)^9 0001 0^3 (10)^5 0^2 (10)^3 0^2 10 1^2 0^3 (10)^3 1^2 0001 0^3 (10)^5 0^2 10 1^2 0001 0^3 101`
 - `1RB0LD_0RC---_1LD0RF_0LE0RA_0RA1LF_0LA1LB` (id 2336; alpha 0.04; width 236; alternating-burst)
     - recR t=1427788553 st=F head=225 w=226: `1 0^2 101 0^3 1 0^2 (101001)^4 10 1^2 (010)^3 (10)^7 01 0^2 (10)^10 (01)^5 (10)^6 (01)^8 0^2 (10)^32 (01)^7 00 (10)^3 (01)^5 0^3`
     - final t=2147483648 st=A head=35 w=236: `10 1^2 01 0^2 (110)^4 1 0^2 1^2 0^2 10100 1^2 0^3 (110)^3 0^2 (10)^3 110 1^2 (01)^7 10 1^2 0101 0^3 (10)^7 11 (01)^3 (10)^7 1^2 0001 0^3 1 (01)^3 (10)^7 (0010)^5 (10)^4 001 0^3 (10)^3 (0010)^3 1^2 01010001 0^3 1011 (01)^3 (10)^5 1`
+    - t=68719476749≈2^36 (macro sim): `1 0^2 10110 1^2 0^2 10 1^2 010001 0^2 101 0^3 10010 1^2 01 0^3 10 1^2 01001 0^3 101 0^2 (10)^3 1 <A 10001 0^3 (10)^13 (0010)^3 1^2 0001 0^3 10 1^2 (01)^7 1 0^3 (10)^3 1^2 0001 0^3 (10)^3 001 0^3 (10)^21 0^2 (10)^3 1^2 (0001)^3 011 0^3 10 1^2 0001 0^3 101`
 - `1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LC---` (id 9169; alpha 0.031; width 229; alternating-burst)
     - recR t=1121759518 st=E head=213 w=214: `1010010 0^2 101 0^3 10 1^2 0^2 101001 0^2 110 1^2 0^2 10 1^2 (010)^3 10100 (10)^3 (01)^10 0^2 (10)^17 (01)^12 0^2 (10)^9 (01)^9 0^2 (10)^11 (01)^5 0^2`
     - final t=2147483648 st=B head=67 w=229: `1011011 0^2 10 1^2 0^2 1 (010)^3 0 1^2 0010101 0^2 (10)^3 010 1^2 (01)^3 1 0^2 (10)^3 110 1^2 01 0^3 10 1^2 0^3 (10)^3 001 0^3 10 1^2 0101 0^3 (10)^5 001 0^3 (10)^5 1^2 0101 0^3 (10)^9 1^2 (01)^9 (10)^5 0^2 1 (01)^3 (10)^5 (0010)^3 1^2 0001 0^3 101`
+    - t=68719476737≈2^36 (macro sim): `10 1^2 (010)^3 0010 1^2 0^2 (101)^4 1001 0^2 101 0^2 1^2 01 0^3 1 0^2 (10)^3 0101 <E 10 1^2 000 (1000101)^3 (01)^5 0^3 (10)^9 1^2 (01)^5 1 0^3 (10)^5 0010101 0^3 (10)^3 0^2 10 1^2 (01)^4 (0001)^5 (01)^3 10001 0^3 (10)^5 1^2 01 (0100)^3 010 1^2 (01)^8 0^3 10 1^2 0001 0^3 101`
 
 <details><summary>all members</summary>
 
@@ -686,12 +918,15 @@ Growth: tape width ~ log(t) on average but with irregular bursts (some doublings
 - `1RB0RC_1LC1RE_0LE0LD_1LC0LB_0RA0RF_1RA---` (id 4176; alpha 0.067; width 321; bursty)
     - recR t=1182697354 st=C head=299 w=300: `(01)^13 1 0^2 (10)^6 11 0^2 1^2 0^2 101 (0110)^3 10 1^2 0^2 1^2 (01)^4 1 0^2 1^2 01 (0110)^3 1 (0110)^3 1 (0110)^4 10 1^2 0^2 1^2 (01)^4 1 0^2 1^2 0^2 1010 1^2 0^2 1^2 010 1^2 0^2 1 (10110)^25 1^2 0^3`
     - final t=2147483648 st=C head=173 w=321: `011 0^2 101011 0^2 (11001010)^3 101011 0^2 1^2 0^2 101 (0110)^4 10 1^2 0^2 1^2 (01)^4 1 0^2 1^2 01 (0110)^3 (10)^3 1^2 0^2 1^2 010 1^2 0^2 (101011001)^3 01 (0110)^4 10 1^2 0^3 1010 1^2 0100101 0^2 (10)^4 1^2 00101 0^2 (10101)^4 (10100)^3 (1010110100)^3 1010110101101 0^2 1010 1^2 0100101 0^2 1010 1^2 01 0^2 (10)^3 0101`
+    - t=68719476747≈2^36 (macro sim): `1^2 0^2 (10)^8 (1100)^3 1010 1^2 0^2 (10)^6 (1100)^5 1^2 010 1^2 0^2 1^2 (01)^4 1 0^2 1^2 01 (0110)^3 1 (0110)^3 10 1^2 0^2 101011 0^2 1^2 010 1^2 0^2 1^2 (01)^4 (1001)^4 1010 1^2 0^2 1010 1^2 0^2 1^2 01 <C (10)^7 1^2 01 0^2 (10)^4 1^2 0^2 10101 (1010110100)^5 101 0^2 101011010 1^2 (01001)^3 (01011)^5 01001010 1^2 01 0^2 (10101)^4 0^2 101`
 - `1RB1RE_1LC1RD_1LA1LC_0RA0RB_1RF0LE_1RA---` (id 20489; alpha 0.042; width 367; bursty)
     - recR t=1719578027 st=D head=299 w=300: `1^2 (01)^13 1^4 0 1^6 (01)^10 (111101)^3 (0111110101)^3 (01)^4 1^8 0 1^33 (011111)^3 1^20 (01)^3 1^96 010`
     - final t=2147483648 st=E head=272 w=367: `1^2 (01)^10 1 1^3 0 1^5 (01)^13 1 1^3 0 1^5 (01)^7 1 1^3 0 1^5 (01)^6 1^4 (01)^3 1^8 0 1^5 0 1^9 01011 1^3 0 1^9 011 1^3 0 1^5 (01)^5 1^8 (01)^4 1^8 (01)^4 1111010 1^5 01011 1^3 0 1^5 (01)^7 1 1^3 011111010 1^5 010 1^7 0001 0^3 1 0^7 1 0^3 1 0^11 (10000000)^3 1000100000001 0^3 1 0^7 10 0^2 1 0^3 1^2`
+    - t=68719476750≈2^36 (macro sim): `1^2 (01)^10 1^4 0 1^5 (01)^13 1^4 0 1^5 (01)^5 111101010 1^5 (01)^3 1^4 (0111110101)^4 1^4 0 1^9 011 1^3 0 1^5 (01)^5 (111111110101)^3 (01)^6 (111101)^3 0 1^9 (01)^3 B> 1^5 0^3 1^9 0^7 (1000)^3 0^4 1 0^19 1 0^11 1 0^7 (1000)^3 0^4 (1000)^3 0^4 1 0^7 1 0^3 1 0^11 1^2`
 - `1RB1RF_1RC0RA_1LD1RB_1LE0LD_0RA0LB_0RB---` (id 22262; alpha 0.029; width 300; bursty)
     - recR t=1184422139 st=A head=251 w=252: `(010)^3 10 1^2 0101 0^2 101110101010 1^3 (01)^4 1^2 0 (1011)^3 (10)^3 1^3 0101110 1^3 (01)^5 111 (10)^3 1^5 01010 1^3 (01)^4 1^2 010 1^5 (01)^3 1^4 (0111)^4 (01)^5 1^4 (01)^3 1^4 (0111)^8 010 1^3 (01)^5 1^6 (0111)^4 1^4 0^2`
     - final t=2147483648 st=D head=244 w=300: `(010)^3 10 1^2 0101 0^2 101110101010 1^3 (01)^4 1^2 0 (1011)^3 (10)^3 11 (10101110)^3 (10)^3 1^3 (01)^4 1^4 (01)^3 1^2 0101111 (10)^3 1^5 01010 1^3 (01)^5 1 (10)^3 1^5 (01)^3 1^2 0 (1011)^8 1010 1^3 (01)^5 1^4 (01)^4 1^2 (01)^3 11 0^3 1^2 0^8 1 0^15 (1000)^4 001 0^3 101`
+    - t=68719476753≈2^36 (macro sim): `1001 0^2 1010 1^2 0101 0^2 (1011101010)^3 (10)^7 1^3 (01)^4 11011 (10)^3 1^3 (01)^4 111 (10)^3 1^5 (01)^3 1^2 010 1^5 (01)^3 1^2 0 (1011)^3 (10)^7 1^3 (01)^4 1 (10101110)^3 (1110)^3 (10)^7 1^5 0 (1011)^4 1^3 <D 1^2 0^4 (10)^3 0^6 10001 0^3 101 0^3 1 0^7 1000101 0^3 101 0^5 10101`
 
 <details><summary>all members</summary>
 
@@ -706,12 +941,15 @@ Growth: tape width grows ~ c*log(t) (exponential time per unit of growth; binary
 - `1RB1RA_1LC1LE_1RA1LD_0LB0LC_1LF0RE_1LB---` (id 9074; alpha 0.021; width 289; bursty)
     - recL t=1142242563 st=C head=0 w=286: `0^2 10 1^97 0 1^5 (01)^4 (11110101)^5 (01)^3 1 1^3 0 1^5 (01)^4 1 1^3 0 1^5 (01)^9 1 1^3 0 1^5 (01)^3 1 1^3 0 1^9 011 1^3 0 1^5 (01)^4 1 1^3 0 1^5 (01)^9 1`
     - final t=2147483648 st=E head=104 w=289: `1^2 (0001)^3 0^19 10001 0^11 1 0^35 1 0^3 1 0^15 1111101011 1^3 010 1^9 (01011111)^3 1^4 (01)^3 1^4 0 1^17 0 1^5 (01)^7 1 1^3 (01)^3 1^4 (01)^6 1^8 (011111)^5 (01)^9 1`
+    - t=68719476754≈2^36 (macro sim): `1^2 (0001)^3 0^19 (1000)^3 (000010001000)^4 1 0^3 1 0^7 (1000)^4 1^5 E> (01)^5 1^8 (01)^4 1^4 (01)^6 1^12 0 1^5 (01)^3 1^8 (01)^3 1^4 0 1^21 0 1^5 (01)^6 1^8 011 1^3 011 1^3 (01)^4 1^4 (01)^9 1^4 0 1^2`
 - `1RB1LE_1RC0RB_1RD1LF_1LA0LC_1LD0LA_---0RE` (id 14216; alpha 0.036; width 133; bursty)
     - recL t=1409800528 st=E head=0 w=131: `0 1^73 010 1^5 0 1^3 010 1^7 (01)^3 1^2 0 1^7 (01)^8 1^3`
     - final t=2147483648 st=B head=80 w=133: `1 0^2 1 0^14 1 0^2 1 0^32 (100)^3 0^3 1 0^2 1 0^6 1^4 0^2 11110 1^5 01110 1^3 0101110 1^7 0 1^5 (01)^4 1^5`
+    - t=68719476745≈2^36 (macro sim): `1 0^4 (100)^4 0^3 1 0^14 (100)^3 0^3 1 0^11 1000001001 0^2 1 0^5 (100)^3 0^4 1^4 <A 1010 1^7 (0111)^3 1^4 0 1^9 (01)^4 1^4 0 1^7 010 1^2`
 - `1RB0RA_0RC0LD_1LA1RF_1LE1LD_1LB1RE_---1RA` (id 48098; alpha 0.03; width 114; bursty)
     - recL t=1612973310 st=E head=0 w=113: `0 1^54 0 1^35 0 1^20 0`
     - final t=2147483648 st=A head=65 w=114: `(01100)^4 0^3 (110)^4 (00110)^4 0^10 1^2 0 1^24 0 1^20 0`
+    - t=68719476753≈2^36 (macro sim): `(11000)^7 00 1^2 0^5 (11000)^4 0^2 1^2 01 <D 1^8 0 1^22 0 1^20`
 
 <details><summary>all members</summary>
 
@@ -726,12 +964,15 @@ Growth: tape width grows ~ c*log(t) (exponential time per unit of growth; binary
 - `1RB0LD_1RC0RB_1LA0RD_1LA0RE_1RF---_0LC0LF` (id 17826; alpha 0.096; width 310; alternating-burst)
     - recR t=1085488725 st=D head=293 w=294: `1 (0110)^4 (0111)^4 (0110)^3 01110 1^3 0 1^2 0^2 (1110)^5 (1100)^3 (1101100)^5 110110 1^3 (011)^3 00110 1^2 0^2 110 1^3 011 0^2 (110)^3 011011 0^2 (110)^3 01101100110 1^2 0^2 110 1^3 (011)^3 00110 1^2 0^2 (110)^6 (011)^3 (101)^5 (110)^7 1 0^2`
     - final t=2147483648 st=F head=184 w=310: `10110011001110 1^2 0^2 11101110110011101100 1^2 0^2 1^3 (0110)^4 01110 1^2 0^2 1^3 01100 1^2 0^2 1110 1^3 (0110011)^5 0 1^3 (011)^4 (0011011)^3 0^2 1^3 (011)^3 0^2 1^2 0 1^3 0^8 (1010100)^3 0^3 1 0^2 (10)^5 0101 0^7 1 0^5 1 0^2 101 0^13 101 0^7 1 0^2 101 0^7 1 0^5 1 0^2 101 0^4 1001 0^2 1`
+    - t=68719476751≈2^36 (macro sim): `(1011)^3 (0011)^5 10 1^3 0 1^2 0^2 1110 1^3 (0110)^4 0111 (01110110)^3 01100 1^2 0^2 1^3 (0110011)^3 01110110 1^3 0110110011 (0110)^3 (1100110)^4 110 1^2 0^2 1^2 <A (10)^4 (01)^3 0^2 101 0^7 (1001010)^3 (10)^3 (010)^3 0^4 101 0^7 (10)^3 01 0^5 1 0^2 101 0^10 1 0^2 10100 0^2 1 0^5 1 0^2 101 0^7 1 0^2 101 0^4 1 0^2 1 0^8 101 0^7 1 0^5 1 0^2 1`
 - `1RB---_1LC0RF_0RA0LD_1LE1LA_1RF0LF_0LC0RA` (id 22247; alpha 0.061; width 189; alternating-burst)
     - recR t=844768192 st=F head=181 w=182: `(101)^3 001 0^2 110 1^2 0^2 10 1^2 01 0^3 10 1^2 001 0^2 (10)^6 0^2 (101)^3 (01)^28 00 (10)^5 (01)^25 0^2`
     - final t=2147483648 st=A head=71 w=189: `1 0^2 (101)^3 001001 0^3 1001 0^2 1 (010)^4 0110 1^2 (01)^5 1010010 (10)^4 (01)^5 0^3 (10)^13 001 0^3 (10)^3 0^2 10 1^2 0001 0^3 10 1^2 0101 0^3 (10)^9 0 (01000101)^3`
+    - t=68719476748≈2^36 (macro sim): `101 0^2 110 1^2 0^2 101001 0^3 101 0^2 1^2 0^2 10 1^2 01001 0^3 10 1^2 0^2 101 0^2 1^2 0^2 10 1^2 01 F> 1 0^3 (10)^7 0^2 (10)^3 (0010)^4 10100 (01)^3 0^3 (10)^9 (0010)^3 1^2 0001 0^3 10 1^2 (01)^6 0^3 (10)^7 (0010)^3 101 0^3 101`
 - `1RB0LB_0RC0LD_1LD1RE_0LA0RF_0RD1RB_0RC---` (id 23933; alpha 0.073; width 259; alternating-burst)
     - recR t=1126556842 st=E head=252 w=253: `(10)^8 (0010)^5 (10)^4 (0010)^4 1 (0100)^6 (01)^3 0^3 11010 (101)^3 0 (101)^8 0101 0^3 10 (101)^4 0^3 1101101010 1^2 (01)^3 (101)^3 0 (101)^4 0 (101)^4 0 (101)^7 0^3 1^2 (01)^3 (101)^3 0`
     - final t=2147483648 st=C head=90 w=259: `(10)^4 001 0^3 (10)^11 0^2 (10)^15 (0010)^6 (10)^4 0101 0^4 1 0^2 101 0^10 101 0^4 (100)^3 (10)^4 0^3 1 0^2 10100 0^2 1 0^5 1 0^2 (10)^4 0 0^2 1 0^5 1 0^2 (10)^3 010100 0^2 1 0^5 1 0^2 101 0^4 1001 0^2 10100000 0^2 1 0^8 1 0^5 1 0^4 101`
+    - t=68719476746≈2^36 (macro sim): `(10)^4 0 (010001010101)^4 (0100)^3 (01)^3 0^3 (10)^5 001 0^3 (10)^3 (0010)^4 D> 101 0^2 101 0^16 1 0^5 (10)^6 0^3 1000 0^2 (10)^3 0^4 1010100100 (10)^3 01 0^2 (10)^3 0101 0^4 1 0^8 (10)^3 0101 0^4 1 0^2 1 0^5 (10)^3 010100 0^2 1 0^5 1 0^2 (10)^3 0101 0^4 1001000 0^2 1 0^5 1 0^2 101 0^7 1 0^5 (10)^3 0^3 1`
 
 <details><summary>all members</summary>
 
@@ -746,12 +987,15 @@ Growth: tape width grows ~ c*log(t) (exponential time per unit of growth; binary
 - `1RB0LA_0RC---_1RD0LE_0LC0RE_1RF0RB_1LA1RD` (id 3919; alpha 0.074; width 283; alternating-burst)
     - recR t=1123134056 st=D head=271 w=272: `1010 0^2 1 0^3 1^2 01 0^3 (10)^9 0^2 (10)^5 0^2 (10)^3 0^2 10 1^2 0001 0^3 (10)^3 0^2 10 1^2 (01)^6 (10)^4 00 1^2 01 0^3 1^2 (01)^4 1011010 1^2 01 0^3 10 1^2 0^3 1^2 01 0^3 10 1^2 0^3 1^2 (01)^4 1 (10110)^3 11010 1^3 010 1^3 011010 1^3 010110 1^3 0 (110101)^3 10 1^3 011010 1^3 010110 1^3 0110 1^2 0 (101)^3 10`
     - final t=2147483648 st=D head=127 w=283: `(10)^5 1^2 01010100 (01)^3 0^3 (10)^9 0010 0^2 1 0^3 1^2 010 0^2 (10)^3 0^2 1010 1^2 010001 0^3 (10)^3 1^2 0^3 1010 1^2 (01)^4 (10)^3 1^3 01 0^3 110 1^2 (01)^3 00101 0^2 (10)^4 0101 0^2 (10)^4 0 1^2 01 0^2 1^2 (01)^3 10 1^2 010010 0^2 101 0^3 10 1^2 (010)^3 0 1^2 0100100 1^2 01 0^2 (110)^4 0101 0^3 1 0^2 10 1^2 01001 0^2 110 1^2 001 0^2 101001 0^3 101`
+    - t=68719476739≈2^36 (macro sim): `1010 0^2 1 0^3 1^2 (01)^3 (0001)^7 0101 0^3 (10)^3 0^2 1 0^3 1^2 010001 0^3 10 1^2 0101 0^3 (10)^3 1^2 0^3 (10)^7 1^2 (0001)^3 1 (0100)^3 011011 (01)^3 (10)^6 1^2 0^3 1^2 01011 0^3 10 1^2 0^3 1 0^3 1^2 010110 1^2 0^3 (10)^3 1^3 <A 101 0^2 1^2 0^2 10 1^2 01 0^3 101001 0^3 1 0^2 101101 0^2 1^2 01001 0^2 1^2 00101 0^3 1 (010)^3 0^2 (101)^4 00100 1^2 01 0^2 110 1^2 0^2 1 (010)^3 0 1^2 001 0^2 10110 1^`
 - `1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LE---` (id 4320; alpha 0.067; width 193; bursty)
     - recR t=1420247335 st=A head=189 w=190: `1 (110)^3 1^5 (011)^10 1^9 0110 1^2 0 1^5 (011)^3 (111011)^3 1^96 0`
     - final t=2147483648 st=C head=92 w=193: `1^3 (011)^3 1^6 (011)^4 1^3 (011)^3 1 1^2 0 (111110110111)^3 (110)^3 1 0^4 (1000)^3 0^8 (10000000)^3 1 0^3 1 0^23 1 0^19 1 0^3 1`
+    - t=68719476789≈2^36 (macro sim): `1^3 (011)^9 1^3 (011)^5 1^6 (011)^5 1^3 0 1^8 0110111110111110 1^2 0 1^5 0 1^2 0 1^8 01 <B 1^5 0^4 (1000)^6 0^4 1 0^7 1 0^3 1 0^15 1 0^7 1 0^15 1 0^7 1 0^3 1 0^23 1`
 - `1RB1LE_1RC1LD_1RD0LF_0LA0RD_---1LB_0LD1LF` (id 51101; alpha 0.054; width 166; bursty)
     - recL t=1523547664 st=F head=0 w=164: `0 1^58 010 1^13 0 1^18 010 1^10 0 1^4 0 1^2 0 1^4 0^2 1^2 0^2 (10)^7 1^3 (01)^5 1^3 0^2 110 1^2 0`
     - final t=2147483648 st=B head=108 w=166: `1^3 0^3 1^24 0001 1^5 0^3 1^6 0^9 1 1^2 0 1^3 0^3 1^9 0 1^6 0^9 1 1^2 0 1^3 0^6 1^3 (011)^3 (01)^3 110 1^3 0 (101)^3 110 1^3 (01)^5 110 1^3 01010`
+    - t=68719476761≈2^36 (macro sim): `1^3 0^3 1^3 0^9 1^3 0^3 1^9 0^3 1^6 0^3 1^9 0^6 1^6 0^3 1^3 0^3 1^6 0^3 1^3 0 1^6 0^3 1^4 <F 11101 1^3 0 1^8 0 1^4 0 1^11 (01)^4 1 0^2 10 1^3 010 1^2 0^2 (10)^3 1^4 0 1^2 01 (0110)^3 1^2 (01)^4 1`
 
 <details><summary>all members</summary>
 
@@ -766,12 +1010,15 @@ Growth: *; median alpha 0.04 (range 0.03–0.16). Median tape density (fraction 
 - `1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB` (id 38215; alpha 0.041; width 150; bursty)
     - recL t=1079026166 st=E head=0 w=145: `0 1^76 0 1^3 0 1^9 0 1^4 0 1^3 0 1^2 010110 1^3 0110 1^4 01 1^2 0 1^3 0^2 10 1^4 0^2 1^2 0 1^3 0`
     - final t=2147483648 st=B head=81 w=150: `1^3 0^15 1^3 0^24 1 1^2 0^3 1^6 (000111)^3 1^3 0^3 1010 1^2 0 1^8 0 1^3 (01)^4 10110 1^3 (01)^3 1110 1^3 0110 1^4 0 1^3 0 1^2 010 1^2 0`
+    - t=68719476744≈2^36 (macro sim): `1^9 0^3 1^3 0^12 1^3 0^6 (111000)^5 0^3 1^12 0 1^3 0 1^9 0^6 1^12 0 1^2 A> 1^2 0 1^9 010 (1101)^3 10 1^3 0 1^4 0011 0^2 1^2 0^2 (1011)^3 1^2 0 1^3 0^3 10 1^2`
 - `1RB0LA_1RC---_1RD1RA_1LE1RF_1LC1LE_0RC0RD` (id 44966; alpha 0.028; width 251; bursty)
     - recR t=1215108241 st=F head=244 w=245: `1^2 0 1^5 (01)^3 1 1^3 0 1^5 (01)^11 1 1^3 0 1^5 (01)^8 (111101)^4 (01)^4 1111010 1^5 0 (101111)^3 1^9 0 1^97 010`
     - final t=2147483648 st=C head=140 w=251: `1^2 (01)^7 1^4 0 1^2 (01)^8 1^4 (01)^3 1^4 0 1^13 01011 1^3 01010 1^5 (01)^4 1^4 0 1^9 010 1^5 010 1^9 0 1^5 (01)^4 1^10 (00000001)^5 0^3 1 0^15 10001 0^11 1 0^15 10 0^2 1 0^3 1`
+    - t=68719476738≈2^36 (macro sim): `1^2 (01)^4 1^4 0 1^5 (01)^11 1^4 0 1^5 (01)^5 1^16 (011111)^4 1^8 011 1^3 0 1^5 (01)^3 1^4 0 1^13 0 (101111)^5 101011 1^3 0 1^5 010 1^9 (01)^7 1^4 (01)^4 (11110101)^3 F> 1^4 (00000001)^3 0^11 1 0^7 1 0^3 1 0^15 1 0^11 1 0^3 1 0^11 (1000)^3 0^8 10 0^2 1 0^3 1`
 - `1RB1LD_1RC0RB_1LA1LE_1LC0LA_1LF0RD_0LB---` (id 70273; alpha 0.036; width 140; bursty)
     - recL t=1253186228 st=E head=0 w=135: `0 1^75 0 1^5 0 1^3 (01)^3 110 1^3 0 1^5 010 1^11 010 1^5 0 1^3 010 1^2`
     - final t=2147483648 st=B head=81 w=140: `1 0^7 (100)^4 0^6 (100)^3 0001 0^5 1001 0^5 1 0^8 (100)^4 0^6 (10)^3 1^3 (01)^5 110 1^3 0 1^9 0111110 1^5 0 1^3 010 1^3 0 1^2`
+    - t=68719476752≈2^36 (macro sim): `1 0^7 1000001 0^2 1 0^5 1 0^2 1 0^8 1 0^5 (100)^3 0001 0^5 1 0^8 (100)^3 00 0^4 1 0^8 1 0^3 1^5 C> 1^5 (01)^4 1^6 01110 1^7 011 1^3 0 1^5 010 1^3 (01)^5 1^2 (01)^4 1`
 
 <details><summary>all members</summary>
 
@@ -790,12 +1037,15 @@ Growth: tape width grows ~linearly in time (alpha > 0.8); median alpha 0.91 (ran
 - `1RB0RE_1RC0RE_1LD1RB_1LA0LA_1RF0LC_---0RC` (id 1125; alpha 0.887; width 689892; one-sided-L)
     - recL t=1073768614 st=A head=0 w=342207: `(011)^3 (01)^3 10 1^2 (01)^5 10 (101)^3 0 (101)^7 0 (101)^6 0 (101)^4 010110 1^3 0110 1^2 (01)^3 (101)^5 (110)^4 1010110 1^2 0 (101)^3 010110 1^3 (011)^3 (01)^3 (101)^3 01 (011)^3 (101)^6 0 (101)^4 0 (101)^5 (110)^3 10 (101)^4 01 (011)^3 (101)^7 010 1^2 (01)^3 10 1^3 (011)^5 (01)^3 (101)^3 0 (101)^9 (110)^4 (101)^3 0 (101)^6 010110 1^2 010 (101)^3  ... ^10 0 (101)^6 0 (101)^6 ([0 (101)^10])^3 0 (1`
     - final t=2147483648 st=C head=471 w=689892: `1^11 0 1 0 1^7 0 1^12 0 1 0 1^3 0 1 0 1^3 0 1 0 1^7 0 1 0 1 0 1^10 0 1 0 1^3 0 1 0 1^5 0 1 0 1^3 0 1^12 0 1 0 1^3 0 1 0 1^5 0 1 0 1^3 0 1^12 0 1 0 1^5 0 1 0 1^3 0 1 0 1^5 0 1 0 1^3 0 1^10 0 1 0 1^3 0 1 0 1^3 0 ...`
+    - t=68719476773≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^2 (01)^4 11010 1^3 (01)^4 1^2 010 1^7 010 1^3 0 1^10 0101110101111 1^3 010 1^7 010 1^3 0 1^12 0 1^16 0 1^10 (010111)^3 1^4 (01)^3 1^11 (01)^4 1^2 ..(174 tokens).. 010 1^3 0 1^12 010 1^3 0 1^12 010 1^7 010 1^5 010111010 (1111101011)^3 (101011)^4 1^5 0 1^10 010 1^3 010 1^3 0 1^12 0 1^12 010 1^5 (010111)^4 (110101)^3 <A 01010 1^2 (01)^3 (101)^3 0 (101)^10 (110)^4 101 (011)^3 (101)^4 0 (101)^6 0 (10`
 - `1RB0LA_1RC---_0LD1RD_0RA0RE_0RF1RC_1LF0LA` (id 7846; alpha 0.908; width 8513302; one-sided-R)
     - recR t=1073742697 st=C head=4246274 w=4246275: `1^3 0 1^2 0 1^5 0 1^1322 0 1^2 0 1^4244771 0^2 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^2 0 1^3 0 1^3 0 1^3 0 1^3 0 1^2 0 1^3 0 1^3 0 1^3 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^3 0 1^3 0 1^3 0 1^3 0 1^2 0 1^2 0 1^2 0 1^2 0 1^3 0 1^3 0 1^2 0 1^2 0 1^2 0 ...`
     - final t=2147483648 st=C head=8513225 w=8513302: `1^3 0 1^2 0 1^5 0 1^1322 0 1^2 0 1^8511803 0^2 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^2 0 1^3 0 1^3 0 1^3 0 1^3 0 1^2 0 1^3 0 1^3 0 1^3 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^3 0 1^3 0 1^27 0 1^3 0 1^6 0 1^6 0 1^3 0 1^3 0 1^3 0 1^12 0 1^7`
+    - t=68719476738≈2^36 (macro sim): `1^3 0 1^2 0 1^5 0 1^1322 0 1^2 0 1^271735862 0^2 1^3 (011)^4 10 (1101)^5 (1011)^4 (011)^4 (101)^3 (1101)^6 (101)^3 110 1^3 (011)^3 101101110 1^3 0 (1101)^3 (101)^3 1^3 0 1^3 F>`
 - `1RB0LA_1RC---_0LD1RD_0RB0RE_0RF0LD_1LF0LA` (id 164904; alpha 0.999; width 11660653; one-sided-R)
     - recR t=1073742850 st=C head=5823181 w=5823182: `1^10536 0 1^2 0 1^5812535 0^2 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^3 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^2 0 1^3 0 1^3 0 1^3 0 1^3 0 1^3 0 1^2 0 1^2 0 1^2 0 1^2 0 1 0`
     - final t=2147483648 st=F head=11660621 w=11660653: `1^10536 0 1^2 0 1^11650004 0^2 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^3 0 1^2 0 1^3 0 1^2 0 1^3 0 1^2 0 1^3 0 1^2 0 1^2 0 1^2 0 1^3 0 1^2 0 1^3 0^2 1^4 0 1^6 0 1^19`
+    - t=68719476741≈2^36 (macro sim): `1^10536 0 1^2 0 1^372335123 0^2 1^3 (011)^3 (1011)^3 (0111011)^5 10 1^3 01 <A 1^3 0 1^15 0 1^15 0 1^7`
 
 <details><summary>all members</summary>
 
@@ -810,12 +1060,15 @@ Growth: *; median alpha 0.66 (range 0.61–0.76). Median tape density (fraction 
 - `1RB1RE_1LC1RC_0RF1LD_1LE0LB_1LB0RA_---1RA` (id 8805; alpha 0.606; width 118505; bursty)
     - recR t=1074074371 st=A head=94804 w=94805: `(011)^3 01010 1^2 (01)^3 (10101)^4 01 (1010110)^3 (10110)^3 (1010110)^4 (10110)^4 1010 1^2 (01)^3 (10101)^4 0 1^2 (01)^3 (10101)^3 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^3 (10101)^10 0 1^2 (01)^3 (10101)^6 0 1^2 (01)^3 (10101)^4 (0110101)^4 (10101)^4 0 1^2 (01)^3 (10101)^4 0 1^2 (01)^3 (10101)^3 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^3 ... (10101)^10 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^`
     - final t=2147483648 st=E head=91239 w=118505: `(0110101)^3 101011010 1^2 (01)^3 (10101)^6 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^3 (10101)^10 0 1^2 (01)^3 (10101)^6 0 1^2 (01)^3 (10101)^4 (0110101)^4 (10101)^4 0 1^2 (01)^3 (10101)^4 0 1^2 (01)^3 (10101)^3 0 1^2 (01)^3 (10101)^13 0 1^2 (01)^3 (10101)^27 011 (01)^3 10101101010 1^2 (01)^4 (10)^3 (11010)^5 10 1^2 (01)^3 (10101)^4  ... )^6 (11011)^5 10 1^4 0 (11101)^5 110 1^4 0 (1`
+    - t=68719476755≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^2 (01)^3 (10101)^21 0 1^2 (01)^3 (10101)^8 011 (01)^3 (1010110)^3 (10110)^4 101011 (01)^3 (1010110)^3 (1011010)^3 (11010)^3 (1011010)^4 1 (1010110)^3 (10110)^4 1010 1^2 (01)^3 (10101)^3 011 (01)^3 (1010110)^3 (1011010)^3 (11010)^15 10 ..(388 tokens).. 0 1^2 (01)^3 (10101)^3 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^3 (10101)^7 0 1^2 (01)^3 (10101)^10 0 1^2 (01)^3 (10101)^6 0 1^2 (01)^3 (10101)^4 (011010`
 - `1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_---0RE` (id 18358; alpha 0.659; width 86463; one-sided-R)
     - recR t=1073848400 st=E head=59562 w=59563: `1 0^2 (110)^3 10 (011010011011)^3 (011)^5 (010011011011)^3 0 1^3 (011)^3 (1011)^30 101 0^2 (1110)^4 (1101)^14826 1^2 0^2`
     - final t=2147483648 st=D head=5487 w=86463: `(101101001101)^4 0^2 (110)^5 (100110110110)^3 110110 1^3 01 0^2 (1101)^32 (1011)^5 (0111)^1306 01 (0110)^20243 0 1^2`
+    - t=68719977912≈2^36 (macro sim): `11 (011010)^10 (011)^3 (010011)^4 011 (011010)^3 0110 1^3 (011)^3 (1011)^30 101 0^2 (1110)^4 1^2 0 (1110)^129450 E> 1^2 0^2 1^2`
 - `1RB0RA_1RC1RF_1LD0LC_1RA1LE_1RA0LC_---0RD` (id 125786; alpha 0.759; width 83440; one-sided-R)
     - recR t=1073867875 st=D head=55651 w=55652: `(101)^6 (001101101101)^4 (101)^4 0^2 (110)^3 1 0^2 (1101)^4 0^2 (1101)^150 0^2 (1110)^3 (1101)^13731 1^2 0^2`
     - final t=2147483648 st=C head=69167 w=83440: `110 1^2 01 0^2 (110)^3 (100110)^4 (110)^6 1 0^2 (110)^11 (1110)^3 110 (1101)^150 0^2 (1110)^3 (1101)^17110 1^2 0^3 (1100)^3567 1^2`
+    - t=68719629511≈2^36 (macro sim): `10 1^2 01 0^2 (110)^7 (100110)^3 (110)^4 100 1^2 01 0^2 (110)^3 100 1^2 01 0^2 (110)^9 (1110)^3 110 1^2 0 1^3 (0111)^147 0 1^3 01 0^2 (1110)^3 1^2 01 <C (0110)^128856`
 
 <details><summary>all members</summary>
 
@@ -834,12 +1087,15 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 - `1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---` (id 9516; alpha 0.34; width 2325; alternating-burst)
     - recR t=136215042 st=C head=1849 w=1850: `0 1^591 (01)^628 0^2`
     - final t=268435456 st=A head=813 w=2325: `1^589 (01)^112 (10)^656 1^200`
+    - t=68719482959≈2^36 (macro sim): `1^1565 (01)^4 <D (10)^3246 1010 1^6700`
 - `1RB0LD_0RC1RB_0RD0RA_1LE0RD_1LF---_0LA1LA` (id 12891; alpha 0.329; width 2873; bursty)
     - recR t=135561154 st=B head=2313 w=2314: `1^4 0^1592 1^712 0^2 1^3 0`
     - final t=268435456 st=D head=1674 w=2873: `1^4 0^642 1^1027 0^2 1^306 0 1^888 0 1^2`
+    - t=68719478892≈2^36 (macro sim): `1^4 0^3158 1^14900 B> 1^5 0 1^83 0 1^2`
 - `1RB---_0RC0LD_1LB1RC_0LE0LF_1RD1LE_1RF1RA` (id 15414; alpha 0.346; width 2354; alternating-burst)
     - recR t=134357060 st=C head=1820 w=1821: `1^1032 0 1^787 0`
     - final t=268435456 st=E head=1707 w=2354: `1^256 0 1^1929 0^2 1^166`
+    - t=68719484986≈2^36 (macro sim): `1^815 0 1^883 0 1^8535 C> 1^3 0^2 1^240 0 1^2161 0 1^2162`
 
 <details><summary>all members</summary>
 
@@ -854,12 +1110,15 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 - `1RB0LB_1RC0LD_0LA1RD_1LC1LE_1LF0RE_1LD---` (id 33448; alpha 0.383; width 5779; alternating-burst)
     - recR t=134892940 st=E head=4432 w=4433: `1^6 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0 ... 2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1`
     - final t=268435456 st=C head=695 w=5779: `1^6 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0 ... ^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 (1100)^3`
+    - t=68719476761≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 ..(1375 tokens).. 0^2 1^5 (0011)^3 1^3 0 (0110)^33 0 1^2 0^2 1^5 0^2 (1100)^351 1^5 0^2 1^2 0^2 1 (1001)^24 100 1^2 0^2 1^5 (0011)^3 1^3 00 1^2 0^2 1^2 0 (0110)^1059 <A 1^3 0^2 1^3 0 1^2 (1011)^231 101110 1^3 010 (0010)^397 0^2 1 0^3 1^6 0 1^6 0 (1000)^288 10 0^2 1 0^3 1^6`
 - `1RB1RA_1RC---_1RD0LD_1LE1RF_0RA1LD_0RC0LC` (id 41852; alpha 0.369; width 2986; bursty)
     - recR t=134577116 st=F head=2279 w=2280: `0 1^5 (01)^79 10 1^2 (01)^80 10 1^2 (01)^76 10 1^2 (01)^68 10 1^2 (01)^64 10 1^2 (01)^61 10 1^2 (01)^61 10 1^2 (01)^57 10 1^2 (01)^54 10 1^2 (01)^49 10 1^2 (01)^53 10 1^2 (01)^46 10 1^2 (01)^47 10 1^2 (01)^42 10 1^2 (01)^31 10 1^2 (01)^35 10 1^2 (01)^36 10 1^2 (01)^25 10 1^2 (01)^23 10 1^2 (01)^14 10 1^2 (01)^13 10 1^2 (01)^13 10 1^2 (01)^12 10 1^2 (01)^20 10 1^2 (01)^7 10 1^2 (01)^5 (10101)^6 10`
     - final t=268435456 st=C head=1062 w=2986: `0 1^79 (01)^88 10 1^2 (01)^85 10 1^2 (01)^85 10 1^2 (01)^88 10 1^2 (01)^77 10 1^2 (01)^58 10 1^29 001 0^2 1^149 001 0^2 1^127 001 0^2 1^125 001 0^2 1^133 001 0^2 1^123 001 0^2 1^105 001 0^2 1^103 001 0^2 1^91 ([001 0^2 1^85])^3 0^2 1 0^3 1^69 001 0^2 1^57 001 0^2 1^61 001 0^2 1^61 001 0^2 1^55 001 0^2 1^43 001 0^2 1^37 001 0^2 1^25 001 0^2 1^25 001 0^2 1^13 001 0^2 1^9 001 0^2 1^11 (001)^3 0^3 (11`
+    - t=68719476744≈2^36 (macro sim): `1^153 010 (10)^269 110 1^2 (01)^4 0 (10)^263 110 1^2 (01)^4 0 (10)^259 (101)^3 0 (10)^258 110 1^2 (01)^3 0 (10)^258 110 1^2 (01)^3 0 (10)^255 110 1^2 0 (10)^255 ..(122 tokens).. (101)^3 0 (10)^161 110 1^2 (01)^4 0 (10)^159 110 1^2 0 (10)^157 (101)^3 0 (10)^149 110 1^2 (01)^4 0 (10)^141 110 1^2 0 (10)^143 110 1^2 (01)^4 0 (10)^41 1^2 F> 1^186 0^2 1 0^2 1^273 0^2 1 0^2 1^271 0^2 1 0^2 1^285 0^2 1 0^`
 - `1RB1LA_1LC0RE_---0LD_1LA0LF_1RA1RE_1LA0LB` (id 52677; alpha 0.348; width 4229; bursty)
     - recR t=136610676 st=E head=3386 w=3387: `1^2 0 1^117 0 1^116 0 1^1677 0 1^1432 0 1^37 0`
     - final t=268435456 st=E head=1602 w=4229: `1^226 0 1^3361 0^2 1^2 0^3 1^218 0^3 1^367 0^3 1^39 0^3 1`
+    - t=68719479679≈2^36 (macro sim): `1^3648 0 1^3 <A 1^14569 0^2 1^2 0^3 1^3645 0^3 1^4521 0^3 1^1968 0^3 1^48`
 
 <details><summary>all members</summary>
 
@@ -874,12 +1133,15 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 - `1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD` (id 10442; alpha 0.412; width 12487; bursty)
     - recR t=156406143 st=F head=12209 w=12210: `(10)^6104 0^2`
     - final t=268435456 st=F head=1348 w=12487: `(10)^165 1^2 (01)^507 0^2 (10)^1792 1^7555`
+    - t=68719476755≈2^36 (macro sim): `(10)^4 1 (01)^45090 <A (10)^59586 1010 1^168284`
 - `1RB0RF_1LC1RA_0RD0LC_1LB1RE_---0RA_1RC1RA` (id 72270; alpha 0.336; width 2456; alternating-burst)
     - recR t=134266781 st=F head=1954 w=1955: `(01)^55 0^2 (10)^911 1^5 0 1^3 0101 1^2 0 1^3 0^2`
     - final t=268435456 st=C head=223 w=2456: `(01)^23 0^2 (10)^88 0 1^2178 0 1^19 0^2 1^16 0^3 1^7 0^4 1`
+    - t=68719488397≈2^36 (macro sim): `(10)^1864 101 0^2 (10)^3 1 <C 1^12774 0 1^11 0^3 1 0^7 1^5 01 0^3 101`
 - `1RB1RF_1RC0RA_1LD1RE_1LE0LE_0RA0LD_0RB---` (id 75094; alpha 0.328; width 2925; alternating-burst)
     - recR t=134379845 st=E head=2310 w=2311: `(01)^60 0^2 (10)^1067 1^3 (01)^6 1^2 (01)^7 11010 1^3 (01)^7 10`
     - final t=268435456 st=A head=2420 w=2925: `(01)^1144 0^2 (10)^65 (01)^210 0^3 (10)^19 0^2 1 (010)^3 0^2 (10)^4 01001 0^3 (10)^3 0 1^2 01 0^2 1`
+    - t=68719480283≈2^36 (macro sim): `(10)^3523 (01)^3 <E (10)^5945 0 1^2 (010)^3 (10)^8 0^2 (10)^7 0 1^2 01 0^2 1^2 (01)^6 001 (0010)^3 01`
 
 <details><summary>all members</summary>
 
@@ -894,12 +1156,15 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 - `1RB0RB_1RC0LE_1LD1LA_---0LC_1RF1LE_1RA0RA` (id 25221; alpha 0.358; width 3498; bursty)
     - recR t=134667395 st=A head=2784 w=2785: `1^2 0 1^426 0 1^1108 0 1^682 0 1^190 0 1^8 (011)^121 0`
     - final t=268435456 st=E head=2395 w=3498: `1^2 0 1^502 0 1^942 0 1^1046 0^2 1^437 0 1^96 0 1^26 (011)^146 01`
+    - t=68719476772≈2^36 (macro sim): `1^2 0 1^3710 0 1^3706 0 1^4862 0 1^7183 0 1^1322 A> 1^3 0^2 1^13 0 1^10 0110 1^2 0 (110)^776 1`
 - `1RB1LA_1LC0RA_0LF0LD_1RE1LD_1RE0RB_---0LC` (id 40644; alpha 0.346; width 2612; bursty)
     - recR t=134847467 st=A head=2070 w=2071: `1^8 0111110 1^11 0 1^22 0 1^44 0 1^88 0 1^176 0 1^352 0 1^869 0 1^419 0 1^65 0^2`
     - final t=268435456 st=A head=1890 w=2612: `1^427 0 1^657 0 1^803 0 1^211 0^3 1^233 0^2 1^224 0^2 1^43 0^2 1^2`
+    - t=68719476762≈2^36 (macro sim): `1^2441 0 1^2438 0 1^4858 0 1^1983 A> 1^1955 0^3 1^1980 0^2 1^1711 0^2 1^331`
 - `1RB1RF_0RC0LB_1LD1RE_1LB1RF_---0RF_1RD0RA` (id 68358; alpha 0.336; width 2449; alternating-burst)
     - recR t=134812327 st=A head=1926 w=1927: `(01)^623 0^2 (10)^318 111010 1^3 0101110 1^3 (01)^3 1^4 0 1^3 010 1^5 0^2`
     - final t=268435456 st=B head=1678 w=2449: `(01)^355 0^2 (10)^483 1^697 0^2 1^16 0^2 1^36 0^3 101 0^2 1^4 0^5 1`
+    - t=68719482893≈2^36 (macro sim): `(10)^730 101 0^2 (10)^3 1 <B 1^15012 0 1^29 0 1^5 010001 0^3 101 0^3 1^2`
 
 <details><summary>all members</summary>
 
@@ -914,12 +1179,15 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 - `1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE` (id 21883; alpha 0.325; width 1922; one-sided-R)
     - recR t=134352967 st=B head=1488 w=1489: `0 1^66 (01)^710 0^2`
     - final t=268435456 st=F head=1507 w=1922: `0 1^246 (01)^631 1^70 (01)^171 0`
+    - t=68719482107≈2^36 (macro sim): `1^1944 (01)^5 <A 1^9538 (01)^143`
 - `1RB1RA_0LC0RE_1LF1LD_1LA0LA_1LC1RB_---1LC` (id 50923; alpha 0.352; width 2596; one-sided-R)
     - recR t=134326767 st=B head=2246 w=2247: `(10)^192 1^430 (01)^716 0`
     - final t=268435456 st=F head=773 w=2596: `(10)^32 1^680 (01)^15 1^349 (01)^735 1^3`
+    - t=68719479522≈2^36 (macro sim): `(01)^174 0 1^184 (01)^3 0 (10)^7284 E> 1^10 (01)^139 0 1^4`
 - `1RB1LC_1LA---_1LD0LA_1RE0LE_0RF1RE_1LB1RD` (id 147121; alpha 0.334; width 20247; bursty)
     - recR t=134268516 st=E head=14043 w=14044: `(111110)^112 1^3 0 1^11 0 1^5 010 1^5 0 1^3 0101110 1^3 (01)^6 1101011101010 1^3 (01)^5 1^2 010 1^7 011 1^3 0 1^5 010 1^5 0 1^19 0 (10)^3 1^3 (01)^4 1^12 0 1^5 01110111010 1^5 0 1^3 01011 1^3 0 1^5 (01)^3 1^2 (01)^5 1^2 0 1^7 (01)^4 1^6 010 1^3 0101110 1^3 (01)^5 11010 1^5 0101110 1^5 0 1^3 0 1^7 0111010 1^3 (01)^4 1^12 01110 1^3 0101110 1^5 0 1^3  ... 1^3 010 1^15 (01)^6 11110 1^5 0 1^7 (01)^4 11`
     - final t=268435456 st=E head=16733 w=20247: `(111110)^112 1^3 0 1^11 0 1^5 010 1^5 0 1^3 0101110 1^3 (01)^6 1101011101010 1^3 (01)^5 1^2 010 1^7 011 1^3 0 1^5 010 1^5 0 1^19 0 (10)^3 1^3 (01)^4 1^12 0 1^5 01110111010 1^5 0 1^3 01011 1^3 0 1^5 (01)^3 1^2 (01)^5 1^2 0 1^7 (01)^4 1^6 010 1^3 0101110 1^3 (01)^5 11010 1^5 0101110 1^5 0 1^3 0 1^7 0111010 1^3 (01)^4 1^12 01110 1^3 0101110 1^5 0 1^3  ... ^15 (01)^6 11110 1^5 0 1^7 (01)^4 11010 1^3 0`
+    - t=68719796666≈2^36 (macro sim): `(011111)^112 0 1^3 0 1^11 0 1^5 010 1^5 0 1^3 0101110 1^3 (01)^6 1101011101010 1^3 (01)^5 1^2 010 1^7 011 1^3 0 1^5 010 1^5 0 1^19 0 (10)^3 ..(343 tokens).. 11010 1^3 010 1^15 (01)^6 11110 1^5 0 1^7 (01)^4 11010 1^3 010 1^15 (01)^6 1^4 0 1^5 0101110 1^3 (01)^6 1^16 (01111111)^3 0 1^5 01010 1^114430 (01)^4 0 (10)^82164 F> 1^2 010 1^3`
 
 <details><summary>all members</summary>
 
@@ -938,12 +1206,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1LD_1LC0RF_0RD0LB_1LB0LE_1LA---_0RA0RF` (id 1309; alpha 0.493; width 21790; one-sided-R)
     - recR t=134220960 st=F head=15435 w=15436: `10010001 0^2 1^2 001 0^3 1 0^2 1^2 001 0^5 1 0^4 (100)^4 0^3 1^2 0010000001 0^2 10000001 0^2 1 0^8 1001 0^5 1 0^8 1 (010)^4 1001 (0000010)^2188 0`
     - final t=268435456 st=F head=21450 w=21790: `1001 0^3 (100)^4 001001 0^4 (100)^5 1^2 0^2 1 0^5 1001 0^2 101 0^2 1 0^10 (100)^4 0^6 100 0^3 1 0^7 10001 0^2 101 0^4 1 0^2 101 (0010000)^3046 (1001111)^48 1 0^2 1`
+    - t=68719476744≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(0000100)^685 0^4 1 B> (1111100)^685 1^5`
 - `1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB` (id 8002; alpha 0.487; width 15414; bursty)
     - recR t=154184066 st=D head=11685 w=11686: `1^717 (01)^5483 0^3`
     - final t=268435456 st=F head=5614 w=15414: `1^1467 (01)^2074 0^2 (10)^4898 1`
+    - t=68719476736≈2^36 (macro sim): `1^240458 (01)^29856 B> (10)^18927 1`
 - `1RB0RE_1LC0LE_---1LD_1LE1LB_1RA0LF_0RD1LA` (id 39050; alpha 0.538; width 23969; one-sided-L)
     - recR t=46647919 st=E head=9206 w=9207: `1^12 011110 (1111101)^413 1^7 0 1^6 (011111)^1039 10 1^6 0 1^15 0 1^6 0 1^16 0^2`
     - final t=268435456 st=F head=341 w=23969: `1^12 0 (1111101)^47 0^2 (1111110)^1116 0^2 1^15768 01 1^4 011111000 1^5 0^3 1^5 0 1^6 0^3 1^5`
+    - t=68719476753≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1111011)^685 1^4 0 <A 1 0^2 (1111110)^685 1^2`
 
 <details><summary>all members</summary>
 
@@ -958,12 +1229,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1LF_1LC1RB_1LF1LD_1LE0RD_1LB---_1LA0LA` (id 9123; alpha 0.511; width 31274; one-sided-L)
     - recR t=48737227 st=D head=10928 w=10929: `1^7 (011111)^1309 1^8 0^5 1^11 0^7 111110 1^7 0 1^13 0^7 1^11 0^3 11111110 1^7 0 1^13 0^7 1^11 01 1^4 0 1^5 0^7 1^11 01 1^4 0 1^5 0^7 1^11 0^7 1^11 0 1^5 0^7 1^11 0^7 1^11 01 1^4 0 1^5 0^7 1^11 01 1^4 0 1^5 0^3 1^7 0^5 1^11 (011111)^305 1^14 0^7 1^11 01 1^4 0 1^5 0^3 1^7 0 1^13 (011111)^73 1^14 01 1^4 0 1^5 0^3 1^7 0^5 1^5 0 1^13 0^3 1^13 0 1^5 0^3 1^7 0^5 1^5 0 1^13 0^3 1^7 0^5 1^11 0^3 1^7 0^5 1`
     - final t=268435456 st=B head=14824 w=31274: `1^7 0^7 1^11 0^3 11111110 1^7 0 1^13 01 1^4 0 1^5 0^7 1^11 0 1^5 0^7 1^5 0 1^13 (011111)^2451 1 (101110)^82 10 1^7 (01)^6 (110101)^633 (01)^7 1^2 010 1^9 (01)^4 1^8 011 (10)^3 1^3 (01)^6 11010 1^3 010 1^9 0 1^7 0111010 1^9 010 1^7 (01)^4 (110101)^151 (01)^7 (110101)^37 1^6 (01)^6 1^2 010 1^9 (01)^4 1^8 011 (10)^3 1^3 (01)^6 11010 1^3 010 1^9 0 1^7  ... 11 1^6 010 1^13 010 1^13 (01)^4 1^438 (01)^7 `
+    - t=68719728397≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^7 0^7 1^11 0^3 11111110 1^7 0 1^13 01 1^4 0 1^5 0^7 1^11 0 1^5 0^7 1^5 0 1^10 <F (101110)^49716 10 1^7 (01)^3 1^6 0 1^2 (101011)^12428 1^5 (01)^3 1^6 0 1^3 010 1^9 (01)^4 1^8 011 (10)^3 1^3 (01)^6 11010 1^3 010 1^9 0 1^7 0111010 1^9 010 ..(49 tokens).. 1^3 010 1^9 (01)^4 1^8 011 (10)^3 1^3 (01)^6 11010 1^3 010 1^9 0 1^7 0111010 1^9 010 1^7 (01)^4 (110101)^4 (01)^4 1^6 0 1^7 (01)^3 1^6 (01110101)`
 - `1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB` (id 16925; alpha 0.527; width 7885; one-sided-R)
     - recR t=162498122 st=E head=6377 w=6378: `1^195 (01)^304 1^397 (01)^202 1^793 (01)^400 1^2 0^2 (10)^1587 1^2 0`
     - final t=268435456 st=B head=5699 w=7885: `1^209 (01)^325 1^425 (01)^216 1^2 0^2 (10)^641 1^1558 (01)^569 0^2 1^1301 0^5 (10)^439 1`
+    - t=68719591508≈2^36 (macro sim): `1^7215 (01)^10828 01010 1^12654 0 (01)^35826 C> 1^6 0 1^12653`
 - `1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RA---` (id 18251; alpha 0.509; width 36118; one-sided-R)
     - recR t=134243764 st=A head=24462 w=24463: `(001)^21 1^2 (01)^5 0^3 (100)^96 1^3 01 0^3 (100)^1153 (10)^3 (001)^772 1^2 (010)^16 1 (010)^6085 0^2`
     - final t=268435456 st=C head=32758 w=36118: `(001)^13 1^2 (01)^5 0^3 (100)^73 (10)^5 (010)^1062 (10)^4 (010)^408 (10)^4 (010)^4702 0 1^2 (001)^4647 (100)^1119 10`
+    - t=68719698030≈2^36 (macro sim): `1 0^2 1 (001)^767 1^2 (01)^5 0^3 (100)^2304 1 0^2 (10)^3 0^2 1 (001)^21507 1^2 (01)^3 0^3 1 0^2 1 (001)^16907 1^2 0 (100)^48 1001 0^2 1^3 010 (001)^86215 1^2 0 (100)^792 1001 0^2 1^3 (010)^95125 F> 1001 0^2 1`
 
 <details><summary>all members</summary>
 
@@ -978,12 +1252,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LC_1LC0RB_0LE0LD_1LC---_0RA1LF_1LA1LF` (id 25358; alpha 0.507; width 27904; alternating-burst)
     - recR t=134277922 st=B head=19708 w=19709: `101 0^2 (10)^86 0^2 (10)^90 0^2 10 1^2 (01)^33 0^3 (10)^11 (001010)^3205 0^2 1 0^4 101 0^3 101 0^3 1 0^3`
     - final t=268435456 st=B head=26250 w=27904: `10 1^2 (01)^43 0^3 (10)^73 0^2 1^2 (01)^39 0^3 (10)^119 (001010)^4281 010 (110101)^272 1^2 0 1^4 010 1^3 010 1^3 01`
+    - t=68720244008≈2^36 (macro sim): `101 0^2 1 (01)^415 0^3 (10)^3 1 (01)^283 0^3 10 1^2 010 (10)^186 101 0^3 (10)^207 (001010)^74992 B> 1^3 0101 1^2 0 1^4 010 1^3 010 1^3 01`
 - `1RB0LA_0RC0LE_0RD1RC_1LD1RE_1LA1RF_---0RB` (id 35717; alpha 0.498; width 18763; alternating-burst)
     - recR t=134335832 st=C head=13963 w=13964: `1010 1^4 010 1^3 010 1^3 (011)^3 010 1^3 0 (101)^4 1^2 0 (101)^5 11010110110 1^3 01 (011)^3 (101)^4 01110 (101)^3 1^2 0 (101)^6 (110)^13 1 (011)^3 (101)^32 (011)^4 10 (101)^134 (110)^3923 (101)^3 1^2 0 (101)^494 10`
     - final t=268435456 st=A head=4329 w=18763: `1010 1^4 010 1^3 010 1^3 (011)^3 010 1^3 0 (101)^4 1^2 0 (101)^5 (110101)^3 (101)^6 1^2 0 (101)^5 1^2 0 (101)^3 1^2 010 1^3 (011)^12 01 (011)^3 (101)^32 (011)^4 10 (101)^134 (110)^1209 10 1^3 0^3 (100)^2712 1 (010)^3 0^2 1 (010)^2093 1`
+    - t=68719476783≈2^36 (macro sim): `1010 1^4 010 1^2 (01)^3 (101)^4 1^2 0 (101)^5 1^2 0 (101)^4 1^3 0 (101)^5 1^2 0 (101)^9 (110)^3 10 1^3 0 (101)^4 1^2 0 (101)^4 110 (110101)^3 (110)^6 10111010 1^3 010 1^2 0 1^2 (011)^28 10 (101)^3 1^2 0 (101)^3 1 (011)^128 (101)^3920 10110 1^2 0 (101)^3 1^2 010 1^2 (011)^2076 <A (001)^103488 01`
 - `1RB0RC_0RC1RC_0LD0RA_1LE0LF_0LA1LC_---1LA` (id 65826; alpha 0.5; width 21467; alternating-burst)
     - recR t=134315719 st=B head=14757 w=14758: `(1001101)^53 (101)^4 1 0^2 (110)^10 ([(011)^4 0^2 (110)^4])^24 0110 1^2 0^2 (110)^4361 (011)^208 010`
     - final t=268435456 st=C head=5112 w=21467: `(1001101)^730 10 (1011001)^999 (101)^5 1 0^2 (110)^10 ([(011)^4 0^2 (110)^4])^24 0110 1^2 0^2 (110)^2684 0^3 (110)^209`
+    - t=68719527300≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1101100)^574 1^3 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 ..(36 tokens).. (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 (110)^4 (011)^4 0^2 110 1^2 01 0^3 1 (101)`
 
 <details><summary>all members</summary>
 
@@ -998,12 +1275,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF` (id 72026; alpha 0.488; width 30577; bursty)
     - recR t=134469609 st=C head=21670 w=21671: `(10)^5 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 ([(01)^12 0^2 (10)^12])^4 (01)^21 0^2 (10)^12 (01)^12 00 (10)^3 (01)^ ... 01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^12 `
     - final t=268435456 st=A head=18786 w=30577: `(10)^10 (01)^12 0^2 (10)^21 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 0 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 ( ... 101 0^2 1^2 01 0^2 1^2 0 (010011)^3 01 0^3 11`
+    - t=68719476737≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(01)^10 0^2 (10)^12 (01)^12 0^2 (10)^12 0 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 ..(280 tokens).. (10)^12 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 (0`
 - `1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC` (id 91503; alpha 0.508; width 28439; bursty)
     - recR t=211888757 st=C head=26053 w=26054: `(10110)^2369 10 1^3 (010)^2365 1^3 010 1^2 (010)^2360 1010111010 1^3 (01)^3 10`
     - final t=268435456 st=D head=9801 w=28439: `(10110)^1960 10 1^4 (00111)^984 (100)^2363 1 1^2 001 0^2 1^4 (001)^2199 0 1^6 0^2 10 1^3 0`
+    - t=68719476736≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `10 (11010)^128 1^2 010 1^4 F> 1^4 0^2 1^3 0 (01110)^42050 01 1^2 0^2 1^4 (001)^1323 0`
 - `1RB0RD_1RC1RB_1LD0LA_1LE0RA_0LF---_0LA0LC` (id 104518; alpha 0.483; width 16141; one-sided-L)
     - recR t=25989075 st=A head=4424 w=4425: `(11000111)^538 10 (1100011)^3 (11100011)^4 110 0^2 1111 0^3 1^5 (0001111)^3 0^3 1^3 011 0^3 1^5 0^3 1^4 0^4`
     - final t=268435456 st=D head=3035 w=16141: `(11000111)^379 1 0^4 (11001010)^958 (101100)^3 101011 0^2 ([11 0^2 1010 1^2 0^2 (10)^3])^283 11 0^2 10101100101010 1^2 0^2 (10)^3 (110011001010)^3 1011 ([0^2 10 1^2 0^2 101011])^7 0^2 (10110010)^3 1 (0110)^3 01010 1^2 0^2 (10)^3 11001010 1^2 0^2 101 (0110)^3 01 0^2 101011 0^2 (10110010)^3 11 0^2 10 1^2 0^2 101011 0^2 10 1^2 0^2 101011 0^2 1^2 0^2 1`
+    - t=68719476737≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(11110001)^599 1^4 01 0^2 <D (10010101)^600`
 
 <details><summary>all members</summary>
 
@@ -1018,12 +1298,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LE_1RC1RF_1RD0RA_1LE0RC_1LC0LD_0RD---` (id 4608; alpha 0.52; width 37706; bursty)
     - recR t=134241016 st=C head=26062 w=26063: `(1001100)^653 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10) ...  0^2 (10)^177 0 1^2 0^2 (10)^305 0 1^2 0^2 (1`
     - final t=268435456 st=C head=17414 w=37706: `(1001100)^653 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10) ...  (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^3`
+    - t=68719482584≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(0100110)^540 (01)^3 0^2 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 ..(139 tokens).. 0 1^2 0 (01)^915 0^2 1^2 0^2 (10)^539 0 1^2 0^2 (10)^4 1 (01)^5833 0^2 1^2 0^2 1010 (10)^4848 1 0^2 1^2 0^2 10101 (01)^8262 0101 0^2 1^2 0^2 (10)^4849 C> 10 1^2 (01)^3 0 (10)^8265 1^2 0101 (01)^4851 (10)^8269 1^2 (01)^4853 1010 (10)^8267`
 - `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LA---` (id 14847; alpha 0.513; width 38453; bursty)
     - recR t=250823121 st=A head=37453 w=37454: `(10)^7301 1^2 (01)^5236 (10)^349 1^2 (01)^1008 (10)^37 1^2 (01)^125 (10)^18 1^2 (01)^13 1 ([(01)^5 (10)^13 11])^56 (01)^5 (10)^10 (1101010)^1016 0`
     - final t=268435456 st=A head=6758 w=38453: `(10)^3379 (01)^3722 0^2 1^2 0^2 (10)^5234 0 1^2 0^2 (10)^347 0 1^2 0^2 (10)^1006 0 1^2 0^2 (10)^35 0 1^2 0^2 (10)^123 0 1^2 0^2 (10)^16 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^3 0 1^ ...  0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)^`
+    - t=68719477542≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(10)^37417 1010 1^2 (01)^40599 0 1^2 (01)^4 0 (10)^25830 1010 1^2 (01)^29 (10)^30760 1010 1^2 (01)^8587 1010 (10)^1227 1^2 0101 (01)^9840 010 1^2 (01)^3 0 (10)^2862 A> (01)^3 0^2 1^2 0^2 (10)^4239 0 1^2 0^2 1 (01)^2007 0^2 1^2 0^2 (10)^945 0 1^2 0^2 1 (01)^3424 0^2 1^2 0^2 (10)^945 0 1^2 0 (01)^3425 0^2 1^2 0^2 ..(698 tokens).. (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^`
 - `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1LC1LF_0LA---` (id 44840; alpha 0.519; width 37704; bursty)
     - recR t=16779208 st=A head=7882 w=7883: `(10)^125 1^2 (01)^485 (10)^24 1^2 (01)^83 (10)^264 ([1^2 (01)^19 (10)^35])^15 1^2 (01)^19 (10)^37 ([11 (01)^5 (10)^13])^13 11 (01)^5 (10)^10 (1101010)^518 0`
     - final t=268435456 st=A head=18682 w=37704: `(10)^9341 (01)^508 0^2 1^2 0^2 (10)^286 0 1^2 0^2 (10)^244 (01)^97 0^2 1^2 0^2 (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^305 0 1^2 0^2 (10)^177 0 1^2 0^2 (10)^ ... 2 0^2 (10)^3 0 1^2 0^2 (10)^11 0 1^2 0^2 (10)`
+    - t=68719476742≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1010101)^685 10101 B> (1001100)^685 1 0^2 1^2`
 
 <details><summary>all members</summary>
 
@@ -1042,12 +1325,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RC_1RC1RA_1LD0RA_0LE1RA_---1LF_1RB0LF` (id 21851; alpha 0.504; width 36575; one-sided-L)
     - recR t=213306846 st=C head=32613 w=32614: `1^6 0 1^4 0^2 1111110 1^8 0 1^14 (01111111111)^2873 0 1^8 (011)^4 1^2 0 1^10 (011)^175 1^2 0 1^6 (011)^81 1^2 0 1^6 (011)^27 1^2 0 1^6 (011)^15 0^2 1^6 0 1^2 0^2`
     - final t=268435456 st=B head=28405 w=36575: `1^6 0 1^4 0^2 1111110 1^8 0 1^14 (01111111111)^2578 0 1^3 (00101000000)^643 00101 0^2 10 1^3 (011)^36 01 0^2 101 0^4 (101)^175 0^2 101 0^4 (101)^27 0^2 101 0^4 (101)^15 0^2 10 1^2 01 0^2 101 0^4 (101)^90 0^4 10 1^2 01`
+    - t=68719476740≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(11111101111)^436 0^2 1^2 A> (00000000101)^436 0^4`
 - `1RB1LE_0LC1RE_---1LD_0RD1LA_0RF1RF_1RA0LB` (id 23376; alpha 0.57; width 23776; one-sided-R)
     - recR t=134310507 st=A head=17844 w=17845: `1^10 (010111)^3 1^4 (010111)^3 1^4 01011 1^5 0 1^7 010 (1110101111)^7 1^7 010 (1110101111)^19 (111010)^3 (1111111010)^52 111010 (1110101111)^139 (111010)^3 (1111111010)^364 1^9 0 1^7 010 1^3 010 1^11 0 1^9 0 1^3 0 1^15 (0111111111)^4 011111110 1^11 (0111111111)^14 1^12 (0111111111)^38 0111010 1^3 0 (1011111111)^104 10 1^3 010 1^11 (0111111111)^277 0 1^3 010 1^11 (0111111111)^738 0 1^7 010`
     - final t=268435456 st=C head=18133 w=23776: `1^10 (010111)^3 1^4 (010111)^3 1^4 01011 1^5 0 1^7 010 (1110101111)^7 1^7 010 (1110101111)^19 (111010)^3 (1111111010)^52 111010 (1110101111)^139 (111010)^3 (1111111010)^363 1^15 0 1^9 0 1^3 010 1^21 01111 1^5 0 1^9 0 1^3 0 1^15 (0111111111)^7 0 1^3 0 1^7 0 (1011111111)^21 10 1^7 0 1^3 0 (1011111111)^58 10111010 1^3 0 (1011111111)^156 10 1^3 0 1^15 (0111111111)^416 0 1^3 010 1^11 (0111111111)^545 0`
+    - t=68719476741≈2^36 (macro sim): `1^10 (010111)^3 1^4 (010111)^3 1^4 01011 1^5 0 1^7 010 (1110101111)^7 1^7 010 (1110101111)^19 (111010)^3 1^2 (1111101011)^52 1010 1^3 010 (1111111010)^139 1^3 010 1^3 0 (1011111110)^361 10 1^15 0 1^9 ..(17 tokens).. 10 1^7 0 1^3 010 1^4 (1111101111)^138 1^9 0 (1011111111)^370 10111010 1^3 010 1^6 (1110111111)^987 1110111010 1^3 010 1^4 (1111101111)^2635 1^5 0111010 1^3 010 1^2 (1111111011)^7029 1^`
 - `1RB0LB_1LC1RE_1LA1LD_0RB1LF_1LA0RC_---1LC` (id 24566; alpha 0.49; width 25863; one-sided-R)
     - recR t=134238053 st=C head=20385 w=20386: `1^4 (01)^3 (110101)^20 (1101)^3 (011101)^45 1 (101110)^30 (101011)^730 (101110)^99 (111010)^540 11 (101110)^1929 1 0^2`
     - final t=268435456 st=A head=23002 w=25863: `1^4 (011101)^21 1^2 (01)^3 (110101)^44 1 (101110)^24 11 (101110)^709 (101011)^12 10 1^3 (01)^3 (110101)^198 (011101)^2821 010 1^6 (011111)^475 0 1^3`
+    - t=68719476754≈2^36 (macro sim): `1^4 (011101)^11 1^2 0 (1011)^3 10 (101110)^980 1110 1^3 010 1^2 (101011)^8326 (10)^3 1^3 010 (111010)^12634 1110 1^3 010 1^2 (101011)^256 101110 1^3 010 (111010)^9236 1110 1^3 01010 (111010)^4208 (101110)^28474 C> (111101)^20224 1^2`
 
 <details><summary>all members</summary>
 
@@ -1062,12 +1348,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RC---` (id 13768; alpha 0.504; width 41157; one-sided-L)
     - recR t=29528593 st=C head=13176 w=13177: `(10)^2870 1^2 (01)^1056 (10)^2436 1^2 (01)^52 (10)^156 1^2 (01)^14 0^3`
     - final t=268435456 st=A head=14415 w=41157: `(10)^4820 1^2 (01)^2386 (0010)^2078 0 1^2 (0001)^3444 0^2 1^2 (0001)^1154 0^2 1^3 (0001)^6 0^2 1`
+    - t=68719534804≈2^36 (macro sim): `(10)^31001 A> 1 0^2 1^2 01 0^3 1 (0001)^89094 0^3 1 0^2 1^2 01 0^2 (0100)^30597 01 0^3 1 0^2 1^2 0^2 (0100)^1092 01 0^3 1 0^2 1^2 01 (0001)^16200 0^2 101 0^3 1 0^3 (1000)^11160 1 0^3 1 0^2 1^3 0^2 (0100)^3165 01 0^4 1 0^3 10 (0010)^1098 (0001)^8 0^2 1`
 - `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RD---` (id 18495; alpha 0.515; width 39562; one-sided-L)
     - recR t=47203524 st=C head=16320 w=16321: `(10)^2504 1^2 (01)^4242 (10)^230 1^2 (01)^674 (10)^494 1^2 (01)^12 0^3`
     - final t=268435456 st=C head=19895 w=39562: `(10)^9947 1^3 (0001)^146 0^2 1^2 (0100)^2640 1^3 (0001)^1559 0^2 1^3 (0001)^3 0^2 1^2 (0001)^314 0^2 1^2 (0010)^242 0 1^2 (0010)^6 01`
+    - t=68719605559≈2^36 (macro sim): `1 <C (0010)^25890 001 0^2 1^2 0^2 1 0^2 (0100)^13797 01 0^2 101 0^3 10 (0010)^125118 001 0^2 1^2 01 0^3 (1000)^18723 1 0^3 1 0^2 1^2 0^2 1 (0001)^463 0^3 1 0^2 1^2 (1000)^96 1 0^3 1 0^2 1^2 0^3 (1000)^198 1 0^2 1^2 (0001)^6 0^2 1`
 - `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LC---` (id 19849; alpha 0.525; width 36846; one-sided-L)
     - recR t=49907259 st=C head=18440 w=18441: `(10)^4136 1^2 (01)^2198 (10)^220 1^2 (01)^2030 (10)^614 1^2 (01)^18 0^3`
     - final t=268435456 st=A head=4036 w=36846: `(10)^932 1^2 (01)^1085 0^5 (1000)^6210 1 0^2 1^3 (0001)^655 0^2 1^3 (0001)^21 0^2 1^2 (0100)^997 1^3 (0001)^303 0^2 1^2 (0001)^9 0^2 1`
+    - t=68719655104≈2^36 (macro sim): `(10)^167941 A> 1 0^2 1^2 0^3 1 0^2 (0100)^43548 1010001 0^3 10 (0010)^22956 0 1^3 0^3 1 0^3 1 (0001)^5328 0^2 1^3 0^3 1 0^3 (1000)^2565 1 0^3 1 0^2 1^2 0^3 (1000)^699 10001 0^3 1 0^2 1^2 0010 0^2 1 0^3 1 (0001)^240 0^3 1 0^2 1^3 (0001)^8 0^2 1`
 
 <details><summary>all members</summary>
 
@@ -1082,12 +1371,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD` (id 19442; alpha 0.519; width 30050; one-sided-L)
     - recR t=34708551 st=C head=8891 w=8892: `(010001)^1471 (01)^4 (000101)^5 (01)^3 0^3 (10)^9 0`
     - final t=268435456 st=E head=1343 w=30050: `(010001)^224 (101111)^3301 (101)^4 11 1^2 0 1^8 0111110 1^5 0 (110111)^3 1^5 0110111 1^2 0 1^8 (011111)^1459 1^3 0 (110111)^8 1^8 0 1^2 0 1^3`
+    - t=68719689165≈2^36 (macro sim): `1 <E (111101)^65500 1^4 (011)^4 (111011)^3 1^6 0 (110111)^10 1^5 01 (111101)^1454 1^7 0 (110111)^8 1^8 0 1^2 0 1^3`
 - `1RB0LE_1RC0LD_1RD1RA_1RE0RB_0LA0RF_1LE---` (id 23154; alpha 0.492; width 24671; one-sided-R)
     - recR t=134240758 st=C head=17474 w=17475: `1^3 (011)^3 1110 1^5 0 1^11 (011)^3 1^6 0111110 1^2 0 1^8 0110111 1^2 0 1^8 (011111)^3 1^6 (011111)^2894 010`
     - final t=268435456 st=C head=19358 w=24671: `1^3 (011)^3 1110 1^5 0 1^11 0 (110111)^11 110 (110111)^3209 (10)^3 (001010)^884 0^2 10`
+    - t=68719482038≈2^36 (macro sim): `1^9 (011111)^3 (011)^4 (111011)^11 0 1^2 (111011)^65532 A> 101 0^3 1`
 - `1RB0RB_1RC1RA_0LD1LC_0RA1LE_1LF0LC_---1LA` (id 25821; alpha 0.491; width 23284; one-sided-R)
     - recR t=134232241 st=B head=16498 w=16499: `0 1^4 0 1^3 (01)^3 110 1^3 011111010 1^5 0 (1011)^3 (10)^4 (1110)^3 (10)^5 1^5 0101110111010 1^3 (01)^4 1^4 0 1^7 010 (111011)^2729 1^2 0`
     - final t=268435456 st=A head=16073 w=23284: `0 1^4 0 1^3 (01)^3 110 1^3 0 1^5 0 (10)^3 1^3 (01)^5 110 1^3 (01)^5 1^4 (01)^3 1^4 0 1^7 01010 1^3 (01)^3 1^4 010 1^9 (01)^4 (110111)^2658 1^4 (010111)^1201 010`
+    - t=68719828996≈2^36 (macro sim): `11110 1^5 (0111111101)^3 010 1^9 (01)^5 1^2 (01)^4 1^8 010 1^5 010 1^3 (01)^4 110 1^5 (0111)^3 1^4 01 (111101)^61784 A> 10 1^3 01`
 
 <details><summary>all members</summary>
 
@@ -1102,12 +1394,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB` (id 3389; alpha 0.503; width 15538; one-sided-L)
     - recR t=257972371 st=E head=15062 w=15063: `(0110011011)^1212 (011)^3 (1101101100)^99 (110)^7 (0110110110)^48 110 1^4 (0110110011)^96 (011)^6 (0011011011)^45 0110 1^2 0^2`
     - final t=268435456 st=B head=1858 w=15538: `(0110011011)^134 (011)^3 (1101101100)^50 (110)^3 1 0^3 (1111110011)^1098 1^18 (0011111111)^81 00 1^4 0^2 1^12 (0011111111)^42 1^12 (0011111111)^95 (1111001111)^46 0^2 1^4`
+    - t=68719476789≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(0110011011)^480 <A 00 (1100111111)^479 1^2 0^2 1^4`
 - `1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB` (id 6741; alpha 0.435; width 26133; one-sided-R)
     - recR t=134254281 st=E head=18915 w=18916: `0110111 1^5 0 1^8 0 1^2 0 1^14 (011)^14 1^3 (011)^472 1^3 0 1^8 (011)^3 1^6 0 1^26 (011)^4 1110111110 1^2 0 1^5 (011)^10 1^3 0 1^2 0 1^17294 0`
     - final t=268435456 st=E head=4638 w=26133: `0110111 1^5 0 1^8 0 1^2 0 1^14 (011)^14 1^3 (011)^472 1^3 0 1^11 0 1^5 (011)^5 (111011)^3 1^48 0 1^2 0 1^8 0 1^5 0 1^3017 0^2 1^21493`
+    - t=68719565438≈2^36 (macro sim): `110111 1^5 0 1^8 0 1^2 0 1^14 (011)^14 1^3 0 1^2 0 1^2 (011)^456 1110 1^8 0 1^23 0 1^8 (011111)^3 1^9 0 1^83 0110 1^2 0 1^393197 E>`
 - `1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RB` (id 12692; alpha 0.502; width 25873; one-sided-L)
     - recR t=53671440 st=A head=12779 w=12780: `(111011)^1022 (111110)^511 1^7 (011111)^431 (110111)^19 (111101)^127 1^6 (011111)^17 1^3 0^2`
     - final t=268435456 st=C head=14830 w=25873: `(111011)^2471 1^4 (01)^3 (110101)^800 (011101)^205 (110101)^306 1 (101110)^380 101011 (101110)^6 (111010)^124 1011 (101110)^16 1^4`
+    - t=68719494952≈2^36 (macro sim): `1^2 (101111)^12152 B> 1110 1^3 0101 (110101)^22874 1^2 (01)^3 1^2 01 (011101)^9144 110 1^3 010 1^3 (010111)^12648 0101110 1^3 01 (110101)^1244 01110 1^3 0101 (110101)^39708 1^2 010 1^3 0 1^3 (011101)^1166 01110 1^3 0101 (110101)^72 1 (101110)^3 1010 1^4`
 
 <details><summary>all members</summary>
 
@@ -1122,12 +1417,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1RA---` (id 12989; alpha 0.5; width 37432; one-sided-R)
     - recR t=134253831 st=E head=26987 w=26988: `1 (0010)^4 0^2 1^2 (0010)^30 1 (0010)^144 1^2 (0010)^604 0^2 1^3 (0010)^1019 0^2 1^2 (0010)^613 0 1^2 (0010)^4327 0^4`
     - final t=268435456 st=A head=34316 w=37432: `1 (0010)^4 0 1^2 (0010)^26 0^2 1^2 (0010)^134 0^2 1^2 (0010)^555 1^2 (0010)^767 0^2 1^2 (0010)^5735 0^2 1^2 (0010)^1352 0^2 1^2 (01)^1557`
+    - t=68719821515≈2^36 (macro sim): `1 (0010)^4 0^2 1^2 (0010)^12 1 0^2 10 (0010)^51 001 0^3 1 0^2 1^2 0 (0100)^153 010001 0^3 10 1^2 0010 0^2 1 0^3 1 (0001)^666 0^2 1^2 001 0^3 10 (0010)^2418 001 0^2 1^2 0^2 1 0^2 (0100)^24570 01 0^3 10 1^2 0^2 1 (0001)^7797 0^3 101 0^2 1 <C (01)^207750 0101`
 - `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LC---` (id 25702; alpha 0.483; width 37911; one-sided-R)
     - recR t=134228646 st=E head=27186 w=27187: `1 (0010)^54 0^2 1^2 (0010)^84 0 1^2 (0010)^91 1 (0010)^529 0 1^2 (0010)^945 1^2 (0010)^4239 1 (0010)^850 0^4`
     - final t=268435456 st=A head=28238 w=37911: `1 (0010)^54 0 1^2 (0010)^82 0 1^2 (0010)^79 0^2 1^3 (0010)^479 1 (0010)^687 1^2 (0010)^2952 1 (0010)^2722 0^3 1^2 (01)^4835`
+    - t=68719962810≈2^36 (macro sim): `1 0^2 1 0^3 (1000)^51 1 0^3 1^3 0^2 1 0^2 (0100)^30 01 0^2 1^2 0^2 1 0^3 (1000)^11406 10 0^2 1 0^3 1^2 0^2 (1000)^3060 10 0^2 1 0^3 1^2 0^2 (1000)^1356 1^2 001 0^3 1 0^3 (1000)^59313 10 0^2 1 0^3 1^3 0 (0100)^9693 01 0^3 1^3 0^2 10 (0010)^83457 B>`
 - `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RB---` (id 26817; alpha 0.531; width 42476; one-sided-R)
     - recR t=134252808 st=E head=29433 w=29434: `1 (0010)^4 1^2 (0010)^79 0^2 1^2 (0010)^2031 1 (0010)^1102 0^2 1^3 (0010)^966 1 (0010)^3172 0^4`
     - final t=268435456 st=B head=40090 w=42476: `1 (0010)^4 0^2 1^2 (0010)^76 1 (0010)^2005 1 (0010)^976 0^2 1^3 (0010)^334 1^2 (0010)^3330 0 1^2 (0010)^3294 (10)^1191 1`
+    - t=68719651205≈2^36 (macro sim): `1 (0010)^5 (0001)^14 0^4 1 0^3 1 0^3 (1000)^4599 10 0^2 1 0^3 1^3 0 (0100)^3621 0 1^3 001 0^3 10 (0010)^50649 0^2 1 0^3 1^2 0^2 10 (0010)^41178 001 0^3 101 0^2 1 <A (10)^135301 1^2 (01)^7268`
 
 <details><summary>all members</summary>
 
@@ -1142,12 +1440,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RF_0LC1LB_1RD1LA_1RE0LC_0RA1RD_---0RC` (id 42170; alpha 0.488; width 16059; bursty)
     - recR t=164110827 st=E head=12357 w=12358: `(100)^324 (111001111)^666 (100)^3 1^11 ([0^2 1^13])^63 00100 1^5 0^2 1^17 ([0^2 1^19])^126 0^2 1^17 0^2 1^7 001 0^2 1^23 ([0^2 1^25])^14 0^2 1^5 (001)^3 1^28 ([0^2 1^31])^24 0^2 1^7 001 0^2 1^35 0^2 1^37 0^2 1^37 001 0^2 1^41 ([0^2 1^43])^4 0^2 1^7 001 0^2 1^11 0^2 1^53 0^2 1^7 001 0^2 1^3 (001)^3 1^6 0^2 1^5 0^2 1^3 0^2 1^2 0`
     - final t=268435456 st=B head=1245 w=16059: `(100)^377 (111110011)^12 1^5 01 (101101010)^231 (101)^3 (01)^5 ([(10)^7 1^2 (01)^7])^198 (10)^7 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^5 (10)^9 1^3 ([0110 1^2 (01)^8 1^8])^28 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^82 0110 1^2 (01)^11 1^12 0110 1^2 (01)^6 (10)^14 1^18 ([0110 1^2 (01)^14 1^20])^7 0110 1^2 (01)^3 10 1^2 010 1^25 ([0110 1^2 (01)^17 1^26])^15 0110 1^2 (01)^16 (110)^3 10 1^31`
+    - t=68719476759≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^5 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 ..(581 tokens).. 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^8 <A 1011 (01)^3 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2`
 - `1RB0LE_1RC1RA_1LD0RE_1LA1LD_1LD0RF_0RA---` (id 66704; alpha 0.493; width 19814; bursty)
     - recR t=162052687 st=A head=15856 w=15857: `(100)^1670 (111001111)^214 (100)^3 1^11 ([0^2 1^13])^337 00100 1^5 0^2 1^17 ([0^2 1^19])^38 0^2 1^23 ([0^2 1^25])^69 0^2 1^13 0^2 1^29 ([0^2 1^31])^6 0^2 1^19 001 0^2 1^35 ([0^2 1^37])^12 0^2 1^13 0^2 1^41 0^2 1^43 0^2 1^5 (001)^3 1^46 0^2 1^49 0^2 1^49 0^2 1^53 00100 1^5 00100 1^5 0^2 1^11 0^3`
     - final t=268435456 st=A head=6675 w=19814: `(100)^785 10100 (111110011)^479 1^4 (011010101)^177 010 ([1^2 (01)^7 (10)^7])^66 1^2 (01)^7 10 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^86 (10)^9 1^6 ([0110 1^2 (01)^8 1^8])^34 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^26 0110 1^2 (01)^10 (110)^3 10 1^19 ([0110 1^2 (01)^14 1^20])^41 0110 1^2 (01)^14 1^12 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^4 1^26 0110 1^2 010 1^31 ([0110 1^2 (01)^20 1`
+    - t=68719476739≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(011111110)^533 0 1^2 <E 01 (101010110)^533 1`
 - `1RB0LC_1RC1RA_1LD0RE_1LA1LD_0RA1RF_0LC---` (id 72859; alpha 0.493; width 19814; bursty)
     - recR t=162068575 st=A head=15856 w=15857: `(100)^1670 (111001111)^214 (100)^3 1^11 ([0^2 1^13])^337 00100 1^5 0^2 1^17 ([0^2 1^19])^38 0^2 1^23 ([0^2 1^25])^69 0^2 1^13 0^2 1^29 ([0^2 1^31])^6 0^2 1^19 001 0^2 1^35 ([0^2 1^37])^12 0^2 1^13 0^2 1^41 0^2 1^43 0^2 1^5 (001)^3 1^46 0^2 1^49 0^2 1^49 0^2 1^53 00100 1^5 00100 1^5 0^2 1^11 0^3`
     - final t=268435456 st=D head=9351 w=19814: `(100)^787 10100 (111110011)^655 1^7 ([0^2 1^13])^72 0^2 (10)^8 ([1^2 (01)^7 (10)^7])^30 110 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^86 (10)^9 1^6 ([0110 1^2 (01)^8 1^8])^34 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^26 0110 1^2 (01)^10 (110)^3 10 1^19 ([0110 1^2 (01)^14 1^20])^41 0110 1^2 (01)^14 1^12 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^4 1^26 0110 1^2 010 1^31 ([0110 1^2 (01)^20 1^32`
+    - t=68719476744≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 ..(580 tokens).. 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 1^13 0^2 A> (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (01)^7 (10)^7 1^2 (0`
 
 <details><summary>all members</summary>
 
@@ -1162,12 +1463,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1LD_1LC---_1RE0LD_1LC1LD_1RF0RE_1RA0RC` (id 5380; alpha 0.461; width 19017; bursty)
     - recR t=134490384 st=C head=13744 w=13745: `101011 (01)^4 (10)^2990 1^2 (01)^4 10 1^2 (01)^762 (10)^6 1^2 (01)^13 (10)^11 0^3 (10)^950 (01)^24 0^2 (10)^395 1^2 (01)^34 0^4 (10)^70 0^3 (10)^21 1^2 (01)^176 0^2 (10)^30 1^2 (01)^63 (10)^33 (01)^92 0^4 (10)^7 1^2 (01)^58 (10)^50 1^2 (01)^40 (10)^57 1^2 (01)^94 0^2 (10)^30 1^2 (01)^66 (10)^27 1^2 (01)^22 0^4 (10)^33 1^2 (01)^42 0^2 (10)^30 1^2 (0 ... (01)^5 (10)^12 (01)^10 0^4 (10)^15 1^2 (01)^8`
     - final t=268435456 st=D head=9802 w=19017: `1010 1^2 0 (10)^4 (01)^4233 (10)^4 0101 0^2 (10)^654 (01)^417 (10)^6 1^4 (01)^13 (10)^10 1^4 (01)^1921 0^2 (10)^43 1^2 (01)^403 (10)^12 1^2 (01)^56 (10)^91 (01)^93 (10)^39 (01)^78 0^2 (10)^41 1^2 (01)^66 (10)^70 1^2 (01)^42 (10)^48 1^2 (01)^21 (10)^56 1^2 (01)^115 1^3 (01)^3 (10)^96 1^2 (01)^28 0^2 (10)^40 1^2 (01)^42 0^2 (10)^56 (01)^40 0^2 (10)^9 ... ^2 (01)^4 1010 1^2 (01)^4 1010 1^2 (01)^4 101`
+    - t=68719486986≈2^36 (macro sim): `10101 0^2 (10)^4 01010 (10)^69138 1010101 0^2 (10)^4 010 1^2 (01)^17299 F> 101 0^2 1 (01)^4 (10)^14 1^2 (01)^10 (10)^30101 1^2 (01)^554 0^2 (10)^2395 1^2 (01)^1286 1^3 010 (10)^83 1^2 (01)^1254 0 1^2 (01)^4 0 (10)^693 1^2 0101 (01)^108 010 1^2 (01)^3 ..(425 tokens).. 110 1^2 (01)^4 (10)^3 (01)^3 (1110101)^8 1010 1^2 (01)^3 (1110101)^3 1010 1^2 (01)^3 1^3 01 0^2 (10)^3 1^2 0101 0^2 (101011010110)^3`
 - `1RB0LE_1RC1RA_1RD0RF_1RE0RA_1LA1LD_1RA---` (id 10690; alpha 0.525; width 39477; bursty)
     - recR t=134277817 st=A head=27744 w=27745: `(111101)^47 1^8 0 1^6 0 1^2 0 1^9 0 1^6 0 (110111)^17 111 1^3 0 1^6 0 (110111)^37 111 1^3 0 1^6 0 (110111)^15 111 1^3 0 1^6 0110111 1^2 0 1^9 0 1^6 0 (110111)^14 111 1^3 0 1^6 0 (110111)^10 111 1^3 0 1^6 0 (110111)^18 111 1^3 0 1^6 0 (110111)^14 111 1^3 0 1^6 0 (110111)^21 111 1^3 0 1^6 0110111 1^2 0 1^9 0 1^6 0 (110111)^3 111 1^3 0 1^6 0 1^2 0 1^9 ... 1^2 0 1^9 0 1^6 0110 1^7 (011111)^6 1 1^3 0 1`
     - final t=268435456 st=E head=34044 w=39477: `(111101)^5 1^8 0 1^6 0 (110111)^39 111 1^3 0 1^6 0 (110111)^15 111 1^3 0 1^6 0 (110111)^5 111 1^3 0 1^6 0 (110111)^19 111 1^3 0 1^6 0 1^2 0 1^9 0 1^6 0 (110111)^14 111 1^3 0 1^6 0 (110111)^56 111 1^3 0 1^6 0 (110111)^12 111 1^3 0 1^6 0 (110111)^15 111 1^3 0 1^6 0 (110111)^13 111 1^3 0 1^6 0 (110111)^61 111 1^3 0 1^6 0 (110111)^12 111 1^3 0 1^6 0 1^ ... 10)^5 (100)^32 1 (010)^5 (100)^4 1 (010)^7 0^`
+    - t=68719476753≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `11 1^3 0 1^6 0 (110111)^13 111 1^3 0 1^6 0 1^2 0 1^9 0 1^6 0 (110111)^12 111 1^3 0 1^6 0110111 1^2 0 1^9 0 1^6 0 (110111)^3 ..(961 tokens).. 1^3 0 1^6 0 1^2 0 1^9 0 1^6 0110111 1^2 0 1^9 0 1^6 0 1^2 0 1^9 0 1^6 0 (110111)^5 111 1^3 0 1^6 0 (110111)^6 1 <A (100)^6 001 0^2 1 (001)^28 0^4 (100)^8 (001)^6 0^2 (001)^48 0^4 (100)^6 (001)^6 0^4 (100)^6 (001)^14 0^4 (100)^6 (001)^6 0^4 1001 0^2 10 (010)^2`
 - `1RB1RA_1LC0RA_1LD0LC_0LE0LB_1LF1RF_1LA---` (id 25733; alpha 0.479; width 19032; bursty)
     - recR t=134233898 st=A head=13758 w=13759: `1 0^2 1010 1^2 (01)^4 10 1^2 (01)^3 0^2 10 1^4 (01)^3 1010 1^2 0101 0^2 1010110101010110 1^2 (01)^4 10 1^2 (01)^3 0^2 (1011110)^3 (10101)^3 0^2 1010 1^2 (01)^3 0^2 (1011110)^3 (10101)^3 (1110101)^3 0^2 1010 1^2 (01)^4 10 1^2 (01)^3 0^2 10 1^4 0101 0^2 1010 1^2 (01)^4 1010 1^2 (01)^7 00101 0^2 (10)^12 1^2 (01)^10 0^2 1 (01)^4 (10)^18 1^2 (01)^9 (10) ... 1^3 (01)^55 1^3 (01)^37 (10)^31 1^4 (01)^42 (`
     - final t=268435456 st=A head=13570 w=19032: `1 0^2 1010 1^2 (01)^4 10 1^2 (01)^3 0^2 10 1^4 (01)^3 1010 1^2 0101 0^2 1010110101010110 1^2 (01)^4 10 1^2 (01)^3 0^2 (1011110)^3 (10101)^3 0^2 1010 1^2 (01)^3 0^2 (1011110)^3 (10101)^3 1^3 (01)^3 1010 1^2 010 1^4 0101 0^2 1010 1^2 (01)^4 10 1^2 (01)^3 0^2 10 1^4 (01)^3 1010 1^2 0101 0^2 1^4 (01)^12 0^2 (10)^8 11 (01)^4 (10)^8 1^2 (01)^19 1^3 (01)^ ... 0)^34 1^2 (01)^27 1^3 (01)^18 1^3 (01)^17 (10`
+    - t=68719501213≈2^36 (macro sim): `1^4 0101011010 1^2 (01)^3 1010 1^2 0101 0^2 1010 1^2 (01)^3 0^2 10 1^4 0101011010 1^2 (01)^3 1010 1^2 0101 0^2 1010110101010110 1^2 (01)^4 10 1^2 (01)^3 0^2 1011 1^2 ..(335 tokens).. (01)^607 0101 0^2 (10)^939 1010 1^4 0101 (01)^3497 0^2 (10)^390 1010 1^2 (01)^3501 0^2 (10)^760 1^2 (01)^24876 010101011 1^2 (01)^4 1^3 (01)^13 1^3 (01)^3 101 (01)^17262 1010 1^2 (01)^8 1 <C (01)^69108 0^4 (10)^14 1^2`
 
 <details><summary>all members</summary>
 
@@ -1182,12 +1486,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RC_0LC1RE_1RA0LD_1LB0RD_0RF---_0RA0RF` (id 1965; alpha 0.507; width 39830; one-sided-R)
     - recR t=134226196 st=A head=27043 w=27044: `1^3 0^2 1111110 0^2 1^8 0^3 1^22 00 1^6 0^2 1^26 0^3 1^22 0^2 1^3 0^3 1^55 0^2 1^20 0 1^6 0^2 1^15 0^2 1^69 0 1^3 0^3 1^66 0^3 1^17 0^2 1^36 0^3 1^188 0^3 1^142 0^3 1^295 0^2 1^410 0^3 1^540 0^3 1^669 0^2 1^215 0^2 1^912 0^3 1^860 0^3 1^270 0^3 1^1997 0 1^3 0^3 1^1098 0^3 1^14 0^3 1^30 0^3 1^2247 0^2 1^135 0^2 1^271 0^2 1^10818 0^3 1^1078 0^3 1^2158 0^3 1^2216 0`
     - final t=268435456 st=C head=20189 w=39830: `1^3 0^2 1111110 0^2 1^8 0^3 1^22 00 1^6 0^2 1^26 0^3 1^22 0^2 1^3 0^3 1^55 0^2 1^20 0 1^6 0^2 1^15 0^2 1^69 0 1^3 0^3 1^66 0^3 1^17 0^2 1^36 0^3 1^188 0^3 1^142 0^3 1^295 0^2 1^410 0^3 1^540 0^3 1^669 0^2 1^215 0^2 1^912 0^3 1^863 0^2 1^276 0^3 1^2011 0^2 1^31 0^2 1^1155 0^2 1^127 0^2 1^252 0^3 1^2684 0^3 1^1009 0^2 1^2029 0^2 1^772 0^3 1^5141 (01)^4984 0^2 (10)^1548 (01)^3096 0^2 (10)^190`
+    - t=68719476743≈2^36 (macro sim): `1^3 0^2 1111110 0^2 1^8 0^3 1^22 00 1^6 0^2 1^26 0^3 1^22 0^2 1^3 0^3 1^55 0^2 1^20 0 1^6 0^2 1^15 0^2 1^69 0 1^3 0^3 1^66 0^3 ..(75 tokens).. 0^2 1^14882 0^3 1^4790 0^3 1^34563 0^2 1^455 0^2 1^19640 0^3 1^1814 0^3 1^3630 0^3 1^44724 0^3 1^14526 0^3 1^29063 0^2 1^1924 0^3 1^262592 0^3 1^7694 0^3 1^15393 0^2 1^55846 <D (10)^20585`
 - `1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC` (id 18046; alpha 0.568; width 44729; one-sided-L)
     - recR t=138833038 st=C head=25549 w=25550: `(10)^1021 1^4 (01)^221 1^3 (01)^5869 1^3 (01)^3795 1^3 (01)^91 1^3 (01)^455 1^3 (01)^429 1^3 (01)^583 1^3 (01)^297 1 0^2`
     - final t=268435456 st=A head=435 w=44729: `(10)^217 1^2 (01)^110 (10)^1100 1^2 (01)^1436 0^2 (10)^1503 1^2 (01)^1580 (10)^5683 (01)^5744 (10)^3855 (01)^326 (10)^532 1^2 (01)^272 1 0^2`
+    - t=68719476737≈2^36 (macro sim): `(10)^42189 <F 1^2 (01)^81290 0^2 1010 (10)^12549 1^2 0101 (01)^17976 0^2 (10)^46622 (01)^15345 0 1^2 (01)^4 0 (10)^3526 0101 (01)^15330 010 1^2 (01)^3 0 (10)^9486 1^2 (01)^4390 0^2 (10)^4067 1^2 (01)^4476 (10)^5140 1^2 (01)^3552 0^2 (10)^174 (01)^456 0^2 (10)^233 1`
 - `1RB0RA_0RC0LE_0LD1RA_1LB0RF_0LD1LC_1RD---` (id 29537; alpha 0.499; width 29171; one-sided-R)
     - recR t=134258465 st=B head=20389 w=20390: `0 1^2 (01)^3 0^4 (10)^4 0101 0^2 1^2 (01)^9 10 1^2 01 0^3 101 0^2 1011010 1^2 (01)^3 0^2 10 1^2 01 0^2 (10)^9 1^2 (01)^5 0^2 (10)^3 1^2 01 0^2 101 0^2 110 1^2 (01)^3 0^2 101 0^2 1^2 (01)^5 10 1^2 01 0^3 (10)^3 11010 1^2 01 0^2 (10)^3 1^2 01 0^2 101 0^3 1011010 1^2 (01)^3 0^3 1010 1^2 (01)^19 (10)^4 010 1^2 (01)^9 00101 0^3 (10)^16 0101 0^4 (101)^3  ... 0101 0^3 (10)^44 (01)^87 (10)^6 1^2 (01)^11 (`
     - final t=268435456 st=D head=19744 w=29171: `0 1^2 (01)^3 0^4 (10)^4 0101 0^2 1^2 (01)^9 10 1^2 01 0^3 101 0^2 1011010 1^2 (01)^3 0^2 10 1^2 01 0^2 (10)^9 1^2 (01)^5 0^2 (10)^3 1^2 01 0^2 101 0^2 110 1^2 (01)^3 0^2 101 0^2 1^2 (01)^5 10 1^2 01 0^3 (10)^3 11010 1^2 01 0^2 (10)^3 1^2 01 0^2 101 0^3 1011010 1^2 (01)^3 0^3 1010 1^2 (01)^19 (10)^4 010 1^2 (01)^9 00101 0^3 (10)^16 0101 0^4 (101)^3  ...  (10)^9 1^2 (01)^11 101 0^3 (10)^284 (01)^48 `
+    - t=68719678478≈2^36 (macro sim): `1^2 (01)^3 0^4 (10)^4 0101 0^2 1^2 (01)^9 10 1^2 01 0^3 101 0^2 1011010 1^2 (01)^3 0^2 10 1^2 01 0^2 (10)^9 1^2 (01)^5 0^2 (10)^3 1^2 01 0^2 ..(324 tokens).. (01)^66 010 1^2 (01)^3 0 (10)^126 1010 1^2 (01)^3675 0^2 (10)^7349 1 0^2 (10)^4 1 (01)^1051 0^2 (10)^2110 101 0^2 (10)^3 1 (01)^4216 0^2 (10)^8440 1^2 0101 (01)^57775 0^2 (10)^101296 A> (1100)^7197 1^2`
 
 <details><summary>all members</summary>
 
@@ -1202,12 +1509,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE` (id 21494; alpha 0.518; width 22745; one-sided-L)
     - recR t=22303903 st=C head=6357 w=6358: `(10)^3008 (01)^7 0^2 (10)^12 1^2 (01)^25 (10)^9 1^2 0 (10)^3 (01)^9 0^2 (10)^11 0 (10)^5 (01)^34 1 (01)^3 (10)^5 11011 (01)^3 (10)^7 110 1^2 (01)^5 101101010 1^2 (01)^5 1 (01)^3 (10)^8 0`
     - final t=268435456 st=A head=4094 w=22745: `(10)^2047 (01)^9119 0^2 (10)^8 (01)^13 0^2 (10)^25 (01)^9 00101 0^2 (10)^11 (01)^10 00 (10)^5 (01)^32 00 (10)^4 (01)^12 0^2 (10)^13 (01)^3 0^3 (10)^5 0 (10)^4 (01)^6 0^2 (10)^4 0101 0^2 (10)^4 (0101010)^5 0101 0^2 (10)^3 1`
+    - t=68719642674≈2^36 (macro sim): `1010 (10)^184848 F> (10)^8 (01)^12 0^2 (10)^24 (01)^12 0^3 (10)^11 (01)^9 00 (10)^5 (01)^34 00 (10)^5 (01)^8 0^2 (10)^13 (01)^5 00 (10)^3 (01)^6 00100 (10)^4 (01)^7 (00101)^3 (01010)^3 (1001010)^4 (1010010)^5 10010101 0^2 (10)^4 010100 (10)^3 (01)^4`
 - `1RB0LB_0LC0RD_1LA1LB_0RE---_0RF1RD_1RB1RE` (id 37222; alpha 0.503; width 46794; one-sided-R)
     - recR t=134219294 st=F head=34593 w=34594: `001 0^2 (10)^37 0^2 (10)^199 (01)^76 0^2 (10)^604 (01)^195 0^2 (10)^43 (01)^18 0^2 (10)^48 0 (10)^3 (01)^50 1 0^2 (10)^35 (01)^48 0^3 (10)^103 (01)^9 1 0^2 (10)^337 (01)^206 0^2 (10)^124 (01)^542 0^2 (10)^107 (01)^369 0^2 (10)^209 (01)^265 0^2 (10)^97 (01)^302 0^2 (10)^9 (01)^241 0^3 (10)^38 (01)^240 0^2 (10)^61 (01)^1159 0^2 (10)^708 (01)^2624 0^2 (10)^178 (01)^489 0^3 (10)^926 (01)^608 1 0^2 (10`
     - final t=268435456 st=C head=44095 w=46794: `001 0^2 (10)^37 0^2 (10)^199 (01)^76 0^2 (10)^604 (01)^195 0^2 (10)^43 (01)^18 0^2 (10)^48 0 (10)^3 (01)^50 1 0^2 (10)^35 (01)^48 0^3 (10)^103 (01)^9 1 0^2 (10)^337 (01)^206 0^2 (10)^124 (01)^542 0^2 (10)^107 (01)^369 0^2 (10)^209 (01)^265 0^2 (10)^97 (01)^302 0^2 (10)^9 (01)^241 0^3 (10)^38 (01)^240 0^2 (10)^61 (01)^1159 0^2 (10)^708 (01)^2624 0^2 (10)^178 (01)^489 0^3 (10)^926 (01)^305 0^3 (10)^`
+    - t=68719482475≈2^36 (macro sim): `1010 (10)^114 (01)^244 0^2 (10)^436 (01)^303 001 0^2 (10)^3 1 (01)^153 0^2 1010 (10)^339 (01)^211 0^2 (10)^119 0101 (01)^545 0^2 (10)^102 (01)^372 0101 0^2 (10)^204 (01)^271 0^2 (10)^1159 101 0^2 ..(267 tokens).. (10)^3 1 (01)^898 0^2 (10)^5209 1 0^2 (10)^4 1 (01)^8538 0101 0^2 (10)^3243 (01)^1128 0101 0^2 (10)^6282 (01)^945 0^2 (10)^10907 1 0^2 (10)^4 1 (01)^13435 0^2 (10)^4917 0^2 (10)^549 (01)^`
 - `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RB1LF_0LA---` (id 37843; alpha 0.54; width 43008; one-sided-L)
     - recL t=134236643 st=C head=0 w=27827: `0^2 (10)^2203 0 1^2 0^2 (10)^737 0 1^2 0^2 (10)^3258 1^2 (01)^124 0^2 1^2 0^2 (10)^243 0 1^2 0^2 (10)^913 1^2 (01)^97 0^2 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^ ... 2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 (10)^17`
     - final t=268435456 st=A head=344 w=43008: `(10)^172 1^2 (01)^6166 (10)^1265 1^2 (01)^2154 0^2 1^2 0^2 (10)^737 0 1^2 0^2 (10)^2739 0 1^2 0^2 (10)^290 0 1^2 0^2 (10)^251 0 1^2 0^2 (10)^1203 0 1^2 0^2 (10)^251 0 1^2 0^2 (10)^756 1^2 (01)^148 0^2 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1 ... 2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 (10)^17`
+    - t=68719476752≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1011010)^685 10101 C> (1001001)^685 1 0^2 10`
 
 <details><summary>all members</summary>
 
@@ -1222,12 +1532,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RC---` (id 9129; alpha 0.528; width 46573; one-sided-L)
     - recR t=156745210 st=E head=31468 w=31469: `(10)^4496 1^2 (01)^6146 (10)^8 1^2 (01)^4892 (10)^170 1^2 (01)^18 0^3`
     - final t=268435456 st=D head=4600 w=46573: `(10)^2299 1^2 0^4 (1000)^5164 1 0^2 1^3 (0001)^2839 0^2 1^3 (0001)^2400 0^2 1^2 (0100)^76 1^3 (0001)^8 0^2 1`
+    - t=68719571814≈2^36 (macro sim): `101 (01)^102396 D> 10001 0^3 1 0^2 1^2 010001 0^3 10 (0010)^53379 0 1^2 01 0^3 1 0^3 (1000)^60573 1 0^3 1 0^2 1^2 0^3 (1000)^102 1 0^3 1 0^2 1^2 0^3 (1000)^1581 1 0^2 1^2 01 0^3 10 (0010)^2145 001 0^3 1 0^2 1^2 0 (1000)^24 1 0^3 1 0^2 1^2 (0010)^9 01`
 - `1RB0LD_0LB1RC_0RD---_1RE0RF_1LF0RA_0LA0LF` (id 54516; alpha 0.48; width 40569; one-sided-L)
     - recR t=155184335 st=F head=24546 w=24547: `(10)^6896 1^2 (01)^4574 (10)^476 1^2 (01)^324 0^3`
     - final t=268435456 st=D head=3415 w=40569: `(10)^1708 0^4 (1000)^2062 1 0^2 1^2 (0010)^1862 0 1^2 (0001)^2823 0^2 1^2 (0010)^2161 0 1^3 (0001)^212 0^2 1^2 (0100)^162 1`
+    - t=68719476749≈2^36 (macro sim): `(10)^50406 <D 1 0^3 1 0^3 (1000)^32709 1 0^2 1^3 0^3 1 0^2 (0100)^41493 1^2 001 0^3 1 0^3 (1000)^32559 10001 0^3 1 0^2 1 (1000)^10353 10001 0^3 1 0^2 1^2 010001 ..(2 tokens).. (0010)^7257 01010 0^2 1 0^3 1 (0001)^2265 0^2 1^2 0^3 1 0^3 1 (0001)^2047 0^3 1 0^2 1^2 (0001)^189 0^3 1 0^2 1^2 0^3 1 (0001)^160 0^3 1 0^2 1`
 - `1RB1LF_1LC0RD_0LD0LC_1RE0LA_0RA0RC_0RE---` (id 69016; alpha 0.493; width 40279; one-sided-L)
     - recR t=118606493 st=C head=26072 w=26073: `(10)^4196 1^2 (01)^2936 (10)^5132 1^2 (01)^592 (10)^76 1^2 (01)^100 0^3`
     - final t=268435456 st=C head=21661 w=40279: `(10)^10831 (0010)^265 01 (0100)^394 1^2 (0010)^1126 0 1^3 (0001)^2497 0^2 1^2 (0010)^282 0 1^2 (0010)^35 0 1^2 (0001)^50 0^2 1`
+    - t=68719790803≈2^36 (macro sim): `(10)^3 1 <C (0100)^86940 01 0^3 1 0^2 1^3 0 (0010)^42651 001 0^3 1 0^2 101 (0001)^1656 0^2 1^2 01 0^3 1 0^2 (0100)^14835 01 0^2 1^3 0^3 10 (0010)^8151 001 0^3 1 0^2 101 (0001)^3511 0^3 1 0^2 1^2 (0100)^9183 01 0^2 1^3 0^3 10 (0010)^153 01`
 
 <details><summary>all members</summary>
 
@@ -1242,12 +1555,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB---_1LC0RF_1RF0LD_0LE1LC_0RC0LC_1RB0RA` (id 10753; alpha 0.5; width 22175; bursty)
     - recR t=134247068 st=A head=15632 w=15633: `(10)^7 1^2 (01)^6 (10)^6 1^2 (01)^9 (10)^8 1^2 (01)^12 (10)^7 11 (01)^5 (10)^23 (01)^16 0^2 (10)^20 1^2 (01)^28 0^2 (10)^15 1^2 (01)^28 (10)^30 1^2 (01)^26 (10)^9 1^2 (01)^13 (10)^22 1^2 (01)^8 (10)^9 1^2 (01)^92 0^2 (10)^57 1^2 (01)^44 (10)^28 1^2 (01)^83 0^2 (10)^30 (01)^132 0^2 (10)^56 1^2 (01)^7 (10)^21 1^2 (01)^31 (10)^45 1^2 (01)^22 0^2 (10)^ ...  (10)^9 1^2 (01)^49 (10)^7 1^2 (01)^8 (10)^25`
     - final t=268435456 st=C head=4973 w=22175: `0 1^3 (01)^9 (10)^15 1^2 (01)^10 (10)^12 1^2 (01)^8 (10)^13 1^2 (01)^8 0^2 (10)^37 1^2 (01)^7 1 (01)^5 (10)^23 1^2 (01)^52 (10)^7 11 (01)^5 (10)^24 1^2 (01)^10 (10)^11 (01)^27 (10)^21 (01)^36 0^2 (10)^25 1^2 (01)^83 0^2 (10)^53 1^2 (01)^65 0^2 (10)^42 (01)^44 0^2 (10)^38 (01)^51 (10)^38 1^2 (01)^44 (10)^19 1^2 (01)^28 0^2 (10)^28 1^2 (01)^242 (10)^ ... ^2 101 0^4 (10)^34 0^3 (10)^168 0^3 (10)^173 `
+    - t=68719476745≈2^36 (macro sim): `1^3 (01)^9 (10)^15 1^2 (01)^6 (10)^6 1^2 (01)^12 (10)^6 1^2 (01)^9 (10)^10 (01)^66 0101 0^2 (10)^28 1^2 (01)^33 (10)^14 1^2 (01)^13 0^2 (10)^27 1^2 (01)^69 (10)^58 1^2 0101 (01)^78 0 ..(369 tokens).. 1010 (10)^67 1^2 (01)^9 (10)^768 (01)^1925 1010 (10)^270 1 (01)^3 (10)^7 11 (01)^5 (10)^21 1^2 (01)^17 (10)^4 1 (01)^45 (10)^145 1^2 (01)^745 010 1^2 (01)^15 1 (01)^101 (10)^126 1^2 (01)^1680 <E (10)^`
 - `1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC` (id 21414; alpha 0.502; width 25833; alternating-burst)
     - recR t=134348324 st=B head=18142 w=18143: `(1110)^4 (1101)^10 (1011)^8 (0111)^20 0110 1^3 0 (1101)^16 10 1^3 0 (1101)^8 101110 1^3 0 (1101)^14 101110 1^3 0 (1101)^25 101110 1^3 0 (1101)^7 (1011)^8 (0111011)^3 (1011101)^3 (1101110)^3 1 (1101110)^9 1 (1101110)^7 (1110)^4 (1101110)^16 ([1 (1101110)^3])^6 1 (1101110)^39 (1110)^4 (1101110)^6 (1110)^4 (1101110)^6 ([1 (1101110)^3])^3 (1110)^8 110  ... ^12 (1011101)^14 (1101)^8 10 1^3 0 (1101)^54 `
     - final t=268435456 st=E head=23313 w=25833: `(1110)^92 (1101)^21 (1011)^16 01 (1101110)^9 1^3 0 (1101)^6 101110 (1101)^3 10 1^3 0 (1101)^16 (1011101)^10 (1101)^8 10 1^3 0 (1101)^20 (1011101)^14 (1101)^4 (1011101)^6 (1101)^8 10 1^3 0 (1101)^168 (1011101)^24 (1101)^4 (1011101)^6 (1101110)^3 1 (1101110)^3 (1110)^4 110 1^3 0 (1101)^4 (1011101)^4 (1101)^4 (1011101)^6 (1101)^8 10 1^3 0 (1101)^84 (1 ... 6 (10)^16 (1101010)^6 (10)^8 (1101010)^6 (10)`
+    - t=68719476740≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1101101)^6 (1101)^5 (1011101)^6 (1101)^8 (1011101)^6 (1101)^8 (1011101)^6 (1101)^4 (1011101)^4 (1101110)^3 1 (1101110)^5 1 (1101110)^7 1 (1101110)^3 1 (1101110)^11 1 (1101110)^3 1 (1101110)^9 (1110)^12 (1101110)^11 1^2 0 1^3 (0111)^63 (0111011)^24 (0111)^21 ..(152 tokens).. (1101)^12 (1011101)^22 (1101)^4 (1011101)^6 (1101)^8 10 1^3 0 (1101)^4 10 1^3 0 (1101)^4 10 1^3 0 (1101)^8 10 1^3 0 (1101)^6`
 - `1RB0LF_1RC0RB_0RD0RA_1RE0LD_1LF---_1LA1LF` (id 51276; alpha 0.454; width 19554; bursty)
     - recR t=135247520 st=B head=14194 w=14195: `1 0^2 (10)^8 (01)^2904 0^2 (10)^10 (01)^8 0^2 (10)^762 11 (01)^3 (10)^207 (01)^36 0^4 (10)^551 1^2 (01)^18 0^2 (10)^520 1^2 (01)^129 (10)^30 1^2 (01)^55 0^2 (10)^93 1^2 (01)^72 0^2 (10)^220 1^2 (01)^33 0^2 (10)^100 1^2 (01)^169 0^2 (10)^26 1^2 (01)^33 (10)^41 (01)^20 0^2 (10)^78 1^2 (01)^13 (10)^47 (01)^40 (10)^54 (01)^54 0^2 (10)^41 1^2 (01)^6 0^2 ... 1)^3 (10)^22 1^2 0101 0^2 (10)^10 0^3 (10)^11`
     - final t=268435456 st=A head=6216 w=19554: `1^2 (01)^8 0^4 (10)^3097 (01)^1048 0^2 (10)^10 (01)^8 (10)^1071 1^2 0 (10)^4 (01)^206 (10)^36 1^4 (01)^1261 (10)^76 1^4 (01)^135 0^2 (10)^45 1^2 (01)^126 1^3 (01)^45 (10)^299 1^2 (01)^78 (10)^135 1^2 (01)^196 (10)^56 1^2 (01)^64 (10)^79 11 1^2 (01)^4 1^3 (01)^189 1^3 (01)^71 0^2 (10)^73 1^2 (01)^70 0^2 (10)^72 1^2 (01)^70 0^2 (10)^48 (01)^40 (10)^2 ... 1 (10)^13 1^2 (01)^10 0^2 (10)^7 1^2 (01)^10 `
+    - t=68719588181≈2^36 (macro sim): `1^2 (01)^8 0^2 (10)^3 1 <F (01)^69442 (10)^9 1^2 (01)^8 1010 (10)^17394 1010 1^2 010 1^2 0 (10)^205 1^4 (01)^35 0^2 (10)^24195 1 (01)^4 (10)^18 1^3 (10)^4224 101 0^2 (10)^9 1 (10)^1686 1^2 (01)^683 0 1^4 ..(397 tokens).. 0^2 (10)^8 1^4 (01)^3 (10)^6 11 (01)^3 (10)^5 (01)^11 1^3 (01)^3 101011 (01)^3 (10)^8 1^2 (01)^4 1^3 (01)^7 1 (01)^4 (10)^7 1^2 0 (10)^4 (01)^8 (10)^6 1^2 (01)^5 10 1^3`
 
 <details><summary>all members</summary>
 
@@ -1262,12 +1578,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RA_1LC0LF_1RA1LD_1LB1LE_1LC0LC_---0RA` (id 28031; alpha 0.458; width 29699; bursty)
     - recR t=67109979 st=B head=16598 w=16599: `(111100111)^721 1 1^3 0^5 1^4 0^11 1 1^3 0^2 1^4 0^5 1 1^6 0^2 1^7 0^20 1 1^3 0^2 1^4 0^8 1^4 0^5 111100 1^4 0^2 1^10 0 0^4 1^4 0^5 1^10 0^5 1^7 0^5 (111100)^3 0^9 1^7 0^5 1^19 0^26 1 1^3 0^5 1^4 0^20 1^16 0^5 1^4 0^11 1 1^3 0^2 1^4 0^5 1^7 (001111)^3 (111001)^4 1^9 0^11 1^16 0^2 1^4 0^5 1^4 0^2 1^19 0^5 1^7 00 1^4 0^2 1^10 0^2 1^4 0^5 1^7 0^2 1^4  ... 00 0^2 1^4 0^8 1^4 0^5 (111100)^4 0^3 111100 `
     - final t=268435456 st=C head=15132 w=29699: `(111100111)^1656 11110 0^4 1^4 0^5 1^7 0^2 1^19 (001111)^3 0^5 1^10 0011 1^2 0^2 1^10 0^2 1^7 0^29 (111111100)^3 1^4 0^5 1^4 0^2 1^7 0^8 11110 0^4 111100 0^3 1^7 0^5 (111111101)^4 10111111 1^2 0 1^8 0 1^5 (011)^3 1^3 0 1^8 0 1^2 0 1^5 (011)^5 1^6 0 1^2 0 1^20 0 1^14 0 1^11 0 1^5 (011)^4 1^6 (011)^3 (111011)^3 1^12 0110111110 1^2 0 1^5 (011)^3 1^9 ( ...  1^12 (011)^4 1^3 0 1^11 (011)^3 1^3 0111 1^5`
+    - t=68719476780≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^11 00 1^4 0^2 1^7 (000001111000)^3 001 1^3 0^2 1^4 0^8 1^7 0^17 1^4 0^5 1^4 0^2 1^10 0^14 1^7 (001111)^5 1^3 0^2 1^4 0^5 (111100)^3 1^7 0^8 1^10 0^14 ..(669 tokens).. 0^2 1^4 0^11 1^13 0^5 1^7 0^5 1^4 0^2 1^25 0^2 1^13 0^5 1^10 0^8 1^4 0^5 1^16 0^2 1^4 0^11 1^4 0^5 1^4 0^2 1^13 0^11 1^4 0^6 1 B> 1^8 0 1^5 0 1^8 0 1^2 0 1^14 (011)^3 1^12 0 1^2 0 1^5 (011)^3 1^6 0110 1^5 0 1^11 0110111 1^5 0 1^2 0`
 - `1RB0LE_1LC1RD_1LA0RB_1RC1RB_1LF0LC_---0RC` (id 101395; alpha 0.449; width 10753; bursty)
     - recR t=139395705 st=B head=7838 w=7839: `1 (1011110110)^745 1 1^2 0 1^4 010 1^2 0 1^12 0 1^4 (011)^4 110 1^4 0110 1^2 (01)^3 (101)^4 010110 1^5 0 1^4 (01)^3 (101)^3 1^9 0 1^12 0 1^4 (011)^3 1^17 01 1^2 0 1^7 0 1^4 (011)^5 1^2 0 1^4 (01)^3 (101)^3 0 1^4 0 1^2 0 1^13 0 1^4 (011)^4 (01)^3 10110 1^5 0 1^4 0 1^2 0 1^9 0 1^4 0 1^2 0 1^7 01110 1^4 0 1^2 (01)^3 1 1^2 0 1^4 010 1^4 (011)^3 1^2 0 (101)^4 011 1^2 0 1^4 010110 1^4 (011)^3 0`
     - final t=268435456 st=B head=8578 w=10753: `1 (1011110110)^857 1^4 (01)^3 0^2 (1101101110)^179 11001 0^2 1^2 (001)^4 10110 1^2 0^2 1^3 0 1^2 001 0^2 110110 1^3 01 0^2 110 1^3 0110 1^2 00100 1^2 0^2 (110)^3 11101 0^2 110 1^3 01 0^2 (110)^5 1^3 01001 0^2 (110)^3 1^3 01 0^2 110 1^2 (001)^3 1 0^2 1^3 001 0^2 1^3 0110 1^2 (001)^4 (101)^3 110100110 1^3 01 0^2 110 1^3 (010)^3 (011)^7 101 0^2 110 1^3 (011)^3 10 1^2 (001)^3 10 1^2 00 (1001)^3 001 0^`
+    - t=68719476737≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1101101011)^479 110 1^2 0 1^3 0 <A 1^3 0^2 (1101101101)^479 1^2 0 1^2`
 - `1RB1LC_1LA0RE_0LD---_1LB1LD_1RB1RF_0LA0RB` (id 107251; alpha 0.504; width 28480; alternating-burst)
     - recR t=134267392 st=B head=19849 w=19850: `(10100101010)^21 (10100)^5 (10)^8 (01)^8 (00101010101)^3 (01)^6 00101 0^2 (10)^8 (01)^8 (00101)^3 (01)^3 00101 0^2 (10)^5 0101 0^2 (10)^5 010100 (10)^5 (01)^8 0^2 (10)^11 0101010101 0^2 (10)^5 0101 0^2 (10)^11 010100 (10)^5 (01)^14 0^2 (10)^5 0101 0^2 (10)^5 0101 0^2 (10)^5 (01010010101)^3 (01010)^3 (10)^3 (01010010101)^3 (01010)^3 (10)^3 0101 0^2  ... )^4 0^2 1^2 01 0^2 (10)^8 0 (10)^5 (01)^8 00 `
     - final t=268435456 st=B head=25233 w=28480: `(10100101010)^278 101 0^2 101 0^2 1^2 01 0^2 (10)^8 0101 0^2 (10)^8 0101 0^2 (10)^5 0 1^2 (01001010101)^4 01 0^2 101 0^2 1^2 01 0^2 (10)^8 0101 0^2 (10)^8 0101 0^2 (10)^5 0 1^2 (01001010101)^4 01 0^2 101 0^2 1^2 01 0^2 (10)^8 0101 0^2 (10)^8 0101 0^2 (10)^5 0 1^2 (01001010101)^4 01 0^2 101 0^2 1^2 01 0^2 (10)^8 0101 0^2 (10)^8 0101 0^2 (10)^5 0 1^2 ... 1 1^2 (01111010101)^3 011 1^2 0 1^4 (01)^4 1 `
+    - t=68719476738≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(01010101001)^436 0101 B> (10111101010)^436 10 1^2`
 
 <details><summary>all members</summary>
 
@@ -1282,12 +1601,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB` (id 18397; alpha 0.499; width 22162; bursty)
     - recR t=185760553 st=A head=17700 w=17701: `(101011011011)^1467 1^4 (011)^3 0 (101)^3 11010110110 (101)^3 11010110 1^2 0 (101)^9 1^2 0 (101)^4 0`
     - final t=268435456 st=C head=9190 w=22162: `(101011011011)^766 (101111)^1419 1111111110 1^9 0 1^7 (011111)^3 110 1^5 0 1^15 (011111111111)^360 1^6 0 1^5 0 1^13 (011111)^3 1^8 0 1^7 0 1^6`
+    - t=68719476739≈2^36 (macro sim): `10 (101101101110)^12368 (101)^3 1^3 <D 10 1^9 0 (111110)^3610 1^9 0111110 1^7 (011111)^3 (110111)^3 (111101)^3 1^6 0 1^5 0 1^6 (111111111011)^16072 1^15 0 1^5 0 1^13 0 1^5 0 1^13 0 (111110111111)^3 1^8`
 - `1RB1RE_1LC0RA_1LD1LB_1LE0LF_1LA0LB_1LB---` (id 67840; alpha 0.52; width 37719; bursty)
     - recR t=134333957 st=A head=26475 w=26476: `1001001 (010)^3 1001 0^4 (100)^6 (001)^7 (010)^5 (100)^32 1 (010)^15 (100)^4 (001)^7 (010)^21 (100)^4 1 (010)^4 0^3 (100)^6 1 (010)^12 0^3 (100)^6 (001)^25 (010)^14 0^3 (100)^6 (001)^13 (010)^5 (100)^42 (001)^6 0^4 (100)^14 1 (010)^6 0^3 (100)^14 1 (010)^4 0^3 (100)^16 1 (010)^5 (100)^6 (001)^14 0^4 (100)^6 (001)^28 0^4 (100)^10 (001)^10 0^4 (100)^ ... ^24 0^4 (100)^76 (001)^26 0^4 (100)^6 (001)^8`
     - final t=268435456 st=A head=13662 w=37719: `1001 0^2 1 (010)^7 (100)^14 1 (010)^15 (100)^14 (001)^14 0^4 (100)^6 (001)^6 0^4 (100)^6 (001)^19 (010)^15 (100)^4 (001)^6 0^4 (100)^6 (001)^43 (010)^5 (100)^12 (001)^6 0^4 (100)^16 (001)^7 (010)^6 0^3 (100)^14 1 (010)^4 0^3 (100)^6 1 (010)^5 (100)^36 (001)^7 (010)^5 (100)^4 1 (010)^10 0^3 (100)^8 1 (010)^12 0^3 (100)^64 (001)^6 0^4 (100)^8 1 (010) ... 10111 1^3 0 1^9 (011111)^8 0110111 1^3 0 1^9 `
+    - t=68719476880≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `01 0^4 1 0^2 1 0^2 (100)^68 (001)^10 0^4 10 (010)^39 0^3 (100)^14 001 0^2 1 (001)^52 001001 0^4 (100)^10 (001)^8 0^4 (100)^6 (001)^3 0 (010)^43 0^3 (100)^76 (001)^20 0^4 ..(558 tokens).. (100)^10 (001)^6 0^4 10 (010)^28 01 0^4 (100)^20 (001)^12 0^4 (100)^8 (001)^16 0^2 (001)^24 0^4 1001 0^2 10 (010)^36 01 0^4 1 0^2 1 0^2 (100)^76 (001)^18 0^4 10 (010)^36 A> 1^12 (011111)^12 0 1^5 0110 1^6 0 1^7 (1`
 - `1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RD---` (id 92022; alpha 0.551; width 40442; bursty)
     - recR t=134322800 st=D head=27372 w=27373: `(111101)^42 1^8 0 1^6 0 (110111)^52 111 1^3 0 1^6 0 (110111)^3 111 1^3 0 1^6 0 (110111)^10 111 1^3 0 1^6 0 (110111)^5 111 1^3 0 1^6 0 (110111)^7 111 1^3 0 1^6 0 (110111)^35 111 1^3 0 1^6 0 (110111)^36 111 1^3 0 1^6 0 (110111)^61 111 1^3 0 1^6 0 1^2 0 1^9 0 1^6 0 (110111)^117 111 1^3 0 1^6 0 (110111)^33 111 1^3 0 1^6 0110111 1^2 0 1^9 0 1^6 0 (11011 ... 110111 1^2 0 1^9 0 1^6 0 (110111)^11 (111101)`
     - final t=268435456 st=D head=32150 w=40442: `(111101)^86 1^8 0 1^6 0 (110111)^197 111 1^3 0 1^6 0110111 1^2 0 1^9 0 1^6 0 (110111)^14 111 1^3 0 1^6 0110111 1^2 0 1^9 0 1^6 0110111 1^2 0 1^9 0 1^6 0 (110111)^5 111 1^3 0 1^6 0 (110111)^18 111 1^3 0 1^6 0 (110111)^15 111 1^3 0 1^6 0 (110111)^8 111 1^3 0 1^6 0 (110111)^9 111 1^3 0 1^6 0 (110111)^6 111 1^3 0 1^6 0 (110111)^3 111 1^3 0 1^6 0 1^2 0  ... 10)^71 0^3 (100)^11 1 (010)^7 0^3 (100)^37 1 `
+    - t=68719477009≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `10111 1^2 0 1^9 0 1^6 0 (110111)^12 111 1^3 0 1^6 0110111 1^2 0 1^9 0 1^6 0 (110111)^9 111 1^3 0 1^6 0 1^2 0 1^9 0 1^6 ..(1007 tokens).. 11 1^3 0 1^6 0 1^2 0 1^9 0 1^6 0 1^2 0 (111110)^50 1^9 0 1^6 0 1^2 0 1^4 (101111)^54 10 1^9 0 1^6 0 1^2 0 1^2 <D (100)^88 1 0^2 101001 0^2 1 (001)^81 0^2 1 0^4 10 (010)^188 01 0^4 (100)^20 001 0^2 1 (001)^32 001001 0^4 (100)^8 (001)^10 0^4 (100)^12 0^2 10 (010)^2`
 
 <details><summary>all members</summary>
 
@@ -1302,12 +1624,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE0RF` (id 50436; alpha 0.492; width 17240; one-sided-L)
     - recR t=155535071 st=A head=13264 w=13265: `(100)^788 (111001111)^479 1^7 ([0^2 1^13])^160 0^2 1^17 ([0^2 1^19])^94 001 0^2 1^23 ([0^2 1^25])^32 001 0^2 1^29 ([0^2 1^31])^18 00100 1^5 0^2 1^35 ([0^2 1^37])^6 0^2 1^41 ([0^2 1^43])^3 0^2 1^13 0^2 1^47 0^2 1^7 001 0^2 1^51 0^2 1^59 0^2 1^11 0^2 1^5 0`
     - final t=268435456 st=F head=10905 w=17240: `(100)^386 (111001111)^503 1^7 ([0^2 1^13])^306 0^2 1^7 001 0^2 1^17 ([0^2 1^19])^28 001 0^2 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^34 1011 (01)^3 (10)^12 ([1^2 (01)^13 (10)^13])^8 1^2 (01)^13 (10)^12 1^3 ([0110 1^2 (01)^11 1^14])^41 0110 1^2 (01)^13 ([1^20 0110 1^2 (01)^14])^19 1^20 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^11 1^26 0110 1^2 (01)^19 ([1^32 0110 1^2 (01)^20])^3 1^32 0110 1^2 (01)^21 (1`
+    - t=68719476767≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(110011111)^533 1^2 0 <D (101101010)^533 101`
 - `1RB0LE_1RC1RB_1LD0RA_1LA1LC_0LC0LF_0RB---` (id 67137; alpha 0.482; width 19783; one-sided-R)
     - recR t=134255787 st=A head=13630 w=13631: `1^57 010 1^2 (01)^27 10 1^2 0 1^45 (01)^23 10 1^2 0 1^39 ([(01)^20 10 1^2 0 1^33])^5 ([(01)^17 10 1^2 0 1^27])^4 (01)^17 ([10 1^2 0 1^21 (01)^14])^10 10110 1^3 (01)^14 ([(10)^16 1^2 (01)^16])^7 (10)^16 1^2 (01)^7 (10)^12 ([1^2 (01)^13 (10)^13])^11 1^2 (01)^13 (10)^12 ([1^2 (01)^10 (10)^10])^60 1^2 (01)^10 ([(10)^7 1^2 (01)^7])^70 (10)^7 1^2 (01)^6 (101010101)^597 (101)^295 1 0^2`
     - final t=268435456 st=A head=10894 w=19783: `1^50 (01)^29 10 1^2 0 1^45 ([(01)^23 10 1^2 0 1^39])^3 (01)^14 10 1^2 0 1^31 (01)^20 10 1^2 0 1^33 (01)^20 10 1^2 0 1^33 (01)^20 10110 1^3 0 (101)^3 1^24 ([(01)^17 10 1^2 0 1^27])^14 (01)^17 ([10 1^2 0 1^21 (01)^14])^5 10110 1^3 (01)^14 ([(10)^16 1^2 (01)^16])^5 (10)^16 1^2 (01)^15 ([(10)^13 1^2 (01)^13])^37 ([(10)^10 1^2 (01)^10])^45 ([(10)^7 1^2 (01)^7])^153 (10)^7 1^2 (01)^5 10 1^4 ([0^2 1^13])`
+    - t=68719476756≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(101101010)^533 1^2 0 A> (110011111)^533 1^2 0`
 - `1RB1RD_1LC0RE_1LD1LC_1RA0LE_1LC0RF_0RD---` (id 139727; alpha 0.489; width 19044; bursty)
     - recR t=156586709 st=D head=15106 w=15107: `(100)^1227 (111110011)^394 1^7 ([0^2 1^13])^239 001 0^2 1^17 ([0^2 1^19])^79 0^2 1^23 ([0^2 1^25])^47 0^2 1^29 ([0^2 1^31])^16 0^2 1^35 ([0^2 1^37])^9 0^2 1^11 001 0^2 1^41 0^2 1^43 0^2 1^43 0^2 1^47 0^2 1^49 0^2 1^19 001 0^2 1^11 0^2 1^57 001 0^2 1^13 0^3`
     - final t=268435456 st=D head=12604 w=19044: `(100)^89 10100 (111110011)^735 1^7 ([0^2 1^13])^251 001 0^2 1^17 ([0^2 1^19])^91 0^2 1^10 (01)^5 ([(10)^10 1^2 (01)^10])^30 (10)^7 1^2 (01)^12 (10)^13 1^2 (01)^13 (10)^13 1^2 (01)^12 1^5 ([0110 1^2 (01)^11 1^14])^44 0110 1^2 (01)^3 10 1^2 (01)^13 ([1^20 0110 1^2 (01)^14])^29 1^20 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^9 1^26 0110 1^2 (01)^19 ([1^32 0110 1^2 (01)^20])^5 1^32 0110 1^2 (01)^22 1^`
+    - t=68719476748≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(100111111)^533 1 0^2 D> (010101011)^533 010`
 
 <details><summary>all members</summary>
 
@@ -1322,12 +1647,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RA_1RC0RE_0RD1LE_0LE---_1LF0LC_0RA1LC` (id 23160; alpha 0.498; width 21662; one-sided-L)
     - recR t=138926742 st=B head=15524 w=15525: `(011111)^259 (101111)^1020 (110111)^484 (011111)^134 0 (111011)^67 (111101)^191 (111110)^63 1^6 (011111)^24 0 (111011)^19 (111101)^31 (111110)^31 1^6 (011111)^11 (101111)^7 (110111)^7 (111011)^7 (111101)^7 (111110)^7 1^6 (011111)^7 (101111)^7 (110111)^7 (111011)^7 (111101)^7 (111110)^7 1^6 (011111)^7 (101111)^7 (110111)^7 (111011)^7 (111101)^7 (111110)^7 1^6 (011111)^7 (101111)^7 (110111)^7 (11101`
     - final t=268435456 st=C head=7364 w=21662: `(011111)^740 0 (111011)^487 1^4 (010111)^816 (101011)^367 (10)^4 (111010)^196 1^4 (010111)^127 (101011)^127 (110101)^127 (111010)^127 1^4 (010111)^47 (101011)^31 (110101)^31 (111010)^31 1^4 (010111)^31 (101011)^20 (10)^4 (111010)^4 1^4 (010111)^15 (101011)^15 (110101)^5 (010111)^5 ([(101011)^7 (110101)^7 (111010)^7 1^4 (010111)^7])^3 (101011)^7 (110101)^7 (111010)^7 1^4 (010111)^10 ([(101011)^3 (1`
+    - t=68719525813≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^2 (011111)^4502 <C (110101)^7324 1^2 (01)^3 1^2 01 (011101)^4512 0 1^3 010 1^4 0 (101110)^8184 10 1^4 010 1^3 (010111)^3578 010 1^4 010 1^2 (101011)^4092 1010 1^4 0101 (110101)^2070 110 1^3 (01)^3 (110101)^1010 ..(606 tokens).. 1^4 (010111)^3 (101011)^3 (110101)^3 (111010)^3 1^4 (010111)^3 (101011)^3 (110101)^3 (111010)^3 1^4 (010111)^3 (101011)^3 (110101)^3 (111010)^3 1^4 (010111)^3 (101011)^3 `
 - `1RB0LD_0RC---_0RD0RF_1LE0LA_1LF1LE_1RA0RD` (id 48815; alpha 0.463; width 15193; one-sided-R)
     - recR t=134225083 st=C head=11883 w=11884: `(10011010)^4 (1001)^3 10101 0^2 1^2 (01)^4 0^2 1^2 010 (1001)^5 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^3 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^3 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^3 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^4 (0011)^3 001 0^2 1^3 00 1^2 01 0^2 1^2 (01)^3 0^2 1^2 010100 1^2 01 0^2 1^2 010 (1001)^3 (10101001)^3 (10)^5 0 1^2 00 1^2 01 0^2 1^2 (01)^3 00 1^2 (`
     - final t=268435456 st=A head=10908 w=15193: `(10011010)^4 (1001)^3 10101 0^2 1^2 (01)^4 0^2 1^2 010 (1001)^5 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^3 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^3 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^3 0^2 1^3 01 0^2 1^2 (01)^3 0^2 1^2 010 (1001)^4 (0011)^3 001 0^2 1^3 00 1^2 01 0^2 1^2 (01)^3 0^2 1^2 010100 1^2 01 0^2 1^2 010 (1001)^3 (10101001)^3 (10)^5 0 1^2 00 1^2 01 0^2 1^2 (01)^3 00 1^2 (`
+    - t=68719476756≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(01001101)^599 01 0^2 1^2 0^2 F> (01111100)^600`
 - `1RB0LF_0RC0LC_1LA1LD_1RE1LC_---1RA_0LC0RD` (id 66058; alpha 0.509; width 31905; one-sided-R)
     - recR t=134246158 st=B head=20675 w=20676: `1^6 (0101111)^18 0 (1101011)^11 (01)^3 (1110101)^336 1^3 0 (1101011)^343 (0101111)^166 (1101011)^2077 10`
     - final t=268435456 st=F head=27162 w=31905: `1^6 (0101111)^312 (1111010)^215 1^8 (0101111)^1418 (01)^3 (1110101)^1261 (1111010)^649 (1010111)^22 10 1^2 0 (1001111)^677 10`
+    - t=68719476744≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1101011)^685 1^2 0 1^2 A> (1100111)^685 1^2 0^2 1`
 
 <details><summary>all members</summary>
 
@@ -1342,12 +1670,15 @@ Growth: *; median alpha 0.48 (range 0.46–0.55). Median tape density (fraction 
 - `1RB0LF_1RC0RB_0RD1LE_0LE0RA_1LC1LA_0LD---` (id 11596; alpha 0.546; width 32119; bursty)
     - recR t=134773415 st=C head=21665 w=21666: `(0011)^58 001 (0010)^40 0^2 1^2 (0001)^40 0^4 (1000)^42 1 (0010)^16 (0001)^28 (0010)^46 (0001)^19 (0010)^46 (0001)^37 (0010)^25 (0001)^31 (0010)^67 (0001)^61 (0010)^7 (0001)^43 (0010)^25 (0001)^43 (0010)^49 (0001)^61 (0010)^22 (0001)^19 (0010)^28 (0001)^140 (0010)^11 0001001 0^4 1 0^3 1001 0^4 (1000)^8 1 (0010)^3 0^3 1 (0010)^21 (0001)^3 001 0^4 (1 ...  1^2 0^4 100100010000 1^2 0^3 1 0^4 1^2 0001 `
     - final t=268435456 st=E head=7506 w=32119: `(0011)^52 001 (0010)^25 0^2 1^2 (0001)^31 0^4 (1000)^51 1 (0010)^28 (0001)^46 (0010)^40 (0001)^16 (0010)^64 (0001)^4 (0010)^67 (0001)^16 (0010)^49 (0001)^28 (0010)^40 (0001)^31 (0010)^40 (0001)^25 (0010)^37 (0001)^28 (0010)^31 (0001)^19 (0010)^37 (0001)^55 (0010)^43 (0001)^13 (0010)^28 (0001)^64 (0010)^34 (0001)^28 (0010)^40 (0001)^37 (0010)^13 (00 ... 01 0^3 1010001 0^3 10 1^3 (0100)^3 01010001 0`
+    - t=68719476736≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `0^3 1 0^4 1^2 0^4 1001 0^4 1^2 0^3 1 0^4 1^2 0^4 100100010000 1^2 0^3 1 0^4 1^2 0001 0^3 1 0^4 1^2 0^4 1001 0^4 1^2 0^3 1 ..(1397 tokens).. 1^2 0^3 1 0^4 1^2 0^4 100100010000 1^2 0^3 1 0^4 1^2 0001 0^3 1 0^4 1^2 0^4 1001 0^4 1^2 0^3 1 0^4 1^2 0^4 1001 0^3 1 0^2 A> 0^3 1 0^3 1^3 010001 0^3 10 1^3 (0100)^3 01010001 0^3 1 (0100)^3 010 1^3 010001 0^3 1010001 0^3 10 1^3 (0100)^3 01010001 0^3 1 (0100)^3`
 - `1RB0LB_1RC1LC_1LD1RE_---0LA_1RE0RF_1RA0LF` (id 13552; alpha 0.455; width 10565; bursty)
     - recR t=35823467 st=A head=4191 w=4192: `(10110101)^441 10 1^4 0 1^2 0 1^7 010110 1^6 0 1^4 0 1^2 0 1^5 010 1^2 0 1^12 010 1^2 0 1^9 0 1^2 0 1^10 0 1^2 0 1^7 01101110110 1^4 0110 1^2 010110111 1^2 0 1^7 011110 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1^7 0110 1^6 0 1^10 0 1^2 0 1`
     - final t=268435456 st=D head=8637 w=10565: `(10110101)^1079 10 1^5 0 1^2 (01001101)^186 01 0^2 1^2 0^2 10 1^2 01 0^2 110010 1^2 0^2 10 1^2 0^2 1^2 010 (1001)^3 010 1^2 0^2 10 1^2 (01)^4 0^2 1^2 (01)^3 0^2 10 1^2 01 0^2 1^2 0^2 1010 1^2 0101 0^2 1^2 (01)^3 0^2 101101 0^2 1^2 01 0^2 1^2 0^2 10 1^2 0101 0^2 10 1^2 01 0^2 1^2 (01)^5 0^2 1^2 (01)^3 0010110101 0^2 10 1^2 0101 0^2 10 1^2 01 0^2 1^2 (01)^5 0^2 1^2 (01)^3 0^2 10 1^2 01 0^2 1^2 0010 `
+    - t=68719476765≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(01101011)^600 <A (01)^3 (10101001)^599 10`
 - `1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RA1LB` (id 65987; alpha 0.484; width 16684; bursty)
     - recR t=177526648 st=A head=12765 w=12766: `(1101)^3 001 0^2 1 (01)^3 (10)^65 1^3 0 (10)^3 (01)^822 1^2 (01)^9 1^2 01 0^2 (10)^1520 0^2 10 1^2 (01)^743 0^3 1 0^2 (10)^15 (01)^23 0^3 1 0^2 (10)^837 001 0^2 (10)^1813 001 0^2 (10)^125 001 0^2 (10)^25 001 0^2 (10)^277 1^2 (01)^67 0^2`
     - final t=268435456 st=B head=9807 w=16684: `(01)^3 1^2 01 0^2 101 0^3 1 0^2 1 (01)^3 (10)^67 0^2 10 1^2 (01)^993 0^3 1 0^2 (10)^1419 001 0^2 (10)^727 001 0^2 (10)^282 1^3 01 0^2 (10)^1018 0^2 10 1^2 (01)^366 0^2 (10)^820 1^3 (01)^236 0^2 (10)^1786 1^3 01 0^2 (10)^58 1^3 (01)^28 0^2 (10)^13 1^3 (01)^81 0^2 (10)^309 1^3 0101 0^2 (10)^58 1^3 (01)^11 0^2 (10)^19 1`
+    - t=68719515781≈2^36 (macro sim): `1^2 01 0^3 (10)^3 1^2 01 0^3 1 0^2 1 (01)^3 (10)^4 1 (01)^63 0^3 1 (01)^3 (10)^12286 101 0^3 1 0^2 (10)^3 001 0^2 101 <B (01)^23837 1^2 (01)^37 0^2 (10)^28737 1^3 01 0^2 (10)^8 1^3 01 0^2 (10)^160 1^3 01 0^2 10101 (01)^7044 1^2 (01)^11 0^2 (10)^1036 1^2 (10)^2172 (01)^33033 1^2 0101 (01)^99 0^2 1010 ..(17 tokens).. 0^2 (10)^12 1^3 (01)^27 0^2 (10)^4 1^3 0 (10)^3 (01)^3 0 (10)^151 1^3 0 (10)^4 (01)`
 
 <details><summary>all members</summary>
 
@@ -1366,12 +1697,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC` (id 2968; alpha 0.502; width 23553; alternating-burst)
     - recR t=134232400 st=B head=16659 w=16660: `1^12 (01)^3 110 1^3 (01)^6 1^2 0 1^7 0101010 1^3 (01)^4 110 1^3 (01)^8 110 1^3 (01)^4 110 1^3 0 1^5 (01010111)^3 110 1^3 (01)^4 1^6 0 1^3 (01)^14 110 1^5 01110101010 1^5 (01)^4 1^4 01010 1^3 (01)^3 (1101)^4 1^4 (01)^4 110 1^3 (01)^3 1^4 0 1^3 (01)^4 1^4 0 1^3 (01)^4 1^8 0 1^3 0 1^5 (01)^4 1^4 0 1^3 (01)^10 1^4 (01)^4 1^4 0 1^3 (01)^8 1^2 (01)^3 1^1 ... 1^3 0 1^5 (01)^4 1^4 (0111)^6 0101011 (101010`
     - final t=268435456 st=F head=21021 w=23553: `1^4 (01)^12 110 1^3 (01)^4 1^4 0 1^3 (01)^4 1^4 0 1^3 (01)^4 1^4 (0111)^3 1 (10)^3 1110101010 1^5 (01)^4 1^4 (0111)^5 (01)^4 110 1^3 (01)^4 1^4 (01)^3 1^8 (01)^4 1^2 (01)^10 110 1^3 (01)^3 1^6 (01)^4 110 1^3 (01)^14 1101010 1^3 (01)^3 (1101)^5 0 (1011)^9 1^7 (01)^4 110 1^3 (01)^3 1101110111110 1^3 0 1^7 01110 1^5 (0111)^4 0101011 (10)^3 1^3 (01)^6  ... 4 110 1^3 (01)^3 1^6 (01)^4 110 1^3 (01)^14 1`
+    - t=68719476757≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `11101110 1^5 0 1^3 (01)^3 (1101)^5 (01)^19 1^4 0 1^3 (01)^4 1^4 011 (10)^4 1^3 (01)^6 1^2 0 1^7 (01)^4 1^4 (0111)^4 1^4 (01)^4 (1101)^3 (01)^3 1^4 (0111)^3 1 (10)^4 ..(663 tokens).. 1 (10)^4 1^3 (01)^6 1^2 0 1^5 01010 1^3 (01)^3 110 1^3 (01)^14 1^2 0 1^7 (01)^4 110 1^3 (01)^14 (1101)^10 1^4 (01)^13 (1101)^6 (01)^5 1^4 (01)^4 1^2 (01)^14 0 <C (1011)^4 1010 1^9 0 1^3 0 1^21 (0111)^3 1^14 0 1^7 0 1^9`
 - `1RB1RF_0RC0LE_1RD0RF_1LB---_1LB1LE_1RA0LC` (id 42815; alpha 0.46; width 9339; bursty)
     - recR t=175292837 st=B head=7398 w=7399: `0^2 (1011)^34 10 (1011)^4 (1110)^31 (1011)^4 (1110)^24 (1011)^15 (1110)^24 1^5 01110 1^3 0 (1011)^4 10 (1011)^10 10 (1011)^8 10 (1011)^13 10 (1011)^9 (1110)^10 1^5 (0111)^6 (1101)^12 (0111)^7 (1101)^10 1^4 (0111)^8 0 (1011)^13 10 (1011)^8 (1110)^10 1^5 (0111)^6 0 (1011)^11 10 (1011)^7 (1110)^10 (1011)^7 10 (1011)^13 10 (1011)^9 (1110)^9 1^5 (0111)^ ... 1)^4 (1101)^3 (0111)^5 (1101)^3 (0111)^4 0 (1`
     - final t=268435456 st=A head=1627 w=9339: `0^2 (1011)^6 10 (1011)^43 (1110)^26 1^5 (0111)^25 (1101)^47 111101110 1^5 (0111)^12 0 (1011)^25 (1110)^15 (1011)^24 (1110)^19 1^5 (0111)^30 (1101)^20 (0111)^23 (1101)^14 (0111)^27 (1101)^16 (0111)^23 0 (1011)^4 1^4 (0111)^16 (1101)^31 (0111)^18 (1101)^23 (0111)^15 0 (1011)^26 (1110)^15 1^5 (0111)^22 (1101)^17 1^4 (0111)^30 0 (1011)^29 10 (1011)^7 ( ... ^3 0101110 1^3 0 (1011)^3 1110 1^3 0 (1011)^3`
+    - t=68719476743≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `110 1^5 (0111)^6 0 (1011)^11 10 (1011)^7 (1110)^10 (1011)^7 10 (1011)^13 10 (1011)^9 (1110)^9 1^5 (0111)^6 (1101)^12 1^4 (0111)^6 (1101)^9 1^4 (0111)^8 0 (1011)^13 10 (1011)^7 10 (1011)^10 (1110)^7 (1011)^11 ..(277 tokens).. (1101)^9 (0111)^9 0 (1011)^6 10 (1011)^12 10 (1011)^6 10 (1011)^9 10 (1011)^9 (1110)^13 1^5 (0111)^7 (1101)^10 (0111)^7 (1101)^11 1^4 (0111)^6 0 (1011)^10 10 (1011)^8 (1110)^1`
 - `1RB0LE_1RC0RE_1RD0RA_1RE1LC_0LA0RF_1LE---` (id 48565; alpha 0.503; width 18646; alternating-burst)
     - recR t=134281586 st=C head=13202 w=13203: `1^10 0 1^15 0 1^7 0 1^3 0 1^15 0 1^31 0 1^3 0 1^7 0 1^3 0 1^11 (0111)^7 1^8 011101111 1^3 0 1^7 (0111)^8 1^20 0 1^15 (011111110111)^3 1^4 (0111)^5 1^4 0 (11101111)^3 1111 1^3 0 1^7 0 1^3 0 1^11 0 1^3 0 1^27 01111 (111011111110)^3 1^7 0 1^27 0 1^15 0 1^19 0 1^15 0 1^11 (0111)^3 1^16 0 1^15 (0111)^4 1^4 0 1^3 0 1^11 (0111)^7 1^12 0111011111110 1^7 0  ... (0111)^3 1 1^3 0 1^7 (0111)^3 (111111110111)^`
     - final t=268435456 st=B head=2337 w=18646: `110 1^3 0 1^19 0 1^3 0 1^7 (0111)^4 1^32 0 1^11 0 1^15 011111110 1^3 0 1^7 (0111)^4 1^16 01111 1^3 0 1^11 0 1^7 0 1^19 01111111011111110 1^3 0 1^7 (0111)^3 1^12 0 1^19 0 1^3 0 1^7 (0111)^3 1^8 0 1^3 0 1^11 011101111 1^3 0 1^11 011111110 1^3 0 1^7 0 1^3 0 1^31 (0111)^5 1^4 0 1^11 (0111)^3 11110 1^7 01110 1^7 0 1^15 0 1^3 0 1^15 0 1^7 0 1^3 0 1^39 0  ... (0010)^5 (10100010)^3 (10)^4 (0010)^3 (10)^22`
+    - t=68719476737≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1110)^5 11111110 1^3 0 1^7 (0111)^3 1^4 (0111)^4 (111101111111)^3 1^4 (0111)^3 1^4 0 1^3 0 1^51 0 1^7 0 1^11 (0111)^3 11110 1^7 01110 1^7 0 1^11 (0111)^3 111101111 1^3 ..(607 tokens).. 01110 1^7 0 1^19 0 1^3 0 1^23 0 1^3 0 1^11 (0111)^3 1^12 0111011111110 1^7 01110 1^7 0 1^11 (0111)^4 1^20 (0111)^4 1^4 0 1^3 0 1^9 0 1^2 <A (0001)^4 (01)^4 (0001)^9 0101 0^3 (10)^3 (0010)^3 101000101010001 0^3 (10)`
 
 <details><summary>all members</summary>
 
@@ -1386,12 +1720,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB` (id 696; alpha 0.499; width 22602; one-sided-L)
     - recR t=167308008 st=A head=17840 w=17841: `10 0^2 1^2 0^7 1^2 0^4 (110)^4 0^3 11011 0^4 1^2 0^13 1101100 0^2 1^2 0000110 1^2 0^7 110 1^2 0^16 110 1^2 000011011 0^7 11011 0^7 1^2 0^13 1^2 0^22 (110)^9 0^9 11011 0^4 1101100 0^2 1100 0^2 (110)^3 0^3 (110)^4 0^6 (110)^3 0 0^2 11 0^4 (110)^3 0^3 110 1^2 0^10 1^2 0^7 110 1^2 0^10 11 0^4 (110)^3 0^3 110 1^2 0^7 (110)^3 0 0^2 1^2 0^4 (110)^3 0^9 11 ... 10)^3 0^3 110 1^2 0^16 (110)^6 0^3 (110)^4 (0`
     - final t=268435456 st=D head=3168 w=22602: `1 0^5 (110)^3 0^6 (110)^3 0^3 110 1^2 0^16 1^2 0^10 11 0^7 1^2 0^10 (110)^4 0^6 (110)^3 0000 0^2 1^2 0^7 11 0^4 1^2 0^19 (110)^3 0^3 110 1^2 0^10 1^2 0^7 11 0^4 1^2 0^13 11011 0^4 1^2 0^7 (110)^5 0 0^2 110 1^2 0^7 1101100 0^2 1^2 0^4 (110)^6 00011011 0^4 1101100 0^2 1^2 0^4 110 1^2 0^7 (110)^3 0 0^5 1^2 0^7 (110)^3 0^6 (110)^5 0 0^5 110 1^2 0^7 (11 ... 1^8 (011)^3 1110 1^5 (011)^3 1^3 0 1^2 0 1^14`
+    - t=68719476739≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(110)^4 0^6 (110)^5 0^6 11 0^4 1^2 0^13 11 0^4 1^2 0^7 (110)^3 0^3 110 1^2 0^7 (110)^9 0^9 1^2 0^4 (110)^5 0^6 1^2 0^4 (110)^3 0^3 1^2 0^16 1^2 ..(718 tokens).. 1^2 0^4 110 1^2 0^7 (110)^4 0^3 1^2 0^7 110 1^2 0^10 1^2 0^4 (110)^3 0^6 (110000110)^4 (110)^4 0^6 1100 0^2 1^2 0^4 (110)^4 0^3 1^2 0^4 110 1^2 0 <B 10 1^17 (011)^5 1^6 (011)^6 1^18 0 1^17 (011)^5 1^3 0110111110111 1^8 0 1^11 (011)^3 1^3 0`
 - `1RB1LD_0LC0RA_1RA1LC_1RE0LC_---1RF_0RD0RB` (id 726; alpha 0.464; width 18771; one-sided-R)
     - recR t=134249044 st=B head=13602 w=13603: `1 1^7 0 1^10 (011)^4 110 1^3 0 1^2 0111 1^3 0 1^2 0^2 1^7 0 1^2 0^2 1^3 0 1^10 0110 1^2 0^2 1 1^4 0 1^7 0 1^2 0^2 1^3 0 1^2 0 1^10 0 1^2 0 1^10 0110 1^2 0^2 1^7 (011)^3 110 1^3 0 1^10 0 1^6 (011)^3 1^8 0 1^4 0 1^3 0 (1101111)^3 1^6 0 1^2 0^2 1^3 0 1^6 0 1^2 0^2 1 1^4 0 1^7 0 1^2 0^2 1^3 0 1^6 0110111 1^3 0 1^10 0111 1^3 0 1^6 0 (1101111)^4 1^6 0110 ... 10111 1^3 ([0 1^10 0 1^6 0 1^2])^21 0 1^10 0 `
     - final t=268435456 st=A head=15390 w=18771: `1 1^7 0 1^10 (011)^4 110 1^3 0 1^2 0111 1^3 0 1^2 0^2 1^7 0 1^2 0^2 1^3 0 1^10 0110 1^2 0^2 1 1^4 0 1^7 0 1^2 0^2 1^3 0 1^2 0 1^10 0 1^2 0 1^10 0110 1^2 0^2 1^7 (011)^3 110 1^3 0 1^10 0 1^6 (011)^3 1^8 0 1^4 0 1^3 0 (1101111)^3 1^6 0 1^2 0^2 1^3 0 1^6 0 1^2 0^2 1 1^4 0 1^7 0 1^2 0^2 1^3 0 1^6 0110111 1^3 0 1^10 0111 1^3 0 1^6 0 (1101111)^4 1^6 0110 ... )^4 1^6 ([0110 1^6 0 1^10])^26 0110111 1^3 0 `
+    - t=68719483932≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^5 0 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110 1^6 0 ..(856 tokens).. 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110 1^6 0 1^10 0110111 1^3 01 1^5 0 1^2 0 1^6 011 0^2 1^3 0^2 (10)^48293 A> 1`
 - `1RB1RA_1LC0RF_1LD1LC_1LE0LB_0LF---_1RA1RB` (id 7085; alpha 0.514; width 33493; one-sided-R)
     - recR t=134248433 st=A head=21698 w=21699: `1101010 1^3 (01)^3 1^14 011111010 1^5 0 (1011)^3 10 (101111)^3 1010 1^9 0 1^15 011111010 1^5 010111010 1^9 010 1^19 (01)^4 1^4 (01)^3 ([1^8 (01)^4])^3 11110 1^7 0 1^5 (01)^3 1^6 (01)^6 1^2 011 1^3 010 1^5 (01)^3 (111101)^4 0 1^9 0 1^15 011 1^3 010 1^5 (01)^3 1^6 0 1^5 010 1^3 010 1^7 (011111010111)^4 0 1^5 (01)^3 1^6 (01)^6 1^2 (01111101)^3 (0111)^ ... 4 (01)^6 1^12 010 1^9 010 1^5 (01)^4 1^16 010`
     - final t=268435456 st=A head=20095 w=33493: `1101010 1^3 (01)^3 1^14 011111010 1^5 0 (1011)^3 10 (101111)^3 1010 1^9 0 1^15 011111010 1^5 010111010 1^9 010 1^19 (01)^4 1^4 (01)^3 ([1^8 (01)^4])^3 11110 1^7 0 1^5 (01)^3 1^6 (01)^6 1^2 011 1^3 010 1^5 (01)^3 (111101)^4 0 1^9 0 1^15 011 1^3 010 1^5 (01)^3 1^6 0 1^5 010 1^3 010 1^7 (011111010111)^4 0 1^5 (01)^3 1^6 (01)^6 1^2 (01111101)^3 (0111)^ ... ^3 0 1^7 (0111)^4 1^4 (0111)^3 1^4 (0111)^4 1`
+    - t=68719476740≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(01)^4 1^4 010 1^9 (01)^6 1^4 (01)^6 1^4 (01)^10 1^4 (01)^4 1^4 010 1^5 (01)^12 1^12 010 1^9 (01)^4 1^4 (01)^8 1^16 010 1^5 (01)^10 1^8 010 1^5 (01)^4 11111 ..(516 tokens).. 1^4 (01)^6 1^4 01011 1^3 (01)^4 1^4 (01)^6 1^12 (01011111)^3 (01)^6 1^4 (01)^4 1^8 01011 1^3 010 1^5 (01)^8 1^4 (01)^6 1^20 (01)^8 1^4 (01)^4 1^16 010 1^5 (01)^10 1^40 A> 1110 1^3 0 1^15 (0111)^3 11110 1^3 0 1^7 (0111)^3 1^4 0`
 
 <details><summary>all members</summary>
 
@@ -1406,12 +1743,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RD_0LC1LD_1RA1LA_1RE1LB_---0RF_1RA1RF` (id 8646; alpha 0.544; width 36740; bursty)
     - recR t=135492948 st=A head=21256 w=21257: `10 1^7 0 1^3 (01)^4 11010 1^2 010 1^5 0 (1110101)^5 010 1^4 (01)^8 1 1^2 010 1^4 (01)^4 1^10 010 1^5 010 1^2 010 1^17 (01)^4 1^4 010110 1^3 010 1^5 0 1^2 0 1^5 010 1^8 0 1^5 (01)^4 10 1^5 (01)^4 1^5 010 1^2 010 1^7 (01)^4 1^2 010 1^5 010110 1^3 0 1^2 0 1^7 010 1^4 0 1^3 0101 1^3 0 1^5 (01)^4 1^3 0 1^5 (01)^4 1^5 01011010 1^3 010 1^7 0 1^2 0 1^9 010 ... 7 0 1^2 011111010 1^6 010 1^4 010 1^4 0 1^2 0`
     - final t=268435456 st=E head=28900 w=36740: `10 1^7 0 1^3 (01)^4 11010 1^2 010 1^5 0 (1110101)^5 010 1^4 (01)^8 1 1^2 010 1^4 (01)^4 1^10 010 1^5 010 1^2 010 1^17 (01)^4 1^4 010110 1^3 010 1^5 0 1^2 0 1^5 010 1^8 0 1^5 (01)^4 10 1^5 (01)^4 1^5 010 1^2 010 1^7 (01)^4 1^2 010 1^5 010110 1^3 0 1^2 0 1^7 010 1^4 0 1^3 0101 1^3 0 1^5 (01)^4 1^3 0 1^5 (01)^4 1^5 01011010 1^3 010 1^7 0 1^2 0 1^9 010 ... 0 01011 1^2 010 1^4 (01)^4 1^6 (01)^4 1010 1^`
+    - t=68719649565≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `010 1^5 (01)^3 10 1^5 010111010 1^4 010 1^4 0 1^2 0 1^7 010 1^2 (01)^3 10 1^9 0 1^7 010110 1^3 0 1^2 0 1^7 (01)^3 10 1^7 010 ..(1043 tokens).. 0 1^2 0 1^7 0 (101)^3 1^10 010 1^6 010 1^3 (01)^3 10 1^7 010 1^3 0 1^2 0 1^7 010 1^5 01 1^2 010 1^4 (01)^6 1^4 010 1^2 <B 1^230526 010 1^4`
 - `1RB---_0RC0LA_1LD0RB_1LE1LD_1LF0LC_1LB1RE` (id 24506; alpha 0.501; width 19017; alternating-burst)
     - recR t=134295754 st=C head=13392 w=13393: `0101 0^2 (10)^3 (0010)^4 (10)^14 0 (01000101)^3 (01)^5 (0001)^4 01 (0100)^3 (01)^5 000100 (01)^5 0^3 (10)^7 (0010)^3 (10)^4 0 (01000101)^5 (01)^3 0^3 (10)^5 00100 (01)^3 0^3 (10)^7 00101010101 0^3 (10)^5 0 (01)^3 0^3 (10)^7 0^2 (10)^7 0^2 (10)^11 (00101010)^3 (10)^8 0^2 (10)^5 (001000101010)^4 0^2 (10)^3 (0010)^3 (10)^6 0 (01)^3 0^3 (10)^7 (0010)^3 ... ^3 (10)^8 001 0^3 (10)^3 (0010)^5 101 0^3 (10`
     - final t=268435456 st=A head=2096 w=19017: `0 1^2 0101 0^3 (10)^5 (0010)^3 101 0^3 (10)^7 (0010)^3 (10)^4 001 0^3 (10)^3 001 0^3 (10)^7 0 (01000101)^3 (01)^5 000100 (01)^3 0^3 (10)^7 0^2 (10)^3 (0010)^4 101 0^3 (10)^5 (0010)^3 101 0^3 (10)^3 001 0^3 (10)^7 0^2 (10)^3 (0010)^3 10100010001010100 (01)^5 0^3 (10)^7 0^2 (10)^7 001 0^3 (10)^9 (0010)^5 1010001 0^3 (10)^7 0^2 (10)^5 (0010)^5 1010001 ... ^11 (0111)^3 1^4 (0111)^3 1^12 (011101111111)`
+    - t=68719476737≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `10100 (01)^4 0^3 (10)^7 0^2 (10)^3 001 0^3 (10)^5 001 0^3 (10)^7 (0010)^3 1 (0100)^5 01010100 (01)^5 0^3 (10)^9 (0010)^3 (10)^4 0 (01)^3 0^3 (10)^5 001 0^3 (10)^5 (0010)^6 1 (0100)^3 (01)^3 0^3 (10)^7 0010101 0^3 (10)^3 (0010)^4 (10)^8 00100 (01)^3 000100 (010101000101)^3 010001 0^3 (10)^13 0^2 (10)^5 (0010)^4 (10100010)^4 0^2 1 <E 1^11 (0111)^5 1^4 0 1^11 (0111)^5 1^4 (0111)^3 1^8 (0111)^3 1^4 0 `
 - `1RB0LC_0LA1RD_1LA0RE_1RE0RF_1LF---_1LB1RF` (id 31128; alpha 0.501; width 19688; bursty)
     - recR t=134218000 st=F head=13946 w=13947: `1^6 (01)^5 10 1^6 0 1^4 0 1^3 (01)^3 10 1^5 0 1^2 0 1^4 010 1^10 010110 1^3 (01)^3 110 1^4 01110 1^4 0 1^2 0101110 1^4 0 (110101)^3 110 1^3 011011 (10)^3 1^3 (01)^5 1^6 0 1^2 0101110 1^4 011010 1^3 010 1^3 011010 1^2 (01)^3 1010 1^3 (01)^3 1^3 010 1^2 (01)^5 (101)^3 0 1^3 010 1^3 011010 1^2 (01)^3 11 1^3 0 1^2 0 1^6 0110 1^2 (01)^4 1^5 (011)^3 1101 ... 01011010 1^4 010 1^3 (01)^3 1^2 0 1^7 0 1^2 0`
     - final t=268435456 st=F head=11388 w=19688: `111010110 1^3 010 1^2 0 (101)^3 0 1^5 011011010 1^4 01011 (10)^3 1^3 (01)^7 1^4 01011010 1^3 010 1^2 (01)^3 1^2 0 1^4 (01)^4 1^2 (01)^5 (10)^4 (110)^3 (10)^5 11010 1^3 (01)^9 10 1^4 010 1^2 0 (101)^3 010 1^6 0 1^5 010 1^2 (01)^3 1^3 010 1^2 0 (101)^3 0 1^5 011011010 1^3 (01)^4 1^4 0110 1^3 (01)^3 1^2 0 1^4 (01)^4 110 1^3 011010 1^2 0 (1011)^3 01011 ... 01)^3 0^2 110 1^2 0 1^4 0^2 1^2 0 1^5 0101 0^`
+    - t=68719476740≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `110 1^2 (01)^3 101 1^4 0 1^7 0110 1^4 0 1^2 (01)^6 1^3 0 (101)^4 1^3 0 1^2 (01)^5 1^5 01101101011010 1^3 (01)^4 1101110 1^4 0 1^2 010111011110110 1^4 0110 ..(899 tokens).. (01)^5 110 1^3 (01)^6 1^3 010 1^2 010110 1^3 (01)^5 1^3 010110 1^3 (01)^3 110 1^5 010 1^3 0 1^5 (01)^3 (1110)^3 110 1^2 (01)^3 1^5 0 1^2 0 1^4 F> 1^2 (01)^6 0^2 1^15 0 1^3 01 0^2 11101 1^3 0 1^5 (01)^3 0^2 1^4 0101 0^2 1101101 1`
 
 <details><summary>all members</summary>
 
@@ -1426,12 +1766,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RE_1LC0LB_1RD0LB_1RF0LA_1RC---_0RA0LD` (id 31480; alpha 0.5; width 27296; alternating-burst)
     - recR t=134278423 st=D head=19231 w=19232: `010 1^3 0^2 101010 1^3 (01)^4 (1101)^4 010 1^3 (01)^5 1^2 (01)^4 110 1^3 (01)^6 (1101)^3 0101110 1^3 (01)^13 1^2 0 (1011)^3 (10)^10 1^3 ([(01)^9 1^2])^258 (01)^4 (1101110101)^1388 1^2 0 1^3 0^2 10 1^2 0`
     - final t=268435456 st=C head=25424 w=27296: `010 1^3 010 1^3 0^2 (1010101011)^3 101110 1^3 (01)^3 1^2 0101110 1^3 (01)^4 1101010 1^3 (01)^3 11010 1^3 (01)^3 1^2 0 (1011)^5 (10)^4 1110 1^3 (01)^12 1^2 0 (1011)^3 (10)^10 1^3 ([(01)^9 1^2])^203 (01)^4 (1101110101)^2114 110 1^3 0 1^2 (0001000101)^187`
+    - t=68719476748≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(1110111010)^479 1^3 0 1^3 0^2 1 C> (0010)^3 (1000100010)^329 1`
 - `1RB0LE_0LC0RF_1LD1LC_1RA0RD_0LA1LA_1RD---` (id 52729; alpha 0.5; width 26103; bursty)
     - recR t=134224066 st=A head=18398 w=18399: `11010 1^2 01 0^5 (10)^3 0^2 (10)^3 (1110)^3 1 0^2 110 1^2 0^2 (10)^3 1110 1^3 0100110 1^2 0^2 101 0^2 110 1^2 0^2 (10)^3 (1110)^3 10 (1011)^4 (10)^3 1^3 (010)^3 1 0^2 110 1^3 0 1^2 0^2 1 (010)^3 10101110 1^3 (01)^3 1^2 (010)^3 10 (1011)^5 101 0^2 (1101)^5 1 0^2 101 0^2 110 1^2 0^2 (10)^3 1^3 01 0^2 (1101)^11 100101001 0^2 1 (010)^3 10 (1011)^3 (10) ... ^6 001 0^2 1 (010)^3 10 (1011)^3 (10)^3 (1110`
     - final t=268435456 st=C head=3337 w=26103: `0101 0^5 10 1^3 (01)^4 1^2 (01)^3 (1101)^4 010 1^3 01 0^2 110 1^2 0^2 1 (010)^3 1010 1^3 (01)^3 (1101)^4 (00100101)^3 010 1^3 01 0^2 110 1^3 0 1^2 0^2 (10)^3 1^3 01 0^2 110 1^3 0 1^2 0^2 101 0^2 110 1^3 0 1^2 0^2 (10)^3 1^3 01001 0^2 1 (010)^3 10101110 1^3 01 0^2 110 1^3 0 1^2 0^2 101010 1^3 (01)^3 1^2 (010)^3 10 (1011)^3 101 0^2 110 1^3 0 1^2 0^2  ... ^8 1 0^3 1 0^7 10001 0^3 10 1^2 0^8 10001 0^3`
+    - t=68719476746≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `10 1^2 01 0^5 (1101)^4 1 0^2 101 0^2 110 1^3 0 1^2 0^2 (10)^3 (1110)^4 1010 1^3 (01)^3 110 1^3 01 0^2 110 1^3 0 1^2 0^2 (10)^3 1^3 ..(219 tokens).. 101010111010101110 1^3 (01)^3 110 1^3 01 0^2 110 1^3 0 1^2 0^2 (10)^3 (1110)^3 1001 0^2 101 0^2 (1101)^3 100101 0^2 110 1^2 0^2 101 0^2 110 1^3 0 1^3 F> (01100001)^3 0^7 10001 0^3 10 1^2 0^8 1 0^3 1 0^7 100010 1^2 0^4 10 1^2 0^8 (1000)^4 0^4 1000100000`
 - `1RB1RE_1LC0RA_---1LD_1LA0LF_0LB0LC_1RB0LB` (id 69308; alpha 0.5; width 15316; alternating-burst)
     - recR t=134278326 st=B head=10810 w=10811: `1^12 0^2 (10)^14 1^8 0^2 (10)^3 1^12 0^2 (10)^7 11110010 1^4 0^2 10 1^14 0^2 (10)^7 1^12 0^2 (10)^12 11110010 1^4 0^2 10 1^8 0^2 (10)^7 1^12 0^2 (10)^9 1^4 0^2 10 1^12 0^2 (10)^5 1^12 0^2 (10)^10 1^20 0^2 (10)^13 11110010 1^4 0^2 10 1^14 0^2 (10)^13 1^8 0^2 (10)^10 1^14 0^2 (10)^8 1^4 0^2 (10)^3 1^8 0^2 (10)^3 1^4 0^2 10 1^16 0^2 (10)^13 1^10 0^2 ( ... 10 1^4 0^2 10 1^12 0^2 (10)^9 1^4 0^2 (10)^3 `
     - final t=268435456 st=B head=12007 w=15316: `1^6 0^2 (10)^8 1^4 0^2 10 1^10 0^2 (10)^9 1^10 0^2 (10)^12 1^10 0^2 (10)^13 1^14 0^2 (10)^8 1^4 0^2 (10)^3 1^4 0^2 10 1^10 0^2 (10)^9 1^4 0^2 10 1^12 0^2 (10)^8 1^4 0^2 (10)^3 1^12 0^2 (10)^9 1^8 0 (01)^4 1^3 0^2 (10)^3 1^12 0^2 (10)^9 1^8 0^2 (10)^6 1^4 0^2 10 1^8 0^2 (10)^7 11110010 1^4 0^2 10 1^14 0^2 (10)^13 11110010 1^4 0^2 10 1^10 0^2 (10)^9  ... ^5 1^30 0 1^3 0 1^11 (01)^3 1^2 0 1^7 (01)^3 `
+    - t=68719476739≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `10 1^8 0^2 (10)^6 1^6 0^2 (10)^8 (11110010)^3 1^14 0^2 (10)^13 1^10 0^2 (10)^8 1^4 0^2 10 1^12 0^2 (10)^9 1^4 0^2 (10)^3 1^12 0^2 (10)^5 1^4 0^2 (10)^3 1^4 ..(620 tokens).. 0^2 10 1^20 0^2 (10)^19 1^4 0^2 10 1^6 0^2 (10)^5 1^8 0^2 (10)^3 1^4 0^2 10 1^14 0^2 (10)^12 1^12 0^2 (10)^8 1^6 0^2 (10)^5 1^11 0^2 (10)^7 1 <A 1^2 (01)^3 1^5 (0111)^5 1^20 (0111)^4 1^12 (01)^3 1^6 (01)^3 1^2 0 1^7 (01)^3 1^8 `
 
 <details><summary>all members</summary>
 
@@ -1446,12 +1789,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RC_1LA0LD_1RB0RD_1LE0RF_0LB0RB_1RC---` (id 32641; alpha 0.503; width 24933; one-sided-R)
     - recR t=134233570 st=C head=18282 w=18283: `(01)^3 001 ([0^3 (10)^4 01])^5 0^3 10101 0^2 ([(10)^4 01 0^3])^3 1010101 0^2 (10)^4 01 0^3 (10)^5 (01)^4 001 0^3 (101010100)^3 1 0^3 10101 0^2 (10)^4 01 0^3 (10)^4 01 0^3 (10)^5 01 0^3 1010101 0^2 (10)^4 01 0^3 10101 0^2 (10)^4 01 0^3 10101 0^2 (10)^4 01 0^3 (101010010)^3 0010101 0^2 (10)^4 01 0^3 10101 0^2 (10)^4 01 0^3 (101010010)^3 0010101 ([0^2 ... ^4 (01)^3 001 0^3 (10)^4 010101 0^2 (10)^3 01`
     - final t=268435456 st=A head=24650 w=24933: `(01)^3 001 ([0^3 (10)^4 01])^5 0^3 10101 0^2 ([(10)^4 01 0^3])^3 1010101 0^2 (10)^4 01 0^3 (10)^5 (01)^4 001 0^3 (101010100)^3 1 0^3 10101 0^2 (10)^4 01 0^3 (10)^4 01 0^3 (10)^5 01 0^3 1010101 0^2 (10)^4 01 0^3 10101 0^2 (10)^4 01 0^3 10101 0^2 (10)^4 01 0^3 (101010010)^3 0010101 0^2 (10)^4 01 0^3 10101 0^2 (10)^4 01 0^3 (101010010)^3 0010101 ([0^2 ... 0^3 10101 0^2 (10)^4 01 0^3 (1010100)^3 (10)^`
+    - t=68719476739≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `101001 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 ..(1048 tokens).. 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^4 01 0^3 (10)^3 1 <E 1001 0^2 1 (0100)^3 1 (0100)^3 1 (0100)^3 1 (0100)^3 1 (0100)^3 1 (0100)^3 1 (0100)^3 1 (0100)^3`
 - `1RB0LD_1RC0RD_1LA0RC_1RE1LB_1LF0LA_---0LE` (id 64598; alpha 0.484; width 15442; one-sided-L)
     - recR t=192919218 st=C head=13126 w=13127: `1^3 (011)^3 (111111011)^6 (110)^3 11111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 011110110110 1^4 (011)^3 111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 011110110110 1^4 (011)^3 (111111011)^3 (110)^3 11111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 (01111011011)^3 0 1^8 011110110110 1^4 (011)^3 1^6 0 1^4 ( ... 011110 1^4 0 1^2 0 1^10 011011110 1^6 0 1^4 (`
     - final t=268435456 st=E head=7249 w=15442: `1^3 (011)^3 (111111011)^6 (110)^3 11111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 011110110110 1^4 (011)^3 111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 011110110110 1^4 (011)^3 (111111011)^3 (110)^3 11111 1^3 0 1^8 0 1^4 (011)^3 111 1^3 0 1^8 (01111011011)^3 0 1^8 011110110110 1^4 (011)^3 1^6 0 1^4 ( ... 0^2 10110 1^2 (001)^6 0 1^2 010 1^2 (001)^5 0`
+    - t=68719476780≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `011111 1^3 0 1^8 011110110110 1^4 (011)^3 1^6 011110110110 1^4 (011)^3 1^6 0 1^4 (011)^3 111 1^3 0 1^8 011110110110 1^4 (011)^3 1^6 0 1^4 (011)^3 111 1^3 0 1^8 ..(737 tokens).. (011)^3 (111111011)^3 (110)^3 11111 1^3 0 1^8 011110110110 1^4 (011)^3 111 1^3 0 1^8 0 1^4 (011)^3 (111111011)^3 (110)^3 11111 1^3 0 1^8 011110110110 1^4 (011)^3 1^8 0 1^4 0101 E> 010010110 1^2 0^2 (101)^5 (011)^3 010110010`
 - `1RB0RC_1RC1LB_1LD1RA_1LE0LB_---1LF_0LF0LC` (id 71477; alpha 0.509; width 23876; one-sided-R)
     - recR t=134276771 st=A head=13573 w=13574: `1^4 01110 (10)^3 1^3 (01)^4 1^8 010 1^3 (01)^6 1^2 (01)^3 1^4 (01)^6 ([1101011 1^3 010 1^5 (01)^5])^81 (1101010101)^3 010 1^3 (01)^4 1^8 010 1^3 (01)^3 1^8 010 1^3 (01)^4 110 (1111111011)^3 1010 1^3 (01)^5 1^4 0 1^7 010 1^3 (01)^4 110 (1111111011)^3 1010 1^3 (01)^5 1^4 0 1^7 010 1^3 (01)^4 110 (1111111011)^3 1010 1^3 (01)^5 1^4 0 1^7 010 1^3 (01)^4 ... 01)^3 1^6 (0111)^3 110 1^9 011 1^5 0 1^7 (01)`
     - final t=268435456 st=B head=10516 w=23876: `1^4 01110 (10)^3 1^3 (01)^4 1^8 010 1^3 (01)^6 1^2 (01)^3 1^4 (01)^6 ([1101011 1^3 010 1^5 (01)^5])^81 (1101010101)^3 010 1^3 (01)^4 1^8 010 1^3 (01)^3 1^8 010 1^3 (01)^4 110 (1111111011)^3 1010 1^3 (01)^5 1^4 0 1^7 010 1^3 (01)^4 110 (1111111011)^3 1010 1^3 (01)^5 1^4 0 1^7 010 1^3 (01)^4 110 (1111111011)^3 1010 1^3 (01)^5 1^4 0 1^7 010 1^3 (01)^4 ... ^2 1110 1^3 01111 0^2 1^4 0^2 (1110)^4 1111 0`
+    - t=68719476751≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `0 1^7 (0111)^3 110 1^9 011 1^5 0 1^7 (01)^3 1^6 (0111)^3 110 1^9 011 1^5 0 1^7 (01)^3 1^6 (0111)^3 110 1^9 011 1^5 0 1^7 (01)^3 1^6 (0111)^3 ..(773 tokens).. (0111)^3 110 1^9 011 1^5 0 1^7 (01)^3 1^6 (0111)^3 110 1^9 011 1^5 0 1^7 (01)^3 1^6 (0111)^3 110 1^9 011 1^5 0 1^7 (01)^3 1^6 0 1^5 01 <B 1^5 01 0^2 (1110)^4 1111 0^2 1^3 0 1^4 0^2 1110 1^3 01111 0^2 1^4 0^2 (1110)^4 1111 0^2 1^3 0 1^4 0^2 11`
 
 <details><summary>all members</summary>
 
@@ -1466,12 +1812,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD` (id 75665; alpha 0.5; width 20501; bursty)
     - recR t=135171393 st=D head=14545 w=14546: `(101)^3734 100 1^3 0 1^2 0^2 (1110)^4 (1100)^3 1^3 01100 1^2 0^2 (1110)^4 1^2 0^2 (1101)^3 1 0^2 1^3 (0110)^4 0 1^3 0 1^2 0^2 (1110)^5 1^2 0^2 1110 1^3 (0110)^3 0 1^3 01100 1^2 0^2 1110 1^3 (0110)^3 011101100 1^2 0^2 1^3 0110 (011001110111)^3 01110 1^2 0^2 1^3 (0110)^3 (0111)^3 0110011001110 1^2 0^2 1^3 (0110)^3 0 1^3 (0110)^4 01110 1^2 0^2 1^3 (01 ... 1100 1^2 0^2 111 (01110110)^3 011001110 1^3 0`
     - final t=268435456 st=A head=20338 w=20501: `(101)^5270 100 1^2 0^2 11101110 1^2 0^2 110 1^3 (0110)^4 011101100 1^3 0 1^2 0^2 (1110)^4 11001110 1^2 0^2 1^3 01100 1^2 0^2 (1110)^3 1100110011101100 1^2 0^2 1^3 (0110)^4 01110 1^3 0 1^2 0^2 1110 1^3 (0110)^6 0 1^3 011001100 1^3 0 1^2 0^2 (1110)^3 1100 1^3 011001100 1^3 0 1^2 0^2 1110111011001100 1^3 0110 (01100111)^3 01100 1^2 0^2 1110 1^3 (0110) ... ^2 (1110)^3 1100 1^2 0^2 (1110)^4 (1100)^5 1^`
+    - t=68719537838≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `10 (110)^84356 A> 01001 0^2 1^3 01 0^2 1^2 0^3 (101)^3 10001 0^3 10 1^2 (01)^6 (000100010101)^3 (01)^4 0001 0^3 (10)^7 001 0^3 (10)^5 0 (01)^3 000100010101 0^3 (10)^3 00100 (01)^5 0^3 (10)^7 ..(525 tokens).. (10)^3 001 0^3 (10)^9 001 0^3 (10)^5 (00101010)^3 001 0^3 (10)^5 001 0^3 (10)^7 00100 (01)^3 0^3 (10)^9 0^2 (10)^3 (0010)^3 (10)^4 0^2 (10)^7 001 0^3 (10)^5 001 0^3 10101`
 - `1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC` (id 106785; alpha 0.474; width 15419; bursty)
     - recR t=134233949 st=C head=10919 w=10920: `11101 0^3 1^2 0 1^4 01 0^3 110 1^3 (01)^4 11010 1^3 0101 0^2 111010 1^3 0101110 1^3 01 0^2 1^3 0 (101)^3 1^4 01 0^2 1^5 (01)^3 11010 1^3 (01)^3 1^2 0^2 1^3 01 0^2 1^4 001 0^2 1^2 010 1^4 0101 0^3 1^2 0^2 1^5 010 1^4 01 0^2 (110)^3 010 1^3 (01)^8 (00011)^3 00 1^2 0^2 110 1^3 0 (1001)^3 10 1^2 0 1^5 010 1^3 01 0^2 11011 0^2 1^4 0^2 1^2 0101 0^3 1^2 0 ... 3 0^2 (111010)^3 0^2 101 1^2 0101 1^2 01 0^3 `
     - final t=268435456 st=B head=8900 w=15419: `11101 0^3 1^2 0 1^4 01 0^3 110 1^3 (01)^4 11010 1^3 0101 0^2 111010 1^3 0101110 1^3 01 0^2 1^3 0 (101)^3 1^4 01 0^2 1^5 (01)^3 11010 1^3 (01)^3 1^2 0^2 1^3 01 0^2 1^4 001 0^2 1^2 010 1^4 0101 0^3 1^2 0^2 1^5 010 1^4 01 0^2 (110)^3 010 1^3 (01)^8 (00011)^3 00 1^2 0^2 110 1^3 0 (1001)^3 10 1^2 0 1^5 010 1^3 01 0^2 11011 0^2 1^4 0^2 1^2 0101 0^3 1^2 0 ...  011010 1^2 0 (10111)^3 010 1^4 (011101)^4 01`
+    - t=68719476746≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `01 1^2 010 1^3 01 0^3 1101 1^2 010 1^3 0 (10001)^4 10 1^3 0^2 1^3 01 0^3 110 1^3 010 1^3 0^2 1^3 01 0^3 1 (101110)^4 0 1^3 ..(1103 tokens).. 010 1^3 0^2 1^3 010 1^3 0 (10001)^3 10 1^3 01000 1^2 0^3 110 1^3 01 0^3 1^2 0^3 10 1^3 01 0^3 1 (101110)^3 1 0^3 1^2 0^3 10 E> 110111010 1^3 0 (10111)^4 1011010 1^2 010 1^4 0111010 1^3 0 (10111)^3 010 1^3 010 (110101)^4 1110 1^3 0 (10111)^3 010111010 1^4 0 1^`
 - `1RB0LD_0RC1RA_1LD1RC_1LE0RF_---1LA_1LF0LA` (id 137602; alpha 0.487; width 16161; bursty)
     - recR t=134354133 st=C head=11477 w=11478: `(101)^23 11 1^3 0 1^8 0 1^4 0 1^11 0111011101101110110 1^4 0110 1^3 01101 1^2 0 1^8 0111110 1^7 0 1^5 0111011110 1^2 0 1^6 0 (1101)^3 101101110 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1 ... 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7`
     - final t=268435456 st=E head=7292 w=16161: `(101)^16 1^5 (011)^3 10 1^2 0 1^12 0110 1^3 (011)^4 110110 1^3 (011)^3 1^2 0 1^8 01110 1^4 01110 1^4 01101110 1^5 0111011110 1^2 0 1^6 0 (1101)^3 101101110 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 ...  1^3 0 1^2 0 1^9 0^2 110 1^4 011 0^2 1^5 0^2 `
+    - t=68719476748≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^4 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 ..(793 tokens).. 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 01110 1^3 (011)^3 10 (111101)^3 111 1^3 0 1^7 0 1^3 0 1^2 0 1^13 0 1^2 0 1^10 0 1^7 01 C> 1^8 0110 1^5 0 1^3 0 1^2 0 1^9 0^2 110 1^4 011 0^2 1^5 0^2 1^4 0110 1^5 0 1^3 0 1^2 0 1^9 0^2 110 1^4 011`
 
 <details><summary>all members</summary>
 
@@ -1486,12 +1835,15 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1RE` (id 56722; alpha 0.528; width 22918; bursty)
     - recR t=138151369 st=B head=13933 w=13934: `0 1^4 010 1^2 010 1^8 010 1^2 (01)^3 (101)^3 (01)^4 10110 1^2 010 (101)^3 (01)^3 (101)^3 (01)^6 (101)^3 0 (101)^3 1^4 (01)^3 (101)^3 (01)^6 10110 1^3 01010 1^2 (01)^3 10 1^2 0 1^7 01011010 1^3 01011010 1^2 (01)^4 1010 1^2 (01)^4 10 (101)^4 (01101)^3 0 (101)^4 (01)^3 10110 1^2 0 (101)^3 (01)^5 (101)^3 (01)^8 (101)^3 0 (101)^4 (01101)^3 0 (101)^4 (01 ... ^3 (01)^3 (10101)^3 0110 1^2 (01)^3 (10101)^4`
     - final t=268435456 st=F head=22783 w=22918: `0^2 (10110)^6 10 1^4 01011010 1^2 01 0^2 10 1^2 0 (101)^3 (11010)^4 (10)^3 (110)^3 10 1^2 (01)^3 (101)^3 0 (101)^3 1^2 (01)^3 (101)^3 (01)^6 (101)^3 01011010 1^2 (01)^5 ([(101)^3 (01)^4])^3 10 1^2 0^2 1^2 (01)^6 (101)^3 (01011)^3 011010101101 (01)^3 (10)^5 (110)^3 (101)^3 1^4 0101101 (01)^3 (10)^5 (110)^3 (10)^4 110 1^2 (01)^6 (101)^3 0 1^2 (01)^4  ... 3 (10101)^3 (01)^4 (10101)^3 (01011)^3 (01)^6`
+    - t=68719476739≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(01101)^960 <C (10011)^960`
 - `1RB0LE_1LC0RA_1RD0RC_1LA0LD_1LB0LF_1LC---` (id 69718; alpha 0.486; width 12238; bursty)
     - recR t=134931962 st=C head=8988 w=8989: `(10)^9 0 (10)^3 (01)^15 0^2 (10)^9 (01)^18 0^2 (10)^9 0 (10)^3 (01)^6 0^2 (10)^9 (01)^27 00 (10)^3 (01)^12 0^2 (10)^21 0 (10)^3 (01)^18 0^2 (10)^6 (01)^18 (0010101)^3 (01)^30 0^2 (10)^6 (01)^12 00 (10)^3 (01)^15 (0010101)^6 (0101010)^3 (10)^6 0 (10)^3 (01)^6 0^2 (10)^9 0 (10)^3 (01)^9 0^2 (10)^6 0 (10)^3 (01)^27 0^2 (10)^24 (01)^6 0^2 (10)^6 (01)^2 ... (10)^3 0100 (10)^3 (01)^7 0^2 1 (01)^3 (10)^6`
     - final t=268435456 st=C head=6120 w=12238: `(10)^9 0 (10)^3 (01)^15 0^2 (10)^9 (01)^18 0^2 (10)^9 0 (10)^3 (01)^6 0^2 (10)^9 (01)^27 00 (10)^3 (01)^12 0^2 (10)^21 0 (10)^3 (01)^18 0^2 (10)^6 (01)^18 (0010101)^3 (01)^30 0^2 (10)^6 (01)^12 00 (10)^3 (01)^15 (0010101)^6 (0101010)^3 (10)^6 0 (10)^3 (01)^6 0^2 (10)^9 0 (10)^3 (01)^9 0^2 (10)^6 0 (10)^3 (01)^27 0^2 (10)^24 (01)^6 0^2 (10)^6 (01)^2 ... 010 1^2 0^3 (1011010101)^4 10110 1^2 0^3 (101`
+    - t=68719476745≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(01)^17 0^2 (10)^30 (01)^3 0^2 1010 (10)^42 1 0^2 (10)^9 0 (10)^3 (01)^15 00 (10)^3 (01)^15 0^2 (10)^18 (0101010)^7 (10)^15 0 (10)^3 (01)^12 0^2 (10)^9 0 (10)^3 (01)^6 0^2 (10)^9 ..(347 tokens).. (10)^33 (01)^15 0^2 (10)^6 0 (10)^3 (01)^18 0^2 (10)^9 (01)^12 0^2 (10)^15 0 (10)^3 (01)^15 0^2 (10)^9 (01)^9 (0010101)^3 (01)^6 00 (10)^3 (01)^15 (0010101)^8 0 (10)^3 (01)^12 0^2 (10)^12 01 <C 1^2 010010`
 - `1RB1LE_0RC0RA_0RD1RF_1LD1LA_0LA0LE_0LB---` (id 103399; alpha 0.479; width 24838; bursty)
     - recR t=134492828 st=A head=17826 w=17827: `1^12 0^2 1^23 0^2 1^6 0^2 1010 1^8 0^2 (10)^5 1^10 0^2 (10)^3 1^6 0^2 1010 1^14 0^2 1010 1^27 0^2 1010 1^8 0^2 (10)^5 1111110 (01)^3 1^5 0^2 1010 1^12 0^2 (10)^5 1^16 0^2 (10)^17 1^6 0^2 1010 1^11 0^2 10 1^12 0^2 (10)^11 1^21 0^2 (10)^4 1^8 0^2 (10)^5 1^7 0^2 10 1^14 0 (01)^3 1^5 0^2 1010 1^27 0^2 1010 1^14 0^2 (10)^14 1111110 (01)^3 1^5 0^2 1010 1 ... )^5 1111110 (01)^3 1^5 0^2 1010 1^8 0^2 (10)^`
     - final t=268435456 st=E head=15538 w=24838: `1^23 0^2 1010 1^10 0^2 1010 1^24 0^2 1^19 0^2 (10)^7 1^23 0^2 1^10 0^2 (10)^8 1^8 0^2 (10)^5 1^10 0^2 (10)^8 1^8 0^2 10 1^5 0^2 (10)^3 1^23 0^2 (10)^8 1^16 0^2 10 1^6 0^2 1010 1^9 0^2 (10)^5 1^24 0^2 (10)^11 1^13 0^2 (10)^10 1^10 0^2 (10)^8 1^10 0^2 1010 1^12 0^2 1^6 0^2 1010 1^16 0^2 (10)^17 1^10 0^2 (10)^8 1111110 (01)^3 1^5 0^2 1010 1^8 0^2 (10) ... 0^4 (10)^3 1^2 0^8 (10)^3 1^2 0^4 (10101011)^`
+    - t=68719476746≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `1^3 0^2 (10)^8 1^18 0^2 1010 1^10 0^2 1010 1^12 0^2 (10)^5 1^10 (001010111111)^3 1^22 0^2 (10)^5 1^10 0^2 (10)^8 1^14 0^2 (10)^14 1^16 0^2 (10)^5 1^10 0^2 1010 1^26 ..(558 tokens).. 1^5 0^2 1010 1^10 0^2 1010 1^16 0^2 (10)^5 1^12 0^2 (10)^5 1^12 0^2 (10)^5 (111111001010)^3 1^12 0^2 (10)^5 1111110 (01)^3 1^5 0^2 1010 1^14 0^2 1010 1^13 0^2 1010 A> 0101 0^4 (10)^3 1^2 0^20 (10)^3 1^2 0^8 (10)^3 1^2 `
 
 <details><summary>all members</summary>
 
@@ -1506,12 +1858,15 @@ Growth: *; median alpha 0.50 (range 0.48–0.51). Median tape density (fraction 
 - `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1RF` (id 36364; alpha 0.506; width 24721; bursty)
     - recR t=134463462 st=B head=17011 w=17012: `(100)^6 (10)^3 0 (111001110011)^162 1^3 0^2 1^7 00100 1^3 0^2 1^15 ([(001)^3 1^6])^991 (001)^3 1^4 (001)^3 1^4 001 0^2 1^5 0^2 1^3 010100 1^3 0^2 1^5 (001)^3 1^6 0^2 1^11 001 0^2 1^11 0^2 1^7 (001)^4 1^12 0^2 1^4 0`
     - final t=268435456 st=D head=8939 w=24721: `(100)^8 10100 (100111110011)^742 1 0^2 1^3 (010101101011)^203 01010 1^2 (01)^4 1011010 1^2 (01)^8 ([(101)^3 (01)^3])^877 (101)^3 0 (101)^4 0 (101)^3 01011010 1^2 (01)^4 (101)^3 0 1^2 (01)^9 (10)^3 (110)^3 101010 1^2 (01)^3 10 (101)^5 010 1^2 010 1^16 0`
+    - t=68719476757≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `(100)^6 101001 0^2 1^5 0^2 (111001111100)^16660 <B (011010110101)^13399 0 1^2 (01)^3 10110 1^2 (01)^3 10 1^2 (01)^8 (10)^3 (110)^3 (10)^7 1^2 (01)^3 (101)^3 (01)^7 (10)^3 (110)^3 (10)^7 1^2 (01)^3 (101)^3 (01)^7 (10)^3 (110)^3 (10)^7 1^2 (01)^3 (101)^3 ..(504 tokens).. (01)^7 (10)^3 (110)^3 (10)^7 1^2 (01)^3 (101)^3 (01)^7 (10)^3 (110)^3 (10)^7 1^2 (01)^3 (101)^3 (01)^7 (10)^3 (110)^3 (10)^7 1^2 (`
 - `1RB0LA_0RC1LF_0RD0LA_1LD0LE_1RB1LF_---1LA` (id 45336; alpha 0.484; width 16729; bursty)
     - recR t=134557140 st=C head=11955 w=11956: `1110 (1111101)^3 110110 1^4 01110111 1^2 0 1^6 01110110 1^3 0110 1^6 0 1^5 0 1^3 0 (110111)^3 0110 1^6 0 1^5 0 1^3 0110 1^6 0 1^4 (0111)^6 (1110)^7 1^6 (0111)^5 110 (1111101)^5 110110 1^5 0 1^3 0 1^2 0 1^6 0 1^3 0 (1101111)^3 10111110 1^5 01110110 1^3 0 1^2 0 1^6 0 1^3 0110111110 1^6 0 1^5 (0111011)^3 (011111)^3 10 1^3 0110111110111 1^3 0 1^7 0 1^3 ... 1)^4 1^3 0 1^7 0 1^3 0110111101 1^2 0 1^6 (01`
     - final t=268435456 st=B head=12013 w=16729: `1110 1^5 01110110 1^3 0 (110111)^3 1110 1^3 0110 1^6 0 1^5 0 1^3 0 (1101111)^3 10 1^3 0 (110111)^3 11110 1^5 0 1^3 0110111110 1^6 0 1^5 0 1^3 0 (1101111)^3 01110111 1^2 0 1^6 0 1^3 0 (1101111)^3 10 1^5 0111101 1^2 0 1^6 (0111)^3 (1110)^5 1111 1^2 0 1^6 0 1^3 0 (1101111)^3 10 1^6 0 1^3 0 1^2 0 1^6 0 1^3 0 (1101111)^5 10 1^3 0 (1101111)^6 10 1^3 0 (1 ... 6 0 1^4 (0111)^6 1^2 0 1^6 01110110 1^3 0110 `
+    - t=68719476762≈2^36 (macro sim) [only the 400 runs nearest the head on each side]: `101110110 1^3 0110 1^6 0 (1111101)^3 1^4 0 1^3 0110 1^6 0111110 1^6 0 1^5 0 1^3 0110 (1111101)^4 1^4 (0111011)^5 0111110 1^5 01110110 1^3 0 (110111)^6 0110 1^6 0111110 ..(763 tokens).. 1^4 (0111)^6 (1011)^4 11101110110 1^3 0110 1^7 0 1^5 0 1^4 (0111)^8 1^2 0 1^9 0 1^5 (0111011)^3 0 1^4 0 1^3 0 1^3 (0111)^27381 0 1^6 0 1^3 0 C> 1110 1^3 01 (1101)^23484 110111110 1^6 0 1^5 0 1^3 0^3 1^3 0 1^6 0 1^3 `
 - `1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1LF` (id 99431; alpha 0.502; width 25334; bursty)
     - recR t=134300133 st=D head=17513 w=17514: `0 1^2 (01)^4 (1010101)^3 01011 (01)^3 (10)^5 (110)^3 10 (101)^4 (01)^4 101011010 (101)^3 0 (101)^4 0 (101)^4 ([(01)^3 (101)^3])^387 (01)^7 10 (101)^3 0 (101011010101)^960 1010 1^2 01 (011)^3 (101)^5 1 0^2`
     - final t=268435456 st=E head=4551 w=25334: `0 1^8 010 1^2 (01)^4 10 (101)^4 0 1^2 (01)^6 (101)^3 (01)^3 (10)^5 (110)^3 101010 1^2 (01)^4 (101)^3 (01)^3 (101)^3 (01)^4 (101)^3 01 (01)^3 (10)^5 (110)^3 1 (01)^3 (10)^6 1101011010 (101)^3 0 (101)^4 0 (101)^4 ([(01)^3 (101)^3])^288 0 1^7 ([(001)^3 1^6])^6 (001)^3 1^14 0^2 1^3 001 0^2 1^7 (001111100111)^1718 0^2 1^3 0^2 (10)^3 (010)^4 01`
+    - t=68719880434≈2^36 (macro sim): `(10)^11 (110)^3 1^9 (01)^3 10 1^2 0^2 1^2 (01)^3 10 1^2 0 1^7793 (10)^12025 (101)^3 01011010110110 1^2 0 (101)^4 (01)^3 10 (101)^4 (01)^750 0 1^2 (01)^3 101 (01)^372 0101011 (01)^3 ..(13 tokens).. (01)^3 (10)^23 (110)^3 (10)^13 (110)^3 (10)^7 1101010 1^2 (01)^4 (101)^3 010 1^2 (01)^4 101011010 (101)^3 0 (101)^4 0 (101)^4 (01)^3 (101)^3 (01)^3 (101)^3 (01)^3 (101)^3 (01)^7 10 (101)^3 0101 (01101010`
 
 <details><summary>all members</summary>
 

@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 10:10)
+## TL;DR for other sessions (updated 11:00)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
@@ -10,9 +10,16 @@
   probviously-halting-like); skip those unless you have a new idea. 166535 = Lucy's Moonlight.
 - 42 machines enter their halting state <= 20 times (2^29 steps), always in one local context
   ("rare near-halt"); the halting question reduces to whether that state is ever entered elsewhere.
+- **Same-table groups (exact, 11:00):** 335 holdouts share their full transition table (incl. halting
+  transitions) with another holdout, up to renaming/mirror — they differ only in the start state. The 608
+  holdouts are only **403 distinct tables** (130 groups; `analysis/same_table_groups.json`). A
+  start-independent invariant for a table settles all its members.
 - 39 holdouts are three 5-state cores (core groups around 65180, 9129, 13768) + a rarely used state
   holding the halting transition, entered only 1-7 times in 2^29 steps and always in one local context.
-  One argument per core could settle 12-14 machines each.
+  **Correction (11:00):** the entries do not stop — 9129 enters F at t=40,900, 612,167 and again at
+  t=47,427,372,048 (exact count from the 2^36 macro run; nothing between 2^20 and 2^33); 13768 at
+  49,236, 1.87e7, 1.89e7, 1.874e10, 1.875e10. 33 of the 42 single-context rare near-halt machines gain
+  entries between 2^29 and 2^36. Entries come at rapidly growing intervals: Cryptid-like structure.
 - **F2 caveat (10:10):** the integer sweep ratio is not enough. Phase-level check (shape-change traces to
   2^32) of all 113 former F2 machines: 14 are Collatz-like at the phase level (stage totals x3/2 or x4/3,
   stable to < 0.3%; e.g. 65944: 3140 -> 4715 -> 7076 -> ... -> 80720) and moved to F1 (cluster
@@ -21,8 +28,8 @@
 - Good proof targets: F2 `phase-clean` (integer-ratio transfer => exponential counters), F3 `doubling-records`
   (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
   validator (see "Certificate route" below).
-- No machine halted in any run: all 608 to 2^36 = 6.9e10 steps (validated macro simulator), plus
-  155226 to 2^35 and 147121 to 2^36 (direct simulation).
+- No machine halted in any run: all 608 to 2^36 = 6.9e10 steps (validated macro simulator, run twice
+  with identical results), plus 155226 to 2^35 and 147121 to 2^36 (direct simulation).
 - No HALT/NONHALT claims from this session (triage only); `tools/tm.py` is absent from the repo.
 
 
@@ -304,3 +311,25 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   0.54 (all features) / 0.20 (structural).
 - Non-integer per-residue coordinate rules (e.g. 2/3 with two residue classes) are still easy to fit by
   accident and are only reported in the data, not used for labels.
+
+### 10:30–11:00 — 2^36 sweep with stats/snapshots integrated; same-table groups; correction
+- Second 2^36 sweep (stats + snapshots) finished: identical status/steps/width/runs to the first one for
+  all 608, none halted. `tools_s1/pass3.sh` integrates it: `analysis/transition_stats.jsonl`,
+  `snapshots.jsonl`, `late_core_groups.json`, `long_runs.json` (2^34 + 2^36 points).
+- **Correction**: the "after the transient they run as 5-state cores" reading below (06:45 entry) was
+  wrong beyond 2^33: 9129's F is entered again at t=47,427,372,048 (114464, a member of the same core
+  group, at 47,427,372,020). 15 machines have no entry in (2^30, 2^36] (e.g. 25839, last t=6,437,978;
+  65180, last t=408,344,718) — given 9129, that is no evidence of permanent silence. Report text fixed.
+- Phase-level check extended to F5-F8 (334 machines). Tightened phase-collatz (spread <= 1.5%, within
+  0.5% of p/q; family move only for clean integer sweep transfers or exact shape keys): only 45924 (F7)
+  is added as a phase-collatz tag and it is NOT moved — its tape has an 11-cell period that the tracer's
+  block compressor (blocks <= 8) does not see, so its shape keys are unreliable. 176216 (spread 4%) dropped.
+- **Same-table groups**: while checking late-core groups (machines with the same table after masking
+  transient transitions) found that 119 of 129 such groups mask nothing: the members have identical full
+  tables up to state renaming + mirror, with a different start state (verified: the only mapping moves A in
+  all 205 member pairs; no duplicate strings in holdout.txt). Overall 335 machines / 130 groups / 403
+  distinct tables. `tools_s1/same_table.py` -> `analysis/same_table_groups.json`; 243 of 298 member
+  pairs are in the same family. The remaining 10 late-core groups (masking matters) include the 10
+  machines with silent halting states (12989, 25839, 65180, ...: one 5-state late core).
+- Running direct traces of the F0 transition (entries into F) for 9129, 13768, 95904, 134083 to 2^36 to
+  get the cell-level context of the late entries (started 10:56).

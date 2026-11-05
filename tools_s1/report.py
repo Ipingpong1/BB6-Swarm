@@ -3,7 +3,7 @@
 Usage: python3 report.py <features_raw.json> <analysis_dir> <holdout.txt> <max_log2_steps>
 Heuristic triage only. Cluster hypotheses are informal guesses, not claims.
 """
-import json, sys, collections, math
+import itertools, json, sys, collections, math
 from fractions import Fraction
 
 GROWTH_TXT = {
@@ -45,8 +45,9 @@ FAMILY_TXT = {
 def family_of(f):
     dyn = f["dynf"]["dyn"]
     g = f.get("gbin")
+    ph = f.get("phase") or {}
     if (f.get("cryptid_flag") or "").startswith("KNOWN") or dyn == "collatz-like" or f["dynf"].get("macro_collatz") \
-            or (f.get("phase") or {}).get("phase_class") == "phase-collatz":
+            or (ph.get("phase_class") == "phase-collatz" and (dyn in ("multiplicative", "divisive") or (ph.get("main_key") or {}).get("type") == "exact")):
         return "F1-cryptid-like"
     mg = f["dynf"].get("macro_growth") or 0
     if dyn in ("multiplicative", "divisive") or (dyn in ("conservative", "additive") and mg >= 1.9 and abs(mg - round(mg)) <= 0.1):
@@ -294,6 +295,16 @@ def main():
                     feats[r["machine"]][key] = r
         except FileNotFoundError:
             pass
+    try:
+        stg = json.load(open(adir + "/same_table_groups.json"))
+    except FileNotFoundError:
+        stg = {"groups": []}
+    byid = {f["id"]: m for m, f in feats.items()}
+    for gi, g in enumerate(stg["groups"]):
+        for r in g["members"]:
+            if r["id"] in byid:
+                feats[byid[r["id"]]]["same_table"] = {"group": "T%03d" % (gi + 1), "start_state_in_reference": r["start_state_in_reference"],
+                                                      "reference_table": g["reference_table"], "others": [x["id"] for x in g["members"] if x["id"] != r["id"]]}
     nh = {}
     try:
         for line in open(adir + "/near_halt.jsonl"):
@@ -477,6 +488,9 @@ def main():
         if nhf and nhf["visits_to_halting_state"] <= 50:
             t.append("rare-near-halt(%d visits, %d context%s)" % (nhf["visits_to_halting_state"], nhf["distinct_local_contexts"],
                                                                 "" if nhf["distinct_local_contexts"] == 1 else "s"))
+        st = f.get("same_table")
+        if st:
+            t.append("same-table-as(%s; %s)" % (",".join(st["others"]), st["group"]))
         ph = f.get("phase")
         if ph and ph.get("phase_class"):
             t.append("%s(%s%s)" % (ph["phase_class"], ph.get("stage_label"), ", " + ph["rule_label"] if ph.get("rule_label") not in (None, "no-simple-rule") else ""))
@@ -511,6 +525,7 @@ def main():
             "cluster_key": f["ckey"],
             "family": f["family"],
             "family_before_phase_check": f["family0"] if f.get("family0") != f["family"] else None,
+            "same_table_group": f.get("same_table"),
             "cryptid_flag": f.get("cryptid_flag"),
             "features": {
                 "steps": f["steps"],
@@ -548,9 +563,12 @@ def main():
                 "near_halt": f.get("near_halt"),
                 "unary_list": f.get("unary_list"),
                 "long_run": f.get("long_run"),
-                "phase_level": ({k: v for k, v in f["phase"].items() if k not in ("machine", "id", "macro_configs", "transfer")} if f.get("phase") else None),
-                "late_stats": ({k: v for k, v in f["late_stats"].items() if k not in ("machine", "id")} if f.get("late_stats") else None),
-                "long_snapshots": ({k: v for k, v in f["long_snapshots"].items() if k not in ("machine", "id")} if f.get("long_snapshots") else None),
+                # summaries only; full data in phase_level.jsonl / transition_stats.jsonl / snapshots.jsonl
+                "phase_level": ({k: f["phase"].get(k) for k in ("phase_class", "phase_ratio", "stage_label", "stage_spread", "rule_label", "plateau_ratios", "main_key")} if f.get("phase") else None),
+                "late_stats": ({k: f["late_stats"].get(k) for k in ("snapshot_t", "halting_visits", "late_unused", "never_used", "late_core", "late_core_states")} if f.get("late_stats") else None),
+                "long_snapshots": ({"n_tokens": f["long_snapshots"].get("n_tokens"), "token_growth": f["long_snapshots"].get("token_growth"),
+                                    "shape_stable": f["long_snapshots"].get("shape_stable"),
+                                    "last": {k: (f["long_snapshots"].get("snapshots") or [{}])[-1].get(k) for k in ("t", "tape", "elided_runs", "total_ones")}} if f.get("long_snapshots") else None),
                 "block_classes": f.get("block_classes"),
                 "dominant_block_class": f.get("dominant_block_class"),
                 "max_phases": f.get("max_phases"),
@@ -689,10 +707,10 @@ def main():
             byc[f["phase"]["phase_class"]].append((m, f))
         famc = collections.Counter((f.get("family0") or f["family"])[:2] for m, f in phs)
         L.append("  - **Phase-level check** (%d machines traced: %s by their pre-check family; shape-change trace to 2^32, `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. "
-                 "**Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio (moved to F1) (%d): %s. "
+                 "**Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio, stable to < 1.5%% (moved to F1 when the sweep rule is a clean integer transfer or the main shape is exact) (%d): %s. "
                  "Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (%d): %s. "
                  "**Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (%d): %s. Too few stages in 2^32 steps to tell (%d)." % (
-                     len(phs), ", ".join("%s %d" % kv for kv in sorted(famc.items())), len(byc["phase-collatz"]), ", ".join("`%s` (x%s)" % (f["id"], f["phase"]["phase_ratio"]) for m, f in sorted(byc["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
+                     len(phs), ", ".join("%s %d" % kv for kv in sorted(famc.items())), len(byc["phase-collatz"]), ", ".join("`%s` (x%s%s)" % (f["id"], f["phase"]["phase_ratio"], "" if f["family"].startswith("F1") else "; NOT moved: coarse shape key, %s" % f["family"][:2]) for m, f in sorted(byc["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
                      len(byc["phase-clean"]), ids(byc["phase-clean"]), len(byc["phase-irregular"]), ids(byc["phase-irregular"]), len(byc["phase-unknown"])))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
@@ -704,7 +722,15 @@ def main():
     silent = sorted([(f["near_halt"]["within_steps"] / max(f["near_halt"]["silent_since"], 1), m, f) for m, f in feats.items()
                      if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20], key=lambda x: -x[0])
     silent = [(m, f) for r, m, f in silent if r >= 100]
-    L.append("  - of these, halting state silent for >= 100x its last visit time (last visit at t, no visit up to 2^29 >= 100 t) (%d): %s. E.g. 9129 visited its halting state F only at t=40900 and t=612167 and never again up to 2^33 = 8.6e9 steps (same for 13768, 25839, 65180 up to 2^33): after the transient they run as 5-state cores, and the open question is whether the rare transition into F ever fires again." % (len(silent), ids(silent)))
+    def visits_txt(i):
+        m = next((m for m, f in feats.items() if f["id"] == i), None)
+        ls = (feats[m].get("late_stats") or {}) if m else {}
+        hv = (ls.get("halting_visits") or [{}])[0]
+        return "%s: %s entries by 2^36, last at t=%s" % (i, (hv.get("visits") or ["?"])[-1], hv.get("last_visit", "?"))
+    L.append("  - of these, halting state silent for >= 100x its last visit time (last visit at t, no visit up to 2^29 >= 100 t) (%d): %s. "
+             "**Silence is not permanent**: 9129 entered F at t=40,900 and 612,167, then not up to 2^33 = 8.6e9, but again at t≈4.74e10 (exact counts from the 2^36 macro run; %s; %s). "
+             "The rare transition into the halting state keeps firing at rapidly growing intervals, so the halting question for these machines is whether one of these ever-rarer entries happens in a different context — a Cryptid-like structure, not a transient." % (
+                 len(silent), ids(silent), visits_txt("9129"), visits_txt("13768")))
     lsm = [(m, f) for m, f in feats.items() if f.get("late_stats")]
     if lsm:
         t0 = min(f["late_stats"]["snapshot_t"][0] for m, f in lsm)
@@ -727,6 +753,13 @@ def main():
         L.append("  - of the %d single-context rare near-halt machines, %d have more entries by 2^%d than by 2^29: %s. (n new) = block-level entry contexts (entry state, side, %s-cell block) first seen after 2^%d; block alignment varies, so a new block context is not necessarily a new cell-level context." % (
             len(r1), len(newv), w1, ", ".join("`%s` (%d→%d; %s new)" % (f["id"], f["near_halt"]["visits_to_halting_state"], sum(h["visits"][-1] for h in f["late_stats"]["halting_visits"]), nb(f))
                                                for m, f in sorted(newv, key=lambda x: idx.get(x[0], 0))) or "(none)", "k", w0))
+    if stg["groups"]:
+        same_f = sum(1 for g in stg["groups"] for a, b in itertools.combinations([byid[x["id"]] for x in g["members"] if x["id"] in byid], 2)
+                     if feats[a]["family"] == feats[b]["family"])
+        npairs = sum(len(g["members"]) * (len(g["members"]) - 1) // 2 for g in stg["groups"])
+        L.append("- **Same-table groups (exact, `analysis/same_table_groups.json`)**: %d machines (%d groups) share their full transition table — including the halting transitions — with at least one other holdout, up to state renaming and L/R mirror; they differ only in the start state. The 608 holdouts are only **%d distinct tables**. A start-independent invariant (closed tape language / CTL-style certificate) for a table that contains all its members' initial configurations settles the whole group. %d of %d member pairs are in the same behaviour family (different start states can lead to different long-run behaviour). Sizes: %s. See the table below." % (
+            stg["n_machines"], stg["n_groups"], stg["n_distinct_tables"], same_f, npairs,
+            ", ".join("%d×%d" % (k, v) for k, v in sorted(collections.Counter(len(g["members"]) for g in stg["groups"]).items(), reverse=True))))
     L.append("- **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).")
     nfit = sum(1 for f in feats.values() if f["dynf"].get("macro_fit"))
     exact = [(m, f) for m, f in feats.items() if (f["dynf"].get("macro_fit") or {}).get("exact_frac", 0) >= 0.99]
@@ -739,6 +772,16 @@ def main():
         L.append("## Cryptid flags\n")
         for m, f in sorted(crypt, key=lambda x: idx.get(x[0], 0)):
             L.append("- `%s` (id %s, %s): %s" % (m, f["id"], cid[f["ckey"]], f["cryptid_flag"]))
+        L.append("")
+    if stg["groups"]:
+        L.append("## Same-table groups (identical tables, different start state)\n")
+        L.append("Exact table comparison (no simulation). `start` = the member's start state in the reference table. %d groups, %d machines, %d distinct tables among the 608 holdouts.\n" % (
+            stg["n_groups"], stg["n_machines"], stg["n_distinct_tables"]))
+        L.append("| group | reference table | members (start state) | families |\n|---|---|---|---|")
+        for gi, g in enumerate(stg["groups"]):
+            fams = collections.Counter(feats[byid[x["id"]]]["family"][:2] for x in g["members"] if x["id"] in byid)
+            L.append("| T%03d | `%s` | %s | %s |" % (gi + 1, g["reference_table"], " ".join("`%s`(%s%s)" % (x["id"], x["start_state_in_reference"], ",mirror" if x["mirrored"] else "") for x in g["members"]),
+                                                 ", ".join("%s×%d" % kv for kv in fams.most_common())))
         L.append("")
     if sgroups:
         L.append("## Sibling groups (transition tables differ in <= 2 entries)\n")
@@ -773,14 +816,20 @@ def main():
     except FileNotFoundError:
         lcg = None
     if lcg and lcg.get("groups"):
+        # groups that are exactly same-table groups are listed there; keep only those where masking matters
+        stsets = {frozenset(x["id"] for x in g["members"]) for g in stg["groups"]}
+        nall = len(lcg["groups"])
+        lcg = dict(lcg, groups=[g for g in lcg["groups"] if frozenset(g["members"]) not in stsets])
+    if lcg and lcg.get("groups"):
         id2m = {f["id"]: m for m, f in feats.items()}
         w = lcg.get("window") or [None, None]
         L.append("## Late-core groups\n")
         L.append("Machines whose tables agree, up to state renaming and L/R mirror, on every transition actually used in the late window "
                  "(2^%s, 2^%s] (exact use counts from the macro simulator; halting, never-used and transient-only transitions masked). "
                  "Members run the same table in the long run, but from different configurations, so this is a hint for sharing a proof technique, not an equivalence. "
-                 "%d groups, %d machines.\n" % (round(math.log2(w[0])) if w[0] else "?", round(math.log2(w[1])) if w[1] else "?",
-                                                  len(lcg["groups"]), sum(len(g["members"]) for g in lcg["groups"])))
+                 "Of %d such groups, those that are exactly a same-table group (identical full tables) are omitted here; %d groups, %d machines remain: these share their late table only because transient-only or never-used transitions are masked.\n" % (
+                     round(math.log2(w[0])) if w[0] else "?", round(math.log2(w[1])) if w[1] else "?", nall,
+                     len(lcg["groups"]), sum(len(g["members"]) for g in lcg["groups"])))
         L.append("| size | core states | families | late core (canonical) | members |\n|---|---|---|---|---|")
         for g in lcg["groups"]:
             fams = collections.Counter(feats[id2m[i]]["family"] for i in g["members"] if i in id2m)
