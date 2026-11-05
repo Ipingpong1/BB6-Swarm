@@ -386,7 +386,9 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
             for v in var_names(b):    # canonical form guarantees counts >= 1
                 assert H.ent(subst(mk({v: 1}, -1), ex)), ('count>=1 violated', a, b, v, [show(c) for c in H.P if v in _vars(c)][:20], len(H.P))
             removed = False
+            if time.time() - t0 > time_limit: return {'result': 'FAIL', 'reason': 'time', 'nodes': len(inv)}
             for phi in list(inv[b]):
+                if time.time() - t0 > 1.5 * time_limit: return {'result': 'FAIL', 'reason': 'time', 'nodes': len(inv)}
                 if not H.ent(subst(phi, ex)):
                     inv[b].discard(phi); removed = True
                     if removal_log is not None and len(removal_log) < 20000:

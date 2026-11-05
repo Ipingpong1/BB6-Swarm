@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tng import decide, collect_words
 
 SCHEDULE1 = [(2, 1), (3, 1), (2, 2), (3, 2), (2, 3), (4, 2), (3, 3), (5, 2), (4, 3)]
-SCHEDULE2 = [(6, 2), (3, 4), (6, 3), (4, 4), (8, 3), (5, 4)]
+SCHEDULE2 = [(6, 2, 1), (3, 4, 1), (4, 2, 4), (3, 3, 6), (6, 3, 1), (4, 3, 12), (4, 4, 1), (8, 3, 1)]
 SCHEDULE = SCHEDULE1 if os.environ.get('TNG_PASS', '1') == '1' else SCHEDULE2
 
 def work(args):
@@ -18,10 +18,11 @@ def work(args):
     if halted and not blind:
         return m, {'result': 'HALTS_IN_SIM'}, []
     log = []
-    for K, n in SCHEDULE:
+    for sch in SCHEDULE:
+        K, n = sch[0], sch[1]; M = sch[2] if len(sch) > 2 else 1
         if time.time() - t0 > float(os.environ.get('TNG_TL', '60')): break
-        r = decide(m, K, n, words=words, max_iter=300, max_states=60000)
-        log.append((K, n, r['result'], r.get('reason', ''), r.get('iter')))
+        r = decide(m, K, n, words=words, max_iter=300, max_states=60000, M=M)
+        log.append((K, n, r['result'], r.get('reason', ''), r.get('iter'), M))
         if r['result'] == 'NONHALT':
             r['K'] = K; r['n'] = n
             return m, r, log
