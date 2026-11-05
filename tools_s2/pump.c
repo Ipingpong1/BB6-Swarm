@@ -109,7 +109,7 @@ int main(int argc, char **argv) {
                 if (hr >= 0) {
                     halted++;
                     if (minh < 0 || hr < minh) minh = hr;
-                    if (dl < 1800) dl += snprintf(details + dl, 2048 - dl, " [run@%ld p%d e%ld +%d halts@%ld]", start - pos, bestp, beste, PUMPS[k], hr);
+                    if (dl < 1800) dl += snprintf(details + dl, 2048 - dl, absmode ? " [run@%ld p%d e%ld =%d halts@%ld]" : " [run@%ld p%d e%ld %+d halts@%ld]", start - pos, bestp, beste, absmode ? k : pk, hr);
                 }
             }
             i = start + len;
