@@ -152,3 +152,14 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
   shapes at k<=4 were re-checked at k in {5,6,8,10,12,16}: **all 391 still >=3000 shapes** (3·10^4
   macro steps). So the 217/391 split is not an artefact of small block sizes; ASC v1 needs list or
   window abstraction (idea 3) for the 391.
+- **8002 root-cause trace** (removal log added to ASC, `prove(..., removal_log=[])`), k=2, 2·10^6 macro
+  steps of observations: the chain to the halting shape leaves the data at observed node
+  `(C facing R, L=(10)^L0, R=(00)^R0 (10)^R1)` where R0=1 in all 27 observations; Houdini removed
+  `R0 <= 1` there because the observed predecessor `(D facing L, L=(11)(10), R=(00)^R0 (10)^R1)` lost
+  `R0 <= 1`, which in turn was killed by an edge from the *unobserved* node
+  `(E facing R, L=(11)(10), R=(10)^R0 (00)^R1 (10)^R2)` whose step pushes a `00` block onto the
+  `(00)^R1` run (target count R1+1 >= 2). That unobserved node is itself reachable only through
+  weakened invariants. Houdini returns the greatest inductive subset of the candidates, so within this
+  template language there is no invariant excluding the spurious path — a genuine limit of the
+  language, not of the search order. (No data-consistent single-shape halting witness was found for
+  8002, so it may still be provable with relations *across* shapes / a richer language.)

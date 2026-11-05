@@ -325,7 +325,7 @@ def fixed_cons(shape):
     return [mk({v: 1}, -1) for v in var_names(shape)]
 
 # ---------------- Houdini ----------------
-def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False, ignore_halt=False, use_res=True):
+def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False, ignore_halt=False, use_res=True, removal_log=None):
     t0 = time.time()
     ns, T = parse(m)
     M = Macro(T, k)
@@ -389,6 +389,8 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
             for phi in list(inv[b]):
                 if not H.ent(subst(phi, ex)):
                     inv[b].discard(phi); removed = True
+                    if removal_log is not None and len(removal_log) < 20000:
+                        removal_log.append((b, show(phi), a, [show(c) for c in C], {v: e for v, e in ex.items()}))
             if removed and b not in inq:
                 work.append(b); inq.add(b)
     # fixpoint reached: re-verify all edges once more (paranoia, Houdini order)
