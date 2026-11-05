@@ -214,3 +214,6 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   `<C 0^a 1^3 (01)^b TAIL` with random a,b and random binary tails, 48/300 halt. The real dynamics keep tail and
   counters correlated, so a free regular tail would include halting configurations -> this extension would not
   suffice; dropped.
+- 21328: the two long cases return: N=43 -> 983989 (2.9e11 steps), N=123 -> 136210 (5.6e9 steps). So for every
+  N=3..200 the family `1^N B>` returns and none halts.
+- cfammap: analytic pattern geometry pre-filter (first/last 1 must line up) -> no more quadratic edge matching.

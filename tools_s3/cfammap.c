@@ -40,6 +40,21 @@ static long long build(long long N, long long base, long long*lo, long long*hi){
   if(hdir==-1 && nl==0) head=base-1;   // <X with empty left part reads the blank left of base
   return head;
 }
+
+static void geom(long long M, long long*len, long long*ph, long long*f1, long long*l1){
+  long long p=0; *f1=-1; *l1=-1;
+  for(int side=0; side<2; side++){
+    if(side==1){ *ph = (hdir==1)? p : p-1; if(hdir==-1 && nl==0) *ph=-1; }
+    Tok*T = side? R : L; int n = side? nr : nl;
+    for(int i=0;i<n;i++){
+      long long e=T[i].var?M:T[i].e; if(e==0) continue;
+      int fi=-1, la=-1; for(int k=0;k<T[i].wl;k++) if(T[i].w[k]=='1'){ if(fi<0) fi=k; la=k; }
+      if(fi>=0){ if(*f1<0) *f1=p+fi; *l1=p+(e-1)*T[i].wl+la; }
+      p += e*T[i].wl;
+    }
+  }
+  *len=p;
+}
 static long long patlen(long long N){ long long s=0; for(int i=0;i<nl;i++) s+=(L[i].var?N:L[i].e)*L[i].wl; for(int i=0;i<nr;i++) s+=(R[i].var?N:R[i].e)*R[i].wl; return s; }
 int main(int argc,char**argv){
   const char*m=argv[1]; parse_key(argv[2]); long long N0=atoll(argv[3]),N1=atoll(argv[4]),maxs=atoll(argv[5]);
@@ -73,6 +88,8 @@ int main(int argc,char**argv){
         if(vones>0){ if((ones-fones)<0 || (ones-fones)%vones) continue; Mlo = Mc = (ones-fones)/vones; }
         for(long long M=Mlo; M<=Mc+4 && (vones==0 || M==Mlo); M++){
           long long plen = fixedlen + varw*M;
+          { long long gl, gph, gf, gl1; geom(M, &gl, &gph, &gf, &gl1); long long goff = h - gph;
+            if(gf>=0){ if(a!=gf+goff || z!=gl1+goff) continue; } else if(a<=z) continue; }
           // build pattern in scratch at a far region and compare aligned at head
           static unsigned char pt[1<<22]; long long sb=(1<<21); long long plo,phi; memset(pt+sb-4, 0, plen+8);
           // reuse build into t? use local copy: emulate build into pt
@@ -83,6 +100,8 @@ int main(int argc,char**argv){
           plo=sb; phi=p-1;
           // compare: every cell of the tape region [a,z] and pattern region must agree relative to head
           int ok=1; long long off=h-ph;
+          { long long p1=plo; while(p1<=phi && pt[p1]==0) p1++; long long p2=phi; while(p2>=p1 && pt[p2]==0) p2--;
+            if(p1<=phi){ if(a!=p1+off || z!=p2+off) continue; } else { if(a<=z) continue; } }
           long long c0 = (a < plo+off)? a : plo+off, c1 = (z > phi+off)? z : phi+off;
           for(long long c=c0;c<=c1 && ok;c++){ int tv=(c>=0&&c<TS)?t[c]:0; long long pc=c-off; int pv=(pc>=plo&&pc<=phi)?pt[pc]:0; if(tv!=pv) ok=0; }
           if(ok){ printf("%lld -> %lld %lld\n",N,M,st); done=1; break; }

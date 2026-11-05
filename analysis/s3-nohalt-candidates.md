@@ -33,7 +33,7 @@ Family map samples (N:N', from `cfammap`, N=3..30):
 
 Previously analysed members (details in `analysis/s3-counters-classification.md` and `notes/s3-counters.md`):
 - 17454 (+104936, 47099): `1^N 0 C>` -> `1^M A>`; inner level system on prefixes 1^x (10)^y; no halt N<=200.
-- 21328: `1^N B>`: N even -> N+3; 1 mod 4 -> (3N+17)/2; 7 mod 8 -> (9N+85)/4; 19 mod 32 -> (81N+1069)/16; ...
+- 21328: `1^N B>`: N even -> N+3; 1 mod 4 -> (3N+17)/2; 7 mod 8 -> (9N+85)/4; 19 mod 32 -> (81N+1069)/16; ...; **every N = 3..200 returns, none halts** (deepest: N=43 -> 983989 after 2.9e11 steps, N=123 -> 136210 after 5.6e9).
 - 16925: `<E 1^N 0 1`: 2 mod 4 -> 3N/2+4; 3 mod 4 -> (3N+1)/2; 1 mod 16 -> (5N+23)/4; ...
 - 45924: `1^N E>`: even N -> N+3; odd N -> ~3N/2 with deeper binary-digit dependence.
 - 8002, 10442, 30875, 76238: see classification table.
