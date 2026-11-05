@@ -132,3 +132,12 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
 - `tools_s4/cmacro.c`: macro machine + chain steps in C, exact 128-bit steps. Validated: BB5 exact for
   k=1..4; s8's macrosim-verified halters: 19/20 reproduced with identical step counts (6.07e9..3.08e11),
   1 ran out of time. ~1.5e8 loops/s, i.e. 3e8..2e9 base steps/s on holdouts.
+
+### Checkable lower bounds ("no halt before S steps")
+- check_cert.py now also accepts certificates of RUNNING simulations (claim RUNNING + loops_total):
+  it replays exactly the prover's loops with verified rules and prints
+  `RESULT NO-HALT-BEFORE: the machine does not halt within the first S steps` with S exact.
+  (Sound for the same reason as HALT replays: every step is either a TM macro step or an application
+  of a rule verified for all parameter values.)
+- **127123: certified no halt within the first 1.73326e369 steps** (4 rules, 2,652,952 loops; checker
+  25 s): `python3 tools_s4/check_cert.py analysis/s4_certs/127123_nohalt_before_1.7e369.json.gz`.

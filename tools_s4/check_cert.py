@@ -676,8 +676,15 @@ def load_rule(j):
 
 
 def main():
-    cert = json.load(open(sys.argv[1]))
+    if sys.argv[1].endswith('.gz'):
+        import gzip
+        cert = json.load(gzip.open(sys.argv[1], 'rt'))
+    else:
+        cert = json.load(open(sys.argv[1]))
     max_loops = int(sys.argv[2]) if len(sys.argv) > 2 else 10**8
+    if cert.get('claim') == 'RUNNING' and 'loops_total' in cert and len(sys.argv) <= 2:
+        # lower-bound certificate: replay exactly the prover's loops; certifies no halt before that point
+        max_loops = int(cert['loops_total'])
     tm = parse(cert['machine'])
     M = MacroTM(tm, cert['k'])
     verified = {}
@@ -703,6 +710,9 @@ def main():
             print('claimed steps match:', str(steps) == cert['claimed_steps'])
     elif status == 'NONHALT':
         print('RESULT NONHALT (rule %s applies forever) after %s steps, loops=%d' % (extra, sci(steps), loops))
+    elif status == 'UNDECIDED' and cert.get('claim') == 'RUNNING' and loops >= int(cert.get('loops_total', -1)) > 0:
+        print('RESULT NO-HALT-BEFORE: the machine does not halt within the first %s steps '
+              '(exact count %s digits; replayed %d loops)' % (sci(steps), len(str(steps)), loops))
     else:
         print('RESULT', status, 'steps=%s loops=%d' % (sci(steps), loops))
 
