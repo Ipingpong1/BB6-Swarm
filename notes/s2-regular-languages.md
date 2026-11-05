@@ -206,3 +206,21 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - In mode `a` (exponent set to 1..13) none of 279, 8002, 9785, 14216, 175438 halts within 1e6 steps,
   so single-run length changes are not what defeats the regular abstractions on those; their spurious
   paths are long and multi-site (see doomed BFS above).
+
+### 07:25-07:30 -- status
+- Soundness: CEGAR (40 iterations, k=1) on all 6,089 halting machines -> 0 certificates.
+- P_runsmod2 (runs mod 2, k=1 j=3..5, k=2 j=2..3, k=3 j=2): 0/608.  P_ngflag1: 0/608.
+- 30773 (pumping-robust, F7): tape = (11010)^n [irregular middle] (11011000)^m (periods 5 and 8);
+  k=5 macro pds (n-gram j=1,2, runs j=2) at all 5 grid alignments (start steps 0/0/1/3/4, sides L/R)
+  and both orientations: all NO_CERT.
+- Shape DFAs (`tools_s2/shape_dfa.py`: left DFA from observed left-half shapes, literal cells + w+
+  loops, trie from the far-left end, determinized, optional j-gram product): finds certificates for
+  toy machines; on 8002 (27-34 states) NO_CERT; on 279 the mirrored shape set blows up in
+  determinization (> 20,000 states).  Weak point: unseen shapes fall into one sink class.
+- W1 (weighted, 5 variants incl. 1:3:3 and 3:1:1) was too slow (~8 h); stopped after 24 complete
+  machines (kept as W1_full5), restarted as W2 with the 3 cheap variants on all 608.
+- CEGAR on all holdouts (C1, 300 iterations) ~45 s/machine/orientation and the DFA-learning SAT hits its
+  budget around 260 pairs; stopped after 10 machines (C1_partial), to be rerun on the
+  pumping-robust subset only.
+- `tools_s2/summarize.py` regenerates the coverage table from the logs and re-checks every certificate
+  in every .found.jsonl.
