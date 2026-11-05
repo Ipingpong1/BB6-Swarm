@@ -581,3 +581,23 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   on both start sides.  No strong-set soundness run for this variant (nothing was found on the
   holdouts, and the strong set was used for every variant that produced certificates elsewhere).
   Files: analysis/s2/sweeps/A4_drobust.attempts.jsonl.gz, .log.
+
+### 16:50-17:05 -- final lower-bound table (analysis/s2/lb_table.md, all re-checked)
+- Top 4, heavier (300 configurations, T1 = 6e4, r = 1): **31128 L 49 / R 40, 82729 L 43 / R 43,
+  133227 L 34 / R 29, 43527 L 26 / R 29** (8/8 VALID; 31128 L and 82729 hit the clique node limit, so
+  larger cliques may exist in those samples).  Still growing with the sample size.
+- Block versions over all 608 (foolextk, 80 configurations at every 3rd block crossing, T1 = 3000,
+  every grid offset): k = 2: 1,611 certificates, k = 3: 2,624.
+- `tools_s2/lb_summary.py` re-checked EVERY bound certificate on the branch (pumping + fooling, all
+  runs): **7,523 valid k = 1 certificates + 4,730 block certificates, 0 invalid**.
+- Lower-bound coverage per variant (k = 1; N >= 1 means "no single-state automaton on that side"):
+  pumping ctl-lb-v1: 113 machines / 141 machine-sides (max 9); fooling crossings ctl-fool-v1 (all
+  608): 1,086 machine-sides; fooling cuts ctl-fool-v2 (all 608): 1,124 machine-sides; best of all:
+  L 564 machines, R 565 machines.  Distribution of the best N, L: 1:248 2:155 3:71 4:37 5:23 6:10
+  7:4 8:4 9:2 10-14:5 15-19:1 20-29:1 >=30:3; R: 1:215 2:194 3:59 4:38 5:23 6:13 7:8 8:3 9:2 10-14:6
+  20-29:2 >=30:2.  Best certificate per machine-side: ctl-fool-v1 797, ctl-fool-v2 290, ctl-lb-v1 42.
+- Block size k (min over all k grid offsets; statements about ctl-macro-v1): k = 2: L 354 machines
+  (max 9), R 372 (max 8); k = 3: L 376 (max 9), R 388 (max 10).
+- 44 machines have no k = 1 bound on the left side (45 on the right): no sampled crossing or splice
+  halts within the horizon; for them nothing rules out even a 1-state automaton on that side (the
+  other side has to do the work).

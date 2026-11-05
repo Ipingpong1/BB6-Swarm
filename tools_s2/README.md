@@ -18,7 +18,7 @@ checkers below decide validity.
 python3 tools_s2/check_ctl.py CERT.json            # or: --jsonl FILE.jsonl
 python3 tools_s2/check_wctl.py CERT.json
 python3 tools_s2/check_lb.py --jsonl analysis/s2/lb/lb_fragile_1e6.jsonl
-python3 tools_s2/check_fool.py --jsonl analysis/s2/fool/fool_best.jsonl
+python3 tools_s2/lb_summary.py /tmp/t.md analysis/s2/lb_table.jsonl   # re-checks the best bound per machine-side (check_lb / check_fool)
 ```
 
 How the checkers were tested:
