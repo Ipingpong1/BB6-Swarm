@@ -1,3 +1,40 @@
 {"machine": "1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC", "result": "UNKNOWN", "log": [[3, "FAIL", "time", 27, 33.5]]}
 {"machine": "1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LE---", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1471, 20.2]]}
 {"machine": "1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA", "result": "UNKNOWN", "log": [[4, "FAIL", "time", 135, 20.5]]}
+{"machine": "1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_---1RA", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1236, 20.2]]}
+{"machine": "1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB", "result": "UNKNOWN", "log": [[3, "FAIL", "time", 645, 20.0]]}
+{"machine": "1RB0LA_1RC---_0LD1RD_0RA0RE_0RF1RC_1LF0LA", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1514, 20.2]]}
+{"machine": "1RB1RA_1LC1LE_1RA1LD_0LB0LC_1LF0RE_1LB---", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1278, 20.3]]}
+{"machine": "1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---", "result": "UNKNOWN", "log": [[2, "FAIL", "time", 2307, 20.1]]}
+{"machine": "1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---", "result": "UNKNOWN", "log": [[2, "FAIL", "halting branch feasible", 225, 5.0]]}
+{"machine": "1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD", "result": "UNKNOWN", "log": [[2, "FAIL", "halting branch feasible", 101, 0.9], [4, "FAIL", "time", 222, 20.2]]}
+{"machine": "1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---", "result": "UNKNOWN", "log": [[2, "FAIL", "too many shapes observed", 4000, 0.4]]}
+{"machine": "1RB0LD_0RC1RB_0RD0RA_1LE0RD_1LF---_0LA1LA", "result": "UNKNOWN", "log": [[1, "FAIL", "halting branch feasible", 172, 1.5], [2, "FAIL", "time", 1017, 20.2], [3, "FAIL", "halting branch feasible", 141, 12.4]]}
+{"machine": "1RB1LE_1RC0RB_1RD1LF_1LA0LC_1LD0LA_---0RE", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1330, 20.3]]}
+{"machine": "1RB1LC_0RC0RB_1LD0LA_1LE---_1LF1RA_1LA1LC", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1337, 20.2]]}
+{"machine": "1RB---_0RC0LD_1LB1RC_0LE0LF_1RD1LE_1RF1RA", "result": "UNKNOWN", "log": [[1, "FAIL", "too many nodes", 1056, 8.1]]}
+{"machine": "1RB0LC_1RC1RF_1LD0RA_1LE0LD_1RC0LA_0LA---", "result": "UNKNOWN", "log": [[3, "FAIL", "too many nodes", 2466, 14.2]]}
+{"machine": "1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LD---", "result": "UNKNOWN", "log": [[2, "FAIL", "halting branch feasible", 477, 4.5]]}
+{"machine": "1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB", "result": "UNKNOWN", "log": [[2, "FAIL", "time", 816, 20.1]]}
+{"machine": "1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA", "result": "UNKNOWN", "log": [[2, "FAIL", "too many nodes", 717, 5.5], [4, "FAIL", "time", 53, 20.0]]}
+{"machine": "1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RA---", "result": "UNKNOWN", "log": [[3, "FAIL", "too many shapes observed", 4000, 0.4]]}
+{"machine": "1RB0LC_1LC0RD_1LF1LA_1LB1RE_1RB1LE_---0LE", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1176, 20.2], [2, "FAIL", "time", 33, 21.4], [3, "FAIL", "time", 607, 20.0], [4, "FAIL", "time", 84, 20.5]]}
+{"machine": "1RB1RE_1LC1RD_1LA1LC_0RA0RB_1RF0LE_1RA---", "result": "UNKNOWN", "log": [[2, "FAIL", "time", 2251, 20.2]]}
+{"machine": "1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC---", "result": "UNKNOWN", "log": [[3, "FAIL", "time", 316, 20.6]]}
+{"machine": "1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE", "result": "UNKNOWN", "log": [[2, "FAIL", "too many nodes", 741, 17.7], [4, "FAIL", "too many nodes", 1422, 13.0]]}
+{"machine": "1RB0LA_0RC1RF_0LD1RE_1LA0RB_0RD---_1RA1RD", "result": "UNKNOWN", "log": [[1, "FAIL", "too many shapes observed", 4000, 0.9]]}
+{"machine": "1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE", "result": "UNKNOWN", "log": [[2, "FAIL", "halting branch feasible", 132, 2.3], [4, "FAIL", "time", 164, 21.2]]}
+{"machine": "1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LB---", "result": "UNKNOWN", "log": [[3, "FAIL", "time", 169, 20.0]]}
+{"machine": "1RB0RB_1RC0LE_1LD1LA_---0LC_1RF1LE_1RA0RA", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1123, 20.0]]}
+{"machine": "1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_1RA0RE", "result": "UNKNOWN", "log": [[2, "FAIL", "time", 2157, 20.0]]}
+{"machine": "1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD", "result": "UNKNOWN", "log": [[3, "FAIL", "time", 67, 21.3]]}
+{"machine": "1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD", "result": "UNKNOWN", "log": [[2, "FAIL", "time", 102, 20.1], [4, "FAIL", "time", 160, 20.1]]}
+{"machine": "1RB0LD_1LC0RD_1LA0LC_1RE0LB_1RB1RF_0LD---", "result": "UNKNOWN", "log": [[3, "FAIL", "halting branch feasible", 417, 18.0]]}
+{"machine": "1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD", "result": "UNKNOWN", "log": [[2, "FAIL", "halting branch feasible", 143, 6.6], [4, "FAIL", "time", 200, 20.8]]}
+{"machine": "1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_---1LA", "result": "UNKNOWN", "log": [[3, "FAIL", "time", 315, 23.4]]}
+{"machine": "1RB0RA_1LC0RE_0LD0LB_1LA1LF_1RA0LF_1LC---", "result": "UNKNOWN", "log": [[2, "FAIL", "too many nodes", 3000, 9.2]]}
+{"machine": "1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE", "result": "UNKNOWN", "log": [[4, "FAIL", "too many shapes observed", 4000, 0.3]]}
+{"machine": "1RB1LF_0RC1RD_1LA1LD_1LE0RA_---1LC_0LA1LA", "result": "UNKNOWN", "log": [[1, "FAIL", "halting branch feasible", 23, 0.4], [2, "FAIL", "too many nodes", 2034, 17.0]]}
+{"machine": "1RB1RA_1LC0RC_---0LD_0LE0RF_1RE0RA_0LF1LB", "result": "UNKNOWN", "log": [[1, "FAIL", "too many nodes", 441, 2.3]]}
+{"machine": "1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RA---", "result": "UNKNOWN", "log": [[2, "FAIL", "halting branch feasible", 481, 4.4]]}
+{"machine": "1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 887, 20.0]]}

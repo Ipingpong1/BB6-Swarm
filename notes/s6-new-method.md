@@ -163,3 +163,16 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
   template language there is no invariant excluding the spurious path — a genuine limit of the
   language, not of the search order. (No data-consistent single-shape halting witness was found for
   8002, so it may still be provable with relations *across* shapes / a richer language.)
+- **Do 2-adic residues help? (cheap cousin of idea 5)** Re-ran the strict witness search with the
+  residue condition taken mod 64 / 256 / 1024 instead of 12 (`scratchpad witness_mod.py`, k=2):
+  87254: witnesses at mod 12 (halts 3215 steps) and mod 64 (halts 32875); none found at 256/1024
+  (likely because the observed upper bounds block large perturbations). 70028: witnesses
+  `(x,y,z) = (1, 1+m, 9+m)` at shape `(B facing R, L=(10)^x, R=(01)^y (11)^z)` halt for m = 12, 64,
+  256 (after 1676 / 21124 / 280324 steps). So residues mod 2^k with small k do not separate reachable
+  from halting configurations.
+- **70028 structure at that shape** (2·10^6 macro steps): observations with x=1 are
+  (y,z) = (3,384), (13,375), (33,356), (73,317), (153,238), (313,79) and (3,12), (13,3) in the first
+  epoch: within an epoch y+z is ~constant (the epoch's total length) and y runs through
+  y+7 = 10·2^n. The reachable set therefore needs "y+7 is 10 times a power of two" (not Presburger;
+  expressible in base-2 automata = idea 5) *and* a relation to the epoch total, whose evolution decides
+  the remainder at the end of each epoch. That is the Collatz-like core; idea 5 alone would not close it.
