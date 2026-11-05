@@ -573,3 +573,11 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   the 153 positive-control certificates: 312 valid bounds (all N = 1: the controls are simple), 77
   equal to the certificate's side size - 1, 0 violations.  `test_fool_consistency.py` with 600 random
   non-halters: 61 bound/certificate pairs, 15 tight, 0 violations.
+
+### 16:45 -- SAT k = 2, 6+6 on the doubly robust holdouts: stopped (partial)
+- A4_drobust (k = 2, left/right DFAs of 6 states, normalised, 3M-conflict budget, both start sides) on
+  the 372 doubly robust machines: stopped at 116 machines (it was starved by the fooling-set runs):
+  227 UNSAT, 5 TIMEOUT (start side L), 0 found.  111 machines have a complete negative for k = 2, 6+6
+  on both start sides.  No strong-set soundness run for this variant (nothing was found on the
+  holdouts, and the strong set was used for every variant that produced certificates elsewhere).
+  Files: analysis/s2/sweeps/A4_drobust.attempts.jsonl.gz, .log.
