@@ -4,7 +4,7 @@
   "simulator": "tools_s1/sim.c",
   "analysis": "tools_s1/analyze.py + tools_s1/report.py",
   "n_machines": 608,
-  "n_clusters": 49,
+  "n_clusters": 52,
   "behavioural_duplicate_groups": [
    [
     "1RB0LB_0RC0LD_1LD1RE_0LA0RF_0RD1RB_0RC---",
@@ -432,37 +432,37 @@
   },
   "C33": {
    "key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
-   "size": 70,
+   "size": 44,
    "flag": null
   },
   "C34": {
    "key": "F7-list-of-counters|SQRT|1side|few-counters",
-   "size": 26,
+   "size": 25,
    "flag": null
   },
   "C35": {
-   "key": "F7-list-of-counters|SQRT|1side|c-2/3?",
-   "size": 17,
-   "flag": null
+   "key": "F7-list-of-counters|SQRT|1side|w-8/3~",
+   "size": 23,
+   "flag": "POSSIBLY CRYPTID-LIKE cluster: 23/23 members have a stable non-integer windowed transfer ratio (approximate measurement)."
   },
   "C36": {
    "key": "F7-list-of-counters|SQRT|1side|c-x4",
-   "size": 16,
+   "size": 15,
    "flag": null
   },
   "C37": {
-   "key": "F7-list-of-counters|SQRT|1side|c-x2",
-   "size": 11,
+   "key": "F7-list-of-counters|SQRT|1side|*",
+   "size": 12,
    "flag": null
   },
   "C38": {
-   "key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
-   "size": 11,
-   "flag": null
+   "key": "F7-list-of-counters|SQRT|1side|w-4/3~",
+   "size": 12,
+   "flag": "POSSIBLY CRYPTID-LIKE cluster: 12/12 members have a stable non-integer windowed transfer ratio (approximate measurement)."
   },
   "C39": {
-   "key": "F7-list-of-counters|SQRT|1side|*",
-   "size": 9,
+   "key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
+   "size": 11,
    "flag": null
   },
   "C40": {
@@ -471,46 +471,61 @@
    "flag": null
   },
   "C41": {
-   "key": "F7-list-of-counters|SQRT|2side|few-counters",
+   "key": "F7-list-of-counters|SQRT|1side|c-x2",
    "size": 7,
    "flag": null
   },
   "C42": {
-   "key": "F7-list-of-counters|SQRT|2side|many-irregular-exponents",
-   "size": 5,
+   "key": "F7-list-of-counters|SQRT|2side|few-counters",
+   "size": 7,
    "flag": null
   },
   "C43": {
-   "key": "F7-list-of-counters|*|*|*",
-   "size": 1,
+   "key": "F7-list-of-counters|SQRT|1side|w-x2",
+   "size": 6,
    "flag": null
   },
   "C44": {
-   "key": "F8-irregular-sweeper|SQRT|2side|irregular",
-   "size": 23,
+   "key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "size": 5,
    "flag": null
   },
   "C45": {
+   "key": "F7-list-of-counters|SQRT|2side|many-irregular-exponents",
+   "size": 4,
+   "flag": null
+  },
+  "C46": {
+   "key": "F7-list-of-counters|*|*|*",
+   "size": 2,
+   "flag": null
+  },
+  "C47": {
+   "key": "F8-irregular-sweeper|SQRT|2side|irregular",
+   "size": 22,
+   "flag": null
+  },
+  "C48": {
    "key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "size": 12,
    "flag": null
   },
-  "C46": {
+  "C49": {
    "key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
-   "size": 11,
+   "size": 10,
    "flag": null
   },
-  "C47": {
+  "C50": {
+   "key": "F8-irregular-sweeper|SQRT|*|*",
+   "size": 6,
+   "flag": null
+  },
+  "C51": {
    "key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "size": 5,
    "flag": null
   },
-  "C48": {
-   "key": "F8-irregular-sweeper|SQRT|*|*",
-   "size": 4,
-   "flag": null
-  },
-  "C49": {
+  "C52": {
    "key": "F8-irregular-sweeper|SQRT|1side|one-big-block",
    "size": 4,
    "flag": null
@@ -1122,7 +1137,7 @@
     "irregular-dyn"
    ],
    "id": "5380",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -2015,7 +2030,7 @@
     "nested-repetition"
    ],
    "id": "10690",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -3256,11 +3271,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "13768",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -3370,7 +3386,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 76,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -4429,11 +4453,11 @@
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x2"
+    "windowed-sweep-rule:x2"
    ],
    "id": "18046",
-   "cluster": "C37",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -4558,7 +4582,15 @@
       "count": 1459,
       "frac": 0.73
      },
-     "coarse_dyn": "c-x2",
+     "windowed_ratio": {
+      "median": 2.0,
+      "p20": 2.0,
+      "p80": 2.0,
+      "n_windows": 74,
+      "approx": "2",
+      "stable": true
+     },
+     "coarse_dyn": "w-x2",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -4582,11 +4614,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "18495",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -4697,7 +4730,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 78,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -4929,11 +4970,12 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "weak-transfer",
+    "windowed-sweep-rule:x2",
     "nested-repetition"
    ],
    "id": "21414",
-   "cluster": "C42",
-   "cluster_key": "F7-list-of-counters|SQRT|2side|many-irregular-exponents",
+   "cluster": "C46",
+   "cluster_key": "F7-list-of-counters|*|*|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -5624,7 +5666,15 @@
      "trace_events": 2000,
      "trace_shapes": 1614,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.0,
+      "p20": 2.0,
+      "p80": 2.0,
+      "n_windows": 9,
+      "approx": "2",
+      "stable": true
+     },
+     "coarse_dyn": "w-x2",
      "dyn": "weak-transfer",
      "run_lengths": [
       57
@@ -6582,11 +6632,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "25839",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -6694,7 +6745,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 78,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -13627,7 +13686,7 @@
     "nested-repetition"
    ],
    "id": "50436",
-   "cluster": "C35",
+   "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -17209,11 +17268,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "59221",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -17324,7 +17384,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 76,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -17515,7 +17583,7 @@
     "weak-transfer"
    ],
    "id": "60575",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -20022,12 +20090,12 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "66704",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -21422,7 +21490,15 @@
       "count": 853,
       "frac": 0.426
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3288,
+      "p20": 1.3288,
+      "p80": 1.3288,
+      "n_windows": 5,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -21463,11 +21539,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "67596",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -21579,7 +21656,15 @@
      "trace_events": 2000,
      "trace_shapes": 1690,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6744,
+      "p80": 2.7143,
+      "n_windows": 75,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -22200,7 +22285,7 @@
     "irregular-dyn"
    ],
    "id": "69718",
-   "cluster": "C47",
+   "cluster": "C51",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -23720,7 +23805,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "75625",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -23909,7 +23994,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "76942",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -24667,7 +24752,7 @@
     "nested-repetition"
    ],
    "id": "82729",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -24855,7 +24940,7 @@
     "irregular-dyn"
    ],
    "id": "83242",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -25200,7 +25285,7 @@
     "nested-repetition"
    ],
    "id": "87199",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -27855,7 +27940,7 @@
     "irregular-dyn"
    ],
    "id": "101395",
-   "cluster": "C41",
+   "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -28011,7 +28096,7 @@
     "nested-repetition"
    ],
    "id": "103399",
-   "cluster": "C47",
+   "cluster": "C51",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -29249,7 +29334,7 @@
     "weak-transfer"
    ],
    "id": "103931",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -32984,7 +33069,7 @@
     "coarse-sweep-rule:additive"
    ],
    "id": "105740",
-   "cluster": "C43",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|*|*|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -33153,7 +33238,7 @@
     "nested-repetition"
    ],
    "id": "107251",
-   "cluster": "C41",
+   "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -34242,11 +34327,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "115768",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -34359,7 +34445,15 @@
      "trace_events": 2000,
      "trace_shapes": 1796,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 79,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -34863,7 +34957,7 @@
     "irregular-dyn"
    ],
    "id": "120990",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -36425,12 +36519,12 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "127983",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -38062,7 +38156,15 @@
       "count": 780,
       "frac": 0.39
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3333,
+      "p20": 1.3333,
+      "p80": 1.3333,
+      "n_windows": 21,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       13
@@ -39447,11 +39549,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "136458",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -39563,7 +39666,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 78,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -39595,7 +39706,7 @@
     "irregular-dyn"
    ],
    "id": "138104",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -40296,11 +40407,12 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:x3"
    ],
    "id": "144438",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C37",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -40412,7 +40524,15 @@
      "trace_events": 2000,
      "trace_shapes": 1222,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 3.0,
+      "p20": 3.0,
+      "p80": 3.0,
+      "n_windows": 28,
+      "approx": "3",
+      "stable": true
+     },
+     "coarse_dyn": "w-x3",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -44455,7 +44575,7 @@
     "weak-transfer"
    ],
    "id": "167030",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -48489,7 +48609,7 @@
     "nested-repetition"
    ],
    "id": "173393",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -48671,7 +48791,7 @@
     "irregular-dyn"
    ],
    "id": "173888",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -49730,12 +49850,12 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "181655",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -51025,7 +51145,15 @@
       "count": 559,
       "frac": 0.28
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3077,
+      "p20": 1.3077,
+      "p80": 1.3077,
+      "n_windows": 33,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -51682,7 +51810,7 @@
     "coarse-sweep-rule:6/5?"
    ],
    "id": "3389",
-   "cluster": "C39",
+   "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -55090,7 +55218,7 @@
     "irregular-dyn"
    ],
    "id": "10753",
-   "cluster": "C42",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|2side|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -57709,7 +57837,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "21494",
-   "cluster": "C37",
+   "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -59562,7 +59690,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "28031",
-   "cluster": "C41",
+   "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -62799,11 +62927,11 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:5/3?"
+    "windowed-sweep-rule:x2"
    ],
    "id": "29537",
-   "cluster": "C39",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -62957,7 +63085,15 @@
       "count": 696,
       "frac": 0.348
      },
-     "coarse_dyn": "c-5/3?",
+     "windowed_ratio": {
+      "median": 2.0,
+      "p20": 2.0,
+      "p80": 2.0,
+      "n_windows": 76,
+      "approx": "2",
+      "stable": true
+     },
+     "coarse_dyn": "w-x2",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -63140,7 +63276,7 @@
     "irregular-dyn"
    ],
    "id": "31480",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -63329,7 +63465,7 @@
     "nested-repetition"
    ],
    "id": "32641",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -64449,7 +64585,7 @@
     "coarse-sweep-rule:x2"
    ],
    "id": "37843",
-   "cluster": "C37",
+   "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -65693,12 +65829,12 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "42170",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -67427,7 +67563,15 @@
       "count": 792,
       "frac": 0.396
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3333,
+      "p20": 1.3333,
+      "p80": 1.3333,
+      "n_windows": 14,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -67788,11 +67932,11 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:x4"
+    "windowed-sweep-rule:x4"
    ],
    "id": "45924",
-   "cluster": "C36",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-x4",
+   "cluster": "C37",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -68134,7 +68278,15 @@
       "count": 1053,
       "frac": 0.526
      },
-     "coarse_dyn": "c-x4",
+     "windowed_ratio": {
+      "median": 4.0,
+      "p20": 4.0,
+      "p80": 4.0,
+      "n_windows": 27,
+      "approx": "4",
+      "stable": true
+     },
+     "coarse_dyn": "w-x4",
      "dyn": "weak-transfer",
      "run_lengths": [
       50
@@ -68457,7 +68609,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "50114",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -69456,7 +69608,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "55079",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -70012,7 +70164,7 @@
     "coarse-sweep-rule:x2"
    ],
    "id": "59397",
-   "cluster": "C37",
+   "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -70360,7 +70512,7 @@
     "irregular-dyn"
    ],
    "id": "60424",
-   "cluster": "C42",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|2side|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -70646,7 +70798,7 @@
     "nested-repetition"
    ],
    "id": "64598",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -72205,11 +72357,11 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "weak-transfer",
-    "coarse-sweep-rule:5/2?",
+    "windowed-sweep-rule:5/2~",
     "nested-repetition"
    ],
    "id": "69753",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -73672,7 +73824,15 @@
       "count": 629,
       "frac": 0.315
      },
-     "coarse_dyn": "c-5/2?",
+     "windowed_ratio": {
+      "median": 2.5,
+      "p20": 2.5,
+      "p80": 2.5,
+      "n_windows": 21,
+      "approx": "5/2",
+      "stable": true
+     },
+     "coarse_dyn": "w-5/2~",
      "dyn": "weak-transfer",
      "run_lengths": [
       139
@@ -74074,7 +74234,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "71477",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -77679,7 +77839,7 @@
     "irregular-dyn"
    ],
    "id": "75665",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -78192,7 +78352,7 @@
     "irregular-dyn"
    ],
    "id": "81504",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -78528,7 +78688,7 @@
     "coarse-sweep-rule:7/3?"
    ],
    "id": "83770",
-   "cluster": "C39",
+   "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -79732,7 +79892,7 @@
     "irregular-dyn"
    ],
    "id": "92364",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -83746,7 +83906,7 @@
     "irregular-dyn"
    ],
    "id": "111043",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -83930,7 +84090,7 @@
     "nested-repetition"
    ],
    "id": "112382",
-   "cluster": "C47",
+   "cluster": "C51",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -85516,12 +85676,12 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "123915",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -86665,7 +86825,15 @@
       "count": 847,
       "frac": 0.423
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3288,
+      "p20": 1.3288,
+      "p80": 1.3288,
+      "n_windows": 5,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -86853,7 +87021,7 @@
     "irregular-dyn"
    ],
    "id": "125689",
-   "cluster": "C41",
+   "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -87550,11 +87718,12 @@
     "one-sided",
     "rare-full-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:x2"
    ],
    "id": "129771",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -87684,7 +87853,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.0,
+      "p20": 2.0,
+      "p80": 2.0,
+      "n_windows": 77,
+      "approx": "2",
+      "stable": true
+     },
+     "coarse_dyn": "w-x2",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -88547,7 +88724,7 @@
     "nested-repetition"
    ],
    "id": "132972",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -88732,12 +88909,12 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "133909",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -90696,7 +90873,15 @@
       "count": 737,
       "frac": 0.368
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3158,
+      "p20": 1.3158,
+      "p80": 1.3158,
+      "n_windows": 15,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -90740,7 +90925,7 @@
     "weak-transfer"
    ],
    "id": "135173",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -92081,7 +92266,7 @@
     "nested-repetition"
    ],
    "id": "139727",
-   "cluster": "C35",
+   "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -94526,11 +94711,12 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "144992",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -94642,7 +94828,15 @@
      "trace_events": 2000,
      "trace_shapes": 1711,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7561,
+      "n_windows": 79,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -94675,7 +94869,7 @@
     "irregular-dyn"
    ],
    "id": "147101",
-   "cluster": "C41",
+   "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -95252,7 +95446,7 @@
     "irregular-dyn"
    ],
    "id": "149962",
-   "cluster": "C41",
+   "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -95783,7 +95977,7 @@
     "irregular-dyn"
    ],
    "id": "154458",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -96723,7 +96917,7 @@
     "nested-repetition"
    ],
    "id": "160345",
-   "cluster": "C35",
+   "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -102530,7 +102724,7 @@
     "irregular-dyn"
    ],
    "id": "174142",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -103332,7 +103526,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "696",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -103518,11 +103712,11 @@
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:3/2?"
+    "windowed-sweep-rule:x2"
    ],
    "id": "1965",
-   "cluster": "C39",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -103671,7 +103865,15 @@
       "count": 976,
       "frac": 0.488
      },
-     "coarse_dyn": "c-3/2?",
+     "windowed_ratio": {
+      "median": 2.0,
+      "p20": 2.0,
+      "p80": 2.0,
+      "n_windows": 78,
+      "approx": "2",
+      "stable": true
+     },
+     "coarse_dyn": "w-x2",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -103704,7 +103906,7 @@
     "nested-repetition"
    ],
    "id": "2968",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -104239,7 +104441,7 @@
     "coarse-sweep-rule:additive"
    ],
    "id": "6741",
-   "cluster": "C39",
+   "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -107767,11 +107969,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "21561",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -107884,7 +108087,15 @@
      "trace_events": 2000,
      "trace_shapes": 1825,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 79,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -108252,7 +108463,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "24506",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -108664,7 +108875,7 @@
     "irregular-dyn"
    ],
    "id": "25733",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -109385,12 +109596,12 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:x2",
+    "windowed-sweep-rule:x4",
     "nested-repetition"
    ],
    "id": "29687",
    "cluster": "C37",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -109977,7 +110188,15 @@
       "count": 508,
       "frac": 0.254
      },
-     "coarse_dyn": "c-x2",
+     "windowed_ratio": {
+      "median": 4.0,
+      "p20": 4.0,
+      "p80": 4.0,
+      "n_windows": 62,
+      "approx": "4",
+      "stable": true
+     },
+     "coarse_dyn": "w-x4",
      "dyn": "weak-transfer",
      "run_lengths": [
       51
@@ -111127,7 +111346,7 @@
     "coarse-sweep-rule:additive"
    ],
    "id": "35160",
-   "cluster": "C39",
+   "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -111288,11 +111507,12 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "irregular",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:2/3~"
    ],
    "id": "36364",
-   "cluster": "C44",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
+   "cluster": "C50",
+   "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
    "features": {
@@ -111406,7 +111626,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 0.6667,
+      "p20": 0.6667,
+      "p80": 0.6667,
+      "n_windows": 16,
+      "approx": "2/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-2/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -113053,7 +113281,7 @@
     "weak-transfer"
    ],
    "id": "42815",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -113730,11 +113958,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "45197",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -113846,7 +114075,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 79,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -114085,7 +114322,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "48565",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -115177,7 +115414,7 @@
     "weak-transfer"
    ],
    "id": "54596",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -115724,7 +115961,7 @@
     "nested-repetition"
    ],
    "id": "56722",
-   "cluster": "C47",
+   "cluster": "C51",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -116664,7 +116901,7 @@
     "coarse-sweep-rule:x3"
    ],
    "id": "58767",
-   "cluster": "C39",
+   "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -120205,7 +120442,7 @@
     "weak-transfer"
    ],
    "id": "69308",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -122877,11 +123114,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "79009",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -122993,7 +123231,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 78,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -125350,11 +125596,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "94115",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -125464,7 +125711,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 80,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -125493,11 +125748,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "95740",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -125609,7 +125865,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 80,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -126779,11 +127043,12 @@
     "full-sweep-per-new-cell",
     "zigzag-head(rev>0.3/step)",
     "one-big-block",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:1:1"
    ],
    "id": "99431",
-   "cluster": "C46",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
+   "cluster": "C50",
+   "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
    "features": {
@@ -126909,7 +127174,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 1.0,
+      "p20": 1.0,
+      "p80": 1.0,
+      "n_windows": 11,
+      "approx": "1",
+      "stable": true
+     },
+     "coarse_dyn": "w-1:1",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -129296,7 +129569,7 @@
     "coarse-sweep-rule:additive"
    ],
    "id": "106785",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -131374,7 +131647,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "121862",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -131560,13 +131833,13 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "power-of-two-exponents(nested-binary/fractal?)",
     "nested-repetition"
    ],
    "id": "123029",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -133643,7 +133916,15 @@
       "count": 694,
       "frac": 0.347
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3158,
+      "p20": 1.3158,
+      "p80": 1.3158,
+      "n_windows": 23,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       16
@@ -135096,7 +135377,7 @@
     "weak-transfer"
    ],
    "id": "129887",
-   "cluster": "C41",
+   "cluster": "C42",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -139275,11 +139556,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "134083",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -139387,7 +139669,15 @@
      "trace_events": 2000,
      "trace_shapes": 1825,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 79,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -139613,7 +139903,7 @@
     "weak-transfer"
    ],
    "id": "137602",
-   "cluster": "C47",
+   "cluster": "C51",
    "cluster_key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -141058,7 +141348,7 @@
     "nested-repetition"
    ],
    "id": "139893",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -141984,7 +142274,7 @@
     "nested-repetition"
    ],
    "id": "144803",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -143978,7 +144268,7 @@
     "coarse-sweep-rule:5/2?"
    ],
    "id": "147851",
-   "cluster": "C39",
+   "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -147329,12 +147619,12 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "164391",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -148503,7 +148793,15 @@
       "count": 842,
       "frac": 0.421
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3333,
+      "p20": 1.3288,
+      "p80": 1.3333,
+      "n_windows": 5,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       16
@@ -150156,11 +150454,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "172498",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -150272,7 +150571,15 @@
      "trace_events": 2000,
      "trace_shapes": 1851,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6744,
+      "p80": 2.7143,
+      "n_windows": 75,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -150301,11 +150608,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "173562",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -150417,7 +150725,15 @@
      "trace_events": 2000,
      "trace_shapes": 1449,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6744,
+      "p80": 2.7143,
+      "n_windows": 76,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -151040,7 +151356,7 @@
     "coarse-sweep-rule:7/3?"
    ],
    "id": "175626",
-   "cluster": "C39",
+   "cluster": "C37",
    "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -151203,7 +151519,7 @@
     "nested-repetition"
    ],
    "id": "178401",
-   "cluster": "C35",
+   "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -153083,11 +153399,11 @@
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x2"
+    "windowed-sweep-rule:x2"
    ],
    "id": "180268",
-   "cluster": "C37",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -153217,7 +153533,15 @@
       "count": 1479,
       "frac": 0.74
      },
-     "coarse_dyn": "c-x2",
+     "windowed_ratio": {
+      "median": 2.0,
+      "p20": 2.0,
+      "p80": 2.0,
+      "n_windows": 79,
+      "approx": "2",
+      "stable": true
+     },
+     "coarse_dyn": "w-x2",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -153399,7 +153723,7 @@
     "nested-repetition"
    ],
    "id": "726",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -154702,7 +155026,7 @@
     "nested-repetition"
    ],
    "id": "7085",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -154890,7 +155214,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "8646",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -157193,11 +157517,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "19849",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -157310,7 +157635,15 @@
      "trace_events": 2000,
      "trace_shapes": 1558,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6744,
+      "p80": 2.7143,
+      "n_windows": 76,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -159005,7 +159338,7 @@
     "irregular-dyn"
    ],
    "id": "28668",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -159330,7 +159663,7 @@
     "irregular-dyn"
    ],
    "id": "31128",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -160847,7 +161180,7 @@
     "coarse-sweep-rule:x2"
    ],
    "id": "37222",
-   "cluster": "C37",
+   "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -162745,7 +163078,7 @@
     "irregular-dyn"
    ],
    "id": "45336",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -163604,7 +163937,7 @@
     "irregular-dyn"
    ],
    "id": "51276",
-   "cluster": "C42",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|2side|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -163786,7 +164119,7 @@
     "irregular-dyn"
    ],
    "id": "52729",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -164132,7 +164465,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "54866",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -164739,7 +165072,7 @@
     "nested-repetition"
    ],
    "id": "58953",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -165226,7 +165559,7 @@
     "irregular-dyn"
    ],
    "id": "63327",
-   "cluster": "C42",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|2side|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -165734,7 +166067,7 @@
     "irregular-dyn"
    ],
    "id": "65987",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -165877,7 +166210,7 @@
     "coarse-sweep-rule:x2"
    ],
    "id": "66567",
-   "cluster": "C37",
+   "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -167146,7 +167479,7 @@
     "nested-repetition"
    ],
    "id": "67137",
-   "cluster": "C35",
+   "cluster": "C44",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -169934,11 +170267,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "69987",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -170051,7 +170385,15 @@
      "trace_events": 2000,
      "trace_shapes": 1848,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 77,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -170691,12 +171033,12 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "72859",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -172091,7 +172433,15 @@
       "count": 853,
       "frac": 0.426
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3288,
+      "p20": 1.3288,
+      "p80": 1.3288,
+      "n_windows": 5,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -172722,7 +173072,7 @@
     "irregular-dyn"
    ],
    "id": "78071",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -174158,7 +174508,7 @@
     "nested-repetition"
    ],
    "id": "88925",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -176277,11 +176627,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "95020",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -176393,7 +176744,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 82,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -176428,13 +176787,13 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "power-of-two-exponents(nested-binary/fractal?)",
     "nested-repetition"
    ],
    "id": "95765",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -178393,7 +178752,15 @@
       "count": 737,
       "frac": 0.368
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3158,
+      "p20": 1.3158,
+      "p80": 1.3158,
+      "n_windows": 15,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -178439,7 +178806,7 @@
     "nested-repetition"
    ],
    "id": "96519",
-   "cluster": "C45",
+   "cluster": "C48",
    "cluster_key": "F8-irregular-sweeper|SQRT|1side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -178629,11 +178996,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "97302",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -178740,7 +179108,15 @@
      "trace_events": 2000,
      "trace_shapes": 1599,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 78,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -178917,7 +179293,7 @@
     "irregular-dyn"
    ],
    "id": "98995",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -179101,11 +179477,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "99697",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -179218,7 +179595,15 @@
      "trace_events": 2000,
      "trace_shapes": 1549,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6744,
+      "p80": 2.7143,
+      "n_windows": 75,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -179461,11 +179846,12 @@
     "one-sided",
     "partial-sweeps",
     "few-counters",
-    "weak-transfer"
+    "weak-transfer",
+    "windowed-sweep-rule:x4"
    ],
    "id": "102105",
-   "cluster": "C34",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|few-counters",
+   "cluster": "C37",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -180049,7 +180435,15 @@
      "trace_events": 2000,
      "trace_shapes": 326,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 4.0,
+      "p20": 4.0,
+      "p80": 4.0,
+      "n_windows": 60,
+      "approx": "4",
+      "stable": true
+     },
+     "coarse_dyn": "w-x4",
      "dyn": "weak-transfer",
      "macro_growth": 1.0315,
      "macro_configs_tail": [
@@ -180638,11 +181032,11 @@
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x2"
+    "windowed-sweep-rule:x2"
    ],
    "id": "103901",
-   "cluster": "C37",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -180769,7 +181163,15 @@
       "count": 1333,
       "frac": 0.666
      },
-     "coarse_dyn": "c-x2",
+     "windowed_ratio": {
+      "median": 2.0,
+      "p20": 1.96,
+      "p80": 2.0,
+      "n_windows": 55,
+      "approx": "2",
+      "stable": true
+     },
+     "coarse_dyn": "w-x2",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -182934,7 +183336,7 @@
     "coarse-sweep-rule:x2"
    ],
    "id": "116372",
-   "cluster": "C37",
+   "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -183261,12 +183663,12 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "117546",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -184995,7 +185397,15 @@
       "count": 759,
       "frac": 0.38
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3288,
+      "p20": 1.3288,
+      "p80": 1.3333,
+      "n_windows": 15,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       15
@@ -185259,7 +185669,7 @@
     "nested-repetition"
    ],
    "id": "122192",
-   "cluster": "C37",
+   "cluster": "C41",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -186156,7 +186566,7 @@
     "nested-repetition"
    ],
    "id": "124153",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -188759,7 +189169,7 @@
     "nested-repetition"
    ],
    "id": "127908",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -189238,7 +189648,7 @@
     "irregular-dyn"
    ],
    "id": "129932",
-   "cluster": "C38",
+   "cluster": "C39",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
@@ -191243,7 +191653,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "139962",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -191637,7 +192047,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "143478",
-   "cluster": "C46",
+   "cluster": "C49",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|one-big-block",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -192762,7 +193172,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "151599",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -192946,7 +193356,7 @@
     "power-of-two-exponents(nested-binary/fractal?)"
    ],
    "id": "152404",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,
@@ -193130,11 +193540,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:11/4~"
    ],
    "id": "153488",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C37",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -193245,7 +193656,15 @@
      "trace_events": 2000,
      "trace_shapes": 1756,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.7143,
+      "p20": 2.7143,
+      "p80": 2.7143,
+      "n_windows": 20,
+      "approx": "11/4",
+      "stable": true
+     },
+     "coarse_dyn": "w-11/4~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -193547,12 +193966,12 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "coarse-sweep-rule:2/3?",
+    "windowed-sweep-rule:4/3~",
     "nested-repetition"
    ],
    "id": "155900",
-   "cluster": "C35",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
+   "cluster": "C38",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-4/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -195252,7 +195671,15 @@
       "count": 845,
       "frac": 0.422
      },
-     "coarse_dyn": "c-2/3?",
+     "windowed_ratio": {
+      "median": 1.3333,
+      "p20": 1.3333,
+      "p80": 1.3333,
+      "n_windows": 15,
+      "approx": "4/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-4/3~",
      "dyn": "weak-transfer",
      "run_lengths": [
       13
@@ -196272,11 +196699,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "164766",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -196389,7 +196817,15 @@
      "trace_events": 2000,
      "trace_shapes": 1848,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 77,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -196900,11 +197336,12 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "irregular-dyn"
+    "irregular-dyn",
+    "windowed-sweep-rule:8/3~"
    ],
    "id": "168729",
-   "cluster": "C33",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|many-irregular-exponents",
+   "cluster": "C35",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|w-8/3~",
    "family": "F7-list-of-counters",
    "cryptid_flag": null,
    "features": {
@@ -197016,7 +197453,15 @@
      "trace_events": 2000,
      "trace_shapes": 2000,
      "dyn_source": "fine",
-     "coarse_dyn": null,
+     "windowed_ratio": {
+      "median": 2.6744,
+      "p20": 2.6364,
+      "p80": 2.7143,
+      "n_windows": 79,
+      "approx": "8/3",
+      "stable": true
+     },
+     "coarse_dyn": "w-8/3~",
      "dyn": "irregular-dyn",
      "run_lengths": null
     },
@@ -197257,7 +197702,7 @@
     "irregular-dyn"
    ],
    "id": "172963",
-   "cluster": "C44",
+   "cluster": "C47",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "cryptid_flag": null,

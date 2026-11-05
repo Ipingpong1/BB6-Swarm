@@ -79,6 +79,29 @@ def coarse_analysis(evs, P):
                                       "ratio_cells": str(Fraction(sum(x[0] for x in nz if x[0] > 0), -sum(x[0] for x in nz if x[0] < 0))),
                                       "count": v, "frac": round(v * gap / len(C), 3)}
             break
+    # windowed rates: within runs of identical coarse shape, average per-segment cell change over W events
+    W = 24
+    ratios = []
+    i = 0
+    while i + W < len(C):
+        if C[i + W][0] == C[i][0] and all(C[k][0] == C[i][0] for k in range(i, i + W + 1, 4)):
+            a, b = C[i][1], C[i + W][1]
+            du = [Fraction(y[0] - x[0], x[1]) for x, y in zip(a, b)]  # exponent units
+            pos = sum(x for x in du if x > 0)
+            neg = -sum(x for x in du if x < 0)
+            if pos > 0 and neg > 0:
+                ratios.append(pos / neg)
+            i += W
+        else:
+            i += 1
+    if len(ratios) >= 5:
+        ratios.sort()
+        med = ratios[len(ratios) // 2]
+        lo, hi = ratios[len(ratios) // 5], ratios[(4 * len(ratios)) // 5]
+        approx = Fraction(med).limit_denominator(6)
+        res["windowed_ratio"] = {"median": round(float(med), 4), "p20": round(float(lo), 4), "p80": round(float(hi), 4),
+                                 "n_windows": len(ratios), "approx": str(approx),
+                                 "stable": float(hi - lo) <= 0.05 * float(med) and abs(float(med - approx)) <= 0.02 * float(med)}
     add = [(k, v) for k, v in loc.most_common(6) if all(x[0] > 0 for x in k[0])]
     if add:
         (nz, gap), v = add[0]

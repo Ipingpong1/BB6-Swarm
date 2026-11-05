@@ -135,6 +135,18 @@ def dyn_features(r):
         elif ca and ca.get("frac", 0) >= 0.5:
             cdyn = "c-additive"
             out["coarse_additive"] = ca
+        wr = r.get("windowed_ratio")
+        if wr and wr.get("stable"):
+            fa = Fraction(wr["approx"])
+            out["windowed_ratio"] = wr
+            if fa == 1:
+                cdyn = "w-1:1"
+            elif fa.denominator == 1:
+                cdyn = "w-x%d" % fa.numerator
+            elif fa.numerator == 1:
+                cdyn = "w-div%d" % fa.denominator
+            else:
+                cdyn = "w-%s~" % wr["approx"]
         out["coarse_dyn"] = cdyn
     out["dyn"] = dyn
     mc = r.get("macro_configs") or []
@@ -319,9 +331,12 @@ def main():
         mem = [f for f in feats.values() if f["ckey"] == k]
         known = [f for f in mem if f.get("cryptid_flag", "") and f["cryptid_flag"].startswith("KNOWN")]
         coll = [f for f in mem if f["dynf"]["dyn"] == "collatz-like"]
+        wcoll = [f for f in mem if (f["dynf"].get("coarse_dyn") or "").endswith("~")]
         if known or len(coll) >= 0.5 * len(mem):
             cluster_flags[k] = "CRYPTID-LIKE cluster: %d/%d members Collatz-like at sweep level%s." % (
                 len(coll), len(mem), (", contains known Cryptid(s) " + ", ".join(f["id"] for f in known)) if known else "")
+        elif len(wcoll) >= 0.5 * len(mem):
+            cluster_flags[k] = "POSSIBLY CRYPTID-LIKE cluster: %d/%d members have a stable non-integer windowed transfer ratio (approximate measurement)." % (len(wcoll), len(mem))
     for f in feats.values():
         if f["dynf"]["dyn"] == "collatz-like" and not f.get("cryptid_flag"):
             tr = f["dynf"].get("transfer") or {}
@@ -350,7 +365,7 @@ def main():
         elif dyn != "untraced":
             t.append(dyn)
         if f["dynf"].get("coarse_dyn"):
-            t.append("coarse-sweep-rule:" + f["dynf"]["coarse_dyn"][2:])
+            t.append(("windowed-sweep-rule:" if f["dynf"]["coarse_dyn"].startswith("w-") else "coarse-sweep-rule:") + f["dynf"]["coarse_dyn"][2:])
         mg = f["dynf"].get("macro_growth")
         if mg and mg > 1.2:
             t.append("exponential-macro-growth(x%.2f)" % mg)
@@ -535,6 +550,17 @@ def main():
                                          max(al) if al else float("nan"), sorted(dens)[len(dens) // 2] if dens else float("nan"),
                                          ", ".join("%s ×%d" % kv for kv in sweeps.most_common())))
         hk = hyp.get(k) or hyp.get("%s|%s|%s" % (g, side, sub)) or {}
+        if sub.startswith("w-"):
+            dtxt_w = {"w-1:1": "windowed coarse rule: 1:1 transfer between segments (shift-like)"}.get(sub)
+            if not dtxt_w:
+                if sub.startswith("w-x"):
+                    dtxt_w = "windowed coarse rule: integer transfer %s (exponential-counter-like)" % sub[2:]
+                elif sub.startswith("w-div"):
+                    dtxt_w = "windowed coarse rule: division by %s" % sub[5:]
+                else:
+                    dtxt_w = "windowed coarse rule: stable NON-INTEGER average transfer ratio ≈ %s (likely Collatz-like; measured on rotation-invariant segments averaged over 24 sweep events)" % sub[2:-1]
+            hk = dict(hk)
+            hk["long"] = "Sub-cluster split by the windowed coarse sweep rule: " + dtxt_w + ". " + (hk.get("long") or "")
         if sub.startswith("c-"):
             dtxt_c = {"c-additive": "coarse rule: blocks only grow by constants per sweep (bouncer-like at the coarse level)",
                       "c-conservative": "coarse rule: 1:1 transfer between block segments",

@@ -53,23 +53,26 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 | C30 | 7 | `F6-bouncer-like|SQRT|2side|*` | Bouncer-like |
 | C31 | 4 | `F6-bouncer-like|SQRT|*|*` | Bouncer-like |
 | C32 | 4 | `F6-bouncer-like|SQRT|skew|many-irregular-exponents` | skewed growth, list of counters |
-| C33 | 70 | `F7-list-of-counters|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
-| C34 | 26 | `F7-list-of-counters|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
-| C35 | 17 | `F7-list-of-counters|SQRT|1side|c-2/3?` | Lists of counters (sqrt growth) |
-| C36 | 16 | `F7-list-of-counters|SQRT|1side|c-x4` | Lists of counters (sqrt growth) |
-| C37 | 11 | `F7-list-of-counters|SQRT|1side|c-x2` | Lists of counters (sqrt growth) |
-| C38 | 11 | `F7-list-of-counters|SQRT|skew|many-irregular-exponents` | skewed growth, list of counters |
-| C39 | 9 | `F7-list-of-counters|SQRT|1side|*` | Lists of counters (sqrt growth) |
+| C33 | 44 | `F7-list-of-counters|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
+| C34 | 25 | `F7-list-of-counters|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
+| C35 | 23 | `F7-list-of-counters|SQRT|1side|w-8/3~` | Lists of counters (sqrt growth) |
+| C36 | 15 | `F7-list-of-counters|SQRT|1side|c-x4` | Lists of counters (sqrt growth) |
+| C37 | 12 | `F7-list-of-counters|SQRT|1side|*` | Lists of counters (sqrt growth) |
+| C38 | 12 | `F7-list-of-counters|SQRT|1side|w-4/3~` | Lists of counters (sqrt growth) |
+| C39 | 11 | `F7-list-of-counters|SQRT|skew|many-irregular-exponents` | skewed growth, list of counters |
 | C40 | 8 | `F7-list-of-counters|SQRT|skew|few-counters` | skewed growth, few counters |
-| C41 | 7 | `F7-list-of-counters|SQRT|2side|few-counters` | two-sided, 2-4 counters |
-| C42 | 5 | `F7-list-of-counters|SQRT|2side|many-irregular-exponents` | two-sided list of counters |
-| C43 | 1 | `F7-list-of-counters|*|*|*` | Lists of counters (sqrt growth) |
-| C44 | 23 | `F8-irregular-sweeper|SQRT|2side|irregular` | two-sided sweeper with non-periodic (chaotic-looking) interior |
-| C45 | 12 | `F8-irregular-sweeper|SQRT|1side|irregular` | one-sided sweeper with irregular interior |
-| C46 | 11 | `F8-irregular-sweeper|SQRT|2side|one-big-block` | two-sided, one long block plus irregular region |
-| C47 | 5 | `F8-irregular-sweeper|SQRT|skew|irregular` | skewed sweeper with irregular interior |
-| C48 | 4 | `F8-irregular-sweeper|SQRT|*|*` | Irregular sweepers |
-| C49 | 4 | `F8-irregular-sweeper|SQRT|1side|one-big-block` | one-sided, one big block + repeating motif |
+| C41 | 7 | `F7-list-of-counters|SQRT|1side|c-x2` | Lists of counters (sqrt growth) |
+| C42 | 7 | `F7-list-of-counters|SQRT|2side|few-counters` | two-sided, 2-4 counters |
+| C43 | 6 | `F7-list-of-counters|SQRT|1side|w-x2` | Lists of counters (sqrt growth) |
+| C44 | 5 | `F7-list-of-counters|SQRT|1side|c-2/3?` | Lists of counters (sqrt growth) |
+| C45 | 4 | `F7-list-of-counters|SQRT|2side|many-irregular-exponents` | two-sided list of counters |
+| C46 | 2 | `F7-list-of-counters|*|*|*` | Lists of counters (sqrt growth) |
+| C47 | 22 | `F8-irregular-sweeper|SQRT|2side|irregular` | two-sided sweeper with non-periodic (chaotic-looking) interior |
+| C48 | 12 | `F8-irregular-sweeper|SQRT|1side|irregular` | one-sided sweeper with irregular interior |
+| C49 | 10 | `F8-irregular-sweeper|SQRT|2side|one-big-block` | two-sided, one long block plus irregular region |
+| C50 | 6 | `F8-irregular-sweeper|SQRT|*|*` | Irregular sweepers |
+| C51 | 5 | `F8-irregular-sweeper|SQRT|skew|irregular` | skewed sweeper with irregular interior |
+| C52 | 4 | `F8-irregular-sweeper|SQRT|1side|one-big-block` | one-sided, one big block + repeating motif |
 
 ## Triage recommendations (heuristic)
 
@@ -878,9 +881,9 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 One sweep per new cell (t ~ w^2) and the tape is a growing list of blocks with unrelated exponents, with no single dominant sweep rule (the shape keeps changing as blocks are added). Hypothesis: queue/tag-system-like or multi-digit mixed-radix counters. The largest and least understood family; worth deeper per-machine rule induction.
 
-## C33 — `F7-list-of-counters|SQRT|1side|many-irregular-exponents` (70 machines)
+## C33 — `F7-list-of-counters|SQRT|1side|many-irregular-exponents` (44 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.57). Median tape density (fraction of 1s) 0.43. Record pattern: one-sided-L ×48, one-sided-R ×20, bursty ×2. Dynamics labels: irregular-dyn ×64, weak-transfer ×6. Median growth of the largest exponent between macro configurations: 1.000. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.57). Median tape density (fraction of 1s) 0.59. Record pattern: one-sided-L ×23, one-sided-R ×19, bursty ×2. Dynamics labels: irregular-dyn ×38, weak-transfer ×6. Median growth of the largest exponent between macro configurations: 1.000. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like.
 
 - `1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RC---` (id 9129; alpha 0.528; width 46573; one-sided-L)
     - recR t=156745210 st=E head=31468 w=31469: `(10)^4496 1^2 (01)^6146 (10)^8 1^2 (01)^4892 (10)^170 1^2 (01)^18 0^3`
@@ -888,19 +891,19 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RB` (id 12692; alpha 0.502; width 25873; one-sided-L)
     - recR t=53671440 st=A head=12779 w=12780: `(111011)^1022 (111110)^511 1^7 (011111)^431 (110111)^19 (111101)^127 1^6 (011111)^17 1^3 0^2`
     - final t=268435456 st=C head=14830 w=25873: `(111011)^2471 1^4 (01)^3 (110101)^800 (011101)^205 (110101)^306 1 (101110)^380 101011 (101110)^6 (111010)^124 1011 (101110)^16 1^4`
-- `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RC---` (id 13768; alpha 0.504; width 41157; one-sided-L)
-    - recR t=29528593 st=C head=13176 w=13177: `(10)^2870 1^2 (01)^1056 (10)^2436 1^2 (01)^52 (10)^156 1^2 (01)^14 0^3`
-    - final t=268435456 st=A head=14415 w=41157: `(10)^4820 1^2 (01)^2386 (0010)^2078 0 1^2 (0001)^3444 0^2 1^2 (0001)^1154 0^2 1^3 (0001)^6 0^2 1`
+- `1RB0RC_1RC1RA_1LD0RA_0LE1RA_---1LF_1RB0LF` (id 21851; alpha 0.504; width 36575; one-sided-L)
+    - recR t=213306846 st=C head=32613 w=32614: `1^6 0 1^4 0^2 1111110 1^8 0 1^14 (01111111111)^2873 0 1^8 (011)^4 1^2 0 1^10 (011)^175 1^2 0 1^6 (011)^81 1^2 0 1^6 (011)^27 1^2 0 1^6 (011)^15 0^2 1^6 0 1^2 0^2`
+    - final t=268435456 st=B head=28405 w=36575: `1^6 0 1^4 0^2 1111110 1^8 0 1^14 (01111111111)^2578 0 1^3 (00101000000)^643 00101 0^2 10 1^3 (011)^36 01 0^2 101 0^4 (101)^175 0^2 101 0^4 (101)^27 0^2 101 0^4 (101)^15 0^2 10 1^2 01 0^2 101 0^4 (101)^90 0^4 10 1^2 01`
 
 <details><summary>all members</summary>
 
-`9129`, `12692`, `13768`, `18495`, `19849`, `21561`, `21851`, `23160`, `23376`, `24566`, `25839`, `26127`, `35069`, `36703`, `40361`, `41157`, `44149`, `45197`, `45361`, `49413`, `52486`, `54516`, `59221`, `66058`, `67596`, `69016`, `69987`, `71111`, `71717`, `79009`, `83065`, `85142`, `87181`, `87823`, `89727`, `94115`, `95020`, `95740`, `95904`, `97237`, `97302`, `97939`, `99198`, `99697`, `100296`, `104106`, `104920`, `105641`, `110152`, `114464`, `115768`, `123261`, `129533`, `129771`, `131775`, `134083`, `136458`, `141118`, `141594`, `144438`, `144992`, `149064`, `153488`, `159355`, `164766`, `168729`, `168919`, `172044`, `172498`, `173562`
+`9129`, `12692`, `21851`, `23160`, `23376`, `24566`, `26127`, `35069`, `36703`, `40361`, `41157`, `44149`, `45361`, `49413`, `52486`, `54516`, `66058`, `69016`, `71111`, `71717`, `83065`, `85142`, `87181`, `87823`, `89727`, `95904`, `97237`, `97939`, `99198`, `100296`, `104106`, `104920`, `105641`, `110152`, `114464`, `123261`, `129533`, `131775`, `141118`, `141594`, `149064`, `159355`, `168919`, `172044`
 
 </details>
 
-## C34 — `F7-list-of-counters|SQRT|1side|few-counters` (26 machines)
+## C34 — `F7-list-of-counters|SQRT|1side|few-counters` (25 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.44–0.60). Median tape density (fraction of 1s) 0.75. Record pattern: one-sided-R ×15, one-sided-L ×9, bursty ×2. Dynamics labels: irregular-dyn ×17, weak-transfer ×9. Median growth of the largest exponent between macro configurations: 1.009. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.44–0.60). Median tape density (fraction of 1s) 0.75. Record pattern: one-sided-R ×15, one-sided-L ×9, bursty ×1. Dynamics labels: irregular-dyn ×17, weak-transfer ×8. Median growth of the largest exponent between macro configurations: 1.009. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
 
 - `1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD` (id 19442; alpha 0.519; width 30050; one-sided-L)
     - recR t=34708551 st=C head=8891 w=8892: `(010001)^1471 (01)^4 (000101)^5 (01)^3 0^3 (10)^9 0`
@@ -914,33 +917,33 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 <details><summary>all members</summary>
 
-`19442`, `23154`, `25821`, `30773`, `48815`, `50378`, `51709`, `60274`, `66813`, `73071`, `74982`, `77294`, `102105`, `114265`, `115779`, `117020`, `126123`, `132695`, `136111`, `142609`, `148224`, `154101`, `155803`, `157319`, `176216`, `181043`
+`19442`, `23154`, `25821`, `30773`, `48815`, `50378`, `51709`, `60274`, `66813`, `73071`, `74982`, `77294`, `114265`, `115779`, `117020`, `126123`, `132695`, `136111`, `142609`, `148224`, `154101`, `155803`, `157319`, `176216`, `181043`
 
 </details>
 
-## C35 — `F7-list-of-counters|SQRT|1side|c-2/3?` (17 machines)
+## C35 — `F7-list-of-counters|SQRT|1side|w-8/3~` (23 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.48–0.50). Median tape density (fraction of 1s) 0.62. Record pattern: bursty ×13, one-sided-L ×2, one-sided-R ×2. Dynamics labels: weak-transfer ×17. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: non-integer transfer 2/3? (uncertain; possible Collatz-like). 
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.47–0.54). Median tape density (fraction of 1s) 0.32. Record pattern: one-sided-L ×23. Dynamics labels: irregular-dyn ×23. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Sub-cluster split by the windowed coarse sweep rule: windowed coarse rule: stable NON-INTEGER average transfer ratio ≈ 8/3 (likely Collatz-like; measured on rotation-invariant segments averaged over 24 sweep events).  **POSSIBLY CRYPTID-LIKE cluster: 23/23 members have a stable non-integer windowed transfer ratio (approximate measurement).**
 
-- `1RB0RF_0LC1LB_1RD1LA_1RE0LC_0RA1RD_---0RC` (id 42170; alpha 0.488; width 16059; bursty)
-    - recR t=164110827 st=E head=12357 w=12358: `(100)^324 (111001111)^666 (100)^3 1^11 ([0^2 1^13])^63 00100 1^5 0^2 1^17 ([0^2 1^19])^126 0^2 1^17 0^2 1^7 001 0^2 1^23 ([0^2 1^25])^14 0^2 1^5 (001)^3 1^28 ([0^2 1^31])^24 0^2 1^7 001 0^2 1^35 0^2 1^37 0^2 1^37 001 0^2 1^41 ([0^2 1^43])^4 0^2 1^7 001 0^2 1^11 0^2 1^53 0^2 1^7 001 0^2 1^3 (001)^3 1^6 0^2 1^5 0^2 1^3 0^2 1^2 0`
-    - final t=268435456 st=B head=1245 w=16059: `(100)^377 (111110011)^12 1^5 01 (101101010)^231 (101)^3 (01)^5 ([(10)^7 1^2 (01)^7])^198 (10)^7 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^5 (10)^9 1^3 ([0110 1^2 (01)^8 1^8])^28 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^82 0110 1^2 (01)^11 1^12 0110 1^2 (01)^6 (10)^14 1^18 ([0110 1^2 (01)^14 1^20])^7 0110 1^2 (01)^3 10 1^2 010 1^25 ([0110 1^2 (01)^17 1^26])^15 0110 1^2 (01)^16 (110)^3 10 1^31`
-- `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE0RF` (id 50436; alpha 0.492; width 17240; one-sided-L)
-    - recR t=155535071 st=A head=13264 w=13265: `(100)^788 (111001111)^479 1^7 ([0^2 1^13])^160 0^2 1^17 ([0^2 1^19])^94 001 0^2 1^23 ([0^2 1^25])^32 001 0^2 1^29 ([0^2 1^31])^18 00100 1^5 0^2 1^35 ([0^2 1^37])^6 0^2 1^41 ([0^2 1^43])^3 0^2 1^13 0^2 1^47 0^2 1^7 001 0^2 1^51 0^2 1^59 0^2 1^11 0^2 1^5 0`
-    - final t=268435456 st=F head=10905 w=17240: `(100)^386 (111001111)^503 1^7 ([0^2 1^13])^306 0^2 1^7 001 0^2 1^17 ([0^2 1^19])^28 001 0^2 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^34 1011 (01)^3 (10)^12 ([1^2 (01)^13 (10)^13])^8 1^2 (01)^13 (10)^12 1^3 ([0110 1^2 (01)^11 1^14])^41 0110 1^2 (01)^13 ([1^20 0110 1^2 (01)^14])^19 1^20 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^11 1^26 0110 1^2 (01)^19 ([1^32 0110 1^2 (01)^20])^3 1^32 0110 1^2 (01)^21 (1`
-- `1RB0LE_1RC1RA_1LD0RE_1LA1LD_1LD0RF_0RA---` (id 66704; alpha 0.493; width 19814; bursty)
-    - recR t=162052687 st=A head=15856 w=15857: `(100)^1670 (111001111)^214 (100)^3 1^11 ([0^2 1^13])^337 00100 1^5 0^2 1^17 ([0^2 1^19])^38 0^2 1^23 ([0^2 1^25])^69 0^2 1^13 0^2 1^29 ([0^2 1^31])^6 0^2 1^19 001 0^2 1^35 ([0^2 1^37])^12 0^2 1^13 0^2 1^41 0^2 1^43 0^2 1^5 (001)^3 1^46 0^2 1^49 0^2 1^49 0^2 1^53 00100 1^5 00100 1^5 0^2 1^11 0^3`
-    - final t=268435456 st=A head=6675 w=19814: `(100)^785 10100 (111110011)^479 1^4 (011010101)^177 010 ([1^2 (01)^7 (10)^7])^66 1^2 (01)^7 10 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^86 (10)^9 1^6 ([0110 1^2 (01)^8 1^8])^34 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^26 0110 1^2 (01)^10 (110)^3 10 1^19 ([0110 1^2 (01)^14 1^20])^41 0110 1^2 (01)^14 1^12 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^4 1^26 0110 1^2 010 1^31 ([0110 1^2 (01)^20 1`
+- `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RC---` (id 13768; alpha 0.504; width 41157; one-sided-L)
+    - recR t=29528593 st=C head=13176 w=13177: `(10)^2870 1^2 (01)^1056 (10)^2436 1^2 (01)^52 (10)^156 1^2 (01)^14 0^3`
+    - final t=268435456 st=A head=14415 w=41157: `(10)^4820 1^2 (01)^2386 (0010)^2078 0 1^2 (0001)^3444 0^2 1^2 (0001)^1154 0^2 1^3 (0001)^6 0^2 1`
+- `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RD---` (id 18495; alpha 0.515; width 39562; one-sided-L)
+    - recR t=47203524 st=C head=16320 w=16321: `(10)^2504 1^2 (01)^4242 (10)^230 1^2 (01)^674 (10)^494 1^2 (01)^12 0^3`
+    - final t=268435456 st=C head=19895 w=39562: `(10)^9947 1^3 (0001)^146 0^2 1^2 (0100)^2640 1^3 (0001)^1559 0^2 1^3 (0001)^3 0^2 1^2 (0001)^314 0^2 1^2 (0010)^242 0 1^2 (0010)^6 01`
+- `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LC---` (id 19849; alpha 0.525; width 36846; one-sided-L)
+    - recR t=49907259 st=C head=18440 w=18441: `(10)^4136 1^2 (01)^2198 (10)^220 1^2 (01)^2030 (10)^614 1^2 (01)^18 0^3`
+    - final t=268435456 st=A head=4036 w=36846: `(10)^932 1^2 (01)^1085 0^5 (1000)^6210 1 0^2 1^3 (0001)^655 0^2 1^3 (0001)^21 0^2 1^2 (0100)^997 1^3 (0001)^303 0^2 1^2 (0001)^9 0^2 1`
 
 <details><summary>all members</summary>
 
-`42170`, `50436`, `66704`, `67137`, `72859`, `95765`, `117546`, `123029`, `123915`, `127983`, `133909`, `139727`, `155900`, `160345`, `164391`, `178401`, `181655`
+`13768`, `18495`, `19849`, `21561`, `25839`, `45197`, `59221`, `67596`, `69987`, `79009`, `94115`, `95020`, `95740`, `97302`, `99697`, `115768`, `134083`, `136458`, `144992`, `164766`, `168729`, `172498`, `173562`
 
 </details>
 
-## C36 — `F7-list-of-counters|SQRT|1side|c-x4` (16 machines)
+## C36 — `F7-list-of-counters|SQRT|1side|c-x4` (15 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.48–0.54). Median tape density (fraction of 1s) 0.31. Record pattern: one-sided-R ×16. Dynamics labels: irregular-dyn ×15, weak-transfer ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: integer transfer x4 (exponential-counter-like). 
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.48–0.54). Median tape density (fraction of 1s) 0.29. Record pattern: one-sided-R ×15. Dynamics labels: irregular-dyn ×15. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: integer transfer x4 (exponential-counter-like). 
 
 - `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1RA---` (id 12989; alpha 0.5; width 37432; one-sided-R)
     - recR t=134253831 st=E head=26987 w=26988: `1 (0010)^4 0^2 1^2 (0010)^30 1 (0010)^144 1^2 (0010)^604 0^2 1^3 (0010)^1019 0^2 1^2 (0010)^613 0 1^2 (0010)^4327 0^4`
@@ -954,31 +957,51 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 <details><summary>all members</summary>
 
-`12989`, `25702`, `26817`, `45924`, `58579`, `59893`, `65180`, `67635`, `70490`, `72107`, `93836`, `114051`, `132708`, `156951`, `159639`, `170624`
+`12989`, `25702`, `26817`, `58579`, `59893`, `65180`, `67635`, `70490`, `72107`, `93836`, `114051`, `132708`, `156951`, `159639`, `170624`
 
 </details>
 
-## C37 — `F7-list-of-counters|SQRT|1side|c-x2` (11 machines)
+## C37 — `F7-list-of-counters|SQRT|1side|*` (12 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.52 (range 0.48–0.57). Median tape density (fraction of 1s) 0.50. Record pattern: one-sided-L ×7, one-sided-R ×3, bursty ×1. Dynamics labels: weak-transfer ×8, irregular-dyn ×3. Median growth of the largest exponent between macro configurations: 1.004. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: integer transfer x2 (exponential-counter-like). 
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.51 (range 0.43–0.56). Median tape density (fraction of 1s) 0.67. Record pattern: one-sided-L ×6, one-sided-R ×4, bursty ×2. Dynamics labels: irregular-dyn ×8, weak-transfer ×4. Median growth of the largest exponent between macro configurations: 1.032. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
 
-- `1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC` (id 18046; alpha 0.568; width 44729; one-sided-L)
-    - recR t=138833038 st=C head=25549 w=25550: `(10)^1021 1^4 (01)^221 1^3 (01)^5869 1^3 (01)^3795 1^3 (01)^91 1^3 (01)^455 1^3 (01)^429 1^3 (01)^583 1^3 (01)^297 1 0^2`
-    - final t=268435456 st=A head=435 w=44729: `(10)^217 1^2 (01)^110 (10)^1100 1^2 (01)^1436 0^2 (10)^1503 1^2 (01)^1580 (10)^5683 (01)^5744 (10)^3855 (01)^326 (10)^532 1^2 (01)^272 1 0^2`
-- `1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE` (id 21494; alpha 0.518; width 22745; one-sided-L)
-    - recR t=22303903 st=C head=6357 w=6358: `(10)^3008 (01)^7 0^2 (10)^12 1^2 (01)^25 (10)^9 1^2 0 (10)^3 (01)^9 0^2 (10)^11 0 (10)^5 (01)^34 1 (01)^3 (10)^5 11011 (01)^3 (10)^7 110 1^2 (01)^5 101101010 1^2 (01)^5 1 (01)^3 (10)^8 0`
-    - final t=268435456 st=A head=4094 w=22745: `(10)^2047 (01)^9119 0^2 (10)^8 (01)^13 0^2 (10)^25 (01)^9 00101 0^2 (10)^11 (01)^10 00 (10)^5 (01)^32 00 (10)^4 (01)^12 0^2 (10)^13 (01)^3 0^3 (10)^5 0 (10)^4 (01)^6 0^2 (10)^4 0101 0^2 (10)^4 (0101010)^5 0101 0^2 (10)^3 1`
+- `1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB` (id 3389; alpha 0.503; width 15538; one-sided-L)
+    - recR t=257972371 st=E head=15062 w=15063: `(0110011011)^1212 (011)^3 (1101101100)^99 (110)^7 (0110110110)^48 110 1^4 (0110110011)^96 (011)^6 (0011011011)^45 0110 1^2 0^2`
+    - final t=268435456 st=B head=1858 w=15538: `(0110011011)^134 (011)^3 (1101101100)^50 (110)^3 1 0^3 (1111110011)^1098 1^18 (0011111111)^81 00 1^4 0^2 1^12 (0011111111)^42 1^12 (0011111111)^95 (1111001111)^46 0^2 1^4`
+- `1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB` (id 6741; alpha 0.435; width 26133; one-sided-R)
+    - recR t=134254281 st=E head=18915 w=18916: `0110111 1^5 0 1^8 0 1^2 0 1^14 (011)^14 1^3 (011)^472 1^3 0 1^8 (011)^3 1^6 0 1^26 (011)^4 1110111110 1^2 0 1^5 (011)^10 1^3 0 1^2 0 1^17294 0`
+    - final t=268435456 st=E head=4638 w=26133: `0110111 1^5 0 1^8 0 1^2 0 1^14 (011)^14 1^3 (011)^472 1^3 0 1^11 0 1^5 (011)^5 (111011)^3 1^48 0 1^2 0 1^8 0 1^5 0 1^3017 0^2 1^21493`
 - `1RB---_0RC0LF_1LD0RE_1RC0LB_1RD1RA_1LB0LC` (id 29687; alpha 0.499; width 19666; bursty)
     - recR t=137581399 st=C head=13657 w=13658: `(1011)^10 (011)^4 (101)^3 110 1^3 (011)^3 10 1^3 (011)^15 (101)^5 (110)^5 1^3 (011)^5 (101)^5 (110)^5 1^3 (011)^5 1 (011)^3 (101)^5 (110)^7 1^3 (011)^5 (101)^7 (110)^5 1^3 (011)^19 (101)^9 (110)^9 1^3 (011)^7 (101)^9 (110)^11 1^3 (011)^11 (101)^11 (110)^11 1^3 (011)^9 (101)^11 (110)^9 1^3 (011)^23 (101)^17 ([(110)^15 1^3 (011)^15 (101)^15])^4 (110) ...  1^3 (011)^39 (101)^55 (110)^45 1^3 (011)^45 `
     - final t=268435456 st=B head=16595 w=19666: `(1011)^7 (1101101101)^8 110 1^3 (011)^11 ([(101)^9 (110)^9 1^3 (011)^9])^4 (101)^9 (110)^13 1^3 (011)^15 (101)^13 (110)^13 1^3 (011)^11 (101)^13 (110)^11 1^3 (011)^25 (101)^15 (110)^15 1^3 (011)^15 (101)^15 (110)^15 1^3 (011)^17 (101)^17 (110)^15 1^3 (011)^29 (101)^19 (110)^19 1^3 (011)^23 (101)^21 (110)^19 1^3 (011)^21 (101)^19 (110)^33 1^3 (011)^ ... 57 1^3 (011)^57 (101)^57 (110)^57 1^3 (011)^5`
 
 <details><summary>all members</summary>
 
-`18046`, `21494`, `29687`, `37222`, `37843`, `59397`, `66567`, `103901`, `116372`, `122192`, `180268`
+`3389`, `6741`, `29687`, `35160`, `45924`, `58767`, `83770`, `102105`, `144438`, `147851`, `153488`, `175626`
 
 </details>
 
-## C38 — `F7-list-of-counters|SQRT|skew|many-irregular-exponents` (11 machines)
+## C38 — `F7-list-of-counters|SQRT|1side|w-4/3~` (12 machines)
+
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.49–0.50). Median tape density (fraction of 1s) 0.61. Record pattern: bursty ×11, one-sided-R ×1. Dynamics labels: weak-transfer ×12. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Sub-cluster split by the windowed coarse sweep rule: windowed coarse rule: stable NON-INTEGER average transfer ratio ≈ 4/3 (likely Collatz-like; measured on rotation-invariant segments averaged over 24 sweep events).  **POSSIBLY CRYPTID-LIKE cluster: 12/12 members have a stable non-integer windowed transfer ratio (approximate measurement).**
+
+- `1RB0RF_0LC1LB_1RD1LA_1RE0LC_0RA1RD_---0RC` (id 42170; alpha 0.488; width 16059; bursty)
+    - recR t=164110827 st=E head=12357 w=12358: `(100)^324 (111001111)^666 (100)^3 1^11 ([0^2 1^13])^63 00100 1^5 0^2 1^17 ([0^2 1^19])^126 0^2 1^17 0^2 1^7 001 0^2 1^23 ([0^2 1^25])^14 0^2 1^5 (001)^3 1^28 ([0^2 1^31])^24 0^2 1^7 001 0^2 1^35 0^2 1^37 0^2 1^37 001 0^2 1^41 ([0^2 1^43])^4 0^2 1^7 001 0^2 1^11 0^2 1^53 0^2 1^7 001 0^2 1^3 (001)^3 1^6 0^2 1^5 0^2 1^3 0^2 1^2 0`
+    - final t=268435456 st=B head=1245 w=16059: `(100)^377 (111110011)^12 1^5 01 (101101010)^231 (101)^3 (01)^5 ([(10)^7 1^2 (01)^7])^198 (10)^7 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^5 (10)^9 1^3 ([0110 1^2 (01)^8 1^8])^28 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^82 0110 1^2 (01)^11 1^12 0110 1^2 (01)^6 (10)^14 1^18 ([0110 1^2 (01)^14 1^20])^7 0110 1^2 (01)^3 10 1^2 010 1^25 ([0110 1^2 (01)^17 1^26])^15 0110 1^2 (01)^16 (110)^3 10 1^31`
+- `1RB0LE_1RC1RA_1LD0RE_1LA1LD_1LD0RF_0RA---` (id 66704; alpha 0.493; width 19814; bursty)
+    - recR t=162052687 st=A head=15856 w=15857: `(100)^1670 (111001111)^214 (100)^3 1^11 ([0^2 1^13])^337 00100 1^5 0^2 1^17 ([0^2 1^19])^38 0^2 1^23 ([0^2 1^25])^69 0^2 1^13 0^2 1^29 ([0^2 1^31])^6 0^2 1^19 001 0^2 1^35 ([0^2 1^37])^12 0^2 1^13 0^2 1^41 0^2 1^43 0^2 1^5 (001)^3 1^46 0^2 1^49 0^2 1^49 0^2 1^53 00100 1^5 00100 1^5 0^2 1^11 0^3`
+    - final t=268435456 st=A head=6675 w=19814: `(100)^785 10100 (111110011)^479 1^4 (011010101)^177 010 ([1^2 (01)^7 (10)^7])^66 1^2 (01)^7 10 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^86 (10)^9 1^6 ([0110 1^2 (01)^8 1^8])^34 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^26 0110 1^2 (01)^10 (110)^3 10 1^19 ([0110 1^2 (01)^14 1^20])^41 0110 1^2 (01)^14 1^12 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^4 1^26 0110 1^2 010 1^31 ([0110 1^2 (01)^20 1`
+- `1RB0LC_1RC1RA_1LD0RE_1LA1LD_0RA1RF_0LC---` (id 72859; alpha 0.493; width 19814; bursty)
+    - recR t=162068575 st=A head=15856 w=15857: `(100)^1670 (111001111)^214 (100)^3 1^11 ([0^2 1^13])^337 00100 1^5 0^2 1^17 ([0^2 1^19])^38 0^2 1^23 ([0^2 1^25])^69 0^2 1^13 0^2 1^29 ([0^2 1^31])^6 0^2 1^19 001 0^2 1^35 ([0^2 1^37])^12 0^2 1^13 0^2 1^41 0^2 1^43 0^2 1^5 (001)^3 1^46 0^2 1^49 0^2 1^49 0^2 1^53 00100 1^5 00100 1^5 0^2 1^11 0^3`
+    - final t=268435456 st=D head=9351 w=19814: `(100)^787 10100 (111110011)^655 1^7 ([0^2 1^13])^72 0^2 (10)^8 ([1^2 (01)^7 (10)^7])^30 110 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^86 (10)^9 1^6 ([0110 1^2 (01)^8 1^8])^34 0110 1^2 (01)^8 (10)^3 1^10 ([0110 1^2 (01)^11 1^14])^26 0110 1^2 (01)^10 (110)^3 10 1^19 ([0110 1^2 (01)^14 1^20])^41 0110 1^2 (01)^14 1^12 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^4 1^26 0110 1^2 010 1^31 ([0110 1^2 (01)^20 1^32`
+
+<details><summary>all members</summary>
+
+`42170`, `66704`, `72859`, `95765`, `117546`, `123029`, `123915`, `127983`, `133909`, `155900`, `164391`, `181655`
+
+</details>
+
+## C39 — `F7-list-of-counters|SQRT|skew|many-irregular-exponents` (11 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.47 (range 0.44–0.53). Median tape density (fraction of 1s) 0.50. Record pattern: bursty ×11. Dynamics labels: irregular-dyn ×10, weak-transfer ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Like the one-sided list-of-counters cluster but with some growth on the minority side. Many blocks with unrelated exponents (e.g. 44840 `(10)^9341 (01)^508 0^2 1^2 0^2 (10)^286 0 1^2 0^2 (10)^244 ...`). Hypothesis: multi-counter / queue machine; some members show a repeating pattern of two alternating exponents (e.g. 305/177 repeated), suggesting a fixed set of counters copied periodically.
 
@@ -995,26 +1018,6 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 <details><summary>all members</summary>
 
 `5380`, `10690`, `25733`, `28668`, `60575`, `65987`, `78071`, `111043`, `129932`, `138104`, `173888`
-
-</details>
-
-## C39 — `F7-list-of-counters|SQRT|1side|*` (9 machines)
-
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.51 (range 0.43–0.56). Median tape density (fraction of 1s) 0.50. Record pattern: one-sided-L ×5, one-sided-R ×4. Dynamics labels: irregular-dyn ×8, weak-transfer ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
-
-- `1RB1RC_0LC1RE_1RA0LD_1LB0RD_0RF---_0RA0RF` (id 1965; alpha 0.507; width 39830; one-sided-R)
-    - recR t=134226196 st=A head=27043 w=27044: `1^3 0^2 1111110 0^2 1^8 0^3 1^22 00 1^6 0^2 1^26 0^3 1^22 0^2 1^3 0^3 1^55 0^2 1^20 0 1^6 0^2 1^15 0^2 1^69 0 1^3 0^3 1^66 0^3 1^17 0^2 1^36 0^3 1^188 0^3 1^142 0^3 1^295 0^2 1^410 0^3 1^540 0^3 1^669 0^2 1^215 0^2 1^912 0^3 1^860 0^3 1^270 0^3 1^1997 0 1^3 0^3 1^1098 0^3 1^14 0^3 1^30 0^3 1^2247 0^2 1^135 0^2 1^271 0^2 1^10818 0^3 1^1078 0^3 1^2158 0^3 1^2216 0`
-    - final t=268435456 st=C head=20189 w=39830: `1^3 0^2 1111110 0^2 1^8 0^3 1^22 00 1^6 0^2 1^26 0^3 1^22 0^2 1^3 0^3 1^55 0^2 1^20 0 1^6 0^2 1^15 0^2 1^69 0 1^3 0^3 1^66 0^3 1^17 0^2 1^36 0^3 1^188 0^3 1^142 0^3 1^295 0^2 1^410 0^3 1^540 0^3 1^669 0^2 1^215 0^2 1^912 0^3 1^863 0^2 1^276 0^3 1^2011 0^2 1^31 0^2 1^1155 0^2 1^127 0^2 1^252 0^3 1^2684 0^3 1^1009 0^2 1^2029 0^2 1^772 0^3 1^5141 (01)^4984 0^2 (10)^1548 (01)^3096 0^2 (10)^190`
-- `1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB` (id 3389; alpha 0.503; width 15538; one-sided-L)
-    - recR t=257972371 st=E head=15062 w=15063: `(0110011011)^1212 (011)^3 (1101101100)^99 (110)^7 (0110110110)^48 110 1^4 (0110110011)^96 (011)^6 (0011011011)^45 0110 1^2 0^2`
-    - final t=268435456 st=B head=1858 w=15538: `(0110011011)^134 (011)^3 (1101101100)^50 (110)^3 1 0^3 (1111110011)^1098 1^18 (0011111111)^81 00 1^4 0^2 1^12 (0011111111)^42 1^12 (0011111111)^95 (1111001111)^46 0^2 1^4`
-- `1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB` (id 6741; alpha 0.435; width 26133; one-sided-R)
-    - recR t=134254281 st=E head=18915 w=18916: `0110111 1^5 0 1^8 0 1^2 0 1^14 (011)^14 1^3 (011)^472 1^3 0 1^8 (011)^3 1^6 0 1^26 (011)^4 1110111110 1^2 0 1^5 (011)^10 1^3 0 1^2 0 1^17294 0`
-    - final t=268435456 st=E head=4638 w=26133: `0110111 1^5 0 1^8 0 1^2 0 1^14 (011)^14 1^3 (011)^472 1^3 0 1^11 0 1^5 (011)^5 (111011)^3 1^48 0 1^2 0 1^8 0 1^5 0 1^3017 0^2 1^21493`
-
-<details><summary>all members</summary>
-
-`1965`, `3389`, `6741`, `29537`, `35160`, `58767`, `83770`, `147851`, `175626`
 
 </details>
 
@@ -1038,7 +1041,27 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C41 — `F7-list-of-counters|SQRT|2side|few-counters` (7 machines)
+## C41 — `F7-list-of-counters|SQRT|1side|c-x2` (7 machines)
+
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.52 (range 0.49–0.55). Median tape density (fraction of 1s) 0.50. Record pattern: one-sided-L ×4, one-sided-R ×3. Dynamics labels: weak-transfer ×7. Median growth of the largest exponent between macro configurations: 1.004. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: integer transfer x2 (exponential-counter-like). 
+
+- `1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE` (id 21494; alpha 0.518; width 22745; one-sided-L)
+    - recR t=22303903 st=C head=6357 w=6358: `(10)^3008 (01)^7 0^2 (10)^12 1^2 (01)^25 (10)^9 1^2 0 (10)^3 (01)^9 0^2 (10)^11 0 (10)^5 (01)^34 1 (01)^3 (10)^5 11011 (01)^3 (10)^7 110 1^2 (01)^5 101101010 1^2 (01)^5 1 (01)^3 (10)^8 0`
+    - final t=268435456 st=A head=4094 w=22745: `(10)^2047 (01)^9119 0^2 (10)^8 (01)^13 0^2 (10)^25 (01)^9 00101 0^2 (10)^11 (01)^10 00 (10)^5 (01)^32 00 (10)^4 (01)^12 0^2 (10)^13 (01)^3 0^3 (10)^5 0 (10)^4 (01)^6 0^2 (10)^4 0101 0^2 (10)^4 (0101010)^5 0101 0^2 (10)^3 1`
+- `1RB0LB_0LC0RD_1LA1LB_0RE---_0RF1RD_1RB1RE` (id 37222; alpha 0.503; width 46794; one-sided-R)
+    - recR t=134219294 st=F head=34593 w=34594: `001 0^2 (10)^37 0^2 (10)^199 (01)^76 0^2 (10)^604 (01)^195 0^2 (10)^43 (01)^18 0^2 (10)^48 0 (10)^3 (01)^50 1 0^2 (10)^35 (01)^48 0^3 (10)^103 (01)^9 1 0^2 (10)^337 (01)^206 0^2 (10)^124 (01)^542 0^2 (10)^107 (01)^369 0^2 (10)^209 (01)^265 0^2 (10)^97 (01)^302 0^2 (10)^9 (01)^241 0^3 (10)^38 (01)^240 0^2 (10)^61 (01)^1159 0^2 (10)^708 (01)^2624 0^2 (10)^178 (01)^489 0^3 (10)^926 (01)^608 1 0^2 (10`
+    - final t=268435456 st=C head=44095 w=46794: `001 0^2 (10)^37 0^2 (10)^199 (01)^76 0^2 (10)^604 (01)^195 0^2 (10)^43 (01)^18 0^2 (10)^48 0 (10)^3 (01)^50 1 0^2 (10)^35 (01)^48 0^3 (10)^103 (01)^9 1 0^2 (10)^337 (01)^206 0^2 (10)^124 (01)^542 0^2 (10)^107 (01)^369 0^2 (10)^209 (01)^265 0^2 (10)^97 (01)^302 0^2 (10)^9 (01)^241 0^3 (10)^38 (01)^240 0^2 (10)^61 (01)^1159 0^2 (10)^708 (01)^2624 0^2 (10)^178 (01)^489 0^3 (10)^926 (01)^305 0^3 (10)^`
+- `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RB1LF_0LA---` (id 37843; alpha 0.54; width 43008; one-sided-L)
+    - recL t=134236643 st=C head=0 w=27827: `0^2 (10)^2203 0 1^2 0^2 (10)^737 0 1^2 0^2 (10)^3258 1^2 (01)^124 0^2 1^2 0^2 (10)^243 0 1^2 0^2 (10)^913 1^2 (01)^97 0^2 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^ ... 2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 (10)^17`
+    - final t=268435456 st=A head=344 w=43008: `(10)^172 1^2 (01)^6166 (10)^1265 1^2 (01)^2154 0^2 1^2 0^2 (10)^737 0 1^2 0^2 (10)^2739 0 1^2 0^2 (10)^290 0 1^2 0^2 (10)^251 0 1^2 0^2 (10)^1203 0 1^2 0^2 (10)^251 0 1^2 0^2 (10)^756 1^2 (01)^148 0^2 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1^2 0^2 (10)^81 0 1^2 0^2 (10)^401 0 1 ... 2 (10)^17 0 1^2 0^2 (10)^33 0 1^2 0^2 (10)^17`
+
+<details><summary>all members</summary>
+
+`21494`, `37222`, `37843`, `59397`, `66567`, `116372`, `122192`
+
+</details>
+
+## C42 — `F7-list-of-counters|SQRT|2side|few-counters` (7 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.46 (range 0.45–0.53). Median tape density (fraction of 1s) 0.69. Record pattern: bursty ×5, alternating-burst ×1, alternating ×1. Dynamics labels: irregular-dyn ×5, weak-transfer ×2. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Width ~ sqrt(t) on both sides, tape dominated by 2-4 long blocks with different exponents. Hypothesis: two-counter machine that grows both ends; candidates for Collatz-rule extraction like the one-sided few-counters cluster.
 
@@ -1058,37 +1081,80 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C42 — `F7-list-of-counters|SQRT|2side|many-irregular-exponents` (5 machines)
+## C43 — `F7-list-of-counters|SQRT|1side|w-x2` (6 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.45–0.51). Median tape density (fraction of 1s) 0.56. Record pattern: bursty ×3, alternating-burst ×2. Dynamics labels: irregular-dyn ×4, weak-transfer ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Two-sided growth with many unrelated block exponents; multi-counter / queue-like machines growing at both ends.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.51 (range 0.48–0.57). Median tape density (fraction of 1s) 0.50. Record pattern: one-sided-L ×4, one-sided-R ×2. Dynamics labels: irregular-dyn ×6. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Sub-cluster split by the windowed coarse sweep rule: windowed coarse rule: integer transfer x2 (exponential-counter-like). 
+
+- `1RB1RC_0LC1RE_1RA0LD_1LB0RD_0RF---_0RA0RF` (id 1965; alpha 0.507; width 39830; one-sided-R)
+    - recR t=134226196 st=A head=27043 w=27044: `1^3 0^2 1111110 0^2 1^8 0^3 1^22 00 1^6 0^2 1^26 0^3 1^22 0^2 1^3 0^3 1^55 0^2 1^20 0 1^6 0^2 1^15 0^2 1^69 0 1^3 0^3 1^66 0^3 1^17 0^2 1^36 0^3 1^188 0^3 1^142 0^3 1^295 0^2 1^410 0^3 1^540 0^3 1^669 0^2 1^215 0^2 1^912 0^3 1^860 0^3 1^270 0^3 1^1997 0 1^3 0^3 1^1098 0^3 1^14 0^3 1^30 0^3 1^2247 0^2 1^135 0^2 1^271 0^2 1^10818 0^3 1^1078 0^3 1^2158 0^3 1^2216 0`
+    - final t=268435456 st=C head=20189 w=39830: `1^3 0^2 1111110 0^2 1^8 0^3 1^22 00 1^6 0^2 1^26 0^3 1^22 0^2 1^3 0^3 1^55 0^2 1^20 0 1^6 0^2 1^15 0^2 1^69 0 1^3 0^3 1^66 0^3 1^17 0^2 1^36 0^3 1^188 0^3 1^142 0^3 1^295 0^2 1^410 0^3 1^540 0^3 1^669 0^2 1^215 0^2 1^912 0^3 1^863 0^2 1^276 0^3 1^2011 0^2 1^31 0^2 1^1155 0^2 1^127 0^2 1^252 0^3 1^2684 0^3 1^1009 0^2 1^2029 0^2 1^772 0^3 1^5141 (01)^4984 0^2 (10)^1548 (01)^3096 0^2 (10)^190`
+- `1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC` (id 18046; alpha 0.568; width 44729; one-sided-L)
+    - recR t=138833038 st=C head=25549 w=25550: `(10)^1021 1^4 (01)^221 1^3 (01)^5869 1^3 (01)^3795 1^3 (01)^91 1^3 (01)^455 1^3 (01)^429 1^3 (01)^583 1^3 (01)^297 1 0^2`
+    - final t=268435456 st=A head=435 w=44729: `(10)^217 1^2 (01)^110 (10)^1100 1^2 (01)^1436 0^2 (10)^1503 1^2 (01)^1580 (10)^5683 (01)^5744 (10)^3855 (01)^326 (10)^532 1^2 (01)^272 1 0^2`
+- `1RB0RA_0RC0LE_0LD1RA_1LB0RF_0LD1LC_1RD---` (id 29537; alpha 0.499; width 29171; one-sided-R)
+    - recR t=134258465 st=B head=20389 w=20390: `0 1^2 (01)^3 0^4 (10)^4 0101 0^2 1^2 (01)^9 10 1^2 01 0^3 101 0^2 1011010 1^2 (01)^3 0^2 10 1^2 01 0^2 (10)^9 1^2 (01)^5 0^2 (10)^3 1^2 01 0^2 101 0^2 110 1^2 (01)^3 0^2 101 0^2 1^2 (01)^5 10 1^2 01 0^3 (10)^3 11010 1^2 01 0^2 (10)^3 1^2 01 0^2 101 0^3 1011010 1^2 (01)^3 0^3 1010 1^2 (01)^19 (10)^4 010 1^2 (01)^9 00101 0^3 (10)^16 0101 0^4 (101)^3  ... 0101 0^3 (10)^44 (01)^87 (10)^6 1^2 (01)^11 (`
+    - final t=268435456 st=D head=19744 w=29171: `0 1^2 (01)^3 0^4 (10)^4 0101 0^2 1^2 (01)^9 10 1^2 01 0^3 101 0^2 1011010 1^2 (01)^3 0^2 10 1^2 01 0^2 (10)^9 1^2 (01)^5 0^2 (10)^3 1^2 01 0^2 101 0^2 110 1^2 (01)^3 0^2 101 0^2 1^2 (01)^5 10 1^2 01 0^3 (10)^3 11010 1^2 01 0^2 (10)^3 1^2 01 0^2 101 0^3 1011010 1^2 (01)^3 0^3 1010 1^2 (01)^19 (10)^4 010 1^2 (01)^9 00101 0^3 (10)^16 0101 0^4 (101)^3  ...  (10)^9 1^2 (01)^11 101 0^3 (10)^284 (01)^48 `
+
+<details><summary>all members</summary>
+
+`1965`, `18046`, `29537`, `103901`, `129771`, `180268`
+
+</details>
+
+## C44 — `F7-list-of-counters|SQRT|1side|c-2/3?` (5 machines)
+
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.48–0.49). Median tape density (fraction of 1s) 0.73. Record pattern: one-sided-L ×2, bursty ×2, one-sided-R ×1. Dynamics labels: weak-transfer ×5. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: non-integer transfer 2/3? (uncertain; possible Collatz-like). 
+
+- `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE0RF` (id 50436; alpha 0.492; width 17240; one-sided-L)
+    - recR t=155535071 st=A head=13264 w=13265: `(100)^788 (111001111)^479 1^7 ([0^2 1^13])^160 0^2 1^17 ([0^2 1^19])^94 001 0^2 1^23 ([0^2 1^25])^32 001 0^2 1^29 ([0^2 1^31])^18 00100 1^5 0^2 1^35 ([0^2 1^37])^6 0^2 1^41 ([0^2 1^43])^3 0^2 1^13 0^2 1^47 0^2 1^7 001 0^2 1^51 0^2 1^59 0^2 1^11 0^2 1^5 0`
+    - final t=268435456 st=F head=10905 w=17240: `(100)^386 (111001111)^503 1^7 ([0^2 1^13])^306 0^2 1^7 001 0^2 1^17 ([0^2 1^19])^28 001 0^2 1^2 (01)^9 ([(10)^10 1^2 (01)^10])^34 1011 (01)^3 (10)^12 ([1^2 (01)^13 (10)^13])^8 1^2 (01)^13 (10)^12 1^3 ([0110 1^2 (01)^11 1^14])^41 0110 1^2 (01)^13 ([1^20 0110 1^2 (01)^14])^19 1^20 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^11 1^26 0110 1^2 (01)^19 ([1^32 0110 1^2 (01)^20])^3 1^32 0110 1^2 (01)^21 (1`
+- `1RB0LE_1RC1RB_1LD0RA_1LA1LC_0LC0LF_0RB---` (id 67137; alpha 0.482; width 19783; one-sided-R)
+    - recR t=134255787 st=A head=13630 w=13631: `1^57 010 1^2 (01)^27 10 1^2 0 1^45 (01)^23 10 1^2 0 1^39 ([(01)^20 10 1^2 0 1^33])^5 ([(01)^17 10 1^2 0 1^27])^4 (01)^17 ([10 1^2 0 1^21 (01)^14])^10 10110 1^3 (01)^14 ([(10)^16 1^2 (01)^16])^7 (10)^16 1^2 (01)^7 (10)^12 ([1^2 (01)^13 (10)^13])^11 1^2 (01)^13 (10)^12 ([1^2 (01)^10 (10)^10])^60 1^2 (01)^10 ([(10)^7 1^2 (01)^7])^70 (10)^7 1^2 (01)^6 (101010101)^597 (101)^295 1 0^2`
+    - final t=268435456 st=A head=10894 w=19783: `1^50 (01)^29 10 1^2 0 1^45 ([(01)^23 10 1^2 0 1^39])^3 (01)^14 10 1^2 0 1^31 (01)^20 10 1^2 0 1^33 (01)^20 10 1^2 0 1^33 (01)^20 10110 1^3 0 (101)^3 1^24 ([(01)^17 10 1^2 0 1^27])^14 (01)^17 ([10 1^2 0 1^21 (01)^14])^5 10110 1^3 (01)^14 ([(10)^16 1^2 (01)^16])^5 (10)^16 1^2 (01)^15 ([(10)^13 1^2 (01)^13])^37 ([(10)^10 1^2 (01)^10])^45 ([(10)^7 1^2 (01)^7])^153 (10)^7 1^2 (01)^5 10 1^4 ([0^2 1^13])`
+- `1RB1RD_1LC0RE_1LD1LC_1RA0LE_1LC0RF_0RD---` (id 139727; alpha 0.489; width 19044; bursty)
+    - recR t=156586709 st=D head=15106 w=15107: `(100)^1227 (111110011)^394 1^7 ([0^2 1^13])^239 001 0^2 1^17 ([0^2 1^19])^79 0^2 1^23 ([0^2 1^25])^47 0^2 1^29 ([0^2 1^31])^16 0^2 1^35 ([0^2 1^37])^9 0^2 1^11 001 0^2 1^41 0^2 1^43 0^2 1^43 0^2 1^47 0^2 1^49 0^2 1^19 001 0^2 1^11 0^2 1^57 001 0^2 1^13 0^3`
+    - final t=268435456 st=D head=12604 w=19044: `(100)^89 10100 (111110011)^735 1^7 ([0^2 1^13])^251 001 0^2 1^17 ([0^2 1^19])^91 0^2 1^10 (01)^5 ([(10)^10 1^2 (01)^10])^30 (10)^7 1^2 (01)^12 (10)^13 1^2 (01)^13 (10)^13 1^2 (01)^12 1^5 ([0110 1^2 (01)^11 1^14])^44 0110 1^2 (01)^3 10 1^2 (01)^13 ([1^20 0110 1^2 (01)^14])^29 1^20 0110 1^2 (01)^16 ([1^26 0110 1^2 (01)^17])^9 1^26 0110 1^2 (01)^19 ([1^32 0110 1^2 (01)^20])^5 1^32 0110 1^2 (01)^22 1^`
+
+<details><summary>all members</summary>
+
+`50436`, `67137`, `139727`, `160345`, `178401`
+
+</details>
+
+## C45 — `F7-list-of-counters|SQRT|2side|many-irregular-exponents` (4 machines)
+
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.45–0.51). Median tape density (fraction of 1s) 0.56. Record pattern: bursty ×3, alternating-burst ×1. Dynamics labels: irregular-dyn ×4. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Two-sided growth with many unrelated block exponents; multi-counter / queue-like machines growing at both ends.
 
 - `1RB---_1LC0RF_1RF0LD_0LE1LC_0RC0LC_1RB0RA` (id 10753; alpha 0.5; width 22175; bursty)
     - recR t=134247068 st=A head=15632 w=15633: `(10)^7 1^2 (01)^6 (10)^6 1^2 (01)^9 (10)^8 1^2 (01)^12 (10)^7 11 (01)^5 (10)^23 (01)^16 0^2 (10)^20 1^2 (01)^28 0^2 (10)^15 1^2 (01)^28 (10)^30 1^2 (01)^26 (10)^9 1^2 (01)^13 (10)^22 1^2 (01)^8 (10)^9 1^2 (01)^92 0^2 (10)^57 1^2 (01)^44 (10)^28 1^2 (01)^83 0^2 (10)^30 (01)^132 0^2 (10)^56 1^2 (01)^7 (10)^21 1^2 (01)^31 (10)^45 1^2 (01)^22 0^2 (10)^ ...  (10)^9 1^2 (01)^49 (10)^7 1^2 (01)^8 (10)^25`
     - final t=268435456 st=C head=4973 w=22175: `0 1^3 (01)^9 (10)^15 1^2 (01)^10 (10)^12 1^2 (01)^8 (10)^13 1^2 (01)^8 0^2 (10)^37 1^2 (01)^7 1 (01)^5 (10)^23 1^2 (01)^52 (10)^7 11 (01)^5 (10)^24 1^2 (01)^10 (10)^11 (01)^27 (10)^21 (01)^36 0^2 (10)^25 1^2 (01)^83 0^2 (10)^53 1^2 (01)^65 0^2 (10)^42 (01)^44 0^2 (10)^38 (01)^51 (10)^38 1^2 (01)^44 (10)^19 1^2 (01)^28 0^2 (10)^28 1^2 (01)^242 (10)^ ... ^2 101 0^4 (10)^34 0^3 (10)^168 0^3 (10)^173 `
-- `1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC` (id 21414; alpha 0.502; width 25833; alternating-burst)
-    - recR t=134348324 st=B head=18142 w=18143: `(1110)^4 (1101)^10 (1011)^8 (0111)^20 0110 1^3 0 (1101)^16 10 1^3 0 (1101)^8 101110 1^3 0 (1101)^14 101110 1^3 0 (1101)^25 101110 1^3 0 (1101)^7 (1011)^8 (0111011)^3 (1011101)^3 (1101110)^3 1 (1101110)^9 1 (1101110)^7 (1110)^4 (1101110)^16 ([1 (1101110)^3])^6 1 (1101110)^39 (1110)^4 (1101110)^6 (1110)^4 (1101110)^6 ([1 (1101110)^3])^3 (1110)^8 110  ... ^12 (1011101)^14 (1101)^8 10 1^3 0 (1101)^54 `
-    - final t=268435456 st=E head=23313 w=25833: `(1110)^92 (1101)^21 (1011)^16 01 (1101110)^9 1^3 0 (1101)^6 101110 (1101)^3 10 1^3 0 (1101)^16 (1011101)^10 (1101)^8 10 1^3 0 (1101)^20 (1011101)^14 (1101)^4 (1011101)^6 (1101)^8 10 1^3 0 (1101)^168 (1011101)^24 (1101)^4 (1011101)^6 (1101110)^3 1 (1101110)^3 (1110)^4 110 1^3 0 (1101)^4 (1011101)^4 (1101)^4 (1011101)^6 (1101)^8 10 1^3 0 (1101)^84 (1 ... 6 (10)^16 (1101010)^6 (10)^8 (1101010)^6 (10)`
 - `1RB0LF_1RC0RB_0RD0RA_1RE0LD_1LF---_1LA1LF` (id 51276; alpha 0.454; width 19554; bursty)
     - recR t=135247520 st=B head=14194 w=14195: `1 0^2 (10)^8 (01)^2904 0^2 (10)^10 (01)^8 0^2 (10)^762 11 (01)^3 (10)^207 (01)^36 0^4 (10)^551 1^2 (01)^18 0^2 (10)^520 1^2 (01)^129 (10)^30 1^2 (01)^55 0^2 (10)^93 1^2 (01)^72 0^2 (10)^220 1^2 (01)^33 0^2 (10)^100 1^2 (01)^169 0^2 (10)^26 1^2 (01)^33 (10)^41 (01)^20 0^2 (10)^78 1^2 (01)^13 (10)^47 (01)^40 (10)^54 (01)^54 0^2 (10)^41 1^2 (01)^6 0^2 ... 1)^3 (10)^22 1^2 0101 0^2 (10)^10 0^3 (10)^11`
     - final t=268435456 st=A head=6216 w=19554: `1^2 (01)^8 0^4 (10)^3097 (01)^1048 0^2 (10)^10 (01)^8 (10)^1071 1^2 0 (10)^4 (01)^206 (10)^36 1^4 (01)^1261 (10)^76 1^4 (01)^135 0^2 (10)^45 1^2 (01)^126 1^3 (01)^45 (10)^299 1^2 (01)^78 (10)^135 1^2 (01)^196 (10)^56 1^2 (01)^64 (10)^79 11 1^2 (01)^4 1^3 (01)^189 1^3 (01)^71 0^2 (10)^73 1^2 (01)^70 0^2 (10)^72 1^2 (01)^70 0^2 (10)^48 (01)^40 (10)^2 ... 1 (10)^13 1^2 (01)^10 0^2 (10)^7 1^2 (01)^10 `
+- `1RB1LF_1RC1RB_1RD0RB_0LE0LF_---1LD_0LE1LA` (id 60424; alpha 0.507; width 21504; alternating-burst)
+    - recR t=134296827 st=D head=15193 w=15194: `1^3 (01)^4905 1^815 (01)^1376 1^791 (01)^265 1^239 (01)^68 1^29 (01)^22 1^9 (01)^8 1^5 (01)^3 1^5 0 1^2 0`
+    - final t=268435456 st=D head=2121 w=21504: `1^3 (01)^7050 1^1191 (01)^1713 1^1243 (01)^426 1^275 (01)^123 0^2 (10)^40 1^32 (01)^12 1^7 (01)^6 1 0^2 1^2 01 0^2 10`
 
 <details><summary>all members</summary>
 
-`10753`, `21414`, `51276`, `60424`, `63327`
+`10753`, `51276`, `60424`, `63327`
 
 </details>
 
-## C43 — `F7-list-of-counters|*|*|*` (1 machines)
+## C46 — `F7-list-of-counters|*|*|*` (2 machines)
 
-Growth: *; median alpha 0.45 (range 0.45–0.45). Median tape density (fraction of 1s) 0.69. Record pattern: bursty ×1. Dynamics labels: irregular-dyn ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
+Growth: *; median alpha 0.50 (range 0.45–0.50). Median tape density (fraction of 1s) 0.71. Record pattern: alternating-burst ×1, bursty ×1. Dynamics labels: weak-transfer ×1, irregular-dyn ×1. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour).
 
+- `1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC` (id 21414; alpha 0.502; width 25833; alternating-burst)
+    - recR t=134348324 st=B head=18142 w=18143: `(1110)^4 (1101)^10 (1011)^8 (0111)^20 0110 1^3 0 (1101)^16 10 1^3 0 (1101)^8 101110 1^3 0 (1101)^14 101110 1^3 0 (1101)^25 101110 1^3 0 (1101)^7 (1011)^8 (0111011)^3 (1011101)^3 (1101110)^3 1 (1101110)^9 1 (1101110)^7 (1110)^4 (1101110)^16 ([1 (1101110)^3])^6 1 (1101110)^39 (1110)^4 (1101110)^6 (1110)^4 (1101110)^6 ([1 (1101110)^3])^3 (1110)^8 110  ... ^12 (1011101)^14 (1101)^8 10 1^3 0 (1101)^54 `
+    - final t=268435456 st=E head=23313 w=25833: `(1110)^92 (1101)^21 (1011)^16 01 (1101110)^9 1^3 0 (1101)^6 101110 (1101)^3 10 1^3 0 (1101)^16 (1011101)^10 (1101)^8 10 1^3 0 (1101)^20 (1011101)^14 (1101)^4 (1011101)^6 (1101)^8 10 1^3 0 (1101)^168 (1011101)^24 (1101)^4 (1011101)^6 (1101110)^3 1 (1101110)^3 (1110)^4 110 1^3 0 (1101)^4 (1011101)^4 (1101)^4 (1011101)^6 (1101)^8 10 1^3 0 (1101)^84 (1 ... 6 (10)^16 (1101010)^6 (10)^8 (1101010)^6 (10)`
 - `1RB1LD_1RC0LA_1LA0RE_1LB1LA_1RF0RB_---0LB` (id 105740; alpha 0.445; width 10758; bursty)
     - recR t=134257255 st=C head=7712 w=7713: `1^3 (011)^3 0^2 1^2 0^2 10 1^3 (011)^5 (101)^4 1001 0^2 1101101110 1^4 0 1^3 0110 1^2 (001)^3 1^4 (001)^3 0 1^3 011011001 0^2 1^2 001 0^2 110 1^2 (001)^4 10110 1^2 001 0^2 (110)^3 0110 1^2 001 0^2 110 1^2 (001)^4 (101)^3 (100)^4 110 1^2 001 0^2 10 1^3 0 1^2 0 1^3 0^2 1^2 001 0^2 110 1^2 (001)^4 0 1^2 0^2 110110 1^3 0 1^2 0 1^4 001 0^2 10 1^3 (011)^6 10 1^2 0^2 1^6 0 1^3 0 1^2 0^2 10 1^3 (011)^3 0^`
     - final t=268435456 st=B head=595 w=10758: `1^3 (011)^3 1 0^2 110 1^2 001 0^2 10 1^3 0110 1^2 (001)^4 1^2 0^2 110110 1^3 (0110110)^3 010 1^3 (011)^3 00 (1001)^3 0^2 1^2 011 1^2 0^2 1^4 (0010011)^3 0110 1^3 0 1^2 0^2 110 1^3 (011)^4 0^2 (110)^3 (010)^3 1^3 (011)^3 0^2 110 1^2 (001)^4 10 1^2 (001)^3 10110 1^2 001 0^2 110 1^2 (001)^3 10 1^3 (011)^4 001 0^2 1^3 0^2 (110)^3 01 0^2 110 1^3 (011)^3 10110 1^3 0 1^2 (001)^3 10 1^2 0^2 10 1^3 0110 1^`
 
 <details><summary>all members</summary>
 
-`105740`
+`21414`, `105740`
 
 </details>
 
@@ -1096,9 +1162,9 @@ Growth: *; median alpha 0.45 (range 0.45–0.45). Median tape density (fraction 
 
 Sqrt growth but the interior is not well described by repeated blocks (irregular words, small unary numbers, nested motifs). Hypothesis: substitution/fractal-like or small-counter lists.
 
-## C44 — `F8-irregular-sweeper|SQRT|2side|irregular` (23 machines)
+## C47 — `F8-irregular-sweeper|SQRT|2side|irregular` (22 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.46–0.54). Median tape density (fraction of 1s) 0.62. Record pattern: bursty ×13, alternating-burst ×10. Dynamics labels: irregular-dyn ×20, weak-transfer ×3. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Width ~ sqrt(t), growth on both sides, but more than 25% of the tape is not covered by repeated blocks: the interior looks like a sequence of short words (e.g. 76942 `1^10 0 1^3 0 1^15 (0111)^3 ...`). Hypothesis: a bouncer-like sweeping machine whose interior encodes a growing irregular word (e.g. a sequence of counters in unary with small values, or a fractal/substitution-like pattern). Bouncer deciders fail because there is no fixed repeating segment. Needs larger-period macro analysis.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.46–0.54). Median tape density (fraction of 1s) 0.63. Record pattern: bursty ×12, alternating-burst ×10. Dynamics labels: irregular-dyn ×19, weak-transfer ×3. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** Width ~ sqrt(t), growth on both sides, but more than 25% of the tape is not covered by repeated blocks: the interior looks like a sequence of short words (e.g. 76942 `1^10 0 1^3 0 1^15 (0111)^3 ...`). Hypothesis: a bouncer-like sweeping machine whose interior encodes a growing irregular word (e.g. a sequence of counters in unary with small values, or a fractal/substitution-like pattern). Bouncer deciders fail because there is no fixed repeating segment. Needs larger-period macro analysis.
 
 - `1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC` (id 2968; alpha 0.502; width 23553; alternating-burst)
     - recR t=134232400 st=B head=16659 w=16660: `1^12 (01)^3 110 1^3 (01)^6 1^2 0 1^7 0101010 1^3 (01)^4 110 1^3 (01)^8 110 1^3 (01)^4 110 1^3 0 1^5 (01010111)^3 110 1^3 (01)^4 1^6 0 1^3 (01)^14 110 1^5 01110101010 1^5 (01)^4 1^4 01010 1^3 (01)^3 (1101)^4 1^4 (01)^4 110 1^3 (01)^3 1^4 0 1^3 (01)^4 1^4 0 1^3 (01)^4 1^8 0 1^3 0 1^5 (01)^4 1^4 0 1^3 (01)^10 1^4 (01)^4 1^4 0 1^3 (01)^8 1^2 (01)^3 1^1 ... 1^3 0 1^5 (01)^4 1^4 (0111)^6 0101011 (101010`
@@ -1112,11 +1178,11 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 <details><summary>all members</summary>
 
-`2968`, `8646`, `24506`, `31128`, `36364`, `42815`, `48565`, `54596`, `54866`, `55079`, `76942`, `83242`, `87199`, `120990`, `127908`, `132972`, `135173`, `139962`, `152404`, `154458`, `172963`, `173393`, `174142`
+`2968`, `8646`, `24506`, `31128`, `42815`, `48565`, `54596`, `54866`, `55079`, `76942`, `83242`, `87199`, `120990`, `127908`, `132972`, `135173`, `139962`, `152404`, `154458`, `172963`, `173393`, `174142`
 
 </details>
 
-## C45 — `F8-irregular-sweeper|SQRT|1side|irregular` (12 machines)
+## C48 — `F8-irregular-sweeper|SQRT|1side|irregular` (12 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.51 (range 0.48–0.52). Median tape density (fraction of 1s) 0.80. Record pattern: one-sided-L ×6, one-sided-R ×6. Dynamics labels: irregular-dyn ×11, weak-transfer ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** One-sided growth, t ~ w^2, but the tape is largely a non-periodic sequence of short words (e.g. 75625 `1^11 0 1^15 0 1^3 0 1^11 0 1^7 ...`, looks like a list of small unary numbers). Hypothesis: list-of-small-counters machine (each counter bounded or slowly growing), or substitution/fractal-like structure.
 
@@ -1136,9 +1202,9 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C46 — `F8-irregular-sweeper|SQRT|2side|one-big-block` (11 machines)
+## C49 — `F8-irregular-sweeper|SQRT|2side|one-big-block` (10 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.44–0.51). Median tape density (fraction of 1s) 0.69. Record pattern: bursty ×7, alternating-burst ×4. Dynamics labels: irregular-dyn ×7, weak-transfer ×4. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** One block dominates (exponent >= 16) and the rest is an irregular region. Hypothesis: a bouncer with a complex (non-periodic) 'wall' region, or a counter attached to a long periodic block. Note 103931 and 167030 have identical final tapes (behavioural duplicates up to state renaming / unreached transitions).
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.44–0.51). Median tape density (fraction of 1s) 0.75. Record pattern: bursty ×6, alternating-burst ×4. Dynamics labels: irregular-dyn ×6, weak-transfer ×4. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** One block dominates (exponent >= 16) and the rest is an irregular region. Hypothesis: a bouncer with a complex (non-periodic) 'wall' region, or a counter attached to a long periodic block. Note 103931 and 167030 have identical final tapes (behavioural duplicates up to state renaming / unreached transitions).
 
 - `1RB0RE_1LC0LB_1RD0LB_1RF0LA_1RC---_0RA0LD` (id 31480; alpha 0.5; width 27296; alternating-burst)
     - recR t=134278423 st=D head=19231 w=19232: `010 1^3 0^2 101010 1^3 (01)^4 (1101)^4 010 1^3 (01)^5 1^2 (01)^4 110 1^3 (01)^6 (1101)^3 0101110 1^3 (01)^13 1^2 0 (1011)^3 (10)^10 1^3 ([(01)^9 1^2])^258 (01)^4 (1101110101)^1388 1^2 0 1^3 0^2 10 1^2 0`
@@ -1152,11 +1218,31 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 <details><summary>all members</summary>
 
-`31480`, `45336`, `52729`, `69308`, `88925`, `98995`, `99431`, `103931`, `124153`, `143478`, `167030`
+`31480`, `45336`, `52729`, `69308`, `88925`, `98995`, `103931`, `124153`, `143478`, `167030`
 
 </details>
 
-## C47 — `F8-irregular-sweeper|SQRT|skew|irregular` (5 machines)
+## C50 — `F8-irregular-sweeper|SQRT|*|*` (6 machines)
+
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.47–0.51). Median tape density (fraction of 1s) 0.65. Record pattern: bursty ×5, one-sided-L ×1. Dynamics labels: irregular-dyn ×5, weak-transfer ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
+
+- `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1RF` (id 36364; alpha 0.506; width 24721; bursty)
+    - recR t=134463462 st=B head=17011 w=17012: `(100)^6 (10)^3 0 (111001110011)^162 1^3 0^2 1^7 00100 1^3 0^2 1^15 ([(001)^3 1^6])^991 (001)^3 1^4 (001)^3 1^4 001 0^2 1^5 0^2 1^3 010100 1^3 0^2 1^5 (001)^3 1^6 0^2 1^11 001 0^2 1^11 0^2 1^7 (001)^4 1^12 0^2 1^4 0`
+    - final t=268435456 st=D head=8939 w=24721: `(100)^8 10100 (100111110011)^742 1 0^2 1^3 (010101101011)^203 01010 1^2 (01)^4 1011010 1^2 (01)^8 ([(101)^3 (01)^3])^877 (101)^3 0 (101)^4 0 (101)^3 01011010 1^2 (01)^4 (101)^3 0 1^2 (01)^9 (10)^3 (110)^3 101010 1^2 (01)^3 10 (101)^5 010 1^2 010 1^16 0`
+- `1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RB---` (id 69753; alpha 0.503; width 25845; one-sided-L)
+    - recR t=141395116 st=B head=18675 w=18676: `(10)^42 (01)^955 10 (1001)^631 101 0^2 1 (01101010)^65 (01100101)^239 1 0^2 (10)^3 (11001010)^93 1^2 (01)^3 0^2 1^2 (01)^5 (00110101)^96 0 (1001)^3 0 1^2 0^2 101011 ([0^2 1^2 0^2 (10)^4 11])^76 0^2 1^2 0^2 1 (01101010)^70 0 1^2 0^2 101 (0110)^3 (10)^6 0 ([1^2 0^2 1^2 (01)^4 00])^38 1^2 0^2 1^2 (01)^4 0^2 1^2 01 0^2 10 1^2 01 0^2 1^2 (01)^5 0^2 1^2  ... 101 0^2 1^2 010 (1001)^3 0 1^2 (01)^3 0^2 1 (`
+    - final t=268435456 st=D head=4931 w=25845: `(10)^1620 (01)^659 10 (1001)^92 (10)^3 (1110)^576 1^5 0 1^3 (01)^3 (1101)^4 0^2 (11111110)^236 1^9 ([0 1^3 0 1^11])^157 0 1^5 0111010 ([1^3 (01)^5 110])^30 1^3 (01)^5 1101110 1^7 0 1^5 0 1^9 ([(0111)^3 1^4])^118 (0111)^3 11110 1^5 (01110101)^94 1^2 (01)^3 1^8 (01111111)^95 010 1^7 0 1^13 0 1^5 0 ([1^3 010 1^5 01110])^75 1^3 010 1^5 (0111)^3 0 (10)^ ... ^3 0 1^7 01110111010 1^3 0101 0^2 1^3 (01)^3 `
+- `1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD` (id 75665; alpha 0.5; width 20501; bursty)
+    - recR t=135171393 st=D head=14545 w=14546: `(101)^3734 100 1^3 0 1^2 0^2 (1110)^4 (1100)^3 1^3 01100 1^2 0^2 (1110)^4 1^2 0^2 (1101)^3 1 0^2 1^3 (0110)^4 0 1^3 0 1^2 0^2 (1110)^5 1^2 0^2 1110 1^3 (0110)^3 0 1^3 01100 1^2 0^2 1110 1^3 (0110)^3 011101100 1^2 0^2 1^3 0110 (011001110111)^3 01110 1^2 0^2 1^3 (0110)^3 (0111)^3 0110011001110 1^2 0^2 1^3 (0110)^3 0 1^3 (0110)^4 01110 1^2 0^2 1^3 (01 ... 1100 1^2 0^2 111 (01110110)^3 011001110 1^3 0`
+    - final t=268435456 st=A head=20338 w=20501: `(101)^5270 100 1^2 0^2 11101110 1^2 0^2 110 1^3 (0110)^4 011101100 1^3 0 1^2 0^2 (1110)^4 11001110 1^2 0^2 1^3 01100 1^2 0^2 (1110)^3 1100110011101100 1^2 0^2 1^3 (0110)^4 01110 1^3 0 1^2 0^2 1110 1^3 (0110)^6 0 1^3 011001100 1^3 0 1^2 0^2 (1110)^3 1100 1^3 011001100 1^3 0 1^2 0^2 1110111011001100 1^3 0110 (01100111)^3 01100 1^2 0^2 1110 1^3 (0110) ... ^2 (1110)^3 1100 1^2 0^2 (1110)^4 (1100)^5 1^`
+
+<details><summary>all members</summary>
+
+`36364`, `69753`, `75665`, `99431`, `106785`, `151599`
+
+</details>
+
+## C51 — `F8-irregular-sweeper|SQRT|skew|irregular` (5 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.48–0.53). Median tape density (fraction of 1s) 0.58. Record pattern: bursty ×5. Dynamics labels: weak-transfer ×3, irregular-dyn ×2. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Skewed sqrt growth with irregular interiors (e.g. 103399 `1^23 0^2 1010 1^10 0^2 1010 1^24 ...`): a list of small numbers with separators.
 
@@ -1176,27 +1262,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C48 — `F8-irregular-sweeper|SQRT|*|*` (4 machines)
-
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.47–0.50). Median tape density (fraction of 1s) 0.66. Record pattern: bursty ×3, one-sided-L ×1. Dynamics labels: irregular-dyn ×3, weak-transfer ×1. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
-
-- `1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RB---` (id 69753; alpha 0.503; width 25845; one-sided-L)
-    - recR t=141395116 st=B head=18675 w=18676: `(10)^42 (01)^955 10 (1001)^631 101 0^2 1 (01101010)^65 (01100101)^239 1 0^2 (10)^3 (11001010)^93 1^2 (01)^3 0^2 1^2 (01)^5 (00110101)^96 0 (1001)^3 0 1^2 0^2 101011 ([0^2 1^2 0^2 (10)^4 11])^76 0^2 1^2 0^2 1 (01101010)^70 0 1^2 0^2 101 (0110)^3 (10)^6 0 ([1^2 0^2 1^2 (01)^4 00])^38 1^2 0^2 1^2 (01)^4 0^2 1^2 01 0^2 10 1^2 01 0^2 1^2 (01)^5 0^2 1^2  ... 101 0^2 1^2 010 (1001)^3 0 1^2 (01)^3 0^2 1 (`
-    - final t=268435456 st=D head=4931 w=25845: `(10)^1620 (01)^659 10 (1001)^92 (10)^3 (1110)^576 1^5 0 1^3 (01)^3 (1101)^4 0^2 (11111110)^236 1^9 ([0 1^3 0 1^11])^157 0 1^5 0111010 ([1^3 (01)^5 110])^30 1^3 (01)^5 1101110 1^7 0 1^5 0 1^9 ([(0111)^3 1^4])^118 (0111)^3 11110 1^5 (01110101)^94 1^2 (01)^3 1^8 (01111111)^95 010 1^7 0 1^13 0 1^5 0 ([1^3 010 1^5 01110])^75 1^3 010 1^5 (0111)^3 0 (10)^ ... ^3 0 1^7 01110111010 1^3 0101 0^2 1^3 (01)^3 `
-- `1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD` (id 75665; alpha 0.5; width 20501; bursty)
-    - recR t=135171393 st=D head=14545 w=14546: `(101)^3734 100 1^3 0 1^2 0^2 (1110)^4 (1100)^3 1^3 01100 1^2 0^2 (1110)^4 1^2 0^2 (1101)^3 1 0^2 1^3 (0110)^4 0 1^3 0 1^2 0^2 (1110)^5 1^2 0^2 1110 1^3 (0110)^3 0 1^3 01100 1^2 0^2 1110 1^3 (0110)^3 011101100 1^2 0^2 1^3 0110 (011001110111)^3 01110 1^2 0^2 1^3 (0110)^3 (0111)^3 0110011001110 1^2 0^2 1^3 (0110)^3 0 1^3 (0110)^4 01110 1^2 0^2 1^3 (01 ... 1100 1^2 0^2 111 (01110110)^3 011001110 1^3 0`
-    - final t=268435456 st=A head=20338 w=20501: `(101)^5270 100 1^2 0^2 11101110 1^2 0^2 110 1^3 (0110)^4 011101100 1^3 0 1^2 0^2 (1110)^4 11001110 1^2 0^2 1^3 01100 1^2 0^2 (1110)^3 1100110011101100 1^2 0^2 1^3 (0110)^4 01110 1^3 0 1^2 0^2 1110 1^3 (0110)^6 0 1^3 011001100 1^3 0 1^2 0^2 (1110)^3 1100 1^3 011001100 1^3 0 1^2 0^2 1110111011001100 1^3 0110 (01100111)^3 01100 1^2 0^2 1110 1^3 (0110) ... ^2 (1110)^3 1100 1^2 0^2 (1110)^4 (1100)^5 1^`
-- `1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC` (id 106785; alpha 0.474; width 15419; bursty)
-    - recR t=134233949 st=C head=10919 w=10920: `11101 0^3 1^2 0 1^4 01 0^3 110 1^3 (01)^4 11010 1^3 0101 0^2 111010 1^3 0101110 1^3 01 0^2 1^3 0 (101)^3 1^4 01 0^2 1^5 (01)^3 11010 1^3 (01)^3 1^2 0^2 1^3 01 0^2 1^4 001 0^2 1^2 010 1^4 0101 0^3 1^2 0^2 1^5 010 1^4 01 0^2 (110)^3 010 1^3 (01)^8 (00011)^3 00 1^2 0^2 110 1^3 0 (1001)^3 10 1^2 0 1^5 010 1^3 01 0^2 11011 0^2 1^4 0^2 1^2 0101 0^3 1^2 0 ... 3 0^2 (111010)^3 0^2 101 1^2 0101 1^2 01 0^3 `
-    - final t=268435456 st=B head=8900 w=15419: `11101 0^3 1^2 0 1^4 01 0^3 110 1^3 (01)^4 11010 1^3 0101 0^2 111010 1^3 0101110 1^3 01 0^2 1^3 0 (101)^3 1^4 01 0^2 1^5 (01)^3 11010 1^3 (01)^3 1^2 0^2 1^3 01 0^2 1^4 001 0^2 1^2 010 1^4 0101 0^3 1^2 0^2 1^5 010 1^4 01 0^2 (110)^3 010 1^3 (01)^8 (00011)^3 00 1^2 0^2 110 1^3 0 (1001)^3 10 1^2 0 1^5 010 1^3 01 0^2 11011 0^2 1^4 0^2 1^2 0101 0^3 1^2 0 ...  011010 1^2 0 (10111)^3 010 1^4 (011101)^4 01`
-
-<details><summary>all members</summary>
-
-`69753`, `75665`, `106785`, `151599`
-
-</details>
-
-## C49 — `F8-irregular-sweeper|SQRT|1side|one-big-block` (4 machines)
+## C52 — `F8-irregular-sweeper|SQRT|1side|one-big-block` (4 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.46–0.49). Median tape density (fraction of 1s) 0.97. Record pattern: bursty ×2, one-sided-R ×1, one-sided-L ×1. Dynamics labels: irregular-dyn ×4. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** As SQRT|skew|one-big-block but one-sided; e.g. 82729 has a strictly repeating motif `1^2 0 1^5 (011)^5 1` -- likely a bouncer with a long period, worth trying bouncer deciders with block size 15+.
 
