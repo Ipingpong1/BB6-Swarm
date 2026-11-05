@@ -29,7 +29,13 @@
 - `sweep.py` / `sweep_batch.py` (parameter sweeps of shapes; weak triage)
 - `fammap.py`, `onepar.py`, `onepar_batch.py` (**one-parameter macro maps by exact simulation** — the tool
   that exposed the overflow-type recurrences of 101957 / 31371)
-- `m101957.c`, `m17454.c` (machine-specific macro-map programs)
+- `cfammap.c` (**fast generic one-parameter family map** in C: `cfammap <machine> "<key with one @>" N0 N1 maxsteps`)
+- `census.py` + `census_report.py` (family census over all holdouts -> `analysis/s3-census.md`), `recheck_nohalt.py`,
+  `shallow.py` (depth of the residue-class structure of a family map)
+- `overflow_fit.py`, `ofit_c.py` (detect overflow-type maps: halting set {2^k - c}, fits per 2-adic class)
+- `prove_rule.py` (prove one macro rule LHS -> RHS with the prover, verify rules-only with ccheck)
+- `m101957.c`, `m31371.c`, `m17454.c`, `m17454lvl.c` (machine-specific macro-map / level programs)
+- `halt_search.py` (accelerated halting search; weak, see notes)
 - `gen_dev.py` (random development / soundness sets)
 
 ## Validation summary (see notes/s3-counters.md)
