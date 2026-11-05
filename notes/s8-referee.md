@@ -93,6 +93,21 @@ Verdict: **no loophole found by reading**, but the surface is large (expression 
 normalisation). Fuzzing on real certificates is mandatory before any ACCEPT from me; I will also
 re-check every s3 claim by direct simulation of the symbolic path on concrete small exponents.
 
+### s4 `tools_s4/check_cert.py` (accelerated macro-machine simulation with proven rules), read in full at bf2f924
+HALT or NONHALT via: (a) a verified rule with no decreasing count matching the concrete configuration,
+(b) in-block LOOP of the macro step, (c) SWEEP: chain step over the infinite 0-block in the same state/direction.
+* Rule verification = symbolic simulation over a window with affine counts; peeling needs count ≥ 1
+  provably; chain steps are valid for any count; reading past the window fails; halting/looping
+  inside a rule fails; earlier rules are applied the maximal affine number of times with divisibility
+  and comparability checks (else fail). End window compared exactly. Sound.
+* (a) is sound: the rule takes ≥1 base step (loops ≥ 1, each loop a macro step or ≥1 application of a
+  rule with a decreasing count), and after it the same window with larger-or-equal counts matches again
+  while the rest of the tape is never read. (b),(c) are standard and correct.
+* Concrete matching refuses INF counts for var blocks and requires exact fixed counts (conservative).
+Verdict: **no loophole found by reading**. Caveat: this is 500+ lines of symbolic machinery; the HALT
+step counts are polynomials I did not re-derive (irrelevant to NONHALT soundness). I will run the
+s4 pipeline on the strong set (every machine must come back HALT or UNDECIDED, never NONHALT).
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
