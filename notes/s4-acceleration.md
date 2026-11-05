@@ -192,3 +192,49 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   runs are not independently replayed). Any halt there would have been re-verified by direct simulation.
 - Files: `analysis/s4_cmacro_pass.txt` (raw: id k off machine status steps loops blocks),
   `analysis/s4_cmacro_pass.md` (table).
+
+### Deep runs, round 2 (fixed throttle, 100 CPU-s each) — final
+- **139/139 still running: 0 HALT, 0 INF.** Best of both rounds: reach min 1e14, median 1e1733, max
+  1e68913 steps (51 machines > 1e10000). 54 machines with proven residue/affine macro maps.
+  Report: `analysis/s4_deep_runs.md`, data `analysis/s4_deep_runs.jsonl` (per machine: final tape,
+  GRules, top rules, time series).
+- Proven map ratios (growth factor of the main counter in a GRule; "rule exists", not a complete map):
+  3/2: 16 machines (incl. 9785 Antihydra, 24009, 116538, 48709, 89542, 175628, 38519, 20053, 55074, ...),
+  8/3: 166535, 103424, 104936, 58362; 10/3: 116343, 145615, 47099, 78977 (a sibling-like family);
+  4/3: 48788, 141950, 152969; 3/4: 96840, 134427, 36498; 5/2: 101957 (= s3's t=0 case 5N/2);
+  2/3: 15414; 31/10: 66813.
+
+## SUMMARY (s4-acceleration) — for the human reviewer
+
+**Bottom line: no holdout was found to halt, and I make no HALT/NONHALT claim on any holdout**
+(`results/s4-acceleration.jsonl` is empty on purpose). What this session delivers:
+
+1. **Accelerated simulator with proven rules + independent checker** (`tools_s4/accel.py`,
+   `tools_s4/check_cert.py`, see `tools_s4/README.md`). Diff rules (iterated in closed form, nested
+   levels), residue-split general rules (exact Collatz-like maps), exact step counts. Validated by
+   reproducing published records exactly, with checker-verified certificates in
+   `analysis/s4_validation_certs/`: BB(5) 47,176,870/4098; Ligocki 2007 S=3.00232e1730;
+   e21132 machine S=3.80914e21132; Kropitz 2010 S=7.41207e36534, Sigma=3.51474e18267.
+2. **Soundness**: 0 violations on: 1600 random-halter runs; mutants of known long halters (121 exact
+   HALT); s8's strong macro set (276 exact HALT at 6e9..1.3e13); s8's own run of my pipeline on its
+   strong set (388 exact HALT, 0 NONHALT). Tampered certificates are rejected. s8-referee reviewed the
+   checker (all revisions): no loophole found.
+3. **Coverage of all 608 holdouts (no halt anywhere):**
+   - pass 1, all 608, ~10 s each (`analysis/s4_pass1_summary.jsonl`);
+   - deep accelerated runs of the 139 accelerable machines: median 1e1733, max 1e68913 steps;
+   - cmacro over the 469 non-accelerated machines: min 4.3e9, median 4.2e10, max 8.6e17 steps
+     (~20-150x beyond the other sessions' direct runs).
+   These reach figures are prover/cmacro outputs, NOT certificates.
+4. **Certified lower bounds** (re-checkable with check_cert.py, exact step counts):
+   - 127123: no halt within the first 1.73326e369 steps (s5's phase-reduction machine);
+   - 155226: no halt within the first 1.90259e79981 steps, i.e. past its second countdown refill.
+5. **Leads** (structure, not proofs): 155226 refills its countdown with x0 ~ 2.8e39990 instead of
+   halting (next decision point unreachable); the proven residue maps listed above (x10/3 family
+   116343/145615/47099/78977 looks new); 74998 has a frozen `01^(1.4e445)` block next to a x3/2
+   iteration; 24009's side counter drifts at ~-0.75/iteration from 1.05e8 (halting would need ~1.4e8
+   more x3/2 iterations on 1e7-digit numbers).
+6. **Failure modes / limits** (important): the local-window prover does nothing for ~57% of holdouts:
+   F3 log counters (0/89 accelerated), F7 lists of counters (4/181), F8 irregular (0/59). It cannot
+   capture a sweep over an unbounded list of counters or binary-counter carries. For Collatz-like
+   machines, reach is limited by big-integer arithmetic (quadratic), far below specialised Cryptid
+   searches (e.g. Antihydra is known far beyond my 1e51401 steps).
