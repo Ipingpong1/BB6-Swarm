@@ -46,3 +46,24 @@ another regime (probably a refill like 155226).
 
 All three are recovered automatically, consistent with the published descriptions
 (`C(a,b,c) = $ 1^2a+1 C> 0^2b 1^c 01 $` etc. in sligocki's validator tests).
+
+## The three big core groups (39 machines): 5-state core + rare excursion into the halting state
+
+`analysis/core_groups.json`: machines agreeing on all transitions used > 1000 times in 2^28 steps.
+
+| group (sibling) | size | core table (`???` = varies between members) | rare entry into F | visits to F in 2^29 steps | entry context |
+|---|---|---|---|---|---|
+| around 65180 (S01) | 14 | `1RB0LC_0RC0RB_1LD0RE_0LE???_1LA0LB_???---` | D1 -> F | 2-7 (65180: t=39735, 6.9e6, 2.29e8, 3.56e8, 4.08e8) | always `0010[0]1010` (state C after F0) |
+| around 9129 (S02) | 13 | `1RB0LC_0RC???_1RD0RE_1LE0RA_0LA0LE_???---` | B1 -> F | 2-7 (9129: t=40900, 612167) | always `0100[0]0100` |
+| around 13768 (S03) | 12 | `1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA???_???---` | E1 -> F | 1-6 (13768: t=49250, 1.87e7, 1.89e7) | always `0101[0]0100` |
+
+- In all 39 machines the halting transition is F1 and F is entered only through the one rare transition
+  (X1 -> F), always with a 0 under the head afterwards, always in the same local context, at sparse and
+  irregular times. Members differ only in what X1 writes/moves and what F0 does on these rare excursions.
+- The core's sweep dynamics: one-sided sqrt growth, phase-rotating blocks (`(1000)^a (0001)^b (0010)^c`
+  ...), windowed coarse transfer ratio ≈ 8/3 (S02, S03), i.e. non-integer => possibly Collatz-like.
+- Reading: the halting question for each group is "does the core ever perform X1 in a context where the
+  next cell is 1?". Because the excursion times look irregular and the core ratio is non-integer, this
+  may well be Cryptid-like; but the single fixed entry context suggests trying a halting-context
+  invariant (prove X1 only happens inside a specific periodic block) with CPS/FAR-style methods using the
+  core's block structure (block length 4) as the alphabet.
