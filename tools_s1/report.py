@@ -45,7 +45,8 @@ FAMILY_TXT = {
 def family_of(f):
     dyn = f["dynf"]["dyn"]
     g = f.get("gbin")
-    if (f.get("cryptid_flag") or "").startswith("KNOWN") or dyn == "collatz-like" or f["dynf"].get("macro_collatz"):
+    if (f.get("cryptid_flag") or "").startswith("KNOWN") or dyn == "collatz-like" or f["dynf"].get("macro_collatz") \
+            or (f.get("phase") or {}).get("phase_class") == "phase-collatz":
         return "F1-cryptid-like"
     mg = f["dynf"].get("macro_growth") or 0
     if dyn in ("multiplicative", "divisive") or (dyn in ("conservative", "additive") and mg >= 1.9 and abs(mg - round(mg)) <= 0.1):
@@ -366,12 +367,10 @@ def main():
         if f["family"] == "F8-irregular-sweeper" and (f.get("unary_list") or {}).get("genuine"):
             sub = "unary-list"
         ph = f.get("phase") or {}
-        if f["family"] == "F2-exponential-counter" and ph.get("stage_label"):
-            lab = ph["stage_label"].split(":")[-1]
-            if lab.startswith("irregular"):
-                sub = "phase-irregular"
-            elif lab.startswith("clean-x") or lab.startswith("additive"):
-                sub = "phase-clean"
+        if f["family"] == "F2-exponential-counter" and ph.get("phase_class") in ("phase-irregular", "phase-clean"):
+            sub = ph["phase_class"]
+        if f["family"] == "F1-cryptid-like" and ph.get("phase_class") == "phase-collatz":
+            sub = "phase-x%s" % ph.get("phase_ratio")
         if f["family"] == "F3-log-counter":
             bt = f.get("burst_time_ratio")
             if bt and 1.9 <= bt["median"] <= 2.05 and bt["max"] - bt["min"] <= 0.4:
@@ -469,8 +468,8 @@ def main():
             t.append("rare-near-halt(%d visits, %d context%s)" % (nhf["visits_to_halting_state"], nhf["distinct_local_contexts"],
                                                                 "" if nhf["distinct_local_contexts"] == 1 else "s"))
         ph = f.get("phase")
-        if ph and ph.get("stage_label") and ph["stage_label"] != "few-phases":
-            t.append("phase-level:%s" % ph["stage_label"])
+        if ph and ph.get("phase_class"):
+            t.append("%s(%s%s)" % (ph["phase_class"], ph.get("stage_label"), ", " + ph["rule_label"] if ph.get("rule_label") not in (None, "no-simple-rule") else ""))
         ls = f.get("late_stats")
         if ls:
             lg = lambda x: round(math.log2(x))
@@ -672,17 +671,17 @@ def main():
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
-    phs = [(m, f) for m, f in feats.items() if f["family"].startswith("F2") and (f.get("phase") or {}).get("stage_label")]
+    phs = [(m, f) for m, f in feats.items() if (f.get("phase") or {}).get("phase_class")]
     if phs:
-        cnt_l = collections.Counter(("irregular" if f["phase"]["stage_label"].split(":")[-1].startswith("irregular") else
-                                     "clean" if f["phase"]["stage_label"].split(":")[-1].startswith(("clean-x", "additive")) else
-                                     f["phase"]["stage_label"].split(":")[-1].split("(")[0]) for m, f in phs)
-        irr = [(m, f) for m, f in phs if f["phase"]["stage_label"].split(":")[-1].startswith("irregular")]
-        cln = [(m, f) for m, f in phs if f["phase"]["stage_label"].split(":")[-1].startswith(("clean-x", "additive"))]
-        L.append("  - **Phase-level check of F2** (shape-change trace to 2^32, `analysis/phase_level.jsonl`; growth of the counters between successive runs of the main sweep rule): %s. "
-                 "Clean (constant integer ratio or increment — consistent with a real exponential counter) (%d): %s. "
-                 "**Irregular** (plateaus + jumps of varying factor; the integer sweep ratio does not make these exponential counters — possibly Collatz-like at the phase level, e.g. 25239, 279) (%d): %s." % (
-                     ", ".join("%s %d" % kv for kv in cnt_l.most_common()), len(cln), ids(cln), len(irr), ids(irr)))
+        byc = collections.defaultdict(list)
+        for m, f in phs:
+            byc[f["phase"]["phase_class"]].append((m, f))
+        L.append("  - **Phase-level check of the sweep-level 'exponential counters'** (all %d machines that had an integer sweep ratio; shape-change trace to 2^32, `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. "
+                 "**Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio (moved to F1) (%d): %s. "
+                 "Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (%d): %s. "
+                 "**Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (%d): %s. Too few stages in 2^32 steps to tell (%d)." % (
+                     len(phs), len(byc["phase-collatz"]), ", ".join("`%s` (x%s)" % (f["id"], f["phase"]["phase_ratio"]) for m, f in sorted(byc["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
+                     len(byc["phase-clean"]), ids(byc["phase-clean"]), len(byc["phase-irregular"]), ids(byc["phase-irregular"]), len(byc["phase-unknown"])))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
              and f["near_halt"]["distinct_local_contexts"] == 1]
@@ -807,6 +806,8 @@ def main():
         hk = hyp.get(k) or hyp.get("%s|%s|%s" % (g, side, sub)) or {}
         if sub == "unary-list":
             hk = {"long": "The tape is mostly a list of unary numbers `1^a 0 1^b 0 ...` with small, varying entries (often all odd, or of the form 4k+3 / 2^k-1, e.g. 75625 `3 7 11 15 3 11 7 ...`). Hypothesis: a queue / tag-system-like process or a binary-carry ('ruler') sequence written in unary; each sweep rewrites a few entries near the active end. Worth checking whether the entry sequence follows a simple substitution rule."}
+        if sub.startswith("phase-x"):
+            hk = {"long": "Integer transfer at sweep level in exponent units (so first classified as exponential counters), but the stage totals grow by a constant NON-integer factor (%s, stable to < 0.3%% over 5-10 stages of a 2^32 shape-change trace). Example 65944: one block 1^N is rewritten into (011)^(N/2) and back into 1^(3N/2 + c): 3140 → 4715 → 7076 → 10622 → 15938 → 23912 → 35873 → 53813 → 80720, with parity-dependent leftovers (`1^2 0 1^2` tails). This is the x → 3x/2 (+ parity-dependent offset) structure of Antihydra-type Cryptids: whether the machine halts depends on the parity sequence of an exponentially growing number. The cell-unit sweep ratio (3/2) already hinted at this. **Likely Cryptid-like; low priority for direct proofs unless a new idea.**" % sub[len("phase-x"):]}
         if sub == "phase-irregular":
             hk = {"long": "Sweep-level rule is an integer transfer (the F2 criterion), but at the phase level (configurations at the start of each sweep-rule run, from a 2^32 shape-change trace) the growth of the counters between stages is irregular: plateaus of nearly constant total followed by jumps of varying factor (e.g. 25239: ×1.50, ×3.01, ×1.73, ×1.13, ×1.50; 279: counters shrink by ×3/4 per phase and are refilled ×3). Hypothesis: residue-dependent macro maps (division by 2 or 4 between phases) — possibly Collatz-like despite the integer sweep ratio. Treat the 'exponential counter' label as unverified."}
         elif sub == "phase-clean":

@@ -1,9 +1,9 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 08:50)
+## TL;DR for other sessions (updated 10:10)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
-- 8 behaviour families (55 clusters): cryptid like 64, exponential counter 113, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
+- 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
 - Known Cryptids on the list: 9785 Antihydra, 24009 (mxdys), 166535 (racheline). The automatic
   sweep-level transfer-ratio detector recovers all three (3/2, 3/2, 4/3) and flags ~60 more machines
   as Collatz-like (non-integer ratio), split by resemblance (antihydra-like / countdown-with-refills /
@@ -13,7 +13,12 @@
 - 39 holdouts are three 5-state cores (core groups around 65180, 9129, 13768) + a rarely used state
   holding the halting transition, entered only 1-7 times in 2^29 steps and always in one local context.
   One argument per core could settle 12-14 machines each.
-- Good proof targets: F2 (integer-ratio transfer => exponential counters), F3 `doubling-records`
+- **F2 caveat (10:10):** the integer sweep ratio is not enough. Phase-level check (shape-change traces to
+  2^32) of all 113 former F2 machines: 14 are Collatz-like at the phase level (stage totals x3/2 or x4/3,
+  stable to < 0.3%; e.g. 65944: 3140 -> 4715 -> 7076 -> ... -> 80720) and moved to F1 (cluster
+  `phase-x3/2`); 24 phase-clean (real counters, e.g. 15252 x0' = 2 x0 + 14), 37 phase-irregular
+  (unverified, e.g. 25239, 279), 38 too few stages to tell.
+- Good proof targets: F2 `phase-clean` (integer-ratio transfer => exponential counters), F3 `doubling-records`
   (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
   validator (see "Certificate route" below).
 - No machine halted in any run: all 608 to 2^36 = 6.9e10 steps (validated macro simulator), plus
@@ -279,3 +284,23 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   runs); normal-mode output unchanged (byte-identical regression check). `tools_s1/phase_configs.py`
   turns these traces into macro configurations (macro_fit.py-compatible) and stage totals/ratios.
   Running on all 113 F2 machines to 2^32 (started 08:58).
+
+### 09:50–10:10 — phase-level check of F2 (results)
+- Shape-change traces (2^32) for all 113 F2 machines -> `analysis/phase_level.jsonl`.
+- First attempt (stage totals + plateau ratios only) was wrong for 15252, a known clean doubling counter
+  (x0: 10 -> 34 -> 82 -> ... -> 12274, x0' = 2 x0 + 14): the total includes a constant 1963-cell block, so
+  total ratios drift. Exact macro_fit.py also fails there (stage resets are outliers for least squares).
+  Fixed with a robust per-coordinate rule test (x' = a x + b per residue class of x mod q; a class only
+  counts with >= 3 supporting pairs; >= 3 distinct x; constant coordinates excluded) - earlier versions
+  produced spurious 11/2, 11/4, 1/4 slopes on coordinates that are constant within a stage.
+- Classes: phase-collatz 14 (stable non-integer stage ratio 3/2 x11, 4/3 x3, incl. ratios that are powers
+  of the base when a stage boundary is missed, e.g. 160156: 1.5014, 1.5016, 2.2519 = 1.5^2, 1.5),
+  phase-clean 24, phase-irregular 37, phase-unknown 38. All 14 phase-collatz machines have a
+  non-integer CELL-unit sweep ratio (3/2 or 4/3) while the exponent-unit ratio was integer (3 or 1/2):
+  e.g. 65944 loses 2 ones and gains one `011` block per sweep. Non-integer cell ratios alone are not
+  enough, though (180438 8/5, 132224 4/3, 180047 10/7 are additive at phase level).
+- Family rule: phase-collatz -> F1 (sub-cluster `phase-x3/2`); F2 sub-clusters `phase-clean` /
+  `phase-irregular`. F1 64 -> 78, F2 113 -> 99. Sibling-edge consistency unchanged (305/335); k-means ARI
+  0.54 (all features) / 0.20 (structural).
+- Non-integer per-residue coordinate rules (e.g. 2/3 with two residue classes) are still easy to fit by
+  accident and are only reported in the data, not used for labels.

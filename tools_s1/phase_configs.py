@@ -6,9 +6,15 @@ abstracted) on its side, i.e. the start of a run of some sweep rule. For every (
 with >= 8 events we output the exponent vectors (cells per big token) of its events; the key with the most
 events is reported first. Output lines are compatible with macro_fit.py (field macro_configs), plus
 stage statistics: totals = sum of big-token cells per event of the main key, and ratios of successive totals.
+coord_rules: robust per-coordinate rules x' = a*x + b (per residue class of x mod q for a = p/q);
+phase_class: phase-collatz / phase-clean / phase-irregular / phase-unknown (see phase_class()).
 Usage: python3 phase_configs.py analysis/clusters.json trace.jsonl > phase.jsonl
 """
 import json, sys, collections, math
+from fractions import Fraction
+
+# candidate slopes for per-coordinate rules x' = a*x + b
+SLOPES = sorted({Fraction(p, q) for q in (1, 2, 3, 4) for p in range(1, 13) if Fraction(p, q) <= 8})
 
 BIG = 4
 
@@ -24,6 +30,79 @@ def parse_tokens(s):
         else:
             out.append([b, c])
     return out
+
+def coord_rules(mc, minx=8, mincov=0.6, maxpairs=400, maxcoords=12):
+    """Robust per-coordinate rule detection on successive macro configurations: for each coordinate j and
+    slope a = p/q, collect q*x'_j - p*x_j (= q*b) over pairs with x_j >= minx; a rule holds if the most
+    common b (one residue class) or the two most common b (two classes, for non-integer a) cover >= mincov
+    of the pairs. Resets between stages are outliers and only lower the coverage. Uses the last maxpairs
+    pairs and the maxcoords coordinates with the largest final values. Returns the best rule per coordinate."""
+    vecs = [v for t, v in mc][-(maxpairs + 1):]
+    n = min((len(v) for v in vecs), default=0)
+    if n == 0:
+        return []
+    coords = sorted(range(n), key=lambda j: -vecs[-1][j])[:maxcoords]
+    out = []
+    for j in sorted(coords):
+        pairs = [(a[j], b[j]) for a, b in zip(vecs, vecs[1:]) if a[j] >= minx]
+        if len(pairs) < 4:
+            continue
+        best = None
+        if len({x for x, y in pairs}) < 3:
+            out.append({"coord": j, "a": "const", "b": [], "classes": 0, "coverage": 1.0, "pairs": len(pairs)})
+            continue
+        for a in SLOPES:
+            p_, q_ = a.numerator, a.denominator
+            # per residue class of x mod q: the most common q*b; a genuine residue split for non-integer a
+            byres = collections.defaultdict(collections.Counter)
+            for x, y in pairs:
+                byres[x % q_][q_ * y - p_ * x] += 1
+            if q_ > 1 and len(pairs) < 4 * q_:
+                continue
+            hit, bs, good = 0, [], {}
+            for r in sorted(byres):
+                b, c = byres[r].most_common(1)[0]
+                if c >= 3:              # a residue class only counts if >= 3 pairs share its offset
+                    hit += c
+                    good[r] = b
+                    bs.append("x≡%d: %s" % (r, Fraction(b, q_)) if q_ > 1 else str(Fraction(b, q_)))
+            cov = hit / len(pairs)
+            # distinct x among covered pairs (rules on 1-2 values are meaningless)
+            xs = {x for x, y in pairs if good.get(x % q_) == q_ * y - p_ * x}
+            if cov >= mincov and len(xs) >= 3 and (best is None or cov > best["coverage"] + 1e-9):
+                best = {"coord": j, "a": str(a), "b": bs, "classes": len(good), "coverage": round(cov, 3), "pairs": len(pairs)}
+        if best:
+            out.append(best)
+    return out
+
+def rule_label(rules):
+    """Summarise coordinate rules: the coordinate with the largest slope decides."""
+    rules = [r for r in rules if r["a"] != "const"]
+    if not rules:
+        return "no-simple-rule"
+    r = max(rules, key=lambda r: (Fraction(r["a"]), r["coverage"]))
+    a = Fraction(r["a"])
+    if a == 1:
+        return "additive-rules"
+    if a.denominator == 1:
+        return "rule-x%d" % a.numerator
+    return "rule-%s" % a
+
+def phase_class(stage, rule):
+    """phase-collatz: stage totals grow by a constant NON-integer simple ratio p/q (q <= 4, within 1%);
+    phase-clean: constant integer ratio / constant increment of the totals, or an integer-slope (>= 2) rule on
+    a coordinate; phase-unknown: too few stages; phase-irregular: otherwise."""
+    lab = (stage or "").split(":")[-1]
+    if lab.startswith("clean-ratio-"):
+        r = float(lab[len("clean-ratio-"):])
+        fr = Fraction(r).limit_denominator(4)
+        if fr.denominator > 1 and abs(r - float(fr)) <= 0.01 * r:
+            return "phase-collatz", str(fr)
+    if lab.startswith(("clean-x", "additive")) or (rule or "").startswith("rule-x"):
+        return "phase-clean", None
+    if lab.startswith(("few-stages", "few-phases")) or not lab:
+        return "phase-unknown", None
+    return "phase-irregular", None
 
 def plateaus(tot, jump=1.05):
     """Group successive totals into plateaus (ratio to the previous total < jump); return plateau start totals."""
@@ -60,6 +139,13 @@ def _label(tot):
     md = sorted(dif)[len(dif) // 2]
     if md > 0 and all(abs(x - md) <= 0.05 * md + 2 for x in dif):
         return "additive(+%d)" % md
+    base = min(r)
+    if spread > 0.05 and base > 1.05:
+        # missed stage boundaries merge stages: accept ratios that are integer powers of the base ratio
+        ks = [round(math.log(x) / math.log(base)) for x in r]
+        if all(k >= 1 and abs(x - base ** k) <= 0.01 * x for x, k in zip(r, ks)) and sum(1 for k in ks if k == 1) * 2 >= len(ks):
+            k1 = [x for x, k in zip(r, ks) if k == 1]
+            med, spread = sorted(k1)[len(k1) // 2], 0.0
     if spread <= 0.05:
         k = round(med)
         if k >= 2 and abs(med - k) <= 0.03 * med:
@@ -104,11 +190,17 @@ def main():
             r = [round(b / a, 4) for a, b in zip(tot, tot[1:]) if a > 0]
             out["totals"] = tot[-40:]
             out["total_ratios"] = r[-40:]
+            out["coord_rules"] = coord_rules(mc)
+            out["rule_label"] = rule_label(out["coord_rules"])
             out["stage_label"], P = stage_label(tot)
+            out["phase_class"], out["phase_ratio"] = phase_class(out["stage_label"], out["rule_label"])
             out["plateau_totals"] = P[-20:]
             out["plateau_ratios"] = [round(b / a, 4) for a, b in zip(P, P[1:]) if a > 0][-20:]
             out["other_keys"] = [{"side": k[0], "state": "ABCDEF"[k[1]] if k[1] >= 0 else "*", "n": len(v),
                                   "shape": " ".join(b + ("^n" if c is None else "^%d" % c) for b, c in k[2])[:200]} for k, v in ranked[1:6]]
+        if out.get("macro_configs"):
+            out["n_macro_configs"] = len(out["macro_configs"])
+            out["macro_configs"] = out["macro_configs"][-100:]   # rules above use all of them
         print(json.dumps(out))
 
 if __name__ == "__main__":
