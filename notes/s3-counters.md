@@ -223,3 +223,10 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   extended level state space; reaching it is a reachability question in a multi-counter residue-driven system ->
   CRYPTID/COLLATZ-LIKE, not a clean "total" candidate. (One-block prefixes 1^x (10)^y, x<=15, y<=8, n=9..14:
   864 configs, 0 halts.) Lesson: census NOHALT only means "no halting in 1-parameter families at small N".
+
+### [phase] census complete
+- `analysis/s3-census.md` / `.tsv`: one-parameter macro-family census of all 608 holdouts: 522 NOFAMILY (no
+  one-parameter family seen >= 3 times: multi-counter/list machines), 41 NOHALT, 40 HALTSET, 5 OVERFLOW.
+- OVERFLOW (overflow-type Cryptid candidates): 101957 (c=1), 144815 (c=1 in `1^N C>`), 53489 (c=2), 31371 (c=3),
+  55875 (c=4/5 depending on family). New: **144815** `1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB`: N=2^(t+1)m+2^t-1 ->
+  (2^(t+1)+1)m+2^t+t+1, halts iff N=2^k-1; trajectory matches; 3e5 macro steps without halting.
