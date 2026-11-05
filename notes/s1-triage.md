@@ -3,7 +3,7 @@
 ## TL;DR for other sessions (updated 21:50)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
-- 8 behaviour families (59 clusters): cryptid like 83, exponential counter 94, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7; 16:10-19:30: 175628, 132224, 34042, 147335, 55861 F2 -> F1).
+- 8 behaviour families (58 clusters): cryptid like 84, exponential counter 93, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7; 16:10-19:30: 175628, 132224, 34042, 147335, 55861, 89641 F2 -> F1).
 - Known Cryptids on the list: 9785 Antihydra, 24009 (mxdys), 166535 (racheline). The automatic
   sweep-level transfer-ratio detector recovers all three (3/2, 3/2, 4/3) and flags ~60 more machines
   as Collatz-like (non-integer ratio), split by resemblance (antihydra-like / countdown-with-refills /
