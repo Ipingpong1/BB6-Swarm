@@ -623,3 +623,13 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   2.5004, 2.5001; x' = (5x + c)/2, c = 10, 10, 60 (even x) / 15, 35, 15 (odd x). Merged (phase-collatz 5/2,
   `analysis/stage_maps/89641_k2.tsv`) -> F1 C03 by the existing rule (multiplicative sweep rule, ratio 5 on
   2-cell blocks = 5/2 in cells). Deep-dive entry added. F1 84, F2 93.
+
+### 20:40 — cheap flag: integer block ratio but non-integer CELL ratio
+- 175628 (x3 on 2-cell blocks = 3/2 in cells), 132224 (x2, 4/3), 89641 (x5, 5/2) and 176216 (x3, 4/3) all have a
+  sweep transfer whose block-exponent ratio is an integer (-> labelled multiplicative / F2) while the cell
+  ratio is not. Of the machines labelled F2 before the phase checks: 14 of 34 with a non-integer cell ratio
+  were moved to F1 by the phase / stage checks, against 1 of 74 with an integer cell ratio. Expected rather
+  than independent (stage checks measure cells), but it is a free first flag. New tag
+  `non-integer-cell-ratio(p/q cells, xK blocks)` (51 machines, all families) and a clusters.md bullet listing
+  the 20 remaining F2 machines with it (most with a small share of the top deltas, 0.10-0.65; stage scan
+  irregular / few-stages for all of them so far).

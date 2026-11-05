@@ -553,6 +553,9 @@ def main():
         st = f.get("same_table")
         if st:
             t.append("same-table-as(%s; %s)" % (",".join(st["others"]), st["group"]))
+        trc = f["dynf"].get("transfer") or {}
+        if trc.get("ratio_cells") and "/" in str(trc["ratio_cells"]) and "/" not in str(trc.get("ratio_exp", "")):
+            t.append("non-integer-cell-ratio(%s cells, x%s blocks)" % (trc["ratio_cells"], trc.get("ratio_exp")))
         ph = f.get("phase")
         if ph and ph.get("phase_class"):
             t.append("%s(%s%s)" % (ph["phase_class"], ph.get("stage_label"), ", " + ph["rule_label"] if ph.get("rule_label") not in (None, "no-simple-rule") else ""))
@@ -878,6 +881,20 @@ def main():
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
+    def ncr(f):
+        trc = f["dynf"].get("transfer") or {}
+        return bool(trc.get("ratio_cells")) and "/" in str(trc["ratio_cells"]) and "/" not in str(trc.get("ratio_exp", ""))
+    pre2 = [(m, f) for m, f in feats.items() if (f.get("family0") or f["family"]).startswith("F2") and (f["dynf"].get("transfer") or {}).get("ratio_cells")]
+    if pre2:
+        a = [(m, f) for m, f in pre2 if ncr(f)]
+        b = [(m, f) for m, f in pre2 if "/" not in str(f["dynf"]["transfer"]["ratio_cells"])]     # integer cell ratio
+        rest = sorted([(m, f) for m, f in a if f["family"].startswith("F2")], key=lambda x: idx.get(x[0], 0))
+        L.append("  - **Integer block ratio but NON-integer cell ratio** (blocks of different lengths, e.g. 175628: 2-cell blocks x3 = 3/2 in cells): of the machines labelled F2 before the phase checks, "
+                 "%d of %d with a non-integer cell ratio were moved to F1 by the phase-level / stage checks, against %d of %d with an integer cell ratio (the rest have a non-integer block ratio too). "
+                 "When the transfer runs over the whole counter once per stage, the stage ratio is that cell ratio and the rounding must depend on a residue; so the association is expected (the stage checks measure cells), not an independent confirmation — but it makes the cell ratio a cheap first flag. "
+                 "**Remaining F2 machines with a non-integer cell ratio — Collatz-like candidates until a stage check says otherwise** (tag `non-integer-cell-ratio`; transfer share of top deltas in brackets) (%d): %s" % (
+                     sum(1 for m, f in a if f["family"].startswith("F1")), len(a), sum(1 for m, f in b if f["family"].startswith("F1")), len(b),
+                     len(rest), ", ".join("`%s` (%s, %.2f)" % (f["id"], f["dynf"]["transfer"]["ratio_cells"], f["dynf"]["transfer"].get("frac") or 0) for m, f in rest) or "(none)"))
     phs = [(m, f) for m, f in feats.items() if (f.get("phase") or {}).get("phase_class")]
     if phs:
         byc = collections.defaultdict(list)
