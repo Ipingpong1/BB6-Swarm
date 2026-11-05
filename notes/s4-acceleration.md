@@ -166,3 +166,7 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   an earlier phase, is never touched again; the dynamics is a x3/2 transfer (rules x-2/y+3) on the
   `11^x` block next to it. Collatz-like; the question is what happens if the head ever enters the frozen
   block (it never did up to 6e28125 steps).
+- **155226: certified no halt within the first 1.90259e79981 steps** (2 rules, 6,008,771 loops),
+  i.e. past its second countdown exhaustion/refill: 
+  `python3 tools_s4/check_cert.py analysis/s4_certs/155226_nohalt_before_1.9e79981.json.gz`
+  (checker replay ~20 min; the exact step count has 79,982 digits).
