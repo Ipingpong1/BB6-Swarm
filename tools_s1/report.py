@@ -259,6 +259,13 @@ def main():
             af["dyn_source"] = "anchor(transition %s)" % ("ABCDEF"[an // 2] + str(an % 2) if isinstance(an, int) and an >= 0 else an)
             af["sweep_level"] = {"dyn": base["dyn"], "trace_label": base.get("trace_label")}
             trace[m] = af
+        elif base["dyn"] in ("irregular-dyn", "weak-transfer") and not base.get("coarse_dyn") \
+                and (af.get("coarse_dyn") or "").startswith("w-"):
+            base = dict(base)
+            base["coarse_dyn"] = af["coarse_dyn"]
+            base["windowed_ratio"] = af.get("windowed_ratio")
+            base["coarse_source"] = "anchor(transition %s)" % ("ABCDEF"[an // 2] + str(an % 2) if isinstance(an, int) and an >= 0 else an)
+            trace[m] = base
     for m, f in feats.items():
         f["dynf"] = trace.get(m, {"dyn": "untraced"})
     # optional macro-step fits (tools_s1/macro_fit.py output)
@@ -491,6 +498,13 @@ def main():
         h = (hyp.get(k) or hyp.get("|".join(kk[1:4])) or {}).get("short", "") or FAMILY_TXT[kk[0]][0]
         L.append("| %s | %d | `%s` | %s |" % (cid[k], cnt[k], k, h))
     L.append("")
+    L.append("## Caveats (read before relying on a label)\n")
+    L.append("- All features are measured on a finite window (2^28 or 2^31 steps; traces up to 2^31-2^32). Machines can change regime later: e.g. 155226 runs a deterministic countdown for ~1.4e10 steps and then *refills* it (see `deep_dives.md`).")
+    L.append("- Thresholds (growth bins, 97%%/85%% one-sidedness, exponent classes, transfer-rule coverage) are hand-chosen. Cross-checks: all three known Cryptids land in the Collatz-like family with their published ratios; sibling machines (tables differing in <= 2 transitions) fall in the same family in %d of %d sibling pairs; 52/58 Collatz-like ratios are reproduced when tracing starts 16x later." % (sum(1 for a, b, d in sedges if feats[a]["family"] == feats[b]["family"]), len(sedges)))
+    L.append("- 'Collatz-like' = a sweep-level or macro-level transfer with a non-integer ratio. It is a *signature* shared by known Cryptids, not a proof that a machine is a Cryptid; conversely, Cryptids with other mechanisms will not be flagged.")
+    L.append("- Known-Cryptid matching only covers machines named in sligocki/busy-beaver (wiki.bbchallenge.org was unreachable from this session).")
+    L.append("- Behavioural duplicates / identical macro sequences are empirical observations, not equivalence proofs.")
+    L.append("- No HALT/NONHALT claims are made by this triage; nothing here is a certificate.\n")
     # ---- triage recommendations
     def ids(sel):
         sel = sorted(sel, key=lambda x: idx.get(x[0], 0))
