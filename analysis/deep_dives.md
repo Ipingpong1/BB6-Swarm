@@ -62,6 +62,20 @@ All three are recovered automatically, consistent with the published description
   irregular times. Members differ only in what X1 writes/moves and what F0 does on these rare excursions.
 - The core's sweep dynamics: one-sided sqrt growth, phase-rotating blocks (`(1000)^a (0001)^b (0010)^c`
   ...), windowed coarse transfer ratio ≈ 8/3 (S02, S03), i.e. non-integer => possibly Collatz-like.
+- **Update (2^36, direct simulation of every F0 use):** the entries do not stop, but the context stays
+  fixed. Context shown as 6 cells left / head / 6 cells right, state after F0:
+
+  | machine | entries into F up to 2^36 (t) | context at every entry |
+  |---|---|---|
+  | 9129 | 40,900; 612,167; 47,427,372,048 | `010100[0]010001` C |
+  | 13768 | 49,250; 18,721,953; 18,863,923; 18,742,684,923; 18,747,305,091 | `010101[0]010001` C |
+  | 95904 | 49,250; 390,893,439; 28,530,702,352 | `010111[0]010001` E |
+  | 134083 | 49,250; 5,644,097; 338,646,243; 721,756,932; 5,750,563,490; 25,390,956,309 | `010110[0]010001` E |
+
+  The times agree exactly with the last-use times of the macro simulator's transition counters
+  (`analysis/transition_stats.jsonl`), an independent check of those counters. Gaps grow by factors of
+  ~15 to ~77,000 (9129), so these are rare overflow-type events of the core, not a transient. Of the 42
+  single-context rare near-halt machines, 33 have more entries by 2^36 than by 2^29.
 - Reading: the halting question for each group is "does the core ever perform X1 in a context where the
   next cell is 1?". Because the excursion times look irregular and the core ratio is non-integer, this
   may well be Cryptid-like; but the single fixed entry context suggests trying a halting-context

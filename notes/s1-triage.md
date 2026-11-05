@@ -333,3 +333,9 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   machines with silent halting states (12989, 25839, 65180, ...: one 5-state late core).
 - Running direct traces of the F0 transition (entries into F) for 9129, 13768, 95904, 134083 to 2^36 to
   get the cell-level context of the late entries (started 10:56).
+- Result (11:10): direct traces of every F0 use to 2^36 for 9129, 13768, 95904, 134083: all entries,
+  including the late ones (9129 at 47,427,372,048; 95904 at 28,530,702,352; 134083 at 25,390,956,309;
+  13768 at 18,742,684,923 and 18,747,305,091) happen in exactly one 13-cell context per machine
+  (e.g. 9129 `010100[0]010001` C). Times match the macrosim last-use counters exactly. So the
+  "single entry context" observation survives to 2^36, while "the halting state goes silent" does not.
+  Table in `analysis/deep_dives.md`.
