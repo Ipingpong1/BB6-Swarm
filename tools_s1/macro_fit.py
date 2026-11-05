@@ -77,6 +77,15 @@ def fit_machine(r):
                 if j == d:
                     rows = [((x[0], x[2]), y) for x, y in rows]
                 sol = solve_exact(rows) if len(rows) >= 3 else None
+                # full affine alternative: x_j' = sum_i A_i x_i + c
+                rows_full = [(tuple(Fraction(v) for v in a) + (Fraction(1),), Fraction(b[j])) for a, b in sub]
+                sol_full = solve_exact(rows_full) if len(rows_full) >= n + 2 else None
+                if sol_full and (sol is None or sol_full[1] > sol[1]):
+                    coef, ok = sol_full
+                    fits.append({"res": res, "j": j, "n": len(rows), "coef_full": [str(c) for c in coef], "coef": None, "ok": ok})
+                    tot_ok += ok
+                    tot += len(rows)
+                    continue
                 if sol is None:
                     fits.append({"res": res, "j": j, "n": len(rows), "coef": None, "ok": 0})
                     tot += len(rows)
@@ -105,6 +114,10 @@ def fit_machine(r):
         if f["j"] != d and f["coef"]:
             a, b, c = f["coef"]
             others.append("x%d≡%d: x%d' = %s*x%d + %s*x%d + %s [%d/%d]" % (d, f["res"], f["j"], a, d, b, f["j"], c, f["ok"], f["n"]))
+    for f in fits:
+        if f.get("coef_full"):
+            terms = " + ".join("%s*x%d" % (c, i) for i, c in enumerate(f["coef_full"][:-1]) if c != "0")
+            others.append("x%d≡%d: x%d' = %s + %s [%d/%d, full affine]" % (d, f["res"], f["j"], terms or "0", f["coef_full"][-1], f["ok"], f["n"]))
     out["other_rules"] = others
     # drift of non-dominant coordinates
     drift = {}

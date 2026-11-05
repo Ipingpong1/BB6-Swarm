@@ -10,8 +10,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1^n 0^1 1^3 011^n 1^n 0^1 1^2 0^1 1^1` (side 1, state A)
 - `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 1, 1]; KNOWN CRYPTID: Antihydra (Collatz-like, wiki.bbchallenge.org/wiki/Antihydra; sligocki vali
     - shape `1^n 0^1 1^n 0^1 1^n 0^1` (side 1, state A)
-    - macro map (q=2, exact 67% over 18 macro steps, growth x1.503): x1≡0 (mod 2): x1' = 3/2*x1 + 3  [8/8 exact]; x1≡1 (mod 2): x1' = 3/2*x1 + 16/3  [0/9 exact]
-    - side counters: x1≡0: x0' = 0*x1 + 1*x0 + -1 [8/8]; x1≡1: x0' = 0*x1 + 1*x0 + 2 [9/9]; x1≡1: x2' = 0*x1 + 0*x2 + 4 [9/9]
+    - macro map (q=2, exact 84% over 18 macro steps, growth x1.503): x1≡0 (mod 2): x1' = 3/2*x1 + 3  [8/8 exact]
+    - side counters: x1≡0: x0' = 0*x1 + 1*x0 + -1 [8/8]; x1≡1: x0' = 0*x1 + 1*x0 + 2 [9/9]; x1≡1: x2' = 0*x1 + 0*x2 + 4 [9/9]; x1≡1: x1' = 3/2*x1 + 1*x2 + -1/2 [9/9, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.503 per macro step
 - `1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE` (id 12189, C01) ratio **5/2**, delta [0, 0, 0, 0, 0, 0, -2, 5] on blocks of length [6, 3, 6, 3, 6, 3, 6, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/2, delta [0, 0, 0, 0, 0, 0, -2, 5]
     - shape `011^2 0^1 1^1 0^2 110^2 100110^n 101^n 001101^n 011^n 010011^n 01^2 101^n 001101^n 011^n` (side 1, state B)
@@ -19,8 +19,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)
 - `1RB0LC_0LC1RF_1LE1RD_0RC1RC_0LA1LA_---1RA` (id 13743, C01) ratio **3/2**, delta [6, -4, 0] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -4, 0]
     - shape `1^n 0^1 1^n 0^1 1^n` (side 1, state C)
-    - macro map (q=4, exact 29% over 18 macro steps, growth x1.5035): x1≡1 (mod 4): x1' = 3/2*x1 + 11/2  [5/5 exact]; x1≡3 (mod 4): x1' = 4/3*x1 + 5441/11  [0/12 exact]
-    - side counters: x1≡1: x0' = 0*x1 + -1*x0 + 13 [5/5]; x1≡1: x2' = 0*x1 + 1*x2 + 0 [5/5]; x1≡3: x0' = 0*x1 + -5/9*x0 + 69/7 [0/12]; x1≡3: x2' = 11/12*x1 + 1/5*x2 + 1279/6 [0/12]
+    - macro map (q=4, exact 35% over 18 macro steps, growth x1.5035): x1≡1 (mod 4): x1' = 3/2*x1 + 11/2  [5/5 exact]; x1≡3 (mod 4): x1' = 4/3*x1 + 5441/11  [0/12 exact]
+    - side counters: x1≡1: x0' = 0*x1 + -1*x0 + 13 [5/5]; x1≡1: x2' = 0*x1 + 1*x2 + 0 [5/5]; x1≡3: x2' = 11/12*x1 + 1/5*x2 + 1279/6 [0/12]; x1≡3: x0' = -7/11*x0 + 115/11 [3/12, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.504 per macro step
 - `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (id 17454, C01) ratio **4/3**, delta [0, -3, 4] on blocks of length [1, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]
     - shape `1^n 0^1 1^n 01^n 1^1` (side 1, state C)
@@ -71,8 +71,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.335 per macro step
 - `1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC` (id 53489, C01) ratio **3/2**, delta [3, -2] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
     - shape `1^n 0^1 1^n` (side 1, state C)
-    - macro map (q=3, exact 10% over 21 macro steps, growth x1.5035): x1≡0 (mod 3): x1' = 3/2*x1 + 2115/8  [0/9 exact]; x1≡1 (mod 3): x1' = 7/11*x1 + 5725/12  [0/7 exact]; x1≡2 (mod 3): x1' = 5/2*x1 + 59/5  [0/4 exact]
-    - side counters: x1≡0: x0' = 0*x1 + 1/2*x0 + 385/12 [0/9]; x1≡2: x0' = 0*x1 + 0*x0 + 4 [4/4]
+    - macro map (q=3, exact 20% over 21 macro steps, growth x1.5035): x1≡0 (mod 3): x1' = 3/2*x1 + 2115/8  [0/9 exact]; x1≡1 (mod 3): x1' = 7/11*x1 + 5725/12  [0/7 exact]
+    - side counters: x1≡0: x0' = 0*x1 + 1/2*x0 + 385/12 [0/9]; x1≡2: x0' = 0*x1 + 0*x0 + 4 [4/4]; x1≡2: x1' = 1*x0 + 3/2*x1 + -3/2 [4/4, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.504 per macro step
 - `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA` (id 55074, C01) ratio **3/2**, delta [0, 0, 0, 0, 0, 0, 0, -4, 6] on blocks of length [1, 1, 1, 1, 1, 1, 1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, 0, 0, -4, 6]
     - shape `1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n` (side 1, state A)
@@ -89,7 +89,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1^n 0^3 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n` (side -1, state D)
 - `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492, C03) ratio **7/2**, delta [6, 1, -2, 0] on blocks of length [2, 3, 2, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/2, delta [6, 1, -2, 0]
     - shape `1^2 0^2 101^3 01^n 0^2 101^n 01^n 0^2 101^n` (side -1, state C)
-- `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770, C03) ratio **3/2**, delta [3, -2] on blocks of length [2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
+- `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770, C03) ratio **3/2**, delta [3, -2] on blocks of length [2, 2]; COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/2, delta [3
     - shape `01^n 0^3 10^n 1^2` (side 1, state C)
     - macro map (q=2, exact 27% over 12 macro steps, growth x1.8904): x1≡0 (mod 2): x1' = 9/5*x1 + 1575/2  [0/5 exact]; x1≡1 (mod 2): x1' = 3/2*x1 + 9/2  [6/6 exact]
     - side counters: x1≡0: x0' = 0*x1 + -7/10*x0 + 95/3 [0/5]
@@ -105,13 +105,13 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `10^n 1^n 01^n 1^2` (side 1, state C)
 - `1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_---1LB` (id 86694, C01) ratio **4/3**, delta [4, -3] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]
     - shape `1^n 0^1 1^n` (side 1, state B)
-    - macro map (q=4, exact 9% over 24 macro steps, growth x1.3416): x1≡0 (mod 4): x1' = 1*x1 + 12315/11  [0/4 exact]; x1≡1 (mod 4): x1' = 3/8*x1 + 665/3  [0/6 exact]; x1≡2 (mod 4): x1' = 4/5*x1 + 833/12  [0/5 exact]; x1≡3 (mod 4): x1' = 15/11*x1 + -2274/11  [0/8 exact]
-    - side counters: x1≡0: x0' = 0*x1 + 0*x0 + 5 [4/4]; x1≡1: x0' = 11/12*x1 + 344/7*x0 + -5406/11 [0/6]; x1≡2: x0' = 1/10*x1 + -1/3*x0 + 320/9 [0/5]; x1≡3: x0' = -1/12*x1 + -493/3*x0 + 3601/3 [0/8]
+    - macro map (q=4, exact 17% over 24 macro steps, growth x1.3416): x1≡1 (mod 4): x1' = 3/8*x1 + 665/3  [0/6 exact]; x1≡2 (mod 4): x1' = 4/5*x1 + 833/12  [0/5 exact]; x1≡3 (mod 4): x1' = 15/11*x1 + -2274/11  [0/8 exact]
+    - side counters: x1≡0: x0' = 0*x1 + 0*x0 + 5 [4/4]; x1≡1: x0' = 11/12*x1 + 344/7*x0 + -5406/11 [0/6]; x1≡2: x0' = 1/10*x1 + -1/3*x0 + 320/9 [0/5]; x1≡3: x0' = -1/12*x1 + -493/3*x0 + 3601/3 [0/8]; x1≡0: x1' = 1*x0 + 4/3*x1 + -2/3 [4/4, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.342 per macro step
 - `1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC` (id 91443, C01) ratio **4/3**, delta [-3, 4, 0] on blocks of length [2, 2, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-3, 4, 0]
     - shape `1^3 01^n 10^n 110^n` (side -1, state B)
-    - macro map (q=4, exact 8% over 26 macro steps, growth x1.3371): x0≡1 (mod 4): x0' = 4/3*x0 + 26/7  [0/6 exact]; x0≡2 (mod 4): x0' = 4/3*x0 + 47/12  [0/9 exact]; x0≡3 (mod 4): x0' = 4/3*x0 + 24/7  [0/8 exact]
-    - side counters: x0≡1: x2' = 0*x0 + 1*x2 + 1 [6/6]; x0≡2: x1' = 0*x0 + -3/10*x1 + 64/9 [0/9]; x0≡2: x2' = 0*x0 + 6/7*x2 + 3/2 [0/9]; x0≡3: x2' = 0*x0 + 6/7*x2 + 23/10 [0/8]
+    - macro map (q=4, exact 9% over 26 macro steps, growth x1.3371): x0≡1 (mod 4): x0' = 4/3*x0 + 26/7  [0/6 exact]; x0≡2 (mod 4): x0' = 4/3*x0 + 47/12  [0/9 exact]; x0≡3 (mod 4): x0' = 4/3*x0 + 24/7  [0/8 exact]
+    - side counters: x0≡1: x2' = 0*x0 + 1*x2 + 1 [6/6]; x0≡2: x2' = 0*x0 + 6/7*x2 + 3/2 [0/9]; x0≡3: x2' = 0*x0 + 6/7*x2 + 23/10 [0/8]; x0≡2: x1' = -3/5*x1 + -1/8*x2 + 79/8 [1/9, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.337 per macro step
 - `1RB0LF_1RC0RA_1LD0RB_0LE0LC_0LA0LC_0LB---` (id 92633, C02) ratio **3/2**, delta [0, 0, 0, 0, 0, -2, 3] on blocks of length [2, 2, 2, 2, 2, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, -2, 3]
     - shape `010^3 10^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 0^2 10^n 1^2` (side 1, state C)
@@ -138,7 +138,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.510 per macro step
 - `1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD---` (id 119197, C02) ratio **4/3**, delta [8, -6] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]
     - shape `1^1 0^1 1^n 0^1 1^n` (side 1, state D)
-- `1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB` (id 122390, C03) ratio **3/4**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 2, 1] on blocks of length [1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/4, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+- `1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB` (id 122390, C03) ratio **3/4**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 2, 1] on blocks of length [1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1, 2, 2]; COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/4, delta [0
     - shape `1^n 01^n 0^2 1^n 01^2 0^2 1^n 01^3 0^2 1^3 01^n 0^2 1^n 0^2 10^n 0^1 1^n 01^n 0^2 1^n 01010^2 10^n 0^1 1^n 01^2 0^2 1^n 01^3 0^2 1^n 01^3 0^2 1^n 01^n 0^2 1^3 0` (side 1, state D)
 - `1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD` (id 126068, C03) ratio **2/3**, delta [2, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 5, 2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 1, 2, 2, 1, 1, 2, 3, 2, 1, 2, 1, 1, 2, 2, 5, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 5, 1, 5, 1, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, 0, 0, 0, -3, 0, 0, 0, 0
     - shape `1^3 011^n 01011^n 011^2 01^3 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2` (side -1, state A)
@@ -164,35 +164,35 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=4, exact 31% over 19 macro steps, growth x1.5035): x1≡1 (mod 4): x1' = 16/11*x1 + 2404/5  [0/11 exact]; x1≡3 (mod 4): x1' = 1/3*x1 + 263/2  [0/7 exact]
     - side counters: x1≡1: x0' = 0*x1 + 0*x0 + 5 [11/11]; x1≡3: x0' = 9/8*x1 + -7/8*x0 + -77/6 [0/7]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.504 per macro step
-- `1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD` (id 145349, C03) ratio **7/3**, delta [4, 0, 0, 0, 3, 0, -3] on blocks of length [1, 1, 2, 1, 2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
+- `1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD` (id 145349, C03) ratio **7/3**, delta [4, 0, 0, 0, 3, 0, -3] on blocks of length [1, 1, 2, 1, 2, 1, 2]; COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4
     - shape `1^1 0^1 1^n 0^1 1^n 0^1 1^3 01^n 1^2 01^3 1^n 01^n 1^n 01^n 1^2 01^3 1^2` (side -1, state B)
 - `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---` (id 145615, C01) ratio **5/3**, delta [5, -3] on blocks of length [2, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [5, -3]
     - shape `1^3 01^n 1^n` (side -1, state A)
 - `1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_---0RB` (id 145825, C01) ratio **3/2**, delta [2, -2, 1] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [2, -2, 1]
     - shape `1^n 0^2 1^n 0^1 1^n` (side 1, state E)
-    - macro map (q=2, exact 48% over 19 macro steps, growth x1.524): x1≡0 (mod 2): x1' = 3/4*x1 + 490/11  [0/8 exact]; x1≡1 (mod 2): x1' = 11/7*x1 + 22873/12  [0/10 exact]
-    - side counters: x1≡0: x0' = 1*x1 + 1*x0 + 6 [8/8]; x1≡0: x2' = 0*x1 + 0*x2 + 4 [8/8]; x1≡1: x0' = 0*x1 + 0*x0 + 6 [10/10]
+    - macro map (q=4, exact 52% over 19 macro steps, growth x1.524): x1≡1 (mod 4): x1' = 13/9*x1 + 8053/4  [0/6 exact]; x1≡3 (mod 4): x1' = 20/7*x1 + -1437/11  [0/4 exact]
+    - side counters: x1≡0: x0' = 1*x1 + 1*x0 + 6 [6/6]; x1≡0: x2' = 0*x1 + 0*x2 + 4 [6/6]; x1≡1: x0' = 0*x1 + 0*x0 + 6 [6/6]; x1≡3: x0' = 0*x1 + 0*x0 + 6 [4/4]; x1≡0: x1' = 3/4*x1 + 14*x2 + -56 [6/6, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.524 per macro step
-- `1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC` (id 149506, C02) ratio **7/5**, delta [-5, 7, 0, 0] on blocks of length [4, 4, 4, 4]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/5, delta [-5, 7, 0, 0]
+- `1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC` (id 149506, C02) ratio **7/5**, delta [-5, 7, 0, 0] on blocks of length [4, 4, 4, 4]; COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/5, delta [-
     - shape `1^3 01^2 1101^n 1^2 0^3 1110^n 101^2 1101^n 1^2 0^3 1110^n 1^3` (side -1, state B)
 - `1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD` (id 151747, C01) ratio **3/2**, delta [6, -2, -2] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -2, -2]
     - shape `1^n 0^1 1^n 0^1 1^n` (side 1, state F)
     - macro map (q=1, exact 0% over 31 macro steps, growth x1.7635): x1≡0 (mod 1): x1' = 1*x1 + 19403/11  [0/30 exact]
     - side counters: x1≡0: x0' = 0*x1 + -1/5*x0 + 9 [0/30]; x1≡0: x2' = 1/2*x1 + 5/11*x2 + -113/6 [0/30]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.764 per macro step
-- `1RB1RA_0LC0RA_1RC1LD_0LB1LE_1LF0RC_---0LD` (id 152765, C01) ratio **8/5**, delta [-5, 8] on blocks of length [3, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 8/5, delta [-5, 8]
+- `1RB1RA_0LC0RA_1RC1LD_0LB1LE_1LF0RC_---0LD` (id 152765, C01) ratio **8/5**, delta [-5, 8] on blocks of length [3, 3]; COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 8/5, delta [-
     - shape `1^1 0^2 1^3 0^2 101^n 1^2 0^2 110^n` (side -1, state B)
     - macro map (q=1, exact 0% over 11 macro steps, growth x1.8883): x0≡0 (mod 1): x0' = 20/11*x0 + -1801/12  [0/10 exact]
     - side counters: x0≡0: x1' = 3/11*x0 + -5/9*x1 + 496 [0/10]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.888 per macro step
 - `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC` (id 157718, C03) ratio **2/3**, delta [2, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 5, 1, 2, 2, 2, 2, 2, 5, 2, 5, 2, 2, 2, 5, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2, 1, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 5, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 5, 2, 2, 2, 2, 2, 5, 2, 2, 2, 2, 2, 2, 1, 1, 2, 5, 1, 1, 2, 2, 2, 2, 5, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, -3, 0, 0, 0, 0, 0, 0, 0
     - shape `1^3 011^n 01011^n 1^n 011^2 01^3 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 ` (side -1, state E)
-- `1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA` (id 158007, C03) ratio **7/3**, delta [4, 0, 0, 0, 3, 0, -3] on blocks of length [1, 1, 2, 1, 2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
+- `1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA` (id 158007, C03) ratio **7/3**, delta [4, 0, 0, 0, 3, 0, -3] on blocks of length [1, 1, 2, 1, 2, 1, 2]; COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4
     - shape `1^1 0^1 1^n 0^1 1^n 0^1 1^3 01^n 1^2 01^3 1^n 01^n 1^n 01^n 1^2 01^3` (side -1, state C)
 - `1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE` (id 159080, C01) ratio **3/2**, delta [-2, -2, 6] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]
     - shape `1^n 0^1 1^n 0^1 1^n` (side -1, state F)
-    - macro map (q=1, exact 0% over 37 macro steps, growth x0.9816): x0≡0 (mod 1): x0' = 5/8*x0 + 2873  [0/36 exact]
-    - side counters: x0≡0: x1' = 13/12*x0 + 5/11*x1 + -11709/10 [0/36]; x0≡0: x2' = 0*x0 + 0*x2 + 37/5 [0/36]
+    - macro map (q=3, exact 6% over 37 macro steps, growth x0.9816): x0≡0 (mod 3): x0' = 5/6*x0 + 19687/10  [0/14 exact]; x0≡1 (mod 3): x0' = 3/7*x0 + 15733/12  [0/11 exact]; x0≡2 (mod 3): x0' = 9/11*x0 + 14639/3  [0/11 exact]
+    - side counters: x0≡0: x1' = 2/11*x0 + 3/8*x1 + 6718/11 [0/14]; x0≡1: x1' = 2/5*x0 + 22/9*x1 + -11552/5 [0/11]; x0≡1: x2' = 0*x0 + -1/12*x2 + 74/9 [0/11]; x0≡2: x1' = 7/6*x0 + 1/3*x1 + -585 [0/11]; x0≡2: x2' = 0*x0 + 1/10*x2 + 55/9 [0/11]; x0≡0: x2' = 1/3*x2 + 6 [6/14, full affine]
     - reading: side-counter random walk (Antihydra-like)
 - `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA` (id 166535, C01) ratio **4/3**, delta [-3, 4] on blocks of length [1, 2]; KNOWN CRYPTID: racheline 'probviously halting' BB(6) Cryptid (sligocki validator test_62_r
     - shape `1011^3 1^n 01^n` (side 1, state A)
@@ -304,8 +304,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1^3 01101^n 10110^3 11010110^n 1^3 0^1 1^n 011^2 01011^2 10110110^2 10110^2 110^n 1^2` (side -1, state A)
 - `1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 55875, C04) ratio **3**, delta [-1, 3] on blocks of length [4, 2]; 
     - shape `0111^n 01^n 1^1` (side 1, state D)
-    - macro map (q=4, exact 38% over 17 macro steps, growth x1.5112): x0≡0 (mod 4): x0' = 13/12*x0 + 13381/11  [0/3 exact]; x0≡1 (mod 4): x0' = 3/4*x0 + 1/4  [4/4 exact]; x0≡2 (mod 4): x0' = 26/11*x0 + -643/4  [0/8 exact]
-    - side counters: x0≡2: x1' = 0*x0 + 0*x1 + 6 [8/8]
+    - macro map (q=2, exact 69% over 17 macro steps, growth x1.5112): x0≡1 (mod 2): x0' = 3/4*x0 + 101/11  [0/5 exact]
+    - side counters: x0≡0: x1' = 0*x0 + 0*x1 + 6 [11/11]; x0≡0: x0' = 3/2*x0 + 1/2*x1 + -1 [11/11, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.511 per macro step
 - `1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB` (id 56057, C07) ratio **2**, delta [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1] on blocks of length [2, 1, 1, 1, 1, 1, 1, 1, 6, 1, 6]; 
     - shape `10^n 1^n 0^1 1^n 011111^2 1^n 0^1 1^n 01^3 1^n 0^1 1^n 01^3 1^n 011111^n 1^n 011111^n 1^1` (side -1, state A)
@@ -417,8 +417,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^2 0^2 10^3 1^2 0^2 1^n 0^2 10^2 110000^2 10^n 1^2 0^2 1^n 0^2` (side -1, state C)
 - `1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE` (id 155226, C04) ratio **3**, delta [0, -2, 6] on blocks of length [1, 2, 1]; 
     - shape `1^n 0^2 10^n 1^n` (side 1, state A)
-    - macro map (q=2, exact 67% over 18 macro steps, growth x1.5091): x1≡0 (mod 2): x1' = 3/2*x1 + 10/3  [0/9 exact]; x1≡1 (mod 2): x1' = 3/2*x1 + 3  [0/8 exact]
-    - side counters: x1≡0: x0' = 0*x1 + 1*x0 + -1 [9/9]; x1≡0: x2' = 0*x1 + 0*x2 + 5 [9/9]; x1≡1: x0' = 0*x1 + 1*x0 + -1 [8/8]; x1≡1: x2' = 0*x1 + 0*x2 + 7 [8/8]
+    - macro map (q=2, exact 100% over 18 macro steps, growth x1.5091): 
+    - side counters: x1≡0: x0' = 0*x1 + 1*x0 + -1 [9/9]; x1≡0: x2' = 0*x1 + 0*x2 + 5 [9/9]; x1≡1: x0' = 0*x1 + 1*x0 + -1 [8/8]; x1≡1: x2' = 0*x1 + 0*x2 + 7 [8/8]; x1≡0: x1' = 3/2*x1 + 1/2*x2 + -1/2 [9/9, full affine]; x1≡1: x1' = 3/2*x1 + 1/2*x2 + 0 [8/8, full affine]
     - reading: side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides); side-counter random walk (Antihydra-like); dominant counter grows x1.509 per macro step
 - `1RB1LE_1RC0RB_1LD1RC_1LA1LE_1LF0LA_1LC---` (id 159749, C07) ratio **7**, delta [5, 0, 2, -1, 0, 0] on blocks of length [1, 1, 1, 2, 1, 2]; 
     - shape `1^n 0^1 1^3 01^3 1^2 0^1 1^n 01^3 1^n 01^n 1^2 0^1 1^n 01^n 1^1` (side -1, state D)
@@ -430,8 +430,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011` (side 1, state C)
 - `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` (id 165234, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
     - shape `01^n 1^n` (side 1, state B)
-    - macro map (q=2, exact 29% over 22 macro steps, growth x1.5005): x0≡0 (mod 2): x0' = 3/2*x0 + 6083/12  [0/12 exact]; x0≡1 (mod 2): x0' = 13/10*x0 + -3279/11  [0/9 exact]
-    - side counters: x0≡0: x1' = 0*x0 + 0*x1 + 6 [12/12]; x0≡1: x1' = 3/7*x0 + 13/10*x1 + 1483/4 [0/9]
+    - macro map (q=2, exact 57% over 22 macro steps, growth x1.5005): x0≡1 (mod 2): x0' = 13/10*x0 + -3279/11  [0/9 exact]
+    - side counters: x0≡0: x1' = 0*x0 + 0*x1 + 6 [12/12]; x0≡1: x1' = 3/7*x0 + 13/10*x1 + 1483/4 [0/9]; x0≡0: x0' = 3/2*x0 + 1/2*x1 + -1 [12/12, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.500 per macro step
 - `1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB` (id 166700, C05) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0` (side -1, state D)
@@ -459,8 +459,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.504 per macro step
 - `1RB1LC_1LC0RF_0LF1LD_0LE---_1RF1LC_1LE0RA` (id 126128, C04) ratio **1/2**, delta [2, -4] on blocks of length [3, 1]; 
     - shape `101^n 1^n` (side -1, state F)
-    - macro map (q=4, exact 25% over 11 macro steps, growth x1.5926): x1≡1 (mod 4): x1' = 3/2*x1 + 52/7  [0/5 exact]
-    - side counters: x1≡1: x0' = 0*x1 + 0*x0 + 4 [5/5]
+    - macro map (q=4, exact 50% over 11 macro steps, growth x1.5926): 
+    - side counters: x1≡1: x0' = 0*x1 + 0*x0 + 4 [5/5]; x1≡1: x1' = 3*x0 + 3/2*x1 + -9/2 [5/5, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.593 per macro step
 - `1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RB---` (id 162473, C04) ratio **1/2**, delta [-4, 2] on blocks of length [1, 3]; 
     - shape `1^2 0^1 1^n 011^n 0^1 1^1` (side 1, state A)
@@ -477,13 +477,13 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `11010^2 1011010^n 1010101^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 1` (side -1, state E)
 - `1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB` (id 8002, C27) ratio **1**, delta [-2, 2] on blocks of length [1, 2]; 
     - shape `1^n 01^n 1^1` (side 1, state D)
-    - macro map (q=2, exact 14% over 19 macro steps, growth x1.0): x0≡0 (mod 2): x0' = 1/7*x0 + 2955/4  [0/13 exact]; x0≡1 (mod 2): x0' = 47/8*x0 + 22941/11  [0/5 exact]
-    - side counters: x0≡0: x1' = 11/12*x0 + 7/9*x1 + -1150/11 [0/13]; x0≡1: x1' = 0*x0 + 0*x1 + 4 [5/5]
+    - macro map (q=2, exact 28% over 19 macro steps, growth x1.0): x0≡0 (mod 2): x0' = 1/7*x0 + 2955/4  [0/13 exact]
+    - side counters: x0≡0: x1' = 11/12*x0 + 7/9*x1 + -1150/11 [0/13]; x0≡1: x1' = 0*x0 + 0*x1 + 4 [5/5]; x0≡1: x0' = 2*x0 + 2*x1 + 2 [5/5, full affine]
     - reading: side-counter random walk (Antihydra-like)
 - `1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD` (id 10442, C23) ratio **1**, delta [2, -2] on blocks of length [2, 1]; 
     - shape `1^2 01^n 1^n` (side -1, state A)
-    - macro map (q=2, exact 16% over 17 macro steps, growth x1.6754): x1≡0 (mod 2): x1' = 29/11*x1 + 4536/11  [0/5 exact]; x1≡1 (mod 2): x1' = 13/8*x1 + -1933/10  [0/11 exact]
-    - side counters: x1≡0: x0' = 0*x1 + 0*x0 + 4 [5/5]; x1≡1: x0' = 1/6*x1 + 8/11*x0 + 627 [0/11]
+    - macro map (q=2, exact 31% over 17 macro steps, growth x1.6754): x1≡1 (mod 2): x1' = 13/8*x1 + -1933/10  [0/11 exact]
+    - side counters: x1≡0: x0' = 0*x1 + 0*x0 + 4 [5/5]; x1≡1: x0' = 1/6*x1 + 8/11*x0 + 627 [0/11]; x1≡0: x1' = 2*x0 + 2*x1 + 3 [5/5, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.675 per macro step
 - `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LA---` (id 14847, C30) ratio **1**, delta [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1` (side 1, state B)
@@ -494,8 +494,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x2.052 per macro step
 - `1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB` (id 16925, C29) ratio **1**, delta [-2, 2] on blocks of length [1, 2]; 
     - shape `1^n 01^n 1^3` (side 1, state A)
-    - macro map (q=4, exact 25% over 13 macro steps, growth x1.3): x1≡0 (mod 4): x1' = 1*x1 + 30/7  [0/6 exact]; x1≡3 (mod 4): x1' = 7/9*x1 + 4933/2  [0/4 exact]
-    - side counters: x1≡0: x0' = 1/2*x1 + 1/2*x0 + -5/2 [6/6]; x1≡3: x0' = 14/11*x1 + 3/4*x0 + -3561/10 [0/4]
+    - macro map (q=4, exact 50% over 13 macro steps, growth x1.3): x1≡3 (mod 4): x1' = 7/9*x1 + 4933/2  [0/4 exact]
+    - side counters: x1≡0: x0' = 1/2*x1 + 1/2*x0 + -5/2 [6/6]; x1≡3: x0' = 14/11*x1 + 3/4*x0 + -3561/10 [0/4]; x1≡0: x1' = 3/4*x0 + 3/4*x1 + 23/4 [6/6, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.300 per macro step
 - `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1LC1LF_0LA---` (id 44840, C30) ratio **1**, delta [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1` (side 1, state B)
@@ -519,8 +519,8 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.836 per macro step
 - `1RB0RB_1LC0LF_1RD0LB_1RE1RC_0RA---_1LA1RE` (id 95029, C27) ratio **1**, delta [-2, 2] on blocks of length [1, 2]; 
     - shape `1^n 01^n 1^1` (side 1, state B)
-    - macro map (q=2, exact 18% over 18 macro steps, growth x2.7369): x0≡0 (mod 2): x0' = -1/12*x0 + 12679/9  [0/11 exact]; x0≡1 (mod 2): x0' = 4/3*x0 + 96618/11  [0/6 exact]
-    - side counters: x0≡0: x1' = 1*x0 + 3/5*x1 + -212 [0/11]; x0≡1: x1' = 0*x0 + 0*x1 + 4 [6/6]
+    - macro map (q=2, exact 35% over 18 macro steps, growth x2.7369): x0≡0 (mod 2): x0' = -1/12*x0 + 12679/9  [0/11 exact]
+    - side counters: x0≡0: x1' = 1*x0 + 3/5*x1 + -212 [0/11]; x0≡1: x1' = 0*x0 + 0*x1 + 4 [6/6]; x0≡1: x0' = 2*x0 + 2*x1 + 2 [6/6, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x2.737 per macro step
 - `1RB0RE_1LC0RA_0LD0LB_1RE0LB_1RF---_0RB0RC` (id 98520, C29) ratio **1**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2] on blocks of length [1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2]; 
     - shape `1^n 01^n 0^2 1^n 01^3 0^2 1^n 01^n 0^2 1^n 01^2 0^2 1^n 01^n 0^2 1^n 01^3 0^2 1^n 01^n 1^1` (side 1, state B)

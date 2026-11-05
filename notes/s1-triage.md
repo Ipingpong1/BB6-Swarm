@@ -96,3 +96,18 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   one family (independent consistency check of the behavioural families). Three big F7 sibling groups
   of 15, 14, 14 machines (S01 around 65180/12989, S02 around 9129, S03 around 13768): one technique may
   settle each group.
+
+### 05:25–05:36 — robustness + macro fits v2 + long runs
+- Robustness of Collatz-like labels: re-traced all 58 F1 machines starting at step 2^26 (instead of 2^22).
+  52/58 give the identical transfer ratio; 6 are unstable (70770, 122390, 145349, 149506, 152765, 158007)
+  and are now marked as uncertain (`analysis/collatz_robustness.json`).
+- `macro_fit.py` now also tries a full affine map per residue class. Antihydra 9785 odd case comes out as
+  x1' = 3/2 x1 + x2 - 1/2 with x2 = 4 constant, i.e. (3 x1 + 7)/2; even case 3/2 x1 + 3; x0 -1 / +2.
+- 155226 (`1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE`) has an exact macro map on all 17 observed
+  macro steps: (x0, x1, x2) -> (x0 - 1, (3 x1 + x2 - 1)/2 or (3 x1 + x2)/2 by parity, 5 or 7). x0 is a
+  *deterministic* countdown (21 -> 4 by step 5.4e8), x1 grows x1.5. This is the same structure as the
+  'probviously halting' Cryptids but with a deterministic counter, so its fate when x0 hits 0 should be
+  reachable by direct simulation (~1e10-1e11 steps). Running sim to 2^35 now.
+- 12189 and 92633 had a side counter decreasing every macro step, but were traced past the estimated
+  exhaustion time (4.3e9 / 1.6e9 steps) without halting -> exhaustion leads into another regime.
+- 16609, 37988, 59536, 139315 have *identical* macro-configuration sequences (behavioural duplicates).

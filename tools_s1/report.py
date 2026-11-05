@@ -243,6 +243,14 @@ def main():
             fits[r["machine"]] = r
     except FileNotFoundError:
         pass
+    try:
+        rob = json.load(open(adir + "/collatz_robustness.json"))
+    except FileNotFoundError:
+        rob = {}
+    for m, f in feats.items():
+        if m in rob:
+            f["dynf"]["robust_late_start"] = rob[m]["stable"]
+            f["dynf"]["ratio_late_start"] = rob[m]["ratio_start_2^26"]
     for m, f in feats.items():
         r = fits.get(m)
         if not r or "q" not in r:
@@ -303,7 +311,8 @@ def main():
     for f in feats.values():
         if f["dynf"]["dyn"] == "collatz-like" and not f.get("cryptid_flag"):
             tr = f["dynf"].get("transfer") or {}
-            f["cryptid_flag"] = "COLLATZ-LIKE (behavioural): sweep transfer ratio %s, delta %s" % (tr.get("ratio_exp"), tr.get("delta"))
+            f["cryptid_flag"] = "COLLATZ-LIKE (behavioural%s): sweep transfer ratio %s, delta %s" % (
+                ", UNSTABLE under later start" if f["dynf"].get("robust_late_start") is False else "", tr.get("ratio_exp"), tr.get("delta"))
     def tags_of(f):
         t = []
         g = f.get("gbin")
@@ -400,6 +409,15 @@ def main():
                "machines": out},
               open(adir + "/clusters.json", "w"), indent=1)
 
+    with open(adir + "/machines.tsv", "w") as tf:
+        tf.write("id\tmachine\tfamily\tcluster\tgrowth\talpha\twidth\tsteps\tside\tstructure\tdyn\ttransfer_ratio\tcoarse_dyn\tsibling_group\tdominant_block_class\tflag\n")
+        for m in sorted(feats, key=lambda m: idx.get(m, 0)):
+            f = feats[m]
+            tr = f["dynf"].get("transfer") or {}
+            tf.write("\t".join(str(x) for x in [f["id"], m, f["family"], cid[f["ckey"]], f.get("gbin"), f.get("alpha"),
+                                                f.get("final_width"), f["steps"], f.get("side"), f.get("sub"), f["dynf"]["dyn"],
+                                                tr.get("ratio_exp", ""), f["dynf"].get("coarse_dyn") or "", sib_of.get(m, ""),
+                                                f.get("dominant_block_class") or "", (f.get("cryptid_flag") or "")[:60]]) + "\n")
     hyp = {}
     try:
         hyp = json.load(open(adir + "/cluster_hypotheses.json"))
@@ -433,7 +451,8 @@ def main():
         sel = sorted(sel, key=lambda x: idx.get(x[0], 0))
         return ", ".join("`%s`" % f["id"] for m, f in sel) if sel else "(none)"
     known = [(m, f) for m, f in feats.items() if (f.get("cryptid_flag") or "").startswith("KNOWN")]
-    coll = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "collatz-like" and not (f.get("cryptid_flag") or "").startswith("KNOWN")]
+    coll = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "collatz-like" and not (f.get("cryptid_flag") or "").startswith("KNOWN") and f["dynf"].get("robust_late_start", True)]
+    coll_unstable = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "collatz-like" and f["dynf"].get("robust_late_start") is False]
     bouncer = [(m, f) for m, f in feats.items() if f["family"] == "F6-bouncer-like"]
     provable = [(m, f) for m, f in feats.items() if any("accelerated inductive proof" in v for v in f["dynf"].get("macro_verdict", []))]
     decr = [(m, f) for m, f in feats.items() if any("strictly decreasing" in v for v in f["dynf"].get("macro_verdict", []))]
@@ -443,6 +462,7 @@ def main():
     L.append("## Triage recommendations (heuristic)\n")
     L.append("- **Known Cryptids — skip unless you have a genuinely new idea** (%d): %s" % (len(known), ids(known)))
     L.append("- **Collatz-like at the sweep level (non-integer transfer ratio) — likely Cryptid-like, low priority** (%d): %s" % (len(coll), ids(coll)))
+    L.append("  - robustness: the transfer ratio was re-measured with tracing started at step 2^26 instead of 2^22; these %d Collatz-like labels were NOT stable (treat as uncertain): %s" % (len(coll_unstable), ids(coll_unstable)))
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
