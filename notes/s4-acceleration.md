@@ -227,7 +227,9 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
    These reach figures are prover/cmacro outputs, NOT certificates.
 4. **Certified lower bounds** (re-checkable with check_cert.py, exact step counts):
    - 127123: no halt within the first 1.73326e369 steps (s5's phase-reduction machine);
-   - 155226: no halt within the first 1.90259e79981 steps, i.e. past its second countdown refill.
+   - 155226: no halt within the first 1.90259e79981 steps, i.e. past its second countdown refill;
+   - 101957: no halt within the first 8.35537e61154 steps (s3's reduction: halts iff the orbit of 5
+     under g hits 2^k-1; the orbit therefore avoids 2^k-1 for every round reached in this range).
 5. **Leads** (structure, not proofs): 155226 refills its countdown with x0 ~ 2.8e39990 instead of
    halting (next decision point unreachable); the proven residue maps listed above (x10/3 family
    116343/145615/47099/78977 looks new); 74998 has a frozen `01^(1.4e445)` block next to a x3/2
@@ -241,3 +243,5 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
 - Caveat on the map ratios < 1 (3/4: 96840, 134427, 36498; 2/3: 15414): these GRules are transfers,
   e.g. 96840 `11^(y+1) ... 11^(4z+11)` -> `11^(y+z+5) ... 11^(3z+8)` (one block loses z, another gains
   z) — conservative redistribution, not a shrinking countdown, so not a halting lead by itself.
+- **101957: certified no halt within the first 8.35537e61154 steps** (6 rules, 148,527 loops; checker 2.4 min):
+  `python3 tools_s4/check_cert.py analysis/s4_certs/101957_nohalt_before_8.4e61154.json.gz`.
