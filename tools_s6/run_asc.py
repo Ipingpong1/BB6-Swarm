@@ -32,11 +32,18 @@ if __name__ == '__main__':
     ks = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else [1, 2, 3]
     tl = float(sys.argv[5]) if len(sys.argv) > 5 else 60
     blind = int(sys.argv[6]) if len(sys.argv) > 6 else 0
-    ms = [l.split()[-1] for l in open(path) if l.strip()]
+    ms = []; perks = {}
+    for l in open(path):
+        p_ = l.split()
+        if not p_: continue
+        if len(p_) >= 3 and ',' in p_[-1] or (len(p_) >= 3 and p_[-1].isdigit()):
+            perks[p_[1]] = [int(x) for x in p_[-1].split(',')]; ms.append(p_[1])
+        else:
+            ms.append(p_[-1])
     fc = open(out + '.claims', 'w'); fj = open(out + '.jsonl', 'w'); fd = open(out + '.certs.jsonl', 'w')
     cnt = {}
     with Pool(nproc) as p:
-        for m, res, log, cert in p.imap_unordered(work, [(m, ks, tl, blind) for m in ms]):
+        for m, res, log, cert in p.imap_unordered(work, [(m, perks.get(m, ks), tl, blind) for m in ms]):
             cnt[res] = cnt.get(res, 0) + 1
             fc.write(f'{m} {"NONHALT" if res == "NONHALT" else "UNKNOWN"}\n'); fc.flush()
             fj.write(json.dumps({'machine': m, 'result': res, 'log': log}) + '\n'); fj.flush()
