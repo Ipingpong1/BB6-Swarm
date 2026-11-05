@@ -27,14 +27,15 @@ Session s3-counters, branch `swarm/s3-counters`. Job: arithmetic machines (count
 - s1-triage branch has a behavioural triage (`analysis/machines.tsv`, families F1..F8). I use it as a pointer only.
 
 ## Log
-### 06:00 tools
+(Section headers originally carried guessed clock times; removed because they were inaccurate.)
+### [phase] tools
 - `tools_s3/tmsim.c` direct C simulator with snapshot events (validated: BB(5) champion halts at 47,176,870 steps).
 - `tools_s3/rle.py`, `macro.py`, `events.py`: run-length display of tapes at edge events.
 - `tools_s3/accel.py`: block-macro accelerated simulator (exploration only).
 - `tools_s3/screen.py`: per machine, number of RLE tokens / distinct abstract shapes at edge events (2^21..2^22 steps).
   80 machines have <= 10 tokens and <= 12 shapes -> fixed-shape candidates for affine macro rules.
 
-### 06:30-07:20 checker + explorer
+### [phase] checker + explorer
 - `tools_s3/ccheck.py`: self-contained certificate checker. Symbolic configs with affine (nonneg-coefficient)
   exponents; proof instructions = TM steps, verified shift-chains, explicit rule applications, induction (IH with
   induction var fixed), residue / small-value case splits, closed set of shapes ("goal" must be reached with >= 1
@@ -50,7 +51,7 @@ Session s3-counters, branch `swarm/s3-counters`. Job: arithmetic machines (count
 - 10442: two-phase machine ((10)^a 1^b sweeps a+=2,b-=2; b=1: (a,1)->(3,2a+4); b=2: right-side sub-counter
   phase). Tractable but long; parked for the automatic prover.
 
-### 07:20-09:00 automatic prover + recurrence extraction
+### [phase] automatic prover + recurrence extraction
 - `tools_s3/autoprove.py` (untrusted prover): symbolic simulation + loop acceleration (detects recurring tape
   structure with constant exponent deltas; proves 1-iteration rule R1 by simulation and n-fold rule R* by
   induction; applies R* with affine n after residue / threshold / comparison ("race") splits); closes branches
@@ -73,7 +74,7 @@ Session s3-counters, branch `swarm/s3-counters`. Job: arithmetic machines (count
   * 9516: two-sided 2-counter machine; nested loops (inner 4-op cycle shifting a 00-defect through (01)^k).
   * 87254/95029 (siblings): conservative 1^a (01)^b transfer + complicated resets.
 
-### 09:40 101957 -- Collatz-like reduction found (Cryptid territory)
+### [phase] 101957 -- Collatz-like reduction found (Cryptid territory)
 Machine `1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD` (id 101957, s1: F2 multiplicative 2).
 Macro configuration C(N) = `0^inf <D 1^N 0^inf` (head on the blank left of a solid block of N ones).
 Measured by direct simulation from C(N) for every N in 3..100 (`m101957.c` in my scratch, to be committed as
@@ -89,7 +90,7 @@ non-halting", but it is a Collatz-type question => CRYPTID TERRITORY, not provab
 (Not formally certified yet: the map above is empirical for N<=100 plus the trajectory; a formal reduction would
 need rules parameterized by t.)
 
-### 10:00-11:00 prover validation, soundness, triage tools
+### [phase] prover validation, soundness, triage tools
 - Dev set 1 (60 random 6-state machines, no halt in 2M steps, width>=30; mostly translated cyclers):
   57/58 valid certificates (all rule-free).
 - Dev set 2 (60 random machines with sublinear growth, width 30..3000 at 2M steps: bouncers / counters):
@@ -108,7 +109,7 @@ need rules parameterized by t.)
   `fammap.py` / `onepar.py` (tabulate one-parameter macro maps N -> N' by exact simulation, fit affine maps
   per residue class) -- this is what cracked 101957.
 
-### 11:00-12:00 one-parameter macro maps over the 80 fixed-shape holdouts (`onepar_batch.py`)
+### [phase] one-parameter macro maps over the 80 fixed-shape holdouts (`onepar_batch.py`)
 For each holdout: the 4 most frequent 1-exponent edge shapes K, instances N=3..30, exact simulation to the next
 1-exponent shape. Findings (empirical, N<=30 unless stated):
 - **Digit-dependent ("shift-overflow-like") maps are the norm.** The successor value depends on trailing digits of N
@@ -127,7 +128,7 @@ For each holdout: the 4 most frequent 1-exponent edge shapes K, instances N=3..3
   N=6,8 mod 9 deeper. But the real trajectory also grows extra right-hand blocks (`0 1^7`), so it is not a
   closed 1-parameter system.
 
-### 12:00-12:40 17454 (and siblings 104936, 47099): digit-recursive counter, probably total, but stack grows
+### [phase] 17454 (and siblings 104936, 47099): digit-recursive counter, probably total, but stack grows
 Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3).
 - Main dynamics confirmed on the real trajectory: A(M)=`0^inf 1^M A> 0^inf` -> X(M+1)=`0^inf 1^(M+1) 0 C> 0^inf` ->
   A(f(M+1)); trajectory 39 -> 107 -> 289 -> 2059 -> (predicted 39015).
