@@ -13,6 +13,15 @@ certificates cannot exist for it:
 
 (4) covers FAR / MITM-DFA style certificates and ctl-macro-v1 with k = 1 (left resp. right DFA).
 
+Block version (fields "k" > 1 and "grid" g, 0 <= g < k): blocks are [g + k*j, g + k*j + k) relative to
+the start cell; the statement is then about ctl-macro-v1 certificates with block size k whose block grid
+is that one and whose start is at or before step T0, with a left (right) DFA over k-blocks of <= N
+states.  Step T0 must be a block crossing (a macro boundary of every such certificate), the run must
+lie strictly outside the head block, pumps are by multiples of lam = lcm(|w|, k) cells, and N <= f =
+number of complete lam-periods of full blocks inside the run.  (Inserting t*d*lam pattern cells at the
+run's right end turns the block word P U^f V S into P U^(f+t*d) V S, U = one period of lam/k blocks;
+removing d*lam cells gives P U^(f-d) V S; the pumping argument is then the same over blocks.)
+
 Format:
   {"format": "ctl-lb-v1", "machine": M, "T0": steps, "side": "L"|"R",
    "run_start": offset of the run's first cell relative to the head cell, "w": "01..", "e": copies,
@@ -81,8 +90,21 @@ def check(c):
         return False, "format"
     delta = parse_machine(c["machine"])
     T0, side, rs, w, e, N = int(c["T0"]), c["side"], int(c["run_start"]), c["w"], int(c["e"]), int(c["N"])
+    k, g = int(c.get("k", 1)), int(c.get("grid", 0))
     if side not in ("L", "R") or not w or any(ch not in "01" for ch in w) or e < 1 or N < 1 or T0 < 0:
         return False, "bad fields"
+    if k < 1 or not (0 <= g < k) or (k > 1 and T0 < 1):
+        return False, "bad k / grid"
+    blk = lambda x: (x - g) // k
+    if k > 1:   # step T0 must be a block crossing
+        tp = {}
+        rp = run(delta, tp, 0, 0, T0 - 1)
+        if rp[0] == "HALT":
+            return False, "machine halts before T0"
+        tape0 = {}
+        r0 = run(delta, tape0, 0, 0, T0)
+        if r0[0] == "HALT" or blk(rp[1]) == blk(r0[1]):
+            return False, "step T0 is not a block crossing for this grid"
     tape = {}
     r = run(delta, tape, 0, 0, T0)
     if r[0] == "HALT" and r[1] < T0:
@@ -107,8 +129,20 @@ def check(c):
             return False, "run not strictly right of the head"
         if not any(x >= b - 1 for x in nz):  # the run's last cell lies in every representation
             return False, "no nonzero cell at or right of the run end"
-    if N > e:
-        return False, "N > e"
+    lam = p * k // __import__("math").gcd(p, k)
+    if k > 1:
+        hbs = g + k * blk(pos)
+        if side == "L" and not b <= hbs:
+            return False, "run not strictly left of the head block"
+        if side == "R" and not a >= hbs + k:
+            return False, "run not strictly right of the head block"
+        a2 = g + k * (-((-(a - g)) // k))      # first block start >= a
+        b2 = g + k * ((b - g) // k)            # last block end <= b
+        f = (b2 - a2) // lam if b2 > a2 else 0
+    else:
+        f = e
+    if N > f:
+        return False, "N > number of complete periods (%d)" % f
     cover = {}
     for wit in c["witnesses"]:
         d, sg, s = int(wit[0]), wit[1], int(wit[2])
@@ -117,9 +151,9 @@ def check(c):
             return False, "bad witness %r" % (wit,)
         if sg == "-" and t != 1:
             return False, "a '-' witness must have t = 1"
-        if sg == "-" and e - d < 0:
+        if sg == "-" and d * lam > e * p:
             return False, "witness removes more copies than exist"
-        dp = t * d * p
+        dp = t * d * lam
         t2 = {}
         if sg == "+":   # p w^e s  ->  p w^(e+d) s : insert w^d at b, cells >= b move right by dp
             for x, v in tape.items():
@@ -142,6 +176,9 @@ def check(c):
     missing = [d for d in range(1, N + 1) if d not in cover]
     if missing:
         return False, "no witness for d in %r" % missing[:10]
+    if k > 1:
+        return True, ("VALID: no ctl-macro-v1 certificate with k=%d, grid %d, start <= %d and a %s DFA of "
+                      "<= %d states" % (k, g, T0, "left" if side == "L" else "right", N))
     return True, "VALID: no closed language with a %s automaton of <= %d states (reading the %s part)" % (
         side, N, "left" if side == "L" else "right")
 

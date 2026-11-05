@@ -7,10 +7,12 @@ import sys
 
 def parse(line):
     t = line.split()
-    if "base-run-ended" in t:
+    if "base-run-ended" in t or "no-crossing" in t:
         return []
     mid, mach = t[0], t[1]
     T0 = int(t[t.index("T0") + 1])
+    k = int(t[t.index("k") + 1]) if "k" in t[:t.index("|")] else 1
+    grid = int(t[t.index("grid") + 1]) if "grid" in t[:t.index("|")] else 0
     out = []
     bars = [i for i, x in enumerate(t) if x == "|"]
     for bi, side in zip(bars, ("L", "R")):
@@ -29,7 +31,7 @@ def parse(line):
             d, rest = tok.split(sg)
             steps, mult = rest.split("*") if "*" in rest else (rest, "1")
             wits.append([int(d), sg, int(steps), int(mult)])
-        out.append({"format": "ctl-lb-v1", "id": mid, "machine": mach, "T0": T0, "side": side,
+        out.append({"format": "ctl-lb-v1", "id": mid, "machine": mach, "T0": T0, "k": k, "grid": grid, "side": side,
                     "run_start": rs, "w": w, "e": e, "N": N, "witnesses": wits})
     return out
 

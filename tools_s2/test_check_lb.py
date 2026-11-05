@@ -36,6 +36,10 @@ def mutants(c, rng):
     mk("side_flip", lambda d: d.__setitem__("side", "R" if d["side"] == "L" else "L"))
     mk("T0+1", lambda d: d.__setitem__("T0", d["T0"] + 1))
     mk("T0-1", lambda d: d.__setitem__("T0", d["T0"] - 1))
+    if c.get("k", 1) > 1:
+        mk("grid+1", lambda d: d.__setitem__("grid", (d["grid"] + 1) % d["k"]))
+        mk("k+1", lambda d: d.__setitem__("k", d["k"] + 1))
+        mk("k=1", lambda d: d.__setitem__("k", 1))
     j = rng.randrange(len(c["w"]))
     mk("w_bitflip", lambda d: d.__setitem__("w", d["w"][:j] + ("1" if d["w"][j] == "0" else "0") + d["w"][j + 1:]))
     mk("w_doubled_e_same", lambda d: d.__setitem__("w", d["w"] * 2))
