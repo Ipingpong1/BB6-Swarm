@@ -307,9 +307,9 @@ def run_proof(M, rule, verified, start):
     for i in range(rule['loops']):
         if i in script:
             sub = verified.get(script[i])
-            if sub is None or sub.get('general'):
-                raise Fail('script references unverified/later/general rule %s' % script[i])
-            steps = steps + apply_rule_sym(sub, cfg)
+            if sub is None:
+                raise Fail('script references unverified/later rule %s' % script[i])
+            steps = steps + (apply_general_sym(sub, cfg) if sub.get('general') else apply_rule_sym(sub, cfg))
         else:
             steps = steps + macro_step_sym(M, cfg)
     if (cfg[0], cfg[1]) != (rule['q'], rule['d']): raise Fail('end state mismatch')
@@ -342,6 +342,47 @@ def verify_general(M, rule, verified):
     return True
 
 
+def apply_general_sym(rule, cfg):
+    """Apply a verified general rule once to a symbolic configuration (counts must be provably of the
+    form mod*y' + min with y' an affine expression with nonneg integer coefficients)."""
+    q, d, left, right = cfg
+    if (q, d) != (rule['q'], rule['d']): raise Fail('script: state mismatch')
+    env = {}
+    for side, stack in ((0, left), (1, right)):
+        win = rule['win'][side]
+        if len(win) > len(stack): raise Fail('script: window too large')
+        for i, b in enumerate(win):
+            sym, c = stack[-1 - i]
+            if sym != b['sym']: raise Fail('script: symbol mismatch')
+            if 'fixed' in b:
+                if isinstance(c, Lin) or c != b['fixed']: raise Fail('script: fixed count mismatch')
+            else:
+                if c == INF: raise Fail('script: inf for var')
+                e = cnt_lin(c) + (-b['min'])
+                m = b['mod']
+                if e.c < 0 or e.c % m or any(a < 0 or a % m for a in e.t.values()):
+                    raise Fail('script: count not of the form mod*y+min')
+                env[b['var']] = Lin(e.c // m, {x: a // m for x, a in e.t.items()})
+    steps = rule['steps'].sub({v: P.lin(env[v]) for v in env})
+    for side, stack in ((0, left), (1, right)):
+        del stack[len(stack) - len(rule['win'][side]):]
+        for b in reversed(rule['endwin'][side]):
+            if 'fixed' in b:
+                cnt = b['fixed']
+            else:
+                e = b['expr']
+                cnt = Lin(e.c)
+                for v, a in e.t.items(): cnt = cnt + env[v].scale(a)
+                if cnt.isconst():
+                    cnt = cnt.c
+                    if cnt < 0: raise Fail('negative count')
+                    if cnt == 0: continue
+                elif not all(a > 0 for a in cnt.t.values()) or cnt.c < 0:
+                    raise Fail('count not provably >= 0')
+            push(stack, b['sym'], cnt)
+    return steps
+
+
 def verify_rule(M, rule, verified):
     if rule.get('general'):
         return verify_general(M, rule, verified)
@@ -363,9 +404,9 @@ def verify_rule(M, rule, verified):
     for i in range(rule['loops']):
         if i in script:
             sub = verified.get(script[i])
-            if sub is None or sub.get('general'):
-                raise Fail('script references unverified/later/general rule %s' % script[i])
-            steps = steps + apply_rule_sym(sub, cfg)
+            if sub is None:
+                raise Fail('script references unverified/later rule %s' % script[i])
+            steps = steps + (apply_general_sym(sub, cfg) if sub.get('general') else apply_rule_sym(sub, cfg))
         else:
             steps = steps + macro_step_sym(M, cfg)
     if (cfg[0], cfg[1]) != (rule['q'], rule['d']): raise Fail('end state mismatch')
@@ -462,17 +503,42 @@ def run_main(cert, rules, M, max_loops):
         return ('HALT', ic[1], None, 0)
     _, q, d, left, right, steps = ic
     byqd = {}
-    for r in rules:
+    # order only affects speed, not soundness: like the prover, diff rules before general rules,
+    # larger windows first, later (more refined) rules first among equals
+    order = sorted(range(len(rules)), key=lambda i: (1 if rules[i].get('general') else 0,
+                   -(len(rules[i]['win'][0]) + len(rules[i]['win'][1])), -i))
+    for i in order:
+        r = rules[i]
         byqd.setdefault((r['q'], r['d']), []).append(r)
     loops = 0
     apps = 0
+    # If the certificate carries the prover's application log, follow it exactly (each logged
+    # application must match, otherwise the certificate is rejected); else apply rules greedily.
+    log = cert.get('log')
+    byname = {r['name']: r for r in rules}
+    logmap = None
+    if log is not None:
+        logmap = {}
+        for li, nm in log:
+            if nm not in byname:
+                return ('REJECT: log uses unverified rule %s' % nm, steps, None, loops)
+            logmap[int(li)] = byname[nm]
     while loops < max_loops:
         loops += 1
         applied = False
-        for r in byqd.get((q, d), ()):
+        if logmap is not None:
+            cand = [logmap[loops - 1]] if (loops - 1) in logmap else []
+        else:
+            cand = byqd.get((q, d), ())
+        for r in cand:
+            if (r['q'], r['d']) != (q, d):
+                return ('REJECT: logged rule %s state mismatch at loop %d' % (r['name'], loops - 1), steps, None, loops)
             if r.get('general'):
                 env = match_general(r, left, right)
-                if env is None: continue
+                if env is None:
+                    if logmap is not None:
+                        return ('REJECT: logged rule %s does not match at loop %d' % (r['name'], loops - 1), steps, None, loops)
+                    continue
                 st = r['steps'].value(env)
                 assert st.denominator == 1
                 steps += int(st)
@@ -490,7 +556,10 @@ def run_main(cert, rules, M, max_loops):
                 apps += 1
                 break
             env = match_concrete(r, left, right)
-            if env is None: continue
+            if env is None:
+                if logmap is not None:
+                    return ('REJECT: logged rule %s does not match at loop %d' % (r['name'], loops - 1), steps, None, loops)
+                continue
             dec = [(v, -dd) for v, dd in r['diffs'].items() if dd < 0]
             if not dec:
                 return ('NONHALT', steps, r['name'], loops)
