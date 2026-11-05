@@ -181,3 +181,14 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   (`time.process_time`) so CPU sharing does not shrink the budget. 9146 chunked 4x5 s: 6.5e310.
   Halting regression (BB5, e1730, e21132 incl. checker) unchanged/exact.
 - Deep runs restarted for all 139 machines with the fix (round 2, 100 CPU-s each).
+
+### cmacro pass over the 469 non-accelerated holdouts (pass-1 reach < 1e12), 30 CPU-s each
+- **0 HALT, 0 INF, 0 overflow; all 469 still running.** Steps reached: min 4.3e9, median 4.2e10,
+  max 8.6e17 (35 machines below 1e10). Per s1 family (median): F1 3.5e10, F2 5.3e10, F3 1.4e10,
+  F4 1.9e10, F5 7.6e12, F6 5.5e10, F7 6.3e10, F8 2.6e10.
+- Compared with the other direct/accelerated runs in the swarm (s1: 2^28..2^31; s8: 1e8; s6: median
+  1e8), this pushes the "no halt below N" frontier of the hard majority by ~20-150x. It is NOT a
+  certificate (cmacro is validated: BB5 exact, 19/20 of s8's macro-verified halters exact, but the
+  runs are not independently replayed). Any halt there would have been re-verified by direct simulation.
+- Files: `analysis/s4_cmacro_pass.txt` (raw: id k off machine status steps loops blocks),
+  `analysis/s4_cmacro_pass.md` (table).
