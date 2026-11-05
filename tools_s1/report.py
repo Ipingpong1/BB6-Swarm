@@ -919,11 +919,11 @@ def main():
     if ssc:
         def scls(lab):
             for pre, c in (("collatz-ratio", "collatz"), ("clean-x", "clean-x"), ("clean-ratio", "other-const-ratio"), ("additive", "additive"),
-                           ("irregular", "irregular"), ("few-stages", "few-stages")):
+                           ("bounded", "bounded"), ("irregular", "irregular"), ("few-stages", "few-stages"), ("smooth", "smooth")):
                 if lab.startswith(pre):
                     return c
             return "other"
-        cl_order = ("collatz", "clean-x", "other-const-ratio", "additive", "irregular", "few-stages", "other")
+        cl_order = ("collatz", "clean-x", "other-const-ratio", "additive", "bounded", "irregular", "smooth", "few-stages", "other")
         tab = collections.Counter(((f.get("family0") or f["family"])[:2], scls(f["stage_scan"]["label"])) for m, f in ssc)
         fams = sorted({k[0] for k in tab})
         pc = [(m, f) for m, f in ssc if (f.get("phase") or {}).get("phase_class") == "phase-collatz"]

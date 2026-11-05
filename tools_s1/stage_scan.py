@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """s1-triage: stage growth from compact macrosim phase events (MACROSIM_PHASE_COMPACT=1), without shape keys.
 
-Events (MACROSIM_PHASE with MACROSIM_PHASE_COMPACT=1: shape-change filtered sweep ends, see macrosim.c phase_event): [steps, side, state, W, nruns, top3], top3 =
-the 3 largest merged runs "blk^cnt@index". For every block B that is ever the largest run:
+Events: shape-change filtered sweep ends (macrosim.c phase_event), each [steps, side, state, W, nruns, top3] with
+top3 = the 3 largest merged runs "blk^cnt@index". For every block B that is ever the largest run:
   - a B-visit = a maximal stretch of consecutive events in which B is the largest run; its value = max count,
   - series = the visit values if B is the largest run in >= 3 separate visits, else B's count at every event,
   - stages = plateau starts of the series (a new plateau when a value is >= 5% above the PREVIOUS value, as in
     phase_configs.plateaus) -> stage values P_B.
-Events must be shape-change filtered (MACROSIM_PHASE_COMPACT=1 keeps the trace.c-style filter), otherwise a
-smoothly growing counter yields events at every few % and every event looks like a new stage.
-The block with the most stages (ties: the larger share of the tape at its stage starts) is the main block.
-Label of its stage values (last 8 ratios, so a start-up transient does not count): clean-ratio-r (ratios within 1.5% of their median; non-integer simple
-p/q, q <= 4 -> 'collatz-ratio'; also tried as a square / cube, '...^2' = block largest every 2nd stage), additive (constant differences within 5%), irregular, or few-stages (< 6).
-For a non-integer p/q also: offsets P[i+1] - (p/q) P[i] for single-stage steps, grouped by P[i] mod q. Offsets
-are exact only when the macro block size k equals the main block's period (otherwise counts are k-quantised).
-Heuristic, finite window; NOT a proof. Usage: python3 stage_scan.py compact_events.jsonl > summary.jsonl
+The events must be shape-change filtered (otherwise a smoothly growing counter yields an event every few % and
+every event looks like a new stage). Main block = the B with the most stages (ties: larger share of the tape).
+Label from the last 8 stage ratios (so a start-up transient does not count):
+  collatz-ratio-p/q  ratios within 1.5% of their median, median within 0.5% of a non-integer p/q, q <= 4
+                     ('^2' / '^3': the block is the largest run only every 2nd / 3rd stage),
+  clean-xK / clean-ratio-r   the same with an integer / no simple ratio,
+  additive(+c)       constant differences (5%),
+  bounded(..)        last 8 stage values within 10% (a count that drains and refills; no stage growth),
+  irregular(..), few-stages(n < 6), smooth (< 6 stages although >= 200 events: no jumps at all).
+`last_event_step` < `steps` means the event cap (MACROSIM_PHASE_MAXEV) ended the window early.
+For a non-integer p/q also the offsets P[i+1] - (p/q) P[i] (single-stage steps) by P[i] mod q; meaningful only
+when the macro block size equals the main block's period (`exact`), otherwise counts are k-quantised.
+Heuristic, finite window; NOT a proof. Usage: python3 stage_scan.py compact_events.jsonl[.gz] ... > summary.jsonl
 """
 import json, sys, statistics, collections, gzip
 from fractions import Fraction
@@ -36,6 +41,9 @@ def parse_top(s):
 def label(P):
     if len(P) < 6:
         return "few-stages(%d)" % len(P), None
+    last = P[-8:]
+    if min(last) > 0 and max(last) / min(last) < 1.10:
+        return "bounded(stage values %d..%d)" % (min(last), max(last)), None    # drains and refills; no stage growth
     R = [b / a for a, b in zip(P, P[1:]) if a > 0][-8:]
     med = statistics.median(R)
     spread = max(abs(r - med) / med for r in R)
@@ -95,6 +103,9 @@ def analyse(d):
     cands.sort(key=lambda x: (-x[0], -x[1]))
     n, sh, b, P, PT = cands[0]
     lab, fr = label(P)
+    if lab.startswith("few-stages") and len(ev) >= 200:
+        lab = "smooth(no stage jumps in %d events)" % len(ev)      # the largest run grows/shrinks gradually
+    res["last_event_step"] = ev[-1][0] if ev else None           # < steps when the event cap was hit
     res.update({"main_block": b, "block_period": period(b), "exact": period(b) == len(b) or None, "tape_share": round(sh, 3),
                 "n_stages": n, "stage_values": P[-40:], "stage_steps": PT[-40:], "label": lab,
                 "ratios": [round(y / x, 4) for x, y in zip(P, P[1:]) if x][-20:],
