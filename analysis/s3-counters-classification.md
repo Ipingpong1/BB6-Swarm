@@ -9,13 +9,17 @@ Verdict key:
 - **CRYPTID-LIKE**: the macro map has halting branches whose reachability is an arithmetic (Collatz / overflow)
   question about the orbit; no finite invariant can exclude them without solving that question.
 - **COLLATZ-LIKE**: branch choice by residues of a growing counter, chaotic; halting branches likely.
-- **TOTAL-RECURSIVE (candidate)**: every branch observed continues; the map is a digit-recursive iteration that
-  provably terminates on naturals; non-halting plausible and possibly provable with a richer invariant.
+- **UNCLEAR / candidate**: no halting branch observed anywhere; the macro dynamics are a digit-recursive iteration
+  (whose termination is itself Collatz-like); non-halting plausible but needs a richer invariant than finite
+  affine shapes.
+- **OVERFLOW type** (sub-class of CRYPTID-LIKE): one-parameter macro map whose successor is affine in u on each
+  class s of the 2-adic valuation N + c = 2^s u, and which halts exactly when N + c is a power of two.
 
 | id | machine | macro family / recurrence | verdict |
 |---|---|---|---|
 | 101957 | `1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD` | C(N)=`0^inf <D 1^N 0^inf`; t = #trailing 1-bits of N, N=2^(t+1)m+2^t-1: C(N) -> C((2^(t+1)+3)m+2^t+t-1) for m>=1; **halts iff N=2^k-1** (checked N=3..100: halts exactly at 3,7,15,31,63). Orbit 5,9,16,40,100,250,625,1094,2735,2994,... | CRYPTID-LIKE (overflow type; orbit iterated 30000 macro steps without hitting 2^k-1) |
 | 31371, 53489 | `1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE` (+sibling) | C(N)=`<A 1^N 0 1`: N even -> (3N+2)/2; N odd, N+3=2^s u: u>=5 -> N'+3=((2^(s+1)+1)u+2s-1)/2 (u=3: +2); **halts iff N+3 = 2^s** (N=5,13,29,61,125,253); verified N=3..300; trajectory 4,7,10,16,25,30,46,70,... matches; 1e5 macro steps without halting (see `analysis/s3-31371.md`) | CRYPTID-LIKE (overflow type) |
+| 55875 | `1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` | C(N)=`0^inf <E (10)^N 1 0^inf`; s=v2(N+4), u=(N+4)/2^s: s=0: (3u-7)/2, s=1: 3u-4, s=2: 6u-1, s=3: 10u-3, s=4: 20u+3, s=5: 38u-3, s=6: 96u+2, s=7: 150u-3 (exact for N=3..1000, `tools_s3/cfammap.c`); **halts iff N+4 = 2^k** (N=4,12,...,508); trajectory 6,11,19,31,49,76,103,157,238,359 matches; orbit iterated 181 macro steps without halting (then needs class s=11) | CRYPTID-LIKE (overflow type) |
 | 145615 | `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---` | S'(k,b)=`0^inf (10)^k A> 1^b 0^inf`: (k,b+3)->(k+5,b); (k+1,0)->(7,2k+1); (k+1,2)->(22,2k); at b=0 points k -> 10 floor(k/3)+6 / +12; k=1 mod 3 (first at round 12, k=15978826) enters a branch that leaves a permanent tail | COLLATZ-LIKE (x10/3, mod-3 branching, shape set not closed) |
 | 70028, 113619, 35167 | `1RB1RD_0LC1RA_??_1RA1LE_1RF0LD_---0RE` family | 2-counter map with halving: from `<E (10)^a 1^b` either (2a+2, b-2a-4) or (a-b/2+2, 2b-3) depending on a race; (a,b) wanders irregularly | COLLATZ-LIKE / chaotic |
 | 9146, 10681 | `1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---`, `1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---` | one-parameter maps 9N/4+3 (even) / 63N/8+7/8 (odd) and similar | COLLATZ-LIKE (mod-8 branching) |
