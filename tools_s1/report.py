@@ -422,7 +422,14 @@ def main():
             p_ = sum(x for x in t["delta"] if x > 0)
             n_ = -sum(x for x in t["delta"] if x < 0)
             rs.append(str(Fraction(p_, n_)) if n_ else ("inf" if p_ else "0"))
-        if len(set(rs)) > 1:
+        # ratios within 5% of each other count as the same rule (an affine step x -> a x + b observed at different x,
+        # e.g. 64/127 and 32/63 are both the halving rule)
+        cls = []
+        for r in rs:
+            v = math.inf if r == "inf" else float(Fraction(r))
+            if not any(v == w or (0 < v < math.inf and 0 < w < math.inf and abs(v - w) / max(v, w) <= 0.05) for w in cls):
+                cls.append(v)
+        if len(cls) > 1:
             f["multi_rule"] = rs
     # (b) same-table siblings with matching late-window transition use (see tools_s1/sibling_consistency.py)
     sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
@@ -756,7 +763,7 @@ def main():
         if mr:
             nrule = sum(1 for f in feats.values() if f["dynf"].get("top_deltas"))
             fc = collections.Counter(f["family"][:2] for m, f in mr)
-            L.append("\n**Multi-rule sweeps** (tag `multi-rule-sweeps`): %d of the %d machines with a recorded sweep rule have two or more frequent sweep-level steps (each used >= 30%% as often as the most frequent) with *different* exponent-unit transfer ratios. Their `dyn` label and family describe only the most frequent step. By family: %s." % (
+            L.append("\n**Multi-rule sweeps** (tag `multi-rule-sweeps`): %d of the %d machines with a recorded sweep rule have two or more frequent sweep-level steps (each used >= 30%% as often as the most frequent) with *different* exponent-unit transfer ratios (ratios within 5%% of each other are treated as one affine rule seen at different counter values, e.g. 64/127 and 32/63). Their `dyn` label and family describe only the most frequent step. By family: %s." % (
                 len(mr), nrule, ", ".join("%s %d" % kv for kv in sorted(fc.items()))))
             def nonint(r):
                 return r not in ("inf", "0") and Fraction(r).denominator > 1

@@ -30,7 +30,7 @@
   `phase-x3/2`); 24 phase-clean (real counters, e.g. 15252 x0' = 2 x0 + 14), 37 phase-irregular
   (unverified, e.g. 25239, 279), 38 too few stages to tell.
 - **Label noise (12:45):** same-table siblings in the same late regime disagree on family in 38 of 266
-  pairs (~14%); 60 machines have several sweep steps with different ratios (tag `multi-rule-sweeps`). See
+  pairs (~14%); 50 machines have several sweep steps with different ratios (tag `multi-rule-sweeps`). See
   clusters.md "Label reliability checks" before trusting a single family label.
 - Good proof targets: F2 `phase-clean` (integer-ratio transfer => exponential counters), F3 `doubling-records`
   (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
@@ -383,8 +383,9 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   T124 112769 F1 x4/3 vs 152969 F2 x2).
 - Cause, checked for T051: all three members use the same two sweep steps (-2,+2) and (-4,+2,+1); the
   single-ratio detector reports whichever dominates the traced window. So "multi-rule sweeps" (>= 2
-  frequent steps, each >= 30% of the top count, with different exponent ratios) are now tagged: 60 of
-  346 machines with a recorded sweep rule (F5 24, F2 13, F7 10, F6 6, F1 5, F3 2).
+  frequent steps, each >= 30% of the top count, with different exponent ratios; ratios within 5% of each
+  other count as one affine rule, e.g. 64/127 ~ 32/63) are now tagged: 50 of 346 machines with a recorded
+  sweep rule (F5 14, F2 13, F7 10, F6 6, F1 5, F3 2).
   - F2 with a non-integer secondary step (13, mostly (2,2,3/2), e.g. 54407: steps (+4,-2) and
     (-2,+6,-2)): counter label doubtful, check at phase level first. 54407/71372 are phase-irregular.
   - F6 with a non-1 secondary step (67879, 98520, 157647): may not be bouncers.

@@ -4585,8 +4585,7 @@
     "few-counters",
     "weak-transfer",
     "exponential-macro-growth(x1.29)",
-    "phase-unknown(few-stages(3))",
-    "multi-rule-sweeps(ratios 99/91,99/91,13/12)"
+    "phase-unknown(few-stages(3))"
    ],
    "id": "12891",
    "cluster": "C27",
@@ -4595,14 +4594,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "99/91",
-     "99/91",
-     "13/12"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -48933,8 +48925,7 @@
     "few-counters",
     "weak-transfer",
     "exponential-macro-growth(x1.33)",
-    "phase-irregular(plateaus:irregular(ratios 1.06..1.98))",
-    "multi-rule-sweeps(ratios 6/5,7/6,5/4)"
+    "phase-irregular(plateaus:irregular(ratios 1.06..1.98))"
    ],
    "id": "118184",
    "cluster": "C29",
@@ -48943,14 +48934,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "6/5",
-     "7/6",
-     "5/4"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -59327,8 +59311,7 @@
     "few-counters",
     "weak-transfer",
     "phase-irregular(plateaus:irregular(ratios 1.08..2.13), additive-rules)",
-    "transient-transitions(A0 unused in 2^30..2^36)",
-    "multi-rule-sweeps(ratios 64/127,64/127,32/63)"
+    "transient-transitions(A0 unused in 2^30..2^36)"
    ],
    "id": "149707",
    "cluster": "C31",
@@ -59337,14 +59320,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "64/127",
-     "64/127",
-     "32/63"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -82239,8 +82215,7 @@
     "weak-transfer",
     "coarse-sweep-rule:divisive",
     "phase-irregular(plateaus:irregular(ratios 1.17..2.03))",
-    "transient-transitions(A0 unused in 2^30..2^36)",
-    "multi-rule-sweeps(ratios 64/127,64/127,32/63)"
+    "transient-transitions(A0 unused in 2^30..2^36)"
    ],
    "id": "21883",
    "cluster": "C31",
@@ -82249,14 +82224,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "64/127",
-     "64/127",
-     "32/63"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -96552,8 +96520,7 @@
     "partial-sweeps",
     "few-counters",
     "weak-transfer",
-    "phase-irregular(plateaus:irregular(ratios 1.21..1.96))",
-    "multi-rule-sweeps(ratios 32/63,48/95,8/15)"
+    "phase-irregular(plateaus:irregular(ratios 1.21..1.96))"
    ],
    "id": "50923",
    "cluster": "C31",
@@ -96562,14 +96529,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "32/63",
-     "48/95",
-     "8/15"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -135192,8 +135152,7 @@
     "full-sweep-per-new-cell",
     "few-counters",
     "weak-transfer",
-    "phase-unknown(few-stages(4))",
-    "multi-rule-sweeps(ratios 96/191,192/383,200/399)"
+    "phase-unknown(few-stages(4))"
    ],
    "id": "151878",
    "cluster": "C27",
@@ -135202,14 +135161,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "96/191",
-     "192/383",
-     "200/399"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -200864,8 +200816,7 @@
     "many-irregular-exponents",
     "weak-transfer",
     "exponential-macro-growth(x1.74)",
-    "phase-irregular(plateaus:irregular(ratios 1.06..1.48))",
-    "multi-rule-sweeps(ratios 9/7,5/4,9/7)"
+    "phase-irregular(plateaus:irregular(ratios 1.06..1.48))"
    ],
    "id": "139325",
    "cluster": "C30",
@@ -200874,14 +200825,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "9/7",
-     "5/4",
-     "9/7"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -221769,8 +221713,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "weak-transfer",
-    "phase-irregular(plateaus:irregular(ratios 1.07..1.35))",
-    "multi-rule-sweeps(ratios 116/229,48/95,64/127)"
+    "phase-irregular(plateaus:irregular(ratios 1.07..1.35))"
    ],
    "id": "9516",
    "cluster": "C27",
@@ -221779,14 +221722,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "116/229",
-     "48/95",
-     "64/127"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -230026,8 +229962,7 @@
     "weak-transfer",
     "coarse-sweep-rule:x2",
     "exponential-macro-growth(x1.30)",
-    "phase-unknown(few-stages(3), additive-rules)",
-    "multi-rule-sweeps(ratios 17/33,17/33,67/132)"
+    "phase-unknown(few-stages(3), additive-rules)"
    ],
    "id": "35167",
    "cluster": "C27",
@@ -230036,14 +229971,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "17/33",
-     "17/33",
-     "67/132"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
@@ -273008,8 +272936,7 @@
     "few-counters",
     "weak-transfer",
     "coarse-sweep-rule:x2",
-    "phase-unknown(few-stages(4), additive-rules)",
-    "multi-rule-sweeps(ratios 68/135,68/135,34/67)"
+    "phase-unknown(few-stages(4), additive-rules)"
    ],
    "id": "137865",
    "cluster": "C27",
@@ -273018,14 +272945,7 @@
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
-   "label_checks": {
-    "multi_rule_sweep_ratios": [
-     "68/135",
-     "68/135",
-     "34/67"
-    ],
-    "matched_same_table_siblings": null
-   },
+   "label_checks": null,
    "features": {
     "steps": 268435456,
     "growth": "CBRT",
