@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 06:55)
+## TL;DR for other sessions (updated 08:50)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (55 clusters): cryptid like 64, exponential counter 113, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
@@ -16,7 +16,7 @@
 - Good proof targets: F2 (integer-ratio transfer => exponential counters), F3 `doubling-records`
   (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
   validator (see "Certificate route" below).
-- No machine halted in any run: all 608 to 2^34 = 1.7e10 steps (validated macro simulator), plus
+- No machine halted in any run: all 608 to 2^36 = 6.9e10 steps (validated macro simulator), plus
   155226 to 2^35 and 147121 to 2^36 (direct simulation).
 - No HALT/NONHALT claims from this session (triage only); `tools/tm.py` is absent from the repo.
 
@@ -239,3 +239,20 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Cryptid cross-check extended to nickdrozd/busy-beaver-stuff (399 six-state machine strings in its
   tests): only the same three holdouts match. Its `CRYPTIDS` set names 166535 **Lucy's Moonlight**
   (`MOONLIGHT`) and 9785 Antihydra; 24009 appears there in a backward-reasoning "halt" test set.
+
+### 06:45–08:50 — 2^36 sweep, late exponent, tape snapshots
+- **All 608 holdouts run to 2^36 = 6.9e10 steps with macrosim (auto k): none halted**, no in-block loops
+  (3 workers, ~1h55m). `analysis/long_runs.json` now holds both points (2^34 and 2^36), `alpha_long`
+  over [2^28, 2^36] (32 machines differ by > 0.1 from the 2^28 alpha) and `alpha_late` over [2^34, 2^36].
+- `alpha_late` is noisy because growth is bursty: F1 (Cryptid-like) machines range 0.23–0.72 over this
+  4x window. Log counters show alpha_late ~0 simply because they grow by one 12-cell block at a time.
+- Only machine whose width stalled completely after earlier growth (alpha 0.57): **25239** (F2, x3
+  transfer). Snapshots: width 13.6k (2^28) -> 26k (2^30) -> 45k (2^32) -> 201,828 (2^34) -> 201,840
+  (2^36). The tape is ~201,780 ones with only 3-5 zeros (markers) inside: the total number of ones is the
+  same at 2^34 and 2^36 while the gaps between markers are redistributed (e.g. 4200 / 181800 | 3180 /
+  12600 -> 20724 / 22320 | 106128 / 52608). Growth comes in bursts (x4.5 between 2^32 and 2^34) followed
+  by long redistribution phases. Tagged `width-stalled-late`. Not a cycler (the gaps change).
+- Added snapshot dumping to `tools_s1/macrosim.c` (env `MACROSIM_SNAP`, `MACROSIM_SNAP_RUNS`,
+  `MACROSIM_SNAP_FROM`): a JSON line with the run-length tape at every even power of two. Validated against
+  direct simulation: 48 snapshots of 12 machines (2^14..2^20), all identical (tape, head, state). Running
+  all 608 to 2^36 with snapshots at 2^30, 2^32, 2^34, 2^36 (4 workers, started 08:41).

@@ -443,6 +443,8 @@ def main():
         lrf = f.get("long_run")
         if lrf and lrf.get("alpha_long") is not None and f.get("alpha") is not None and abs(lrf["alpha_long"] - f["alpha"]) > 0.1:
             t.append("growth-regime-change(alpha %.2f -> %.2f over 2^28..2^%d)" % (f["alpha"], lrf["alpha_long"], round(math.log2(lrf["steps"]))))
+        if lrf and lrf.get("alpha_late") is not None and lrf["alpha_late"] < 0.05 and (lrf.get("width_cells") or 0) > 1000 and (f.get("alpha") or 0) > 0.3:
+            t.append("width-stalled-late(no growth 2^%d..2^%d)" % (round(math.log2(lrf["points"][-2][0])), round(math.log2(lrf["points"][-1][0]))))
         ul = f.get("unary_list") or {}
         if ul.get("genuine"):
             t.append("unary-list(%d entries, median %d%s)" % (ul["n"], ul["median"],
@@ -577,10 +579,22 @@ def main():
             if b2 != b1:
                 binchg.append((m, f, b1, b2))
     if nlong:
-        L.append("- Long runs: all %d machines were also run to 2^34 = 1.7e10 steps with the validated macro simulator (`tools_s1/macrosim.c`, `analysis/long_runs.json`): **none halted**. %d machines change their growth exponent by > 0.1 between the 2^28-based estimate and the [2^28, 2^34] estimate (tag `growth-regime-change`); their growth bin is less reliable." % (nlong, nch))
+        lmax = min(round(math.log2(f["long_run"]["steps"])) for f in feats.values() if f.get("long_run"))
+        nhalt = sum(1 for f in feats.values() if f.get("long_run") and f["long_run"].get("status") == 1)
+        L.append("- Long runs: all %d machines were also run to 2^%d = %.2g steps with the validated macro simulator (`tools_s1/macrosim.c`, `analysis/long_runs.json`): **%s**. %d machines change their growth exponent by > 0.1 between the 2^28-based estimate and the [2^28, 2^%d] estimate (tag `growth-regime-change`); their growth bin is less reliable." % (
+            nlong, lmax, 2.0 ** lmax, "none halted" if nhalt == 0 else "%d halted (see long_runs.json; verify before use)" % nhalt, nch, lmax))
         if binchg:
-            L.append("  - machines whose growth bin would change on the [2^28, 2^34] exponent (family assignment kept from the detailed 2^28/2^31 features): " +
+            L.append("  - machines whose growth bin would change on the [2^28, 2^%d] exponent (family assignment kept from the detailed 2^28/2^31 features): " % lmax +
                      ", ".join("`%s` %s→%s" % (f["id"], b1, b2) for m, f, b1, b2 in sorted(binchg, key=lambda x: idx.get(x[0], 0))))
+        late = [(m, f) for m, f in feats.items() if f.get("long_run") and f["long_run"].get("alpha_late") is not None and (f["long_run"].get("width_cells") or 0) > 1000]
+        if late:
+            fam1 = sorted(f["long_run"]["alpha_late"] for m, f in late if f["family"].startswith("F1"))
+            stall = [(m, f) for m, f in late if f["long_run"]["alpha_late"] < 0.05 and (f.get("alpha") or 0) > 0.3]
+            pts = late[0][1]["long_run"].get("points") or []
+            if fam1 and len(pts) >= 2:
+                L.append("  - Late exponent (`alpha_late`, between the two longest runs 2^%d and 2^%d, machines wider than 1000 cells): growth is bursty, so this window is short; F1 (Cryptid-like) machines range from %.2f to %.2f (median %.2f). Width stalled completely (alpha_late < 0.05 after alpha > 0.3): %s." % (
+                    round(math.log2(pts[-2][0])), round(math.log2(pts[-1][0])), fam1[0], fam1[-1], fam1[len(fam1) // 2],
+                    ", ".join("`%s` (%d cells)" % (f["id"], f["long_run"]["width_cells"]) for m, f in stall) or "none"))
     L.append("- No HALT/NONHALT claims are made by this triage; nothing here is a certificate.\n")
     # ---- triage recommendations
     def ids(sel):

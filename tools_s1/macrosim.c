@@ -136,6 +136,38 @@ static char *expand(Sim *S, long *headpos, long *len) {
   return s;
 }
 
+// optional snapshot dump (auto mode): env MACROSIM_SNAP=<file>, MACROSIM_SNAP_RUNS=<max runs per side, default 400>,
+// MACROSIM_SNAP_FROM=<first log2 checkpoint, default 30>; a JSON line is written at every even power of two
+// 2^c >= 2^FROM up to the run limit (at the first macro step boundary at or after it; t is exact).
+// Tape order: "left" = far left ... next to the head, "right" = next to the head ... far right. Each run is
+// [cells, count] where cells is the k-cell block as a 0/1 string. dir=1: head on the first cell of "right",
+// moving right ("A>"); dir=0: head on the last cell of "left", moving left ("<A").
+static FILE *snapf;
+static long snap_runs = 400;
+static void dump_runs(FILE *f, Run *r, long n, long from, long to, int step) {
+  int first = 1;
+  for (long i = from; step > 0 ? i < to : i > to; i += step) {
+    char b[40];
+    for (int j = 0; j < K; j++) b[j] = '0' + ((r[i].blk >> j) & 1);
+    b[K] = 0;
+    fprintf(f, "%s[\"%s\",%llu]", first ? "" : ",", b, (unsigned long long)r[i].cnt);
+    first = 0;
+  }
+  (void)n;
+}
+static void snapshot(Sim *S, const char *id, const char *m) {
+  long nl = S->L.n, nr = S->R.n;
+  long el = nl > snap_runs ? nl - snap_runs : 0, er = nr > snap_runs ? nr - snap_runs : 0;
+  fprintf(snapf, "{\"id\":\"%s\",\"machine\":\"%s\",\"k\":%d,\"t\":%llu,\"state\":\"%c\",\"dir\":%d,\"status\":%d,"
+          "\"elided_left_runs\":%ld,\"elided_right_runs\":%ld,\"left\":[", id, m, K, (unsigned long long)S->steps,
+          "ABCDEFH"[S->st > 6 ? 6 : S->st], S->dir, S->status, el, er);
+  dump_runs(snapf, S->L.r, nl, el, nl, 1);               // bottom (far left) .. top (next to head)
+  fprintf(snapf, "],\"right\":[");
+  dump_runs(snapf, S->R.r, nr, nr - 1, er - 1, -1);      // top (next to head) .. bottom (far right)
+  fprintf(snapf, "]}\n");
+  fflush(snapf);
+}
+
 static void read_machines(const char *fn, char ids[][64], char ms[][128], int *nm) {
   FILE *f = fopen(fn, "r");
   char line[256];
@@ -158,6 +190,12 @@ int main(int argc, char **argv) {
   if (autok) {
     // usage: macrosim auto file <log2 probe steps> <log2 max steps>
     int ks[] = {1, 2, 3, 4, 5, 6, 8, 10, 12};
+    int snap_from = 30;
+    if (getenv("MACROSIM_SNAP")) {
+      snapf = fopen(getenv("MACROSIM_SNAP"), "w");
+      if (getenv("MACROSIM_SNAP_RUNS")) snap_runs = atol(getenv("MACROSIM_SNAP_RUNS"));
+      if (getenv("MACROSIM_SNAP_FROM")) snap_from = atoi(getenv("MACROSIM_SNAP_FROM"));
+    }
     uint64_t probe = 1ULL << atoi(argv[3]), lim = 1ULL << atoi(argv[4]);
     for (int mi = 0; mi < nm; mi++) {
       parse(ms[mi]);
@@ -175,6 +213,15 @@ int main(int argc, char **argv) {
       K = bestk;
       memset(cache, 0, sizeof(MRes) * 12 * ((size_t)1 << K));
       Sim S; sim_init(&S);
+      if (snapf) {
+        int c = snap_from;
+        while (c <= atoi(argv[4]) && !S.status) {
+          uint64_t cp = 1ULL << c;
+          while (S.steps < cp && !sim_step(&S, cp)) {}
+          snapshot(&S, ids[mi], ms[mi]);
+          c += 2;
+        }
+      }
       while (S.steps < lim && !sim_step(&S, lim)) {}
       printf("%s %s k=%d status=%d steps=%llu macro_steps=%llu width_cells=%llu lmat=%llu rmat=%llu runs=%ld\n", ids[mi], ms[mi], K,
              S.status, (unsigned long long)S.steps, (unsigned long long)S.macro_steps,
