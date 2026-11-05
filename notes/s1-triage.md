@@ -37,3 +37,22 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Caveat: wiki.bbchallenge.org unreachable, so the Cryptid list is only what is in sligocki's repo;
   other Cryptids may be on the holdout list unflagged.
 - No results/claims from this session so far (triage only).
+
+### 04:47–04:55 — sweep-level dynamics (Collatz-likeness detector)
+- `tools_s1/trace.c`: re-simulates and emits a macro-compressed tape snapshot every time the head touches
+  the leftmost/rightmost visited cell after having been >=4 cells away ("sweep-end events").
+- `tools_s1/trace_analyze.py`: compares consecutive events with the same shape (token sequence with
+  exponents >=4 abstracted) and finds the dominant exponent delta vector. A delta with a shrinking and
+  a growing block is a *transfer rule*; ratio = growth/shrink in exponent units.
+- Validation on the known Cryptids: Antihydra 9785 delta (0,-2,+3) ratio **3/2**; mxdys 24009
+  delta (+6,-4,0) ratio **3/2**; racheline 166535 delta (-3,+4) ratio **4/3**. All three are detected as
+  non-integer transfers => "Collatz-like". 3292 (`1^3 (011)^a 1^b ...`, delta (-2,+9)) also comes out
+  non-integer (9/2) => new Collatz-like candidate (not in the sligocki list).
+- Non-integer transfer ratio => each macro step needs a case split on a residue => Collatz-like. Integer
+  ratio >=2 => multiplicative counter. Ratio 1 => conservative transfer (shift-like).
+- Deep run (2^31) for the 110 slow/fast-growth machines: log-growth machines split into clean log
+  (constant +2..+5 cells per doubling of t, e.g. 9074, 14216, 49767, 70169) and bursty log (occasional
+  big jumps, e.g. 5088 +150 cells in one doubling, 15053 +128). 1125 and 7846 become near-linear at 2^31.
+- Second-level compression (`[tokens]^k`) exposes nested structure, e.g. 41677
+  `([0 1^15])^103 ... ([0 1^63])^32 ... ([0 1^255])^7 ... 1^1023 0 1^1023`, 82729 `([1^2 0 1^5 (011)^5 1])^255`.
+  New feature `pow2_frac` (fraction of counts >=15 equal to 2^k-1, 2^k, 2^k+1): 38 machines >= 0.5.

@@ -12,8 +12,20 @@ GROWTH_TXT = {
     "CBRT": "tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)",
     "SLOWPOW": "tape width grows like t^0.15-0.28",
     "LOG": "tape width grows ~ c*log(t) (exponential time per unit of growth; binary-counter-like)",
+    "LOGB": "tape width ~ log(t) on average but with irregular bursts (some doublings of t add many cells, others few)",
     "SUBLOG": "tape width grows slower than a clean power law and not cleanly logarithmic (irregular / very slow)",
     "BOUNDED?": "no tape growth over the last checkpoints",
+}
+
+DYN_TXT = {
+    "collatz-like": "Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial.",
+    "multiplicative": "Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant.",
+    "conservative": "Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted.",
+    "additive": "Sweep-level dynamics: each sweep adds a constant to some exponents with no block shrinking (bouncer-like). If the shape is stable these should be within reach of bouncer-style deciders with longer macro blocks / more segments.",
+    "irregular-dyn": "Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).",
+    "weak-transfer": "Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour).",
+    "untraced": "",
+    "*": "Mixed sweep-level dynamics (cluster merged across dynamics labels).",
 }
 
 def exp_regularity(exps):
@@ -45,8 +57,56 @@ def subkind(f):
         return "few-counters"
     return "many-irregular-exponents"
 
+def dyn_features(r):
+    """Derive dynamics label + macro growth from a trace_analyze summary."""
+    out = {"trace_label": r.get("label"), "transfer": r.get("transfer"), "top_deltas": (r.get("top_deltas") or [])[:3],
+           "trace_events": r.get("n_events"), "trace_shapes": r.get("n_shapes")}
+    lab = r.get("label") or "none"
+    if "non-integer" in lab and "weak" not in lab:
+        dyn = "collatz-like"
+    elif lab.startswith("transfer-x") and "weak" not in lab:
+        dyn = "multiplicative"
+    elif lab.startswith("transfer-1:1") and "weak" not in lab:
+        dyn = "conservative"
+    elif lab.startswith("additive"):
+        dyn = "additive"
+    elif "weak" in lab:
+        dyn = "weak-transfer"
+    else:
+        dyn = "irregular-dyn"
+    out["dyn"] = dyn
+    mc = r.get("macro_configs") or []
+    if len(mc) >= 3:
+        ratios, drifts = [], []
+        for (t0, a), (t1, b) in zip(mc, mc[1:]):
+            if len(a) == len(b) and a:
+                i = max(range(len(a)), key=lambda k: a[k])
+                if a[i] > 0:
+                    ratios.append(b[i] / a[i])
+                drifts.append([y - x for x, y in zip(a, b)])
+        if ratios:
+            ratios.sort()
+            out["macro_growth"] = round(ratios[len(ratios) // 2], 4)
+        out["macro_configs_tail"] = mc[-5:]
+        if drifts:
+            n = len(drifts[0])
+            out["macro_drift_mean"] = [round(sum(d[k] for d in drifts if len(d) == n) / len(drifts), 2) for k in range(n)]
+    out["run_lengths"] = r.get("run_lengths")
+    return out
+
 def main():
     feats = json.load(open(sys.argv[1]))
+    trace = {}
+    if len(sys.argv) > 5:
+        for fn in sys.argv[5:]:
+            for line in open(fn):
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                trace[r["machine"]] = dyn_features(r)
+    for m, f in feats.items():
+        f["dynf"] = trace.get(m, {"dyn": "untraced"})
     adir = sys.argv[2]
     hold = [l.split() for l in open(sys.argv[3]) if l.strip()]
     logmax = int(sys.argv[4])
@@ -55,16 +115,20 @@ def main():
         f["sub"] = subkind(f)
         side = f.get("side", "?")
         g = f.get("gbin", "?")
-        f["ckey"] = "%s|%s|%s" % (g, side, f["sub"])
-    # merge small clusters: key -> gbin|side|misc -> gbin|misc
+        f["ckey"] = "%s|%s|%s|%s" % (g, side, f["sub"], f["dynf"]["dyn"])
+    # merge small clusters: drop dyn, then side/struct
     cnt = collections.Counter(f["ckey"] for f in feats.values())
     for f in feats.values():
         if cnt[f["ckey"]] < 4:
-            f["ckey"] = "%s|%s|misc" % (f["gbin"], f["side"])
+            f["ckey"] = "%s|%s|%s|*" % (f["gbin"], f["side"], f["sub"])
     cnt = collections.Counter(f["ckey"] for f in feats.values())
     for f in feats.values():
         if cnt[f["ckey"]] < 4:
-            f["ckey"] = "%s|*|misc" % f["gbin"]
+            f["ckey"] = "%s|%s|misc|*" % (f["gbin"], f["side"])
+    cnt = collections.Counter(f["ckey"] for f in feats.values())
+    for f in feats.values():
+        if cnt[f["ckey"]] < 4:
+            f["ckey"] = "%s|*|misc|*" % f["gbin"]
     cnt = collections.Counter(f["ckey"] for f in feats.values())
     order = sorted(cnt, key=lambda k: (-cnt[k], k))
     cid = {k: "C%02d" % (i + 1) for i, k in enumerate(order)}
@@ -76,9 +140,54 @@ def main():
         sig[s].append(m)
     dup_groups = [sorted(v, key=lambda m: idx.get(m, 0)) for v in sig.values() if len(v) > 1]
 
+    cluster_flags = {}
+    for k in order:
+        mem = [f for f in feats.values() if f["ckey"] == k]
+        known = [f for f in mem if f.get("cryptid_flag", "") and f["cryptid_flag"].startswith("KNOWN")]
+        coll = [f for f in mem if f["dynf"]["dyn"] == "collatz-like"]
+        if known or len(coll) >= 0.5 * len(mem):
+            cluster_flags[k] = "CRYPTID-LIKE cluster: %d/%d members Collatz-like at sweep level%s." % (
+                len(coll), len(mem), (", contains known Cryptid(s) " + ", ".join(f["id"] for f in known)) if known else "")
+    for f in feats.values():
+        if f["dynf"]["dyn"] == "collatz-like" and not f.get("cryptid_flag"):
+            tr = f["dynf"].get("transfer") or {}
+            f["cryptid_flag"] = "COLLATZ-LIKE (behavioural): sweep transfer ratio %s, delta %s" % (tr.get("ratio_exp"), tr.get("delta"))
+    def tags_of(f):
+        t = []
+        g = f.get("gbin")
+        t.append({"LIN": "linear-growth", "P0.7": "super-sqrt-growth", "SQRT": "sqrt-growth", "CBRT": "cbrt-growth",
+                  "SLOWPOW": "slow-power-growth", "LOG": "log-growth(exponential-time)", "LOGB": "bursty-log-growth(exponential-time)", "SUBLOG": "sub-log/irregular-growth"}.get(g, str(g)))
+        t.append({"1side": "one-sided", "skew": "skewed-two-sided", "2side": "two-sided"}.get(f.get("side"), "?"))
+        sw = f.get("sweeps") or 0
+        spr = f.get("sweeps_per_rec") or 0
+        if sw < 20:
+            t.append("rare-full-sweeps")
+        elif spr >= 0.3:
+            t.append("full-sweep-per-new-cell")
+        else:
+            t.append("partial-sweeps")
+        if (f.get("reversal_rate") or 0) > 0.3:
+            t.append("zigzag-head(rev>0.3/step)")
+        t.append(f.get("sub", "?"))
+        dyn = f["dynf"]["dyn"]
+        if dyn == "collatz-like":
+            t.append("collatz-like(%s)" % (f["dynf"].get("transfer") or {}).get("ratio_exp"))
+        elif dyn != "untraced":
+            t.append(dyn)
+        mg = f["dynf"].get("macro_growth")
+        if mg and mg > 1.2:
+            t.append("exponential-macro-growth(x%.2f)" % mg)
+        if (f.get("pow2_frac") or 0) >= 0.5:
+            t.append("power-of-two-exponents(nested-binary/fractal?)")
+        if (f.get("n_nested_groups") or 0) >= 3:
+            t.append("nested-repetition")
+        if g in ("LOG", "LOGB") or dyn == "multiplicative":
+            t.append("counter-like")
+        return t
     out = {}
     for m, f in feats.items():
         out[m] = {
+            "tags": tags_of(f),
             "id": f["id"],
             "cluster": cid[f["ckey"]],
             "cluster_key": f["ckey"],
@@ -113,12 +222,15 @@ def main():
                 "runs_exp": f.get("runs_exp"),
                 "unused_transitions": f.get("unused_transitions"),
                 "snapshots": f.get("snapshots"),
+                "dynamics": f.get("dynf"),
+                "pow2_frac": f.get("pow2_frac"),
+                "n_nested_groups": f.get("n_nested_groups"),
             },
         }
     json.dump({"meta": {"steps": 1 << logmax, "simulator": "tools_s1/sim.c", "analysis": "tools_s1/analyze.py + tools_s1/report.py",
                         "n_machines": len(out), "n_clusters": len(order),
                         "behavioural_duplicate_groups": dup_groups},
-               "clusters": {cid[k]: {"key": k, "size": cnt[k]} for k in order},
+               "clusters": {cid[k]: {"key": k, "size": cnt[k], "flag": cluster_flags.get(k)} for k in order},
                "machines": out},
               open(adir + "/clusters.json", "w"), indent=1)
 
@@ -159,7 +271,7 @@ def main():
     for k in order:
         members = [(m, f) for m, f in feats.items() if f["ckey"] == k]
         members.sort(key=lambda x: idx.get(x[0], 0))
-        g, side, sub = k.split("|")
+        g, side, sub, dyn = k.split("|")
         al = [f["alpha"] for m, f in members if f.get("alpha") is not None]
         dens = [f["density"] for m, f in members if f.get("density") is not None]
         sweeps = collections.Counter(f.get("side_pattern") for m, f in members)
@@ -169,8 +281,18 @@ def main():
                 "Record pattern: %s." % (txt, sorted(al)[len(al) // 2] if al else float("nan"), min(al) if al else float("nan"),
                                          max(al) if al else float("nan"), sorted(dens)[len(dens) // 2] if dens else float("nan"),
                                          ", ".join("%s ×%d" % kv for kv in sweeps.most_common())))
-        h = hyp.get(k, {}).get("long")
-        L.append(auto + (" **Hypothesis:** " + h if h else ""))
+        hk = hyp.get(k) or hyp.get("|".join(k.split("|")[:3])) or {}
+        h = hk.get("long")
+        dyns = collections.Counter(f["dynf"]["dyn"] for m, f in members)
+        rat = collections.Counter((f["dynf"].get("transfer") or {}).get("ratio_exp") for m, f in members if f["dynf"]["dyn"] in ("collatz-like", "multiplicative", "conservative"))
+        mg = sorted(f["dynf"]["macro_growth"] for m, f in members if f["dynf"].get("macro_growth"))
+        dtxt = "Dynamics labels: %s." % ", ".join("%s ×%d" % kv for kv in dyns.most_common())
+        if rat:
+            dtxt += " Transfer ratios (exponent units): %s." % ", ".join("%s ×%d" % kv for kv in rat.most_common(6))
+        if mg:
+            dtxt += " Median growth of the largest exponent between macro configurations: %.3f." % mg[len(mg) // 2]
+        cl = cluster_flags.get(k)
+        L.append(auto + " " + dtxt + (" " + DYN_TXT.get(dyn, "") if DYN_TXT.get(dyn) else "") + (" **Hypothesis:** " + h if h else "") + (" **%s**" % cl if cl else ""))
         L.append("")
         ex = members[:3] if not hyp.get(k, {}).get("examples") else [x for x in members if x[0] in hyp[k]["examples"]][:3] or members[:3]
         for m, f in ex:

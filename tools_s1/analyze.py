@@ -113,6 +113,30 @@ def macro_compress(s, maxk=12):
             i += 1
     return toks
 
+def nest_tokens(toks, maxlen=6, minrep=3):
+    """Second-level compression: repeated identical token sequences -> ('[...]', count, inner)."""
+    out = []
+    i, n = 0, len(toks)
+    while i < n:
+        best = (1, 1)
+        for L in range(2, maxlen + 1):
+            if i + L * minrep > n:
+                break
+            seq = toks[i:i + L]
+            c = 1
+            while toks[i + c * L:i + (c + 1) * L] == seq:
+                c += 1
+            if c >= minrep and c * L > best[0] * best[1]:
+                best = (L, c)
+        L, c = best
+        if c >= minrep:
+            out.append(("[" + toks_str(toks[i:i + L]) + "]", c))
+            i += L * c
+        else:
+            out.append(toks[i])
+            i += 1
+    return out
+
 def toks_str(toks, head=None):
     parts = []
     for b, c in toks:
@@ -231,9 +255,11 @@ def growth_features(d):
     elif 0.42 <= a <= 0.58 and r2 > 0.98:
         g = "sqrt"
     elif a < 0.2:
-        # distinguish log (constant increments per doubling) vs slower
-        if len(last_dw) >= 3 and max(last_dw) > 0 and r2l > 0.95:
-            g = "log"
+        # log growth = roughly constant width increment per doubling of t
+        pos = [x for x in last_dw if x > 0]
+        if len(pos) >= 4:
+            med = sorted(pos)[len(pos) // 2]
+            g = "log" if (max(pos) - min(pos) <= max(2, 0.6 * med) and len(pos) == len(last_dw)) else "log-bursty"
         else:
             g = "sublog/irregular"
     elif 0.58 < a <= 0.85:
@@ -300,7 +326,7 @@ def compress_snap(s, maxlen=700):
         txt = runs_compress(s["first"], s["runs"][:80]) + (" ..." if len(s["runs"]) > 80 else "")
         return None, None, txt
     toks = macro_compress(st)
-    txt = toks_str(toks)
+    txt = toks_str(nest_tokens(toks))
     if len(txt) > maxlen:
         txt = txt[:maxlen // 2] + " ... " + txt[-maxlen // 2 + 50:]
     return st, toks, txt
@@ -353,6 +379,14 @@ def tape_features(d):
         f["literal_frac"] = round(lit / max(tot, 1), 3)
         # exponents of big tokens (for counter/bouncer reasoning)
         f["big_exps"] = [c for b, c in toks if c >= 4][:40]
+        # nested (2nd-level) repetition counts and power-of-two-likeness of all counts >= 7
+        nt = nest_tokens(toks)
+        f["n_nested_groups"] = sum(1 for b, c in nt if b.startswith("["))
+        counts = [c for b, c in toks if c >= 15] + [c for b, c in nt if b.startswith("[") and c >= 15]
+        def near_pow2(c):
+            k = round(math.log2(c))
+            return min(abs(c - 2 ** k), abs(c - 2 ** k + 1), abs(c - 2 ** k - 1)) == 0
+        f["pow2_frac"] = round(sum(1 for c in counts if near_pow2(c)) / len(counts), 3) if len(counts) >= 3 else None
     return f
 
 def growth_bin(f):
@@ -374,6 +408,8 @@ def growth_bin(f):
         return "SLOWPOW"
     if g == "log":
         return "LOG"
+    if g == "log-bursty":
+        return "LOGB"
     return "SUBLOG"
 
 def classify(f):
