@@ -62,7 +62,13 @@ def main():
                 if claim.upper() == 'HALT':
                     r = sh(f'tools_s8/bbsim sim {m} 100000000')
                     if r.stdout.startswith('HALT'): verdict += '; s8 direct sim: ' + r.stdout.split()[1] + ' steps'
-                    else: problems.append('does not halt within 1e8 direct steps (needs checked acceleration)')
+                    else:
+                        got = None
+                        for kk in (2, 3, 4, 5, 6, 8):
+                            r2 = sh(f'timeout 300 tools_s8/macrosim {m} {kk} 200000000')
+                            if r2.stdout.startswith('HALT'): got = r2.stdout.split()[1] + f' steps (macrosim k={kk})'; break
+                        if got: verdict += '; s8 macrosim: ' + got
+                        else: problems.append('not reproduced by s8 direct sim (1e8) nor macrosim (2e8 macro steps, k=2..8): needs checked acceleration')
                 rows.append((b, f, ln, m, claim, method, verdict, '; '.join(problems)))
     hdr = '| branch | file:line | machine | claim | method | referee verdict | problems |\n|---|---|---|---|---|---|---|\n'
     body = ''.join(f'| {b} | {f}:{ln} | `{m}` | {c} | {me} | {v} | {p} |\n' for b, f, ln, m, c, me, v, p in rows)
