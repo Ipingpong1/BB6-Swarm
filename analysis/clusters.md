@@ -84,6 +84,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 - 'Collatz-like' = a sweep-level or macro-level transfer with a non-integer ratio. It is a *signature* shared by known Cryptids, not a proof that a machine is a Cryptid; conversely, Cryptids with other mechanisms will not be flagged.
 - Known-Cryptid matching only covers machines named in sligocki/busy-beaver (wiki.bbchallenge.org was unreachable from this session).
 - Behavioural duplicates / identical macro sequences are empirical observations, not equivalence proofs.
+- Long runs: all 608 machines were also run to 2^34 = 1.7e10 steps with the validated macro simulator (`tools_s1/macrosim.c`, `analysis/long_runs.json`): **none halted**. 37 machines change their growth exponent by > 0.1 between the 2^28-based estimate and the [2^28, 2^34] estimate (tag `growth-regime-change`); their growth bin is less reliable.
 - No HALT/NONHALT claims are made by this triage; nothing here is a certificate.
 
 ## Triage recommendations (heuristic)

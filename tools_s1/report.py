@@ -276,6 +276,13 @@ def main():
             fits[r["machine"]] = r
     except FileNotFoundError:
         pass
+    try:
+        lr = json.load(open(adir + "/long_runs.json"))
+    except FileNotFoundError:
+        lr = {}
+    for m, f in feats.items():
+        if m in lr:
+            f["long_run"] = lr[m]
     nh = {}
     try:
         for line in open(adir + "/near_halt.jsonl"):
@@ -431,6 +438,9 @@ def main():
             t.append("power-of-two-exponents(nested-binary/fractal?)")
         if (f.get("n_nested_groups") or 0) >= 3:
             t.append("nested-repetition")
+        lrf = f.get("long_run")
+        if lrf and lrf.get("alpha_long") is not None and f.get("alpha") is not None and abs(lrf["alpha_long"] - f["alpha"]) > 0.1:
+            t.append("growth-regime-change(alpha %.2f -> %.2f over 2^28..2^%d)" % (f["alpha"], lrf["alpha_long"], round(math.log2(lrf["steps"]))))
         ul = f.get("unary_list") or {}
         if ul.get("genuine"):
             t.append("unary-list(%d entries, median %d%s)" % (ul["n"], ul["median"],
@@ -492,6 +502,7 @@ def main():
                 "burst_time_ratio": f.get("burst_time_ratio"),
                 "near_halt": f.get("near_halt"),
                 "unary_list": f.get("unary_list"),
+                "long_run": f.get("long_run"),
                 "block_classes": f.get("block_classes"),
                 "dominant_block_class": f.get("dominant_block_class"),
                 "max_phases": f.get("max_phases"),
@@ -550,6 +561,11 @@ def main():
     L.append("- 'Collatz-like' = a sweep-level or macro-level transfer with a non-integer ratio. It is a *signature* shared by known Cryptids, not a proof that a machine is a Cryptid; conversely, Cryptids with other mechanisms will not be flagged.")
     L.append("- Known-Cryptid matching only covers machines named in sligocki/busy-beaver (wiki.bbchallenge.org was unreachable from this session).")
     L.append("- Behavioural duplicates / identical macro sequences are empirical observations, not equivalence proofs.")
+    nlong = sum(1 for f in feats.values() if f.get("long_run"))
+    nch = sum(1 for f in feats.values() if f.get("long_run") and f["long_run"].get("alpha_long") is not None and f.get("alpha") is not None
+              and abs(f["long_run"]["alpha_long"] - f["alpha"]) > 0.1)
+    if nlong:
+        L.append("- Long runs: all %d machines were also run to 2^34 = 1.7e10 steps with the validated macro simulator (`tools_s1/macrosim.c`, `analysis/long_runs.json`): **none halted**. %d machines change their growth exponent by > 0.1 between the 2^28-based estimate and the [2^28, 2^34] estimate (tag `growth-regime-change`); their growth bin is less reliable." % (nlong, nch))
     L.append("- No HALT/NONHALT claims are made by this triage; nothing here is a certificate.\n")
     # ---- triage recommendations
     def ids(sel):

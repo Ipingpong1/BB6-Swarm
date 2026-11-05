@@ -15,8 +15,8 @@
 - Good proof targets: F2 (integer-ratio transfer => exponential counters), F3 `doubling-records`
   (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
   validator (see "Certificate route" below).
-- No machine halted in any run (all 608 to 2^28; 110 to 2^31; 120 to 2^32 with simfast; long runs of
-  155226 to 2^35, 147121 to 2^36; macrosim sweep of all 608 to 2^34 in progress).
+- No machine halted in any run: all 608 to 2^34 = 1.7e10 steps (validated macro simulator), plus
+  155226 to 2^35 and 147121 to 2^36 (direct simulation).
 - No HALT/NONHALT claims from this session (triage only); `tools/tm.py` is absent from the repo.
 
 
@@ -217,3 +217,13 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   fires again. (Possible attack: the core with that transition made halting is a 5-state machine started
   from the configuration right after the last visit; prove it never halts, e.g. with FAR/CPS adapted to a
   non-blank initial tape.)
+
+### 06:25–06:45 — 2^34 sweep, near-halt at 2^31, long-run growth
+- **All 608 holdouts run to 2^34 = 1.7e10 steps with macrosim (auto k): none halted**, no in-block loops.
+  `analysis/long_runs.json` (k, steps, macro steps, width, runs per machine).
+- Long-run growth exponent over [2^28, 2^34] vs the 2^28-based alpha: 37 machines differ by > 0.1
+  (e.g. 175438 linear 1.00 -> 0.44; 53104/114206 log-like 0.04 -> 0.28; CBRT machines 70770, 108865,
+  10442 -> ~0.6; 32304 0.60 -> 0.37). Tagged `growth-regime-change`; their growth bin is less reliable.
+- Near-halt visits re-traced to 2^31 for the 69 machines with <= 20 visits: 23 have extra visits in
+  (2^29, 2^31], only 3 gain new entry contexts (122751, 152797, 9169 — all already multi-context).
+  All 42 single-context machines remain single-context. (`analysis/near_halt_2e31.jsonl`)
