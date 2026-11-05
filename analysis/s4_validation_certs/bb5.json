@@ -1,0 +1,46 @@
+{
+ "machine": "1RB1LC_1RC1RB_1RD0LE_1LA1LD_1RZ0LA",
+ "k": 3,
+ "off": 1,
+ "direct_steps_min": 20000,
+ "rules": [
+  {
+   "name": "1",
+   "state": "B",
+   "dir": "R",
+   "left": [
+    {
+     "sym": "111",
+     "var": "x79",
+     "min": 1
+    },
+    {
+     "sym": "000",
+     "fixed": "inf"
+    }
+   ],
+   "right": [
+    {
+     "sym": "110",
+     "fixed": 1
+    },
+    {
+     "sym": "010",
+     "var": "x80",
+     "min": 3
+    }
+   ],
+   "diffs": {
+    "x79": 5,
+    "x80": -3
+   },
+   "loops": 16,
+   "level": 1,
+   "script": [],
+   "steps_claimed": "93 + 18*x79"
+  }
+ ],
+ "claim": "HALT",
+ "claimed_steps": "47176870",
+ "claimed_ones": "4098"
+}

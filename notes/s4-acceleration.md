@@ -62,3 +62,9 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
 - check_cert.py extended to GRules (start counts mod*y+min, end expressions verified exactly).
   e21132 machine now halts via 1 GRule + 1 Diff rule in 7594 loops; checker verifies both rules and
   reproduces the identical exact step count (3.80914e21132).
+- `1RB1LE_1RC1RF_1LD0RB_1RE0LC_1LA0RD_1LZ1RC` (Kropitz 2010 record): HALT, S = 7.41207e36534,
+  ones = 3.51474e18267 (matches the published S > 7.4e36534, Sigma > 3.5e18267); 6 Diff + 1 level-2
+  GRule; check_cert.py verifies all 7 rules and the exact step count in 1.7 s.
+- Validation certificates (known record machines, not holdouts) in `analysis/s4_validation_certs/`:
+  `python3 tools_s4/check_cert.py analysis/s4_validation_certs/e36534.json`.
+- Step sums now evaluated with integer polynomials (precomputed per rule): Antihydra 1e25145 in 20 s.
