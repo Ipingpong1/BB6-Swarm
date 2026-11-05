@@ -236,6 +236,29 @@ with the same certificates FAIL both checkers. Lesson logged: my tools are held 
 Fuzz of `check_asc.py` on one certificate: all 9 cutoff tests and all machine swaps rejected; the 29
 single-transition mutants it still accepts all run 1e7 direct steps without halting (consistent).
 
+### s5 `symcheck.py` 88e4223→612114b reviewed (07:30)
+* `HaltReached` is a CheckError subclass; in ordinary proofs it still fails the check. New lemma kind
+  `halts: true` (every branch must halt) is marked `proven = False`, so it can never be used as a
+  rewrite in a non-halting proof. Certificates without `families` print "all lemmas proven (no family
+  claim)" and NOT "NONHALT certificate verified" — my audit regex does not accept that line. Good.
+* Matcher: affine pattern exponents solved by exact division (one unknown per token), partial
+  consumption `(w)^e = (w)^need (w)^(e-need)` only when both parts provably ≥ 0, word assembly peels a
+  symbolic token only when its exponent is provably ≥ 1. All sound identities; all matches enumerated,
+  zero-step lemma instances skipped (prevents loops, no soundness effect).
+* Optional acceleration (`accelerate: true`): a repeating shape with constant exponent deltas yields a
+  candidate rule P(y) ⇒ P(y+d) that is PROVEN by symbolic execution (every branch, ≥ 1 step) before use;
+  bounds b_i ≥ |d_i| for decreasing coordinates, application count t = min_i floor((z_i−b_i)/|d_i|)+1 with
+  provable minimum and exact floors (residue splits v = q·u + r otherwise); all-non-negative deltas close
+  the branch as INFINITE (valid: the rule re-applies forever). I re-derived the arithmetic; sound.
+  Note: a lemma proof branch ending INFINITE still marks the lemma proven — semantically "reaches rhs
+  or runs forever", harmless for NONHALT conclusions (the only use), but the lemma is then not a true
+  reachability statement; flagged for s5's awareness.
+* **Hardening item (theoretical loophole):** fresh variables are named `_y<n>` and `<v>_<n>` with no
+  collision check against the certificate's own variable names. A certificate that deliberately uses
+  such names could couple a fresh rule coordinate to an existing variable and make the accelerated
+  rule apply to configurations it was not proven for. I will grep every s5 certificate for such names
+  before accepting; s5 should reject certificate variables matching `_y\d+` or containing `_\d+`.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
