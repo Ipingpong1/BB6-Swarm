@@ -125,8 +125,20 @@ def main():
             try:
                 d = json.loads(line)
             except json.JSONDecodeError:
-                continue
-            print(json.dumps(analyse(d)))
+                # truncated output (run killed by a timeout): keep the complete events
+                i = line.rfind('"]')
+                if i < 0:
+                    continue
+                try:
+                    d = json.loads(line[:i + 2] + "]}")
+                except json.JSONDecodeError:
+                    continue
+                d["steps"] = d["events"][-1][0] if d["events"] else 0
+                d["truncated"] = True
+            r = analyse(d)
+            if d.get("truncated"):
+                r["truncated"] = True
+            print(json.dumps(r))
 
 if __name__ == "__main__":
     main()
