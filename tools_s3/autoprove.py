@@ -16,6 +16,7 @@ from symsim import unify
 
 class Fail(Exception): pass
 CONCRETE_OPS = 60000
+ACCEL_CONCRETE = False
 
 def norm(c):
     n = c.copy(); n.L = list(normalize(c.L, c.Linf)); n.R = list(normalize(c.R, c.Rinf)); return n
@@ -97,7 +98,7 @@ class Prover:
             if ops > maxops: raise Fail('op limit at %r' % (c,))
             # loop detection
             sg, exps, n = signature(c)
-            if accel and sg in hist and depth < 8 and self.budget > 0 and sg not in badsig:
+            if accel and sg in hist and depth < 8 and self.budget > 0 and sg not in badsig and (c.vars() or ACCEL_CONCRETE):
                 pi, pexps, pn, pops, pturns = hist[sg]
                 deltas = [a - b for a, b in zip(exps, pexps)]
                 if turns > pturns and all(d.is_const() for d in deltas) and any(d.c < 0 for d in deltas):
@@ -107,7 +108,7 @@ class Prover:
                     badsig.add(sg); hist = {}
             hist[sg] = (len(proof), exps, n, ops, turns)
             # periodic regrouping of literal runs into constant blocks (checker instruction 'regroup')
-            if ops % 16 == 0 and ops > 0:
+            if ops % (16 if c.vars() else 4) == 0 and ops > 0:
                 nl = K.regroup(c.L); nr = K.regroup(c.R)
                 if len(nl) < len(c.L) or len(nr) < len(c.R):
                     c.L, c.R = nl, nr; proof.append(['regroup'])
