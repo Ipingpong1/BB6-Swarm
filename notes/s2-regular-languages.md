@@ -419,3 +419,22 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   is capped by the run length e and most fragile runs are short or only parity-sensitive (d = 2 not
   covered), i.e. the +-1 fragility of 187 machines is mostly NOT a proof of non-regularity -- the
   earlier heuristic reading in this log was too strong (corrected in the SUMMARY).
+
+### 12:55 -- shape-DFA sweep over all 608 (first full run of this family on the holdouts)
+- `tools_s2/shape_sweep.py` (driver; per-attempt time limit; every certificate re-checked).  Positive
+  control on the 200 random non-halters: **196/200 certified** (SAT: 178/200).
+- S1shape (variants T:every:j = 20000:7:0, 200000:97:0, 200000:97:3, 2000000:997:0, both orientations,
+  shape DFAs up to 50,000 states): **0/608**.  Statuses over 4,864 attempts: NO_CERT 3,063, TOO_BIG
+  1,799 (shape DFA > 50,000 states or saturation > 3M transitions), TIMEOUT 2.  NO_CERT is exact only
+  for the DFA that was built (a guess from samples), so this is not a complete negative.
+- s8Shape2 (same variants, 824 strong halters): 0 certificates.
+- Diagnosis on 4608 (F6, `(1001100)^n 1 (10)^9 [0 0 1 1 0 (01)^x]^m ...`): shape_dfa only finds
+  periods <= 4 and has no loop over repeated token sequences, so a counter list longer than any sampled
+  one falls into the sink class.  `tools_s2/shape2_dfa.py` adds periods <= 10 and (seq)+ groups plus a
+  diagnostic (does the abstract run reach the sink?): on 4608 every variant still reaches the sink
+  (greedy tokenization is noisy, e.g. (01)^1 becomes literals and breaks the group); positive control
+  28/30.  Logged as a brittle heuristic; nested sweep queued for completeness.
+- The s8 strong set grew from 824 to 923 halters (597 direct + 326 macro) after my first runs; the 99
+  new ones (analysis/s2/s8_strong_extra99.txt) are being run through every search
+  (analysis/s2/s8x_soundness.sh).  Until that finishes, strong-set soundness statements refer to the
+  first 824.

@@ -109,6 +109,10 @@
 | P_runsmod2 | PDS runsmod2 k=2 j=2 | 608 | NO_CERT 1216 | 0 |
 | P_runsmod2 | PDS runsmod2 k=2 j=3 | 608 | NO_CERT 1214, TOO_BIG 2 | 0 |
 | P_runsmod2 | PDS runsmod2 k=3 j=2 | 608 | NO_CERT 1216 | 0 |
+| S1shape | shape-DFA k=1 T=20000 every=7 j=0 maxstates=50000 | 608 | NO_CERT 973, TOO_BIG 39, TOO_BIG:shape dfa too big 204 | 0 |
+| S1shape | shape-DFA k=1 T=200000 every=97 j=0 maxstates=50000 | 608 | NO_CERT 787, TOO_BIG 25, TOO_BIG:shape dfa too big 404 | 0 |
+| S1shape | shape-DFA k=1 T=200000 every=97 j=3 maxstates=50000 | 608 | NO_CERT 685, TIMEOUT 2, TOO_BIG 125, TOO_BIG:shape dfa too big 404 | 0 |
+| S1shape | shape-DFA k=1 T=2000000 every=997 j=0 maxstates=50000 | 608 | NO_CERT 618, TOO_BIG 37, TOO_BIG:shape dfa too big 561 | 0 |
 | T1_partial_k2346 | TNF k=2 size<=8 nodes=15000 | 18 | NONE 36 | 0 |
 | T1_partial_k2346 | TNF k=3 size<=8 nodes=15000 | 18 | NONE 36 | 0 |
 | T1_partial_k2346 | TNF k=4 size<=8 nodes=15000 | 18 | NONE 36 | 0 |
@@ -159,11 +163,28 @@
 | s8Pr | PDS runsmod2 k=1 j=4 | 824 | NO_CERT 1648 | 0 |
 | s8Pr | PDS runsmod2 k=2 j=2 | 824 | NO_CERT 1648 | 0 |
 | s8Shape | PDS shape k=1 j=2 | 824 | ERROR:MemoryError('shape dfa too big') 27, NO_CERT 1610, TOO_BIG 11 | 0 |
+| s8Shape2 | shape-DFA k=1 T=20000 every=7 j=0 maxstates=50000 | 824 | NO_CERT 1633, TOO_BIG 2, TOO_BIG:shape dfa too big 13 | 0 |
+| s8Shape2 | shape-DFA k=1 T=200000 every=97 j=0 maxstates=50000 | 824 | NO_CERT 1617, TOO_BIG 1, TOO_BIG:shape dfa too big 30 | 0 |
+| s8Shape2 | shape-DFA k=1 T=200000 every=97 j=3 maxstates=50000 | 824 | NO_CERT 1590, TOO_BIG 28, TOO_BIG:shape dfa too big 30 | 0 |
+| s8Shape2 | shape-DFA k=1 T=2000000 every=997 j=0 maxstates=50000 | 824 | NO_CERT 1622, TOO_BIG 3, TOO_BIG:shape dfa too big 23 | 0 |
 | s8T | TNF k=2 size<=4 nodes=2000 | 824 | NONE 1648 | 0 |
 | s8T | TNF k=3 size<=3 nodes=2000 | 824 | NONE 1648 | 0 |
 | s8W | WFAR-macro ngram k=1 jl=1 jr=1 | 824 | NONE 1648 | 0 |
 | s8W | WFAR-macro ngram k=1 jl=2 jr=2 | 824 | NONE 1648 | 0 |
 | s8W | WFAR-macro ngram k=2 jl=1 jr=1 | 824 | NONE 1648 | 0 |
+| s8xA | SAT k=1 n=3 m=3 side=L | 99 | UNSAT 99 | 0 |
+| s8xA | SAT k=1 n=4 m=4 side=L | 99 | UNSAT 99 | 0 |
+| s8xA | SAT k=2 n=2 m=2 side=L | 99 | UNSAT 99 | 0 |
+| s8xA | SAT k=2 n=3 m=3 side=L | 99 | UNSAT 99 | 0 |
+| s8xA | SAT k=2 n=4 m=4 side=L | 99 | UNSAT 99 | 0 |
+| s8xA | SAT k=3 n=2 m=2 side=L | 99 | UNSAT 99 | 0 |
+| s8xA | SAT k=3 n=3 m=3 side=L | 99 | UNSAT 99 | 0 |
+| s8xA | SAT k=4 n=2 m=2 side=L | 99 | UNSAT 99 | 0 |
+| s8xA3 | SAT k=2 n=5 m=5 side=L | 4 | UNSAT 4 | 0 |
+| s8xA3 | SAT k=3 n=5 m=5 side=L | 4 | UNSAT 4 | 0 |
+| s8xA3 | SAT k=4 n=4 m=4 side=L | 4 | UNSAT 4 | 0 |
+| s8xA3 | SAT k=5 n=3 m=3 side=L | 4 | UNSAT 4 | 0 |
+| s8xA3 | SAT k=6 n=2 m=2 side=L | 4 | UNSAT 4 | 0 |
 | soundA | SAT k=1 n=3 m=3 side=L | 6010 | UNSAT 6089 | 0 |
 | soundA | SAT k=1 n=4 m=4 side=L | 6010 | UNSAT 6089 | 0 |
 | soundA | SAT k=2 n=2 m=2 side=L | 6010 | UNSAT 6089 | 0 |

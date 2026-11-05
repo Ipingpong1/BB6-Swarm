@@ -20,6 +20,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shape_dfa
+import shape2_dfa
 import check_ctl
 from sweep import load
 
@@ -33,20 +34,25 @@ def _alarm(sig, frm):
 
 
 def work(args):
-    mid, mach, variants, secs = args
+    mid, mach, variants, secs, nested = args
     signal.signal(signal.SIGALRM, _alarm)
     out = []
     for (T, every, j, maxst) in variants:
         for orient in ("orig", "mirror"):
             t = time.time()
-            rec = {"id": mid, "machine": mach, "family": "shape", "k": 1, "T": T, "every": every,
-                   "j": j, "maxstates": maxst, "orient": orient}
+            rec = {"id": mid, "machine": mach, "family": "shape2" if nested else "shape", "k": 1, "T": T,
+                   "every": every, "j": j, "maxstates": maxst, "orient": orient}
             cert = None
             signal.alarm(secs)
             try:
-                shape_dfa.MAX_STATES = maxst
-                st, ns, nd, cert = shape_dfa.attempt(mach, T, every, j, orient)
-                rec.update(status=st, shapes=ns, left_states=nd)
+                if nested:
+                    shape2_dfa.MAX_STATES = maxst
+                    st, ns, nd, cert, diag = shape2_dfa.attempt(mach, T, every, orient, 10, 2, j)
+                    rec.update(status=st, shapes=ns, left_states=nd, diag=diag)
+                else:
+                    shape_dfa.MAX_STATES = maxst
+                    st, ns, nd, cert = shape_dfa.attempt(mach, T, every, j, orient)
+                    rec.update(status=st, shapes=ns, left_states=nd)
             except Timeout:
                 rec["status"] = "TIMEOUT"
             except MemoryError as ex:
@@ -76,13 +82,14 @@ def main():
     ap.add_argument("variants")
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--secs", type=int, default=120)
+    ap.add_argument("--nested", action="store_true", help="nested shapes (shape2_dfa: periods <= 10, groups)")
     a = ap.parse_args()
     variants = []
     for v in a.variants.split(","):
         p = [int(x) for x in v.split(":")]
         variants.append((p[0], p[1], p[2], p[3] if len(p) > 3 else 20000))
     ms = load(a.machines)
-    jobs = [(mid, mach, variants, a.secs) for mid, mach in ms]
+    jobs = [(mid, mach, variants, a.secs, a.nested) for mid, mach in ms]
     found = nerr = 0
     t0 = time.time()
     with open(a.out + ".attempts.jsonl", "a") as fa, open(a.out + ".found.jsonl", "a") as ff, \

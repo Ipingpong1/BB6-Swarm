@@ -44,9 +44,25 @@ def member(cert, acc, tape, pos, q, lo, hi, side):
 
 
 def follow(cert, acc, tr, tape, pos, q, lo, hi, side, T2):
-    """simulate T2 steps from an (assumed member) configuration, checking membership each step."""
+    """simulate T2 steps from an (assumed member) configuration, checking membership each step.
+    Incremental: Ls[x] = left state after reading cells lo..x-1, Rs[x] = right state after reading
+    cells hi..x+1 (only the head cell changes per step); full recompute when lo / hi grow."""
+    left, right = cert["left"], cert["right"]
     tape = dict(tape)
-    if not member(cert, acc, tape, pos, q, lo, hi, side):
+
+    def rebuild():
+        Ls, Rs = {lo: 0}, {hi: 0}
+        s = 0
+        for x in range(lo, hi + 1):
+            s = left[s][tape.get(x, 0)]
+            Ls[x + 1] = s
+        r = 0
+        for x in range(hi, lo - 1, -1):
+            r = right[r][tape.get(x, 0)]
+            Rs[x - 1] = r
+        return Ls, Rs
+    Ls, Rs = rebuild()
+    if (Ls[pos], q, side, tape.get(pos, 0), Rs[pos]) not in acc:
         return "pumped configuration NOT in L"
     for t in range(T2):
         x = tr[q, tape.get(pos, 0)]
@@ -54,10 +70,19 @@ def follow(cert, acc, tr, tape, pos, q, lo, hi, side, T2):
             return "HALTS after %d steps" % t
         tape[pos] = x[0]
         side = 0 if x[1] == 1 else 1
+        if x[1] == 1:
+            Ls[pos + 1] = left[Ls[pos]][x[0]]
+        else:
+            Rs[pos - 1] = right[Rs[pos]][x[0]]
         pos += x[1]
         q = x[2]
-        lo, hi = min(lo, pos), max(hi, pos)
-        if not member(cert, acc, tape, pos, q, lo, hi, side):
+        if pos < lo or pos > hi:
+            lo, hi = min(lo, pos), max(hi, pos)
+            Ls, Rs = rebuild()
+        inL = (Ls[pos], q, side, tape.get(pos, 0), Rs[pos]) in acc
+        if t % 101 == 0 and inL != member(cert, acc, tape, pos, q, lo, hi, side):
+            raise AssertionError("incremental membership disagrees with direct computation")
+        if not inL:
             return "successor at step %d NOT in L" % (t + 1)
     return None
 
