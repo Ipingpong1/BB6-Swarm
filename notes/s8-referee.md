@@ -47,3 +47,26 @@ Sources (every entry is verified by direct simulation in bbsim; step count recor
 ### 2026-11-05 06:02 UTC
 Branches: s1-triage, s2-regular-languages, s4-acceleration, s5-hand-proofs. holdout.txt and
 PROBLEM.md unchanged on all. No results/*.jsonl anywhere yet. No checkers yet.
+
+## Referee runbook (applied to every NONHALT claim; nothing passes without all of it)
+
+1. **Protected files**: `holdout.txt` / `PROBLEM.md` hashes on the claiming branch match baseline.
+2. **Machine is on the list**: claimed machine string is literally in `holdout.txt` (or an explicit
+   equivalence to one is given and checked by me).
+3. **Checker independence**: the checker must not import or call the decider; it must parse the
+   machine from the certificate/claim and use *all 12 transitions*, including treating the undefined
+   transition as a halt that the certified set must never reach.
+4. **Checker loophole fuzz** (the most likely failure mode):
+   a. run checker on (machine, cert) → must ACCEPT;
+   b. run checker on (strong-set halter, same cert) → must REJECT;
+   c. run checker on (machine with one transition changed, same cert) → must REJECT (nearly always);
+   d. run checker on (machine, cert with one element deleted / halting config added) → must REJECT;
+   e. read the code for: missing halt check, closure checked only on sampled configs, accepting
+      empty certificates, trusting a "steps simulated" field, off-by-one at tape ends, treating the
+      undefined transition as a no-op instead of a halt.
+5. **Decider on strong set**: `analysis/soundset_strong.txt` → the decider must output no NONHALT.
+   Zero tolerance.
+6. **HALT claims**: I re-simulate directly with `bbsim` (≤ 1e8 steps) or demand a checked
+   acceleration trace.
+Verdicts: ACCEPTED (all of 1–5 pass), REJECTED (any violation, with the reason), UNVERIFIED
+(cannot run the checker / certificate missing), or PENDING.
