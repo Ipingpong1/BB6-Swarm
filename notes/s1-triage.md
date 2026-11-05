@@ -633,3 +633,8 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   `non-integer-cell-ratio(p/q cells, xK blocks)` (51 machines, all families) and a clusters.md bullet listing
   the 20 remaining F2 machines with it (most with a small share of the top deltas, 0.10-0.65; stage scan
   irregular / few-stages for all of them so far).
+- 20:55: C42 (66704, 164391) to 2^40 at k=12 (~30 min each, ~9e10 macro steps; 61-80k runs): the x~1.25
+  stretch does NOT continue: ... 1500, 1887, 2356, then 3667 (x1.557), 18866 (x5.14), 29453 (x1.56).
+  Irregular; not merged. (x1.557 ~ (5/4)^2 could be a missed stage, but x5.14 is not a power of 5/4.) The
+  counter holds only 9-17% of these tapes, so the largest-run measure may simply be the wrong coordinate
+  here. Logged and dropped.
