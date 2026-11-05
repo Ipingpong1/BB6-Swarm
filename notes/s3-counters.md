@@ -217,3 +217,9 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - 21328: the two long cases return: N=43 -> 983989 (2.9e11 steps), N=123 -> 136210 (5.6e9 steps). So for every
   N=3..200 the family `1^N B>` returns and none halts.
 - cfammap: analytic pattern geometry pre-filter (first/last 1 must line up) -> no more quadratic edge matching.
+- **17454 correction (important):** synthetic level configs with a two-block prefix `1^a 0 1^b 0 1^n 0 C>` (a,b<=12,
+  n=9..14): 784 next-level, 228 exit, **2 HALT** (a=b=2, n=11 and n=14, both n=2 mod 3). Two-block prefixes are
+  produced by the real level dynamics (x=1 levels give `1^6 0 1^4 0`), so 17454 has a genuine halting branch in its
+  extended level state space; reaching it is a reachability question in a multi-counter residue-driven system ->
+  CRYPTID/COLLATZ-LIKE, not a clean "total" candidate. (One-block prefixes 1^x (10)^y, x<=15, y<=8, n=9..14:
+  864 configs, 0 halts.) Lesson: census NOHALT only means "no halting in 1-parameter families at small N".

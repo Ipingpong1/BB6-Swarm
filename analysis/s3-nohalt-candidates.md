@@ -6,6 +6,8 @@ Method (`tools_s3/census.py`, `tools_s3/cfammap.c`): for each holdout, the one-p
 in any such family (LIMIT = did not return within the step cap; not a halt). In the other census classes the
 families contain halting instances (overflow-type or irregular), i.e. Cryptid-like halting branches.
 
+Caveat: NOHALT is only about one-parameter families at small N; deeper/extended states can still halt (this is the case for 17454, see below).
+
 Why these matter: if a macro map is total and no branch can reach the halting transition, the machine does not
 halt. In every case below the map is digit-recursive (base 2 or 3) or chaotic, so a proof needs an inductive
 argument over digits (shift-overflow / bell-counter style, cf. busycoq `ShiftOverflow.v`), not a finite affine
@@ -32,7 +34,7 @@ Family map samples (N:N', from `cfammap`, N=3..30):
 ```
 
 Previously analysed members (details in `analysis/s3-counters-classification.md` and `notes/s3-counters.md`):
-- 17454 (+104936, 47099): `1^N 0 C>` -> `1^M A>`; inner level system on prefixes 1^x (10)^y; no halt N<=200.
+- 17454 (+104936, 47099): `1^N 0 C>` -> `1^M A>`; inner level system on prefixes 1^x (10)^y; no halt N<=200 in the family, BUT synthetic level configs with two-block prefix `1^2 0 1^2 0` and n=2 mod 3 HALT, and two-block prefixes do occur -> has a halting branch in the extended state space (Collatz-like reachability question). Demoted.
 - 21328: `1^N B>`: N even -> N+3; 1 mod 4 -> (3N+17)/2; 7 mod 8 -> (9N+85)/4; 19 mod 32 -> (81N+1069)/16; ...; **every N = 3..200 returns, none halts** (deepest: N=43 -> 983989 after 2.9e11 steps, N=123 -> 136210 after 5.6e9).
 - 16925: `<E 1^N 0 1`: 2 mod 4 -> 3N/2+4; 3 mod 4 -> (3N+1)/2; 1 mod 16 -> (5N+23)/4; ...
 - 45924: `1^N E>`: even N -> N+3; odd N -> ~3N/2 with deeper binary-digit dependence.

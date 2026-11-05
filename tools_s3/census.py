@@ -10,7 +10,7 @@ import sys, os, subprocess, signal
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-NMAX = 120; MAXS = 20000000
+NMAX = 60; MAXS = 5000000
 
 def fams(m):
     from sweep import traj_keys
