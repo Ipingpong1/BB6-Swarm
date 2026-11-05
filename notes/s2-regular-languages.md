@@ -345,3 +345,6 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - Absolute-exponent pumping (each run's exponent set to 1..13) on the 421 machines without a halting
   +-p pump: 49 more halt; 372 machines survive both tests (analysis/s2/pump_doubly_robust_1e6.txt):
   the remaining sensible targets for regular-language certificates.
+- A2 (SAT, budget 300k conflicts) final: k=3 (4,4), k=4 (3,3) both sides and k=5 (2,2) side L: UNSAT
+  on all 608; k=2 (5,5): 587 UNSAT + 21 TIMEOUT per side (42 machine-side pairs, 34 machines) ->
+  retried with a 3M budget (A2_retry).
