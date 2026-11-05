@@ -123,3 +123,12 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   phase M=16735), later phases reach m ~ 1.7e77. Since every applied rule is proven halt-free for all
   parameter values, this also means no phase start (including the undecoded odd-remainder branch)
   led to the halting transition anywhere below 2.8e373 steps. (`tools_s4/phase127123b.py`.)
+
+### cmacro.c — fast C block-macro simulator (no rules) for the non-accelerated majority
+- Pass-1 cross-tab with s1 families: accelerated (>=1e12 steps) / not: F1 Collatz-like 52/12,
+  F2 exp-counter 51/62, F3 log-counter 0/89, F5 cubic 21/24, F6 bouncer 11/38, F7 list-of-counters
+  4/177, F8 irregular 0/59. The local-window prover cannot capture whole sweeps over a growing list
+  of counters (F7) or binary-counter carries (F3).
+- `tools_s4/cmacro.c`: macro machine + chain steps in C, exact 128-bit steps. Validated: BB5 exact for
+  k=1..4; s8's macrosim-verified halters: 19/20 reproduced with identical step counts (6.07e9..3.08e11),
+  1 ran out of time. ~1.5e8 loops/s, i.e. 3e8..2e9 base steps/s on holdouts.
