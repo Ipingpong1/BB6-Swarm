@@ -350,3 +350,9 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   retried with a 3M budget (A2_retry).
 - A2_retry (3M conflicts): all 34 machines UNSAT on both sides -> **SAT k=2 (5,5) is UNSAT for all
   608 holdouts, both start sides; no SAT timeouts remain** in any holdout sweep.
+- TW_cons (weighted TNF = macro MITM-WFAR-style search on the 62 machines S1 labels "conservative"
+  1:1 transfer): k=1: every base DFA pair with <= 3 live states per side (+ dead sink) exhausted, and for
+  every complete base all single +-1 transition-pair weightings tried, both orientations: 0/62.
+  (k=2 on the first 3 machines only exhausted size 1 -- too weak to continue.)
+- Running: C_robust (CEGAR k=1, 150 iterations, 421 machines), C2_drobust (CEGAR k=2 on the 372 doubly
+  robust machines), A3 (SAT k=3 (5,5), k=4 (4,4), k=5 (3,3), k=6 (2,2), both sides, 3M budget).
