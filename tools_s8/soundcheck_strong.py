@@ -52,6 +52,9 @@ def main():
     if not args:
         print(__doc__); sys.exit(2)
     strong = load_set(setfn)
+    import os
+    extra = os.path.join(os.path.dirname(setfn) or '.', 'soundset_strong_macro.txt')
+    if setfn.endswith('soundset_strong.txt') and os.path.exists(extra): strong.update(load_set(extra))
     viol = 0; halt_ok = 0; halt_badsteps = 0; unknown = 0; seen = 0
     for line in open(args[0]):
         line = line.strip()

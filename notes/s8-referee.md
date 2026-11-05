@@ -226,3 +226,11 @@ Checkers now exist on s2, s3, s4, s5, s6(=s7); all five read in full (see review
 Strong set: 461 behaviourally distinct verified halters (10^4..4.7×10^7). My own CTL verifier passed
 650 differential self-test trials (0 bugs). s6's TNG decider run on the strong set: first 111 machines
 all UNKNOWN (no false NONHALT so far; run continues).
+
+### 2026-11-05 06:55 UTC
+Branches s1..s8; protected files unchanged everywhere; **still no results/*.jsonl on any branch**.
+New checker since last entry: s2 `check_wctl.py` (reviewed, sound). s4 `accel.py` gained Collatz-style
+general rules (checker extension reviewed, sound). Decider runs on the strong set continue clean
+(s6 TNG 190/420 UNKNOWN, 0 NONHALT). New referee tools: `concrete_check.py`, `macrosim.c`,
+`audit_claims.py`. macrosim has so far verified 4 catalogue machines halting at 2.3e12–1.8e13 steps
+(exact), collected in `analysis/soundset_strong_macro.txt` (loaded automatically by soundcheck_strong.py).
