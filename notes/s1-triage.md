@@ -144,3 +144,9 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   transfer finishes at ~3.07e10 steps, and the grown block **refills the countdown with x0 ≈ 227085**
   (tape `1^227085 0^2 (10)^385 1` at 3.09e10). Not halting; next decision point is astronomically far.
   So "side counter strictly decreasing" is NOT evidence of halting by itself.
+
+### 05:55–06:00 — unsupervised cross-check
+- `tools_s1/kmeans_check.py` -> `analysis/kmeans_check.md`. k-means (k=8) on standardised features vs.
+  families: ARI 0.59 with dynamics features (partly circular), **ARI 0.20 with static tape-structure
+  features only**. Static features separate F3 (log counters) and F8 (irregular) well, but cannot tell
+  F1/F2/F6/F7 apart: Collatz-likeness is invisible in snapshots and only shows up in the sweep dynamics.
