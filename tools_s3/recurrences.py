@@ -39,6 +39,14 @@ def f31371(N):
     if u == 1: return 'HALT'
     return ((2 ** (s + 1) + 1) * u + 2 * s - 1) // 2 + (2 if u == 3 else 0) - 3
 
+EXC53489 = {1: 13, 3: 43, 5: 154}   # u = 3, odd s
+def f53489(N):
+    s, u = v2odd(N + 2)
+    if u == 1: return 'HALT'
+    if u == 3 and s % 2 == 1:
+        return EXC53489.get(s)
+    return ((2 ** (s + 1) + 1) * u + 2 * s - 3) // 2
+
 F55875 = {1: (3, -4), 2: (6, -1), 3: (10, -3), 4: (20, 3), 5: (38, -3), 6: (96, 2), 7: (150, -3),
           8: (384, 5), 9: (598, -3), 10: (1536, 5), 11: (2390, -3)}
 def f55875(N):
@@ -52,6 +60,7 @@ MACHINES = [
     ('101957', '1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD', '0^inf <D 1^@ 0^inf', f101957, 5),
     ('144815', '1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB', '0^inf 1^@ C> 0^inf', f144815, 5),
     ('31371', '1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE', '0^inf <A 1^@ 0 1 0^inf', f31371, 4),
+    ('53489', '1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC', '0^inf 1^@ B> 0^inf', f53489, 7),
     ('55875', '1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA', '0^inf <E (10)^@ 1 0^inf', f55875, 6),
 ]
 
