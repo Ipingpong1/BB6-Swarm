@@ -379,3 +379,7 @@ No claims anywhere; protected files unchanged; no checker changes. Holdout cutof
 has a transition first used between 1e7 and 1e8 steps (so the holdout-derived halters top out at ~5e4
 steps; the 1e6–1e8 band comes from evolved mutants and catalogue cutoffs). s6 ASC on the strong set:
 337/420 UNKNOWN. Strong set: 569 direct + 326 macrosim-verified.
+
+### 2026-11-05 09:23 UTC
+No claims anywhere; protected files unchanged; no checker changes. s6 ASC on the strong set: 375/420
+UNKNOWN. Strong set: 575 direct + 326 macrosim-verified.
