@@ -173,6 +173,9 @@ def main():
                     if t is None: continue
                     # successor shape: runs outward from head
                     nd = 'R' if p >= base + k else 'L'
+                    facing_empty = (len(Rb) == 0) if d == 'R' else (len(Lb) == 0)
+                    if facing_empty and (s, nd) == (q, d):
+                        ok += 1; continue   # sweep into 0^inf in the same state/direction: provably never halts
                     hp = p if nd == 'R' else p + 1  # first cell of right side
                     Ls, Rs = tape[:hp], tape[hp:]
                     def runs(cells):
