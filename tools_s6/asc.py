@@ -213,7 +213,7 @@ def _vars(c): return {v for v, _ in c[0]}
 class Hyp:
     """Hypothesis set with a variable index; entailment proven from growing neighbourhoods."""
     def __init__(self, P):
-        self.P = list(dict.fromkeys(P))
+        self.P = list(simplify(P, drop_trivial=False))
         self.vs = [frozenset(v for v, _ in c[0]) for c in self.P]
         self.idx = {}
         for i, vs in enumerate(self.vs):
@@ -237,8 +237,8 @@ class Hyp:
             if not cand and hop > 0: break
             chosen |= cand
             for i in cand: V |= self.vs[i]
-            if len(chosen) > 120: break
             if entails([self.P[i] for i in chosen], phi, cap=1500): return True
+            if len(chosen) > 150: break
         return False
 
 def ent(P, phi):
@@ -258,6 +258,17 @@ def infeasible_rel(P, C):
         if infeasible(sel, cap=1500): return True
     return False
 
+def simplify(S, drop_trivial=True):
+    """Drop constraints implied by a tighter one with the same coefficients, and single-variable
+    lower bounds implied by count >= 1.  (Only implied constraints are removed: sound.)"""
+    best = {}
+    for co, c in S:
+        if drop_trivial and len(co) == 1 and co[0][1] > 0:
+            a = co[0][1]
+            if c >= -a: continue          # a*x + c >= 0 implied by x >= 1
+        if co not in best or c < best[co]: best[co] = c
+    return {(co, c) for co, c in best.items()}
+
 def propagate(inv_a, ex):
     """Candidate constraints for a new target node: source constraints rewritten through
     target vars y = x + c (unique source var x), plus y = c for constant exprs."""
@@ -275,13 +286,46 @@ def propagate(inv_a, ex):
             for v, a in co:
                 y, c = back[v]; d[y] = d.get(y, 0) + a; const -= a * c
             C.add(mk(d, const))
-    return C
+    return simplify(C)
+
+MOD = 12
+
+def fixed_values(C):
+    lo, hi = {}, {}
+    for co, c in C:
+        if len(co) == 1:
+            v, a = co[0]
+            if a == 1: lo[v] = max(lo.get(v, -10**18), -c)
+            elif a == -1: hi[v] = min(hi.get(v, 10**18), c)
+    return {v: lo[v] for v in lo if v in hi and lo[v] == hi[v]}
+
+def res_transfer(R, C, e):
+    """Possible residues mod MOD of expr e given source residue sets R (restricted by fixed values in C).
+    Returns None if the branch is residue-infeasible."""
+    fx = fixed_values(C)
+    RR = dict(R)
+    for v, val in fx.items():
+        if v in RR:
+            if (val % MOD) not in RR[v]: return None
+            RR[v] = frozenset([val % MOD])
+    xs = [x for x in e if x is not None]
+    c = e.get(None, 0)
+    if len(xs) > 3: return frozenset(range(MOD))
+    out = {c % MOD}
+    for x in xs:
+        a = e[x]
+        out = {(o + a * r) % MOD for o in out for r in RR.get(x, range(MOD))}
+    return frozenset(out)
+
+def res_feasible(R, C):
+    fx = fixed_values(C)
+    return all((val % MOD) in R.get(v, range(MOD)) for v, val in fx.items())
 
 def fixed_cons(shape):
     return [mk({v: 1}, -1) for v in var_names(shape)]
 
 # ---------------- Houdini ----------------
-def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False, ignore_halt=False):
+def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False, ignore_halt=False, use_res=True):
     t0 = time.time()
     ns, T = parse(m)
     M = Macro(T, k)
@@ -289,8 +333,11 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
     if status == 'halt' and not ignore_halt: return {'result': 'HALTS_IN_SIM'}
     init = (0, 'R', (), ())
     inv = {}            # shape -> set of constraints
+    res = {}
     def add_node(sh):
-        inv[sh] = candidates(sh, obs.get(sh, []))
+        inv[sh] = simplify(candidates(sh, obs.get(sh, [])))
+        vs = var_names(sh)
+        res[sh] = {v: frozenset(o[i] % MOD for o in obs.get(sh, [])) for i, v in enumerate(vs)}
     add_node(init)
     order = [init]
     edge_cache = {}
@@ -306,6 +353,7 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
         if br is None: br = edge_cache[a] = edges(M, a)
         for C, kind, b, ex in br:
             PC = P + C
+            if use_res and not res_feasible(res[a], C): continue
             if C and infeasible_rel(P, C): continue
             if kind == 'halt':
                 chain = []; x = a
@@ -322,11 +370,19 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
                 if len(inv) >= max_nodes: return {'result': 'FAIL', 'reason': 'too many nodes', 'nodes': len(inv)}
                 add_node(b); order.append(b); disc[b] = (a, C)
                 if b not in obs:
-                    inv[b] |= propagate(inv[a] | set(C), ex)
+                    inv[b] = simplify(inv[b] | propagate(inv[a] | set(C), ex))
                 if b not in inq: work.append(b); inq.add(b)
             H = Hyp(PC)
+            if use_res:
+                grew = False
+                for v in var_names(b):
+                    need = res_transfer(res[a], C, ex[v])
+                    if not need <= res[b][v]:
+                        res[b][v] = res[b][v] | need; grew = True
+                if grew and b not in inq:
+                    work.append(b); inq.add(b)
             for v in var_names(b):    # canonical form guarantees counts >= 1
-                assert H.ent(subst(mk({v: 1}, -1), ex)), ('count>=1 violated', a, b, v)
+                assert H.ent(subst(mk({v: 1}, -1), ex)), ('count>=1 violated', a, b, v, [show(c) for c in H.P if v in _vars(c)][:20], len(H.P))
             removed = False
             for phi in list(inv[b]):
                 if not H.ent(subst(phi, ex)):
@@ -336,7 +392,9 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
     # fixpoint reached: re-verify all edges once more (paranoia, Houdini order)
     return {'result': 'NONHALT', 'nodes': len(inv), 'k': k, 'machine': m,
             'cert': [{'shape': [s[0], s[1], [list(x) for x in s[2]], [list(x) for x in s[3]]],
-                      'inv': [[list(map(list, c[0])), c[1]] for c in sorted(inv[s])]} for s in order]}
+                      'inv': [[list(map(list, c[0])), c[1]] for c in sorted(inv[s])],
+                      'res': ({v: sorted(res[s][v]) for v in var_names(s)} if use_res else None)} for s in order],
+            'mod': MOD if use_res else None}
 
 if __name__ == '__main__':
     m = sys.argv[1]

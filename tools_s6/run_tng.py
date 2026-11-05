@@ -6,7 +6,9 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tng import decide, collect_words
 
-SCHEDULE = [(2, 1), (3, 1), (2, 2), (3, 2), (2, 3), (4, 2), (3, 3), (5, 2), (4, 3), (6, 2), (3, 4), (6, 3), (4, 4), (8, 3), (5, 4)]
+SCHEDULE1 = [(2, 1), (3, 1), (2, 2), (3, 2), (2, 3), (4, 2), (3, 3), (5, 2), (4, 3)]
+SCHEDULE2 = [(6, 2), (3, 4), (6, 3), (4, 4), (8, 3), (5, 4)]
+SCHEDULE = SCHEDULE1 if os.environ.get('TNG_PASS', '1') == '1' else SCHEDULE2
 
 def work(args):
     m, sim_steps = args
@@ -17,7 +19,7 @@ def work(args):
         return m, {'result': 'HALTS_IN_SIM'}, []
     log = []
     for K, n in SCHEDULE:
-        if time.time() - t0 > 90: break
+        if time.time() - t0 > float(os.environ.get('TNG_TL', '60')): break
         r = decide(m, K, n, words=words, max_iter=300, max_states=60000)
         log.append((K, n, r['result'], r.get('reason', ''), r.get('iter')))
         if r['result'] == 'NONHALT':

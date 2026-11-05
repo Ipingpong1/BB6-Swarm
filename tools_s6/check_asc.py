@@ -123,8 +123,26 @@ def node_constraints(shape, inv):
         P.append(({v: a for v, a in co}, k))
     return P
 
+def eq_values(C):
+    lo, hi = {}, {}
+    for d, k in C:
+        if len(d) == 1:
+            (v, a), = d.items()
+            if a == 1: lo[v] = max(lo.get(v, -10**18), -k)
+            if a == -1: hi[v] = min(hi.get(v, 10**18), k)
+    return {v: lo[v] for v in lo if v in hi and lo[v] == hi[v]}
+
+def residues_of(expr, R, mod):
+    out = {expr.get('#', 0) % mod}
+    for x, a in expr.items():
+        if x == '#': continue
+        out = {(o + a * r) % mod for o in out for r in R[x]}
+    return out
+
 def check(cert):
     T = parse_machine(cert['machine']); k = cert['k']
+    mod = cert.get('mod')
+    RES = {}
     nodes = {}
     for nd in cert['cert']:
         q, d, Lb, Rb = nd['shape']
@@ -134,6 +152,11 @@ def check(cert):
             assert all(side[i] != side[i+1] for i in range(len(side) - 1)), 'adjacent equal runs'
             assert not side or any(side[-1]), 'farthest run is all-zero'
         nodes[sh] = nd['inv']
+        if mod:
+            names = [f'L{i}' for i in range(len(sh[2]))] + [f'R{i}' for i in range(len(sh[3]))]
+            r = nd['res']
+            assert sorted(r) == sorted(names), 'residue table vars'
+            RES[sh] = {v: set(x % mod for x in r[v]) for v in names}
     if (0, 'R', (), ()) not in nodes:
         return False, 'start node missing'
     if nodes[(0, 'R', (), ())]:
@@ -180,6 +203,14 @@ def check(cert):
                 branches.append((C, Lx, Rx))
         for C, L2, R2 in branches:
             PC = P + C
+            Rsrc = None
+            if mod:
+                Rsrc = {v: set(rs) for v, rs in RES[sh].items()}
+                bad = False
+                for v, val in eq_values(C).items():
+                    if val % mod not in Rsrc[v]: bad = True
+                    Rsrc[v] = {val % mod}
+                if bad: continue
             if C and fm_infeasible(PC): continue
             tsh = (nq, nd_, tuple(b for b, _ in L2), tuple(b for b, _ in R2))
             if tsh not in nodes:
@@ -190,6 +221,10 @@ def check(cert):
             for c in node_constraints(tsh, nodes[tsh]):
                 if not implies(PC, substitute(c, ex)):
                     return False, f'edge {sh} -> {tsh}: constraint {c} not entailed'
+            if mod:
+                for v, e in ex.items():
+                    if not residues_of(e, Rsrc, mod) <= RES[tsh][v]:
+                        return False, f'edge {sh} -> {tsh}: residues of {v} not contained'
     return True, f'closed: {len(nodes)} nodes'
 
 if __name__ == '__main__':
