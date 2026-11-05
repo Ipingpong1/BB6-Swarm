@@ -18,7 +18,7 @@ The same commits are pushed to `swarm/s6-new-method` and `swarm/s7-invariant-lea
 - Why 0 on holdouts: for 62/217 bounded-shape machines a halting configuration satisfies every
   constraint mined from the data (so no invariant in this language exists); for most others the
   learned invariants do not confine the tape to the observed shapes (abstract exploration diverges).
-  Case studies (8002, 70028, 87254, 92948, 25239, 101957) all show doubling/tripling phases whose
+  Case studies (8002, 70028, 87254, 92948, 25239, 101957) all show doubling/tripling/halving phases whose
   remainder decides the next phase — Collatz-like signatures, even where s1 labels them otherwise.
 - Environment problems: `tools/tm.py` and `BB6_holdouts_608.txt` missing (see below); running
   sligocki's code was blocked by the permission policy.
