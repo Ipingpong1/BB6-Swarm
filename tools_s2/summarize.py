@@ -17,7 +17,8 @@ D = sys.argv[1] if len(sys.argv) > 1 else "analysis/s2/sweeps"
 
 def variant_key(r, name):
     if "n" in r and "m" in r and "j" not in r:            # SAT sweep
-        return "SAT k=%d n=%d m=%d side=%s" % (r["k"], r["n"], r["m"], r.get("side", "L"))
+        return "SAT k=%d n=%d m=%d side=%s%s" % (r["k"], r["n"], r["m"], r.get("side", "L"),
+                                                 "" if r.get("normalized", True) else " (no d(0,0)=0 normalisation)")
     if "family" in r:                                     # pds sweeps
         return "PDS %s k=%d j=%d" % (r["family"], r["k"], r["j"])
     if "jl" in r:                                         # weighted
@@ -32,7 +33,7 @@ def variant_key(r, name):
 rows = collections.OrderedDict()
 for f in sorted(glob.glob(os.path.join(D, "*.attempts.jsonl"))):
     name = os.path.basename(f).replace(".attempts.jsonl", "")
-    per = collections.defaultdict(lambda: {"machines": set(), "status": collections.Counter()})
+    per = collections.defaultdict(lambda: {"machines": set(), "status": collections.Counter(), "found": set()})
     for line in open(f):
         try:
             r = json.loads(line)
@@ -41,6 +42,8 @@ for f in sorted(glob.glob(os.path.join(D, "*.attempts.jsonl"))):
         key = variant_key(r, name)
         per[key]["machines"].add(r["machine"])
         per[key]["status"][r.get("status", "?")] += 1
+        if r.get("status") == "FOUND":
+            per[key]["found"].add(r["machine"])
     found = set()
     ff = f.replace(".attempts.jsonl", ".found.jsonl")
     bad = 0
@@ -55,10 +58,10 @@ for f in sorted(glob.glob(os.path.join(D, "*.attempts.jsonl"))):
                 bad += 1
     rows[name] = (per, found, bad)
 
-print("| sweep | variant | machines tried | attempt statuses | certified (re-checked) |")
+print("| sweep | variant | machines tried | attempt statuses | certified by this variant (certificate re-checked) |")
 print("|---|---|---|---|---|")
 for name, (per, found, bad) in rows.items():
     for key, v in per.items():
         st = ", ".join("%s %d" % (s, n) for s, n in sorted(v["status"].items()))
         print("| %s | %s | %d | %s | %d%s |" % (name, key, len(v["machines"]), st,
-                                               len(found & v["machines"]), " (%d invalid!)" % bad if bad else ""))
+                                               len(found & v["found"]), " (%d invalid!)" % bad if bad else ""))
