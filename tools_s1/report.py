@@ -421,13 +421,20 @@ def main():
         known = [f for f in mem if f.get("cryptid_flag", "") and f["cryptid_flag"].startswith("KNOWN")]
         coll = [f for f in mem if f["dynf"]["dyn"] == "collatz-like"]
         wcoll = [f for f in mem if (f["dynf"].get("coarse_dyn") or "").endswith("~")]
+        pcoll = [f for f in mem if (f.get("phase") or {}).get("phase_class") == "phase-collatz" and f["family"].startswith("F1")]
+        mcoll = [f for f in mem if f["dynf"].get("macro_collatz")]
         if known or len(coll) >= 0.5 * len(mem) or k.startswith("F1-"):
             rs = collections.Counter(f["dynf"].get("cryptid_resemblance", "").split(" (")[0] for f in mem if f["dynf"].get("cryptid_resemblance"))
-            cluster_flags[k] = "CRYPTID-LIKE cluster: %d/%d members Collatz-like at sweep level%s%s." % (
-                len(coll), len(mem), (", contains known Cryptid(s) " + ", ".join(f["id"] for f in known)) if known else "",
+            why = []
+            if coll:
+                why.append("%d Collatz-like at sweep level" % len(coll))
+            if mcoll:
+                why.append("%d at macro level" % len(mcoll))
+            if pcoll:
+                why.append("%d at phase level (stage totals x%s)" % (len(pcoll), "/".join(sorted({f["phase"]["phase_ratio"] for f in pcoll}))))
+            cluster_flags[k] = "CRYPTID-LIKE cluster (%d members): %s%s%s." % (
+                len(mem), "; ".join(why) or "F1 member(s)", (", contains known Cryptid(s) " + ", ".join(f["id"] for f in known)) if known else "",
                 ("; resemblance by macro-step side counters: " + ", ".join("%s ×%d" % kv for kv in rs.most_common())) if rs else "")
-        elif k.split("|")[3].startswith("phase-x"):
-            cluster_flags[k] = "CRYPTID-LIKE cluster: all %d members grow by a constant non-integer factor (%s) per stage at the phase level (Antihydra-type x -> 3x/2 structure)." % (len(mem), k.split("|")[3][len("phase-x"):])
         elif len(wcoll) >= 0.5 * len(mem):
             cluster_flags[k] = "POSSIBLY CRYPTID-LIKE cluster: %d/%d members have a stable non-integer windowed transfer ratio (approximate measurement)." % (len(wcoll), len(mem))
     for f in feats.values():

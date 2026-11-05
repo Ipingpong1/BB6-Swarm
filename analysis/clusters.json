@@ -273,27 +273,27 @@
   "C01": {
    "key": "F1-cryptid-like|SQRT|1side|few-counters",
    "size": 47,
-   "flag": "CRYPTID-LIKE cluster: 42/47 members Collatz-like at sweep level, contains known Cryptid(s) 9785, 24009, 166535; resemblance by macro-step side counters: antihydra-like \u00d720, countdown-with-refills \u00d76, probviously-halting-like \u00d74."
+   "flag": "CRYPTID-LIKE cluster (47 members): 42 Collatz-like at sweep level; 12 at macro level, contains known Cryptid(s) 9785, 24009, 166535; resemblance by macro-step side counters: antihydra-like \u00d720, countdown-with-refills \u00d76, probviously-halting-like \u00d74."
   },
   "C02": {
    "key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
    "size": 11,
-   "flag": "CRYPTID-LIKE cluster: 0/11 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d73."
+   "flag": "CRYPTID-LIKE cluster (11 members): 11 at phase level (stage totals x3/2); resemblance by macro-step side counters: antihydra-like \u00d73."
   },
   "C03": {
    "key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "size": 9,
-   "flag": "CRYPTID-LIKE cluster: 9/9 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d72, probviously-halting-like \u00d71."
+   "flag": "CRYPTID-LIKE cluster (9 members): 9 Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d72, probviously-halting-like \u00d71."
   },
   "C04": {
    "key": "F1-cryptid-like|*|*|*",
    "size": 6,
-   "flag": "CRYPTID-LIKE cluster: 6/6 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d71."
+   "flag": "CRYPTID-LIKE cluster (6 members): 6 Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d71."
   },
   "C05": {
    "key": "F1-cryptid-like|SQRT|*|*",
    "size": 5,
-   "flag": "CRYPTID-LIKE cluster: 2/5 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d71."
+   "flag": "CRYPTID-LIKE cluster (5 members): 2 Collatz-like at sweep level; 3 at phase level (stage totals x4/3); resemblance by macro-step side counters: antihydra-like \u00d71."
   },
   "C06": {
    "key": "F2-exponential-counter|SQRT|1side|phase-clean",
