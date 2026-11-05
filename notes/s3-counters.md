@@ -124,3 +124,11 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   checker. Verdict: plausibly NON-HALTING with a *total* digit-recursive map (NOT obviously Cryptid), but out of
   reach of the finite-shape method. Good target for a human / Rocq proof.
 - Siblings with the same family maps: 104936 (identical map values), 47099 (same structure, different constants).
+- 17454 update: N=98 -> 90743 (1.8e9 steps), 107 -> 14028; N=120..: all return so far (m17454.c). The recursion
+  prefix is *merged*, not stacked forever: level-1 leaves `1^6 0 1^61 A>`, level 2 turns the prefix into
+  `1 1 (10)^161 ...`. So a bounded set of shapes may exist after all; the autoprover now fails only in long
+  concrete small-case branches. Retrying with a larger concrete-branch budget.
+- 101957: iterating g from 5 for 30000 macro steps never hits 2^k-1 (N reaches 28099 bits) -- consistent with
+  "probviously non-halting" (formula for t>=5 extrapolated from t<=4 + trajectory checks).
+- 31371 (and sibling 53489): family `<A 1^N 0 1`: N even -> (3N+2)/2; N=3 mod 4 (N>=7) -> (5N+5)/4; N=1 mod 4
+  depends on trailing zeros of M=N+3; HALTS exactly when N+3 is a power of two (N=5,13,29,61). Cryptid-like.

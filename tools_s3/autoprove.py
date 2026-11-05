@@ -15,6 +15,7 @@ from ccheck import Expr, Config, Checker, CheckError, normalize, parse_config, m
 from symsim import unify
 
 class Fail(Exception): pass
+CONCRETE_OPS = 60000
 
 def norm(c):
     n = c.copy(); n.L = list(normalize(c.L, c.Linf)); n.R = list(normalize(c.R, c.Rinf)); return n
@@ -164,7 +165,7 @@ class Prover:
                 for sg, (pi, pexps, pn, pops, pturns) in hist.items():
                     h2[sg] = (pi, [e.subst(s) for e in pexps], pn, pops, pturns)
             # concrete branches get a larger budget (they are plain simulations)
-            mo = maxops if c2.vars() else max(maxops, 60000)
+            mo = maxops if c2.vars() else max(maxops, CONCRETE_OPS)
             out.append(self.simulate(c2, stop2, mo, depth + 1, ctx, nsteps=nsteps, hist0=h2, ops0=ops, turns0=turns))
         return out
     # ------------------------------------------------------------------ loop acceleration
