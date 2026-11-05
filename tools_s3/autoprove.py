@@ -88,7 +88,7 @@ class Prover:
     # ------------------------------------------------------------------ core simulation
     def simulate(self, c, stop, maxops=3000, depth=0, ctx=None, accel=True, nsteps=0, hist0=None, ops0=0, turns0=0):
         """returns proof (list) from c; stop(c, nsteps) -> instruction list or None to close branch."""
-        proof = []; hist = dict(hist0) if hist0 else {}; ops = ops0; turns = turns0
+        proof = []; hist = dict(hist0) if hist0 else {}; ops = ops0; turns = turns0; badsig = set()
         self._cur = (lambda: (hist, ops, turns))
         while True:
             r = stop(c, nsteps)
@@ -97,14 +97,14 @@ class Prover:
             if ops > maxops: raise Fail('op limit at %r' % (c,))
             # loop detection
             sg, exps, n = signature(c)
-            if accel and sg in hist and depth < 8 and self.budget > 0:
+            if accel and sg in hist and depth < 8 and self.budget > 0 and sg not in badsig:
                 pi, pexps, pn, pops, pturns = hist[sg]
                 deltas = [a - b for a, b in zip(exps, pexps)]
                 if turns > pturns and all(d.is_const() for d in deltas) and any(d.c < 0 for d in deltas):
                     res = self.accelerate(c, pn, n, pexps, exps, [d.c for d in deltas], ops - pops, stop, maxops - ops, depth, nsteps, ctx)
                     if res is not None:
                         proof.extend(res); return proof
-                    hist = {}
+                    badsig.add(sg); hist = {}
             hist[sg] = (len(proof), exps, n, ops, turns)
             # periodic regrouping of literal runs into constant blocks (checker instruction 'regroup')
             if ops % 16 == 0 and ops > 0:
@@ -218,7 +218,14 @@ class Prover:
             except CheckError as e:
                 self.log('rule check failed: %s' % e); self.nrule -= 2; continue
             self.add_rule(r1); self.add_rule(r2)
-            return self.apply_star(c, n, exps, deltas, m, vs, name2, stop, maxops, depth, nsteps, ctx)
+            saved = c.copy()
+            try:
+                return self.apply_star(c, n, exps, deltas, m, vs, name2, stop, maxops, depth, nsteps, ctx)
+            except Fail as e:
+                # acceleration (or one of its case branches) could not be completed: give up on it
+                c.L, c.R, c.q, c.d = saved.L, saved.R, saved.q, saved.d
+                self.log('apply_star failed: %s' % str(e)[:150])
+                return None
         return None
     def apply_star(self, c, n, exps, deltas, m, vs, name, stop, maxops, depth, nsteps, ctx, nsplit=0):
         """apply n-fold rule `name` at config c (normalized structure n, exponents exps), splitting cases
