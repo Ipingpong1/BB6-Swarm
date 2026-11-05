@@ -49,6 +49,35 @@ bad_ih = json.loads(json.dumps(counter_rules)); bad_ih[0]['step'][0] = ["ih", {"
 T.append(('counter-badih', bad, {"machine": "1RB1LA_0LC0RB_0LD0LB_1RE---_1LE1LA", "rules": bad_ih,
    "shapes": [], "start": {"proof": []}}))
 
+ge_ok = {"machine": "1RA---_------",
+  "shapes": [{"name": "S", "config": "0^inf 1^a 0 1^b A> 0^inf", "proof": [["steps", 1],
+     ["split", "a", "ge", "b", 1, "z", [
+        [["goal", "S", {"a": "b+1+z", "b": "b+1"}]],
+        [["goal", "S", {"a": "b", "b": "b+1"}]],
+        [["goal", "S", {"a": "a", "b": "a+z+2"}]]]]]}],
+  "start": {"proof": [["steps", 1], ["assert", "0^inf 1 A> 0^inf"], ["steps", 0], ["goal", "S", {"a": "0", "b": "0"}]]}}
+T.append(('ge-split-badstart', bad, ge_ok))
+ge_ok2 = json.loads(json.dumps(ge_ok)); ge_ok2["machine"] = "1RA---_------"
+ge_ok2["start"] = {"proof": [["steps", 1], ["goal", "S", {"a": "0", "b": "0"}]]}
+# start: 0^inf A> 0^inf -> 0^inf 1 A> 0^inf  which is not '1^0 0 1^0 A>' (= 0 A>) -> must fail; use a shape-compatible machine instead
+T.append(('ge-split-wrongstart', bad, ge_ok2))
+ge_bad = json.loads(json.dumps(ge_ok)); ge_bad["shapes"][0]["proof"][1][5] = "a"
+T.append(('ge-split-nonfresh', bad, ge_bad))
+ge_bad2 = json.loads(json.dumps(ge_ok)); ge_bad2["shapes"][0]["proof"][1][6] = ge_bad2["shapes"][0]["proof"][1][6][:2]
+T.append(('ge-split-missing-branch', bad, ge_bad2))
+
+def ge_shape_only():
+    from ccheck import Checker, parse_config, check_rules
+    import ccheck
+    ck = Checker(ge_ok["machine"])
+    c = parse_config(ge_ok["shapes"][0]["config"]); shapes = {"S": c}
+    def goal(cc, steps, ins):
+        t = shapes[ins[1]].subst({k: ccheck.parse_expr(v) for k, v in ins[2].items()})
+        if not ck.equal(cc, t): raise CheckError('mismatch %r %r' % (cc, t))
+        return True
+    ck.run_proof(c.copy(), ge_ok["shapes"][0]["proof"], goal, {})
+    return True
+
 def rule_only(machine, rules):
     ck = Checker(machine)
     cert = {"machine": machine, "rules": rules, "shapes": [], "start": {"proof": []}}
@@ -64,4 +93,7 @@ if __name__ == '__main__':
         r = f(cert); print('%-24s %s' % (name, 'PASS' if r else 'FAIL')); fails += (not r)
     r, msg = rule_only("1RB1LA_0LC0RB_0LD0LB_1RE---_1LE1LA", counter_rules)
     print('%-24s %s %s' % ('counter-rule-only', 'PASS' if r else 'FAIL', msg[:200])); fails += (not r)
+    try: r = ge_shape_only()
+    except CheckError as e: r = False; print(e)
+    print('%-24s %s' % ('ge-split-shape-proof', 'PASS' if r else 'FAIL')); fails += (not r)
     print('failures:', fails)

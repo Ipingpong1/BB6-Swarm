@@ -372,12 +372,9 @@ class Checker:
                 if not self.equal(c, t): raise CheckError('assert failed:\n  have %r\n  want %r' % (c, t))
                 c.L, c.R, c.q, c.d = t.L, t.R, t.q, t.d
             elif op == 'split':
-                var, kind, k, branches = ins[1], ins[2], int(ins[3]), ins[4]
-                if var not in c.vars() and not (ctx.get('allvars') and var in ctx['allvars']):
-                    raise CheckError('split on unknown variable %s' % var)
                 if ctx.get('rhs') is not None: raise CheckError('internal: rule proofs split via check_rule_branch')
                 if proof[i + 1:]: raise CheckError('split must be the last instruction of a proof')
-                for s, br in zip(split_subs(var, kind, k, branches), branches):
+                for s, br in split_cases(ins, c.vars()):
                     ctx2 = dict(ctx); ctx2['steps_before'] = ctx.get('steps_before', 0) + steps
                     self.run_proof(c.subst(s), br, goal_fn, ctx2, depth + 1)
                 return
@@ -393,12 +390,10 @@ def compose(s1, s2):
         if k not in r: r[k] = e
     return r
 
-def check_certificate(cert, verbose=False):
-    ck = Checker(cert['machine'])
-    out = []
-    # ---- rules
+def check_rules(ck, cert, out):
     for r in cert.get('rules', []):
         name = r['name']; lhs = parse_config(r['lhs']); rhs = parse_config(r['rhs'])
+        if name in ck.rules: raise CheckError('duplicate rule name %s' % name)
         if (lhs.Linf, lhs.Rinf) != (rhs.Linf, rhs.Rinf): raise CheckError('rule %s: sides must agree on 0^inf' % name)
         rv = lhs.vars() | rhs.vars()
         if not rhs.vars() <= lhs.vars(): raise CheckError('rule %s: RHS has vars not in LHS' % name)
@@ -412,6 +407,15 @@ def check_certificate(cert, verbose=False):
             check_rule_branch(ck, lhs.subst({iv: v + 1}), r['step'], rhs.subst({iv: v + 1}), (lhs, rhs, iv, rv), rv)
         ck.rules[name] = (lhs, rhs, rv)
         out.append('rule %s OK: %r  ->  %r' % (name, lhs, rhs))
+
+def check_rules_only(cert):
+    ck = Checker(cert['machine']); out = []
+    check_rules(ck, cert, out); return out
+
+def check_certificate(cert, verbose=False):
+    ck = Checker(cert['machine'])
+    out = []
+    check_rules(ck, cert, out)
     # ---- shapes
     shapes = {}
     for s in cert['shapes']:
@@ -448,6 +452,28 @@ def split_subs(var, kind, k, branches):
         return [{var: Expr(r)} for r in range(k)] + [{var: v + k}]
     raise CheckError('bad split kind')
 
+def split_cases(ins, curvars, forbidden=()):
+    """["split", VAR, "mod"|"lt", k, branches] or ["split", X, "ge", Y, k, Z, branches].
+    Returns [(substitution, branch_proof)].  The substitutions cover every valuation:
+      mod: X = kX+r (r<k);  lt: X = r (r<k) or X = X+k;
+      ge:  X = Y+k+Z  |  X = Y+j (j<k)  |  Y = X+Z+1      (Z a fresh variable)"""
+    var, kind = ins[1], ins[2]
+    if var not in curvars: raise CheckError('split on unknown variable %s' % var)
+    if var in forbidden: raise CheckError('cannot split on the induction variable')
+    if kind in ('mod', 'lt'):
+        k = int(ins[3]); branches = ins[4]
+        return list(zip(split_subs(var, kind, k, branches), branches))
+    if kind == 'ge':
+        y, k, z, branches = ins[3], int(ins[4]), ins[5], ins[6]
+        if y not in curvars or y == var: raise CheckError('ge split: bad second variable')
+        if y in forbidden: raise CheckError('ge split: cannot substitute the induction variable')
+        if z in curvars or z in forbidden or not VAR_RE.match(z): raise CheckError('ge split: need a fresh variable')
+        if k < 0 or len(branches) != k + 2: raise CheckError('ge split: need k>=0 and k+2 branches')
+        X = Expr(0, {var: 1}); Y = Expr(0, {y: 1}); Z = Expr(0, {z: 1})
+        subs = [{var: Y + k + Z}] + [{var: Y + j} for j in range(k)] + [{y: X + Z + 1}]
+        return list(zip(subs, branches))
+    raise CheckError('bad split kind %r' % kind)
+
 def check_rule_branch(ck, c, proof, rhs, ih, rv):
     """run a rule proof from config c; split branches substitute into the RHS target as well."""
     for i, ins in enumerate(proof):
@@ -455,11 +481,8 @@ def check_rule_branch(ck, c, proof, rhs, ih, rv):
             if proof[i + 1:]: raise CheckError('split must be the last instruction')
             ctx = {'ih': ih, 'rhs': rhs, 'allvars': rv}
             ck.run_proof(c, proof[:i], lambda x, st, i2: x, ctx)
-            var, kind, k, branches = ins[1], ins[2], int(ins[3]), ins[4]
-            if ih is not None and var == ih[2]:
-                raise CheckError('cannot split on the induction variable inside the inductive step')
-            if var not in rv: raise CheckError('split on unknown variable %s' % var)
-            for s, br in zip(split_subs(var, kind, k, branches), branches):
+            forbidden = (ih[2],) if ih is not None else ()
+            for s, br in split_cases(ins, c.vars() | rhs.vars(), forbidden):
                 check_rule_branch(ck, c.subst(s), br, rhs.subst(s), ih, rv)
             return
     def fin(cc, st, ins):
