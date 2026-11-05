@@ -536,3 +536,31 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - These bounds are far above the pumping bounds (max 9) and above the 4+4 .. 6+6 sizes of my complete
   SAT negatives; they are statements about ALL right sides.  Still no claims (impossibility certificates
   never decide a machine).
+
+### 16:00-16:45 -- fooling sets with cuts over all 608, heavier runs, block version, more tests
+- `tools_s2/foolext.c`: exact clique of the crossing graph, then its common neighbourhood among ALL
+  cuts of all sampled configurations (optionally allowing r misses), exact clique there.  Much
+  cheaper than all pairs of cuts (foolcut.c) and close to it with r = 1..4 (82729: foolcut 50 configs
+  L 27 / R 24 in 77 s; foolext r = 0 L 19 / R 21 in 2 s; r = 2 L 23 / R 28).
+- All 608, foolext (T0 = 1e5, 150 configurations every 997 steps, T1 = 1e4, r = 0):
+  **1,124 bounds, all VALID**.  N per side (clique - 1), L: 0:45 1:252 2:157 3:74 4:37 5:19 6:10 7:4
+  8:4 9:2 10:2 15:1 24:1; R: 0:47 1:215 2:195 3:62 4:40 5:24 6:10 7:5 8:4 9:1 10:2 11:1 17:1 27:1.
+- Top 15 (200 configurations, T1 = 3e4, r = 1; exact cliques on the sampled graphs): **82729 L 38 /
+  R 40; 133227 L 31 / R 25; 31128 L 28 / R 22**; 43527 L 14 / R 17 (the 512-configuration crossing run
+  with T1 = 1e6 gives L 19 / R 26); 173393 L 15; 72026 L 13 / R 13; 151599 R 13; 40361 R 14; 12891
+  L 11 / R 11; 27795 R 12.  All 30 certificates VALID.  For 82729, 133227, 31128 and 43527 the bound
+  keeps growing with the number of samples and the halting horizon -- a hint (no proof) that no
+  regular certificate of this form exists at all for them.
+- Every machine with a large bound is pumping-fragile (one of the 187); on the 421 robust machines the
+  best bound is N <= 7 (crossings + cuts, these parameters).  So for the robust machines nothing rules
+  out moderate-size regular certificates; for the fragile ones with large bounds the FAR family as
+  searched (complete SAT negatives at 4+4 for k = 1) was far too small anyway.
+- Block version `ctl-fool-v3` (k, grid; vertices at block crossings, cuts in blocks; a bound for all
+  ctl-macro-v1 certificates with block size k needs one certificate per grid offset) and search
+  `foolextk.c`.  v3 with k = 1 agrees with v2 on 79/79 certificates.
+- More tests: `test_fool_independent.py` (a second implementation: list tape, explicit mirrored machine
+  text, floor block indices) agrees with check_fool on 175 certificates and on all 3,900+ mutants
+  (0 disagreements; the mutants both accept are the genuinely valid ones).  `test_fool_vs_certs.py` on
+  the 153 positive-control certificates: 312 valid bounds (all N = 1: the controls are simple), 77
+  equal to the certificate's side size - 1, 0 violations.  `test_fool_consistency.py` with 600 random
+  non-halters: 61 bound/certificate pairs, 15 tight, 0 violations.
