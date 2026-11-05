@@ -162,3 +162,22 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   kept as T1_partial_k2346).  Restarted as T2 on k = 5, 6, 8 only (where SAT cannot go).
 - Positive-control re-verification: all 178 certificates VALID under check_ctl; the background
   sim_member re-simulation of all 178 hit the tool time limit and was killed (not completed).
+
+### 08:45-09:30 -- CEGAR (counterexample-guided left-DFA learning)
+- `tools_s2/cegar.py`: left DFA -> pds_complete -> if NO_CERT: shortest abstract counterexample (BFS),
+  first "lie" vs the real run gives a pair (real left word U, spurious U' = shortest word to the guessed
+  predecessor state + guessed block) mapped to the same state; learn the SMALLEST DFA separating all
+  pairs so far (SAT, prefix-tree encoding, d(0,0)=0); repeat.  Refinement is safe: a finer left DFA
+  can never lose a certificate (pds_complete is complete for its DFA), so separations only cost size.
+- Runs (k=1, up to 400 iterations / 40 min): 14216: DFA 1 -> 13 states after 324 iterations;
+  8002: 1 -> 11 after 328; 175438: 1 -> 10 after 121 then the BFS could not find the (long)
+  counterexample within its limits.  Growth is slow and steady (~1 state per 30-40 iterations), no
+  convergence seen.  Each iteration only kills the current shortest spurious path.
+- `tools_s2/prestar.py`: pre*(HALT) of the same pushdown abstraction (Schwoon backward saturation);
+  consistency vs post*: 300/300 random cases agree ("start doomed" <=> NO_CERT).  Lie-finder that
+  walks the REAL run with incremental stack membership: on 14216 the real run stays abstractly doomed
+  for > 200k macro steps (the lie that is *necessary* recedes: the abstract path needs a far-left
+  revisit, which a log counter does exponentially rarely), so the BFS cex (earlier, optional lie) is
+  the better refinement signal.
+- Weighted soundness sweep finished: 6,089 halting machines x 3 weighted variants -> 0 certificates.
+- sim_member re-run on a 1-in-4 sample of the positive-control certificates (3,000 steps): 44/44 ok.
