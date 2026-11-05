@@ -12,8 +12,8 @@ times: multi-counter / list structures, not analysable by this method).
 | class | count |
 |---|---|
 | NOFAMILY | 522 |
-| NOHALT | 41 |
-| HALTSET | 40 |
+| HALTSET | 41 |
+| NOHALT | 40 |
 | OVERFLOW | 5 |
 
 ## OVERFLOW
@@ -54,7 +54,6 @@ times: multi-counter / list structures, not analysable by this method).
 | 104920 | `1RB0LC_0RC0RF_1RD0LE_1LA1RA_1LC1RB_0RB---` | NOHALT | 0^inf 1 (1101)^@ 0 1 D> 0^inf [seen 6, ok 33, halt [], limit 25] / 0^inf <E (0100)^@ 0 0 1 1 0^inf [seen 6, ok 33, halt [], limit 25] / 0^inf <C 1 (0100)^@ 0 0 1 1 0^inf [seen 6, ok 33, halt [], limit 25] / 0^inf <E (0100)^@ 0 1 0^inf [seen 3, ok 28, halt [], limit 30] |
 | 104936 | `1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD---` | NOHALT | 0^inf 1^@ F> 0^inf [seen 4, ok 55, halt [], limit 3] / 0^inf 1^@ D> 0^inf [seen 4, ok 55, halt [], limit 3] / 0^inf 1^@ 0 B> 0^inf [seen 4, ok 55, halt [], limit 3] / 0^inf 1^@ 0 1 C> 0^inf [seen 4, ok 55, halt [], limit 3] |
 | 105737 | `1RB1RD_1LC0LE_1RA0LB_1RB---_0LF0RC_0RA1LE` | NOHALT | 0^inf <C (10)^@ 1 0^inf [seen 23, ok 58, halt [], limit 0] / 0^inf 1 1 (01)^@ A> 0^inf [seen 23, ok 58, halt [], limit 0] / 0^inf 1 1 (01)^@ 1 B> 0^inf [seen 23, ok 58, halt [], limit 0] / 0^inf <E 0 (01)^@ 0^inf [seen 11, ok 58, halt [], limit 0] |
-| 106698 | `1RB0RD_0LC0LF_1RD1LB_0RE---_1RA0LC_0LA1LF` | NOHALT | 0^inf <C (010)^@ 0 1 0^inf [seen 4, ok 32, halt [], limit 26] / 0^inf <B (100)^@ 1 0^inf [seen 3, ok 32, halt [], limit 26] / 0^inf 1 0 (100)^@ E> 0^inf [seen 3, ok 30, halt [], limit 28] / 0^inf 1 0 1 (001)^@ A> 0^inf [seen 3, ok 30, halt [], limit 28] |
 | 107543 | `1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA---` | NOHALT | 0^inf (101)^@ 0 1 A> 0^inf [seen 8, ok 45, halt [], limit 13] / 0^inf (101)^@ 0 1 1 B> 0^inf [seen 8, ok 45, halt [], limit 13] / 0^inf (101)^@ 0 1 1 0 C> 0^inf [seen 8, ok 45, halt [], limit 13] / 0^inf <E 0 0 (01)^@ 0^inf [seen 6, ok 47, halt [], limit 11] |
 | 116343 | `1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---` | NOHALT | 0^inf 1^@ C> 0^inf [seen 3, ok 50, halt [], limit 8] / 0^inf 1^@ D> 0^inf [seen 3, ok 50, halt [], limit 8] / 0^inf 1^@ 0 A> 0^inf [seen 3, ok 50, halt [], limit 8] / 0^inf 1^@ 0 1 B> 0^inf [seen 3, ok 50, halt [], limit 8] |
 | 119197 | `1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD---` | NOHALT | 0^inf 1 0 1^@ 0 C> 0^inf [seen 4, ok 58, halt [], limit 0] / 0^inf 1 0 1^@ E> 0^inf [seen 4, ok 58, halt [], limit 0] / 0^inf 1 0 1^@ D> 0^inf [seen 4, ok 58, halt [], limit 0] / 0^inf 1 0 1^@ C> 0^inf [seen 4, ok 58, halt [], limit 0] |
@@ -101,6 +100,7 @@ times: multi-counter / list structures, not analysable by this method).
 | 99198 | `1RB1LE_1RC1LF_0RD1RD_1LE0RE_0LA0LB_---1LE` | HALTSET | 0^inf 1^@ 0 D> 0^inf [seen 4, ok 24, halt [3, 6, 9, 12, 15, 18, 21, 24, 27, 30], limit 14] |
 | 99408 | `1RB---_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC` | HALTSET | 0^inf 1 (01)^@ 1 F> 0^inf [seen 3, ok 29, halt [10], limit 28] / 0^inf 1 (01)^@ B> 0^inf [seen 3, ok 29, halt [11], limit 28] / 0^inf <B (01)^@ 0^inf [seen 3, ok 29, halt [12], limit 28] / 0^inf <C (10)^@ 1 0^inf [seen 3, ok 29, halt [12], limit 28] |
 | 48788 | `1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB` | HALTSET | 0^inf 1 0^@ F> 0^inf [seen 3, ok 10, halt [13, 40], limit 46] / 0^inf 1 0^@ 1 E> 0^inf [seen 3, ok 10, halt [13, 40], limit 46] / 0^inf 1 0^@ 1 0 B> 0^inf [seen 3, ok 10, halt [13, 40], limit 46] |
+| 106698 | `1RB0RD_0LC0LF_1RD1LB_0RE---_1RA0LC_0LA1LF` | HALTSET | 0^inf <C (010)^@ 0 1 0^inf [seen 4, ok 32, halt [], limit 26] / 0^inf <B (100)^@ 1 0^inf [seen 3, ok 32, halt [], limit 26] / 0^inf 1 0 (100)^@ E> 0^inf [seen 3, ok 30, halt [], limit 28] / 0^inf 1 0 1 (001)^@ A> 0^inf [seen 3, ok 30, halt [], limit 28] / recheck (1e8 steps): top family halts at N=22 |
 | 113170 | `1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC` | HALTSET | 0^inf (10)^@ A> 0^inf [seen 7, ok 26, halt [3, 5, 6, 7, 9, 11, 13, 15, 17, 19], limit 0] / 0^inf 1 (01)^@ B> 0^inf [seen 7, ok 29, halt [3, 5, 7, 9, 11, 13, 15, 17, 19, 21], limit 0] / 0^inf <A 1 0 (01)^@ 0^inf [seen 7, ok 52, halt [3, 7, 10, 25, 51, 56], limit 0] / 0^inf <B 0 1 0 1 (10)^@ 1 0^inf [seen 7, ok 53, halt [6, 9, 24, 50, 55], limit 0] |
 | 113619 | `1RB1RD_0LC1RA_0RA1LC_1RA1LE_1RF0LD_---0RE` | HALTSET | 0^inf 1^@ B> 0^inf [seen 9, ok 55, halt [4, 14, 36], limit 0] / 0^inf 1^@ A> 0^inf [seen 8, ok 55, halt [3, 13, 35], limit 0] / 0^inf <C 1^@ 0^inf [seen 8, ok 55, halt [4, 14, 36], limit 0] / 0^inf <E 1 0 1 0 1^@ 0^inf [seen 8, ok 56, halt [11, 33], limit 0] |
 | 116538 | `1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF` | HALTSET | 0^inf 1^@ F> 0^inf [seen 4, ok 26, halt [4, 7, 8, 10, 12, 15, 16, 19, 20, 23], limit 7] / 0^inf 1^@ 0 1 0 A> 0^inf [seen 3, ok 25, halt [5, 6, 8, 10, 13, 14, 17, 18, 21, 22], limit 9] / 0^inf 1^@ 0 1 0 1 B> 0^inf [seen 3, ok 25, halt [5, 6, 8, 10, 13, 14, 17, 18, 21, 22], limit 9] / 0^inf 1^@ 0 0 1 0 1 E> 0^inf [seen 3, ok 25, halt [5, 6, 8, 10, 13, 14, 17, 18, 21, 22], limit 9] |
@@ -116,3 +116,7 @@ times: multi-counter / list structures, not analysable by this method).
 | 159080 | `1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE` | HALTSET | 0^inf <E 0 1 0 1^@ 0^inf [seen 3, ok 17, halt [7, 9, 12, 14, 20, 22, 25, 32, 33, 34], limit 25] |
 | 165234 | `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` | HALTSET | 0^inf 1^@ A> 0^inf [seen 10, ok 55, halt [3, 17, 47], limit 0] / 0^inf 1^@ B> 0^inf [seen 10, ok 55, halt [4, 18, 48], limit 0] / 0^inf <C 1^@ 0^inf [seen 8, ok 54, halt [4, 10, 24, 54], limit 0] / 0^inf (10)^@ E> 0^inf [seen 7, ok 54, halt [4, 11, 26, 57], limit 0] |
 | 167198 | `1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_---0RE` | HALTSET | 0^inf <C 1^@ 0^inf [seen 10, ok 54, halt [8, 9, 26, 27], limit 0] / 0^inf <A 1^@ 0^inf [seen 10, ok 54, halt [9, 10, 27, 28], limit 0] / 0^inf <E 1 0 1^@ 0^inf [seen 10, ok 54, halt [8, 9, 26, 27], limit 0] / 0^inf <D (01)^@ 1 1 0^inf [seen 9, ok 56, halt [9, 28], limit 0] |
+
+Recheck: the top family of every NOHALT machine was re-tabulated with a 1e8-step cap for N = 3..40
+(`tools_s3/recheck_nohalt.py`): only 106698 showed a halting instance (N = 22 after 9.6e6 steps) and was moved to
+HALTSET; the other 40 remain NOHALT.

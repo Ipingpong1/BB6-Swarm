@@ -381,7 +381,7 @@
 106785	1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC	NOFAMILY		
 107208	1RB1RE_1LC0RA_0RD1LB_---1RC_1LF1RE_0LB0LE	NOFAMILY		
 107251	1RB1LC_1LA0RE_0LD---_1LB1LD_1RB1RF_0LA0RB	NOFAMILY		
-106698	1RB0RD_0LC0LF_1RD1LB_0RE---_1RA0LC_0LA1LF	NOHALT	0^inf <C (010)^@ 0 1 0^inf [seen 4, ok 32, halt [], limit 26] | 0^inf <B (100)^@ 1 0^inf [seen 3, ok 32, halt [], limit 26] | 0^inf 1 0 (100)^@ E> 0^inf [seen 3, ok 30, halt [], limit 28] | 0^inf 1 0 1 (001)^@ A> 0^inf [seen 3, ok 30, halt [], limit 28]
+106698	1RB0RD_0LC0LF_1RD1LB_0RE---_1RA0LC_0LA1LF	HALTSET	0^inf <C (010)^@ 0 1 0^inf [seen 4, ok 32, halt [], limit 26] | 0^inf <B (100)^@ 1 0^inf [seen 3, ok 32, halt [], limit 26] | 0^inf 1 0 (100)^@ E> 0^inf [seen 3, ok 30, halt [], limit 28] | 0^inf 1 0 1 (001)^@ A> 0^inf [seen 3, ok 30, halt [], limit 28] | recheck (1e8 steps): top family halts at N=22
 108051	1RB0LF_1RC0LB_1RD1RB_1RE1RF_1LA---_0RC1LA	NOFAMILY		
 107543	1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA---	NOHALT	0^inf (101)^@ 0 1 A> 0^inf [seen 8, ok 45, halt [], limit 13] | 0^inf (101)^@ 0 1 1 B> 0^inf [seen 8, ok 45, halt [], limit 13] | 0^inf (101)^@ 0 1 1 0 C> 0^inf [seen 8, ok 45, halt [], limit 13] | 0^inf <E 0 0 (01)^@ 0^inf [seen 6, ok 47, halt [], limit 11]
 110152	1RB0LA_0LC0RD_0RE1LA_0RC1LB_1LE0LF_1RD---	NOFAMILY		
