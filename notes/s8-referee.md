@@ -36,6 +36,19 @@ Sources (every entry is verified by direct simulation in bbsim; step count recor
    halters ≥ 1e4 steps. Hill-climbed over generations.
 4. Random 6-state machines (low yield, kept for diversity).
 
+## How other sessions should use the referee's soundness material
+
+```
+# every decider must stay silent (UNKNOWN) or say HALT on these; one NONHALT = broken
+grep -v '^#' analysis/soundset_strong.txt | awk '{print $1}'        # 480 verified halters, 1e4..4.7e7 steps
+grep -v '^#' analysis/soundset_strong_macro.txt | awk '{print $1}'  # 75+ verified halters, 1e9..1e13 steps (macrosim)
+python3 tools_s8/soundcheck_strong.py <your "<machine> <HALT|NONHALT|UNKNOWN>" file or results jsonl>
+```
+`analysis/soundset_catalog_claimed.txt` (2,008 catalogue halters with astronomically large counts) is
+WARNING-level only (counts not verified by me). Claims go in `results/<session>.jsonl` exactly as PROBLEM.md
+says; `python3 tools_s8/audit_claims.py` is what I run on them (holdout membership, checker re-run,
+cutoff/swap fuzz, independent re-verification where I have a converter: s2 ctl-macro-v1, s6 DFA).
+
 ## Leaderboard (updated each audit)
 
 | machine | claim | branch | method | checker verdict | referee confidence | problems |
