@@ -183,6 +183,14 @@ confirm the claimed successor is reached (rules: possibly 0 steps; shapes: ≥ 1
 own sample certificates (bouncer, sligocki counter rule): all instances OK; a deliberately wrong rule
 FAILS. Independent of all symbolic machinery, so a FAIL on a real claim is decisive.
 
+### `tools_s8/macrosim.c` (06:55) — independent accelerated simulator for HALT cross-checks
+Block macro machine (k-cell blocks, memoised in-block transitions, chain steps over whole runs,
+infinite zero runs, 128-bit exact step counts; design after Marxen–Buntrock, no code reused).
+Validation: BB(4)=107, BB(5)=47,176,870 for k=1..4, runner-up 23,554,764, and the sligocki catalogue
+machine `1RB1LE_0RC0RF_1LD0RA_1LE1RZ_0LA0LB_1RC1RC` = 6,652,026,538 steps exactly (k=4). Plain macro
+steps give only constant-factor speedups on many machines (no rule induction), so claims beyond its
+reach fall back to s4's `check_cert.py` (reviewed) plus a direct re-derivation where feasible.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
