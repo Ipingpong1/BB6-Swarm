@@ -76,6 +76,7 @@ def main():
                         if new == cur: continue
                         c = copy.deepcopy(cert); c['machine'] = set_tr(m, chr(65+i)+str(b), new)
                         ok, _ = run(cmd, c, rx); acc += ok; tot += 1
+                        if ok and '--list-mutants' in sys.argv: print('   ACCEPTED-MUTANT', c['machine'])
     print(f'   accepted {acc}/{tot} mutated machines (each accepted one is a NONHALT claim for that machine; spot-check them)')
     print('5. emptied certificate (informational):')
     for key in ('accept', 'nfa', 'left', 'right', 'invariant', 'rules', 'language', 'states'):
