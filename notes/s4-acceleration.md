@@ -148,3 +148,11 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   counts equal to their exact counts), 32 RUNNING, 0 NONHALT; and reviewed every revision of
   check_cert.py (diff rules, general rules, general self-loop NONHALT, NO-HALT-BEFORE) as sound
   (see notes/s8-referee.md on swarm/s8-referee).
+
+### 07:50 regression found and fixed during deep runs
+- 13743 reached only 1e15 in the deep run vs 1e813 in pass 1: a wide GRule (6 blocks on the left)
+  pre-empted the diff rule that should be proven on top of it, because the touched-extent pre-check
+  needed a window radius of 7 > the largest radius 6. Added radii 8 and 12. 13743 now 1e1082 in 15 s.
+  Deep runs restarted for the remaining machines (+ re-run of 4 machines whose deep result was not
+  better than pass 1: 74998, 13743, 159080, 35366). Soundness re-checked on the mutant set after the
+  change: 121 exact HALT / 16 short / 0 violations; BB5 certificate round trip exact.
