@@ -1,0 +1,10862 @@
+{
+ "rule": "Members of a same-table group (analysis/same_table_groups.json) run the identical transition table and differ only in the start state. For every member the cumulative per-transition use counts from the 2^36 macro run (analysis/transition_stats.jsonl, snapshots at ~2^30, 2^32, 2^34, 2^36) are mapped into the reference table's state labels, and the use fractions in the LATE WINDOW (between the last two snapshots, ~2^34..2^36) are compared. Two members whose late-window use fractions agree to L1 distance < 0.01 are \"dynamically matched\": their late regimes use the same transitions in the same proportions. (A cheap fingerprint, not a proof of the same behaviour.) If matched members carry different behaviour families, at least one family label is probably wrong, which gives an empirical estimate of label noise.",
+ "summary": {
+  "match_threshold_l1": 0.01,
+  "pairs_total": 298,
+  "matched_pairs": 266,
+  "matched_same_family": 228,
+  "matched_diff_family": 38,
+  "unmatched_same_family": 15,
+  "unmatched_diff_family": 17,
+  "matched_same_dyn": 233,
+  "matched_diff_dyn": 33,
+  "matched_family_confusions": {
+   "F7/F8": 13,
+   "F2/F7": 5,
+   "F6/F7": 5,
+   "F2/F6": 2,
+   "F5/F6": 2,
+   "F4/F7": 2,
+   "F1/F8": 2,
+   "F1/F6": 2,
+   "F6/F8": 1,
+   "F2/F5": 1,
+   "F1/F7": 1,
+   "F1/F2": 1,
+   "F2/F3": 1
+  },
+  "matched_confident_contradictions": [
+   {
+    "group": "T001",
+    "a": "14847",
+    "b": "71372",
+    "a_label": "F6 conservative 1",
+    "b_label": "F2 multiplicative 2"
+   },
+   {
+    "group": "T001",
+    "a": "14847",
+    "b": "166700",
+    "a_label": "F6 conservative 1",
+    "b_label": "F2 multiplicative 2"
+   },
+   {
+    "group": "T051",
+    "a": "67879",
+    "b": "122390",
+    "a_label": "F6 conservative 1",
+    "b_label": "F1 collatz-like 3/4"
+   },
+   {
+    "group": "T051",
+    "a": "98520",
+    "b": "122390",
+    "a_label": "F6 conservative 1",
+    "b_label": "F1 collatz-like 3/4"
+   },
+   {
+    "group": "T124",
+    "a": "112769",
+    "b": "152969",
+    "a_label": "F1 collatz-like 4/3",
+    "b_label": "F2 multiplicative 2"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "group": "T001",
+   "reference_table": "0LB---_1RC0LD_1RD0RB_1LB0LE_1LF0RC_1RE1LA",
+   "members": [
+    {
+     "id": "14847",
+     "family": "F6-bouncer-like",
+     "cluster": "C36",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "54407",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0045,
+      0.0,
+      0.241,
+      0.2365,
+      0.0135,
+      0.2365,
+      0.2365,
+      0.0135,
+      0.0045,
+      0.009,
+      0.0,
+      0.0045
+     ]
+    },
+    {
+     "id": "71372",
+     "family": "F2-exponential-counter",
+     "cluster": "C10",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0002,
+      0.0,
+      0.2495,
+      0.2493,
+      0.0007,
+      0.2493,
+      0.2493,
+      0.0007,
+      0.0002,
+      0.0005,
+      0.0,
+      0.0002
+     ]
+    },
+    {
+     "id": "157647",
+     "family": "F6-bouncer-like",
+     "cluster": "C36",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0019,
+      0.0,
+      0.2462,
+      0.2443,
+      0.0057,
+      0.2443,
+      0.2443,
+      0.0057,
+      0.0019,
+      0.0038,
+      0.0,
+      0.0019
+     ]
+    },
+    {
+     "id": "166700",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "14847",
+     "b": "54407",
+     "late_l1": 0.099,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "14847",
+     "b": "71372",
+     "late_l1": 0.0051,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "14847",
+     "b": "157647",
+     "late_l1": 0.0418,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "14847",
+     "b": "166700",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "54407",
+     "b": "71372",
+     "late_l1": 0.0939,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "54407",
+     "b": "157647",
+     "late_l1": 0.0572,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "54407",
+     "b": "166700",
+     "late_l1": 0.099,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "71372",
+     "b": "157647",
+     "late_l1": 0.0367,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "71372",
+     "b": "166700",
+     "late_l1": 0.0051,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "157647",
+     "b": "166700",
+     "late_l1": 0.0418,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T002",
+   "reference_table": "0LB1LC_1RD0RD_1RE0LA_1LA---_1RF1RE_1RB0RC",
+   "members": [
+    {
+     "id": "50114",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0833,
+      0.0208,
+      0.1458,
+      0.0417,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0417,
+      0.2083,
+      0.0,
+      0.0417
+     ]
+    },
+    {
+     "id": "121862",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0833,
+      0.0208,
+      0.1458,
+      0.0417,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0417,
+      0.2083,
+      0.0,
+      0.0417
+     ]
+    },
+    {
+     "id": "126123",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0833,
+      0.0208,
+      0.1458,
+      0.0417,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0417,
+      0.2083,
+      0.0,
+      0.0417
+     ]
+    },
+    {
+     "id": "139893",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0833,
+      0.0208,
+      0.1458,
+      0.0417,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0417,
+      0.2083,
+      0.0,
+      0.0417
+     ]
+    },
+    {
+     "id": "155803",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0833,
+      0.0208,
+      0.1458,
+      0.0417,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0417,
+      0.2083,
+      0.0,
+      0.0417
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "50114",
+     "b": "121862",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "50114",
+     "b": "126123",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "50114",
+     "b": "139893",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "50114",
+     "b": "155803",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "121862",
+     "b": "126123",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "121862",
+     "b": "139893",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "121862",
+     "b": "155803",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "126123",
+     "b": "139893",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "126123",
+     "b": "155803",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "139893",
+     "b": "155803",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T003",
+   "reference_table": "0LB---_1RC0LD_1RD0RB_1LB0LE_1LF0RC_1LD1LA",
+   "members": [
+    {
+     "id": "4608",
+     "family": "F6-bouncer-like",
+     "cluster": "C36",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0022,
+      0.0,
+      0.2456,
+      0.2433,
+      0.0067,
+      0.2433,
+      0.2433,
+      0.0067,
+      0.0022,
+      0.0044,
+      0.0,
+      0.0022
+     ]
+    },
+    {
+     "id": "44840",
+     "family": "F6-bouncer-like",
+     "cluster": "C36",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0022,
+      0.0,
+      0.2456,
+      0.2433,
+      0.0067,
+      0.2433,
+      0.2433,
+      0.0067,
+      0.0022,
+      0.0044,
+      0.0,
+      0.0022
+     ]
+    },
+    {
+     "id": "93459",
+     "family": "F2-exponential-counter",
+     "cluster": "C11",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0002,
+      0.0,
+      0.2497,
+      0.2495,
+      0.0005,
+      0.2495,
+      0.2495,
+      0.0005,
+      0.0002,
+      0.0003,
+      0.0,
+      0.0002
+     ]
+    },
+    {
+     "id": "95984",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0071,
+      0.0,
+      0.2358,
+      0.2287,
+      0.0213,
+      0.2287,
+      0.2287,
+      0.0213,
+      0.0071,
+      0.0142,
+      0.0,
+      0.0071
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "4608",
+     "b": "44840",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "4608",
+     "b": "93459",
+     "late_l1": 0.0452,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "4608",
+     "b": "95984",
+     "late_l1": 0.1073,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "44840",
+     "b": "93459",
+     "late_l1": 0.0452,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "44840",
+     "b": "95984",
+     "late_l1": 0.1073,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "93459",
+     "b": "95984",
+     "late_l1": 0.1525,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T004",
+   "reference_table": "0LB0LC_1LD0RC_0RB0LE_1LF0LA_1RC---_1RB1LA",
+   "members": [
+    {
+     "id": "5788",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "4",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.2,
+      0.1,
+      0.1,
+      0.0,
+      0.1,
+      0.0,
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "id": "26895",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "4",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.2,
+      0.1,
+      0.1,
+      0.0,
+      0.1,
+      0.0,
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "id": "49413",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.2,
+      0.1,
+      0.1,
+      0.0,
+      0.1,
+      0.0,
+      0.0,
+      0.1
+     ]
+    },
+    {
+     "id": "58767",
+     "family": "F7-list-of-counters",
+     "cluster": "C40",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.2,
+      0.1,
+      0.1,
+      0.0,
+      0.1,
+      0.0,
+      0.0,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "5788",
+     "b": "26895",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "5788",
+     "b": "49413",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "5788",
+     "b": "58767",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "26895",
+     "b": "49413",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "26895",
+     "b": "58767",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "49413",
+     "b": "58767",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T005",
+   "reference_table": "0LB---_1RC1RD_1RD1RC_1LE0RB_1LF1LE_1LA0LD",
+   "members": [
+    {
+     "id": "7085",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0313,
+      0.0937,
+      0.0313,
+      0.2188,
+      0.0625,
+      0.125,
+      0.0625,
+      0.3125,
+      0.0,
+      0.0625
+     ]
+    },
+    {
+     "id": "58953",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0313,
+      0.0937,
+      0.0313,
+      0.2188,
+      0.0625,
+      0.125,
+      0.0625,
+      0.3125,
+      0.0,
+      0.0625
+     ]
+    },
+    {
+     "id": "75625",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0313,
+      0.0937,
+      0.0313,
+      0.2188,
+      0.0625,
+      0.125,
+      0.0625,
+      0.3125,
+      0.0,
+      0.0625
+     ]
+    },
+    {
+     "id": "144803",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0313,
+      0.0937,
+      0.0313,
+      0.2188,
+      0.0625,
+      0.125,
+      0.0625,
+      0.3125,
+      0.0,
+      0.0625
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "7085",
+     "b": "58953",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "7085",
+     "b": "75625",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "7085",
+     "b": "144803",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "58953",
+     "b": "75625",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "58953",
+     "b": "144803",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "75625",
+     "b": "144803",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T006",
+   "reference_table": "0LB0LC_1LC1LD_1RE1LA_1LF0RD_1RB1RE_1LB---",
+   "members": [
+    {
+     "id": "9074",
+     "family": "F3-log-counter",
+     "cluster": "C21",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0294,
+      0.0882,
+      0.0882,
+      0.0588,
+      0.0588,
+      0.1176,
+      0.0588,
+      0.2353,
+      0.0588,
+      0.1471,
+      0.0588,
+      0.0
+     ]
+    },
+    {
+     "id": "20489",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0294,
+      0.0882,
+      0.0882,
+      0.0588,
+      0.0588,
+      0.1176,
+      0.0588,
+      0.2353,
+      0.0588,
+      0.1471,
+      0.0588,
+      0.0
+     ]
+    },
+    {
+     "id": "44966",
+     "family": "F3-log-counter",
+     "cluster": "C24",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0294,
+      0.0882,
+      0.0882,
+      0.0588,
+      0.0588,
+      0.1176,
+      0.0588,
+      0.2353,
+      0.0588,
+      0.1471,
+      0.0588,
+      0.0
+     ]
+    },
+    {
+     "id": "98843",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "weak-transfer",
+     "ratio": "4",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0294,
+      0.0882,
+      0.0882,
+      0.0588,
+      0.0588,
+      0.1176,
+      0.0588,
+      0.2353,
+      0.0588,
+      0.1471,
+      0.0588,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "9074",
+     "b": "20489",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "9074",
+     "b": "44966",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "9074",
+     "b": "98843",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    },
+    {
+     "a": "20489",
+     "b": "44966",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "20489",
+     "b": "98843",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    },
+    {
+     "a": "44966",
+     "b": "98843",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T007",
+   "reference_table": "1LB---_1LC0RD_1LE1LB_1RB1RF_1LF0LA_1LD0LB",
+   "members": [
+    {
+     "id": "10690",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.053,
+      0.0,
+      0.1124,
+      0.2246,
+      0.0571,
+      0.0553,
+      0.1144,
+      0.161,
+      0.0041,
+      0.053,
+      0.0508,
+      0.1143
+     ]
+    },
+    {
+     "id": "67840",
+     "family": "F7-list-of-counters",
+     "cluster": "C49",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0529,
+      0.0,
+      0.1124,
+      0.2247,
+      0.0572,
+      0.0552,
+      0.1146,
+      0.1607,
+      0.0044,
+      0.0529,
+      0.0506,
+      0.1145
+     ]
+    },
+    {
+     "id": "92022",
+     "family": "F7-list-of-counters",
+     "cluster": "C49",
+     "dyn": "weak-transfer",
+     "ratio": "5/4",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.053,
+      0.0,
+      0.1124,
+      0.2246,
+      0.0572,
+      0.0552,
+      0.1145,
+      0.1609,
+      0.0042,
+      0.053,
+      0.0508,
+      0.1143
+     ]
+    },
+    {
+     "id": "156554",
+     "family": "F7-list-of-counters",
+     "cluster": "C49",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0532,
+      0.0,
+      0.1123,
+      0.2244,
+      0.057,
+      0.0552,
+      0.1142,
+      0.1614,
+      0.0038,
+      0.0532,
+      0.0512,
+      0.1141
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "10690",
+     "b": "67840",
+     "late_l1": 0.0017,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "10690",
+     "b": "92022",
+     "late_l1": 0.0005,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    },
+    {
+     "a": "10690",
+     "b": "156554",
+     "late_l1": 0.0024,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "67840",
+     "b": "92022",
+     "late_l1": 0.0012,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    },
+    {
+     "a": "67840",
+     "b": "156554",
+     "late_l1": 0.0039,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "92022",
+     "b": "156554",
+     "late_l1": 0.0027,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T008",
+   "reference_table": "0LB1LC_1LD0RE_1LB---_1LF1LA_1RD1RF_1RB0RE",
+   "members": [
+    {
+     "id": "16609",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "37988",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "59536",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "139315",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "16609",
+     "b": "37988",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "16609",
+     "b": "59536",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "16609",
+     "b": "139315",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "37988",
+     "b": "59536",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "37988",
+     "b": "139315",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "59536",
+     "b": "139315",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T009",
+   "reference_table": "0LB0LC_1LD1LE_1LB0RD_1RC0RA_1LB1LF_1LA---",
+   "members": [
+    {
+     "id": "17454",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "58362",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "103424",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "104936",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "17454",
+     "b": "58362",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "17454",
+     "b": "103424",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "17454",
+     "b": "104936",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "58362",
+     "b": "103424",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "58362",
+     "b": "104936",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "103424",
+     "b": "104936",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T010",
+   "reference_table": "0LB---_1LC0LD_1RE1LB_1LB0LA_1RF0RE_1RB0RB",
+   "members": [
+    {
+     "id": "29824",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.125,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "37401",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.125,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "130046",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.125,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "155590",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.125,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "29824",
+     "b": "37401",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "29824",
+     "b": "130046",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "29824",
+     "b": "155590",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "37401",
+     "b": "130046",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "37401",
+     "b": "155590",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "130046",
+     "b": "155590",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T011",
+   "reference_table": "0LB0LC_1LD1LE_1LA0RF_1RC0RD_1LA---_1RD0LE",
+   "members": [
+    {
+     "id": "32883",
+     "family": "F2-exponential-counter",
+     "cluster": "C10",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "40600",
+     "family": "F2-exponential-counter",
+     "cluster": "C10",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "103746",
+     "family": "F2-exponential-counter",
+     "cluster": "C10",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "131976",
+     "family": "F2-exponential-counter",
+     "cluster": "C10",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "32883",
+     "b": "40600",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "32883",
+     "b": "103746",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "32883",
+     "b": "131976",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "40600",
+     "b": "103746",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "40600",
+     "b": "131976",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "103746",
+     "b": "131976",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T012",
+   "reference_table": "0LB---_1LC1LB_1RD0LE_1RE1RC_1RA0RF_0RC1RF",
+   "members": [
+    {
+     "id": "36364",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C60",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "63327",
+     "family": "F7-list-of-counters",
+     "cluster": "C47",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "83242",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "99431",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C60",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "36364",
+     "b": "63327",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "36364",
+     "b": "83242",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "36364",
+     "b": "99431",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "63327",
+     "b": "83242",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "63327",
+     "b": "99431",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "83242",
+     "b": "99431",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T013",
+   "reference_table": "0LB0LC_1LD0RE_1LF---_0LF1LB_1RB0RA_1LE1LA",
+   "members": [
+    {
+     "id": "47099",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "5/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0
+     ]
+    },
+    {
+     "id": "78977",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "5/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0
+     ]
+    },
+    {
+     "id": "116343",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "5/3",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0
+     ]
+    },
+    {
+     "id": "145615",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "5/3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "47099",
+     "b": "78977",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "47099",
+     "b": "116343",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "47099",
+     "b": "145615",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "78977",
+     "b": "116343",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "78977",
+     "b": "145615",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "116343",
+     "b": "145615",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T014",
+   "reference_table": "0LB---_1LC1LB_1RD0LE_1RE1RC_1RA0RF_0RC0RF",
+   "members": [
+    {
+     "id": "50436",
+     "family": "F7-list-of-counters",
+     "cluster": "C50",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "117546",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "123029",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "123915",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "50436",
+     "b": "117546",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "50436",
+     "b": "123029",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "50436",
+     "b": "123915",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "117546",
+     "b": "123029",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "117546",
+     "b": "123915",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "123029",
+     "b": "123915",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T015",
+   "reference_table": "0LB---_1RC0LD_1LE0RB_1LB0LE_1LF0RE_1LD1LA",
+   "members": [
+    {
+     "id": "3006",
+     "family": "F2-exponential-counter",
+     "cluster": "C14",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "75404",
+     "family": "F2-exponential-counter",
+     "cluster": "C11",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "122192",
+     "family": "F7-list-of-counters",
+     "cluster": "C45",
+     "dyn": "weak-transfer",
+     "ratio": "4/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0014,
+      0.0,
+      0.2479,
+      0.2452,
+      0.0014,
+      0.2466,
+      0.2452,
+      0.0014,
+      0.0028,
+      0.0055,
+      0.0014,
+      0.0014
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "3006",
+     "b": "75404",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "3006",
+     "b": "122192",
+     "late_l1": 0.0304,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "75404",
+     "b": "122192",
+     "late_l1": 0.0304,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T016",
+   "reference_table": "0LB---_1LC1RC_1LD1RE_1RB1LF_1LE0RB_0LC0LA",
+   "members": [
+    {
+     "id": "3292",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "9/2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0556,
+      0.0,
+      0.0556,
+      0.1667,
+      0.1111,
+      0.1667,
+      0.0,
+      0.1111,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.0556
+     ]
+    },
+    {
+     "id": "22465",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "9/2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0556,
+      0.0,
+      0.0556,
+      0.1667,
+      0.1111,
+      0.1667,
+      0.0,
+      0.1111,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.0556
+     ]
+    },
+    {
+     "id": "126070",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "9/2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0556,
+      0.0,
+      0.0556,
+      0.1667,
+      0.1111,
+      0.1667,
+      0.0,
+      0.1111,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.0556
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "3292",
+     "b": "22465",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "3292",
+     "b": "126070",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "22465",
+     "b": "126070",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T017",
+   "reference_table": "0LB---_1LC0LC_1RD0RE_1LF0RC_1RB1LA_1LA1LD",
+   "members": [
+    {
+     "id": "8002",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "10442",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C29",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "95029",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "8002",
+     "b": "10442",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "8002",
+     "b": "95029",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "10442",
+     "b": "95029",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T018",
+   "reference_table": "0LB---_1LC0LD_1RD0LE_0RE0RD_1LF0RB_0LB0LA",
+   "members": [
+    {
+     "id": "9129",
+     "family": "F7-list-of-counters",
+     "cluster": "C46",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "45197",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "93836",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "9129",
+     "b": "45197",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "9129",
+     "b": "93836",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "45197",
+     "b": "93836",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T019",
+   "reference_table": "0LB---_1LC0LD_0RD0RE_1LB0LF_1RD1RC_1RC1LA",
+   "members": [
+    {
+     "id": "10642",
+     "family": "F2-exponential-counter",
+     "cluster": "C11",
+     "dyn": "divisive",
+     "ratio": "1/2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0032,
+      0.0,
+      0.0737,
+      0.1384,
+      0.1372,
+      0.1467,
+      0.2089,
+      0.0726,
+      0.0058,
+      0.1409,
+      0.0693,
+      0.0032
+     ]
+    },
+    {
+     "id": "16554",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "divisive",
+     "ratio": "1/2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0158,
+      0.0,
+      0.0825,
+      0.1211,
+      0.1155,
+      0.1617,
+      0.1879,
+      0.0769,
+      0.0282,
+      0.1335,
+      0.0611,
+      0.0158
+     ]
+    },
+    {
+     "id": "32304",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "divisive",
+     "ratio": "1/2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0131,
+      0.0,
+      0.0807,
+      0.1247,
+      0.1201,
+      0.1586,
+      0.1923,
+      0.076,
+      0.0235,
+      0.1351,
+      0.0628,
+      0.0131
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "10642",
+     "b": "16554",
+     "late_l1": 0.1513,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "10642",
+     "b": "32304",
+     "late_l1": 0.1195,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "16554",
+     "b": "32304",
+     "late_l1": 0.0318,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T020",
+   "reference_table": "0LB1LB_1LC0RD_1LD0LA_1RE0LF_1RB1RE_1LA---",
+   "members": [
+    {
+     "id": "12600",
+     "family": "F2-exponential-counter",
+     "cluster": "C16",
+     "dyn": "multiplicative",
+     "ratio": "4",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0671,
+      0.1991,
+      0.0,
+      0.0671,
+      0.0995,
+      0.0995,
+      0.0995,
+      0.1018,
+      0.0995,
+      0.0
+     ]
+    },
+    {
+     "id": "152108",
+     "family": "F2-exponential-counter",
+     "cluster": "C16",
+     "dyn": "multiplicative",
+     "ratio": "4",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0667,
+      0.1999,
+      0.0,
+      0.0667,
+      0.0999,
+      0.0999,
+      0.0999,
+      0.1002,
+      0.0999,
+      0.0
+     ]
+    },
+    {
+     "id": "168752",
+     "family": "F2-exponential-counter",
+     "cluster": "C11",
+     "dyn": "multiplicative",
+     "ratio": "4",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.067,
+      0.1993,
+      0.0,
+      0.067,
+      0.0997,
+      0.0997,
+      0.0997,
+      0.1013,
+      0.0997,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "12600",
+     "b": "152108",
+     "late_l1": 0.0048,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "12600",
+     "b": "168752",
+     "late_l1": 0.0017,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "152108",
+     "b": "168752",
+     "late_l1": 0.0031,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T021",
+   "reference_table": "0LB0LA_1RC0LD_0RD0RE_1RF0RA_1LF---_1LA0RB",
+   "members": [
+    {
+     "id": "12989",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "25839",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "67596",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "12989",
+     "b": "25839",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "12989",
+     "b": "67596",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "25839",
+     "b": "67596",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T022",
+   "reference_table": "0LB0LA_1RC0LD_0RD0RE_1RF0RA_1RA---_1LA0RB",
+   "members": [
+    {
+     "id": "13768",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "69987",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "156951",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "13768",
+     "b": "69987",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "13768",
+     "b": "156951",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "69987",
+     "b": "156951",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T023",
+   "reference_table": "0LB---_1RC1LD_1RE0RB_1RD0LF_0RF1RB_1RA1LB",
+   "members": [
+    {
+     "id": "18046",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "103901",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0001,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1666,
+      0.1667,
+      0.0,
+      0.0,
+      0.0001,
+      0.1666
+     ]
+    },
+    {
+     "id": "180268",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1666,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1666
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "18046",
+     "b": "103901",
+     "late_l1": 0.0004,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "18046",
+     "b": "180268",
+     "late_l1": 0.0002,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "103901",
+     "b": "180268",
+     "late_l1": 0.0002,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T024",
+   "reference_table": "0LB---_1LC0RD_1LE0LA_1LA1RE_0RD0RF_0RC1RF",
+   "members": [
+    {
+     "id": "18251",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "106698",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "174393",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "18251",
+     "b": "106698",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "18251",
+     "b": "174393",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "106698",
+     "b": "174393",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T025",
+   "reference_table": "---0LB_1LC1RD_1LE0LC_1LC0RF_1LF1LA_1RB0RF",
+   "members": [
+    {
+     "id": "18358",
+     "family": "F4-drifting-engine",
+     "cluster": "C26",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.1248,
+      0.1248,
+      0.1251,
+      0.1249,
+      0.0005,
+      0.0001,
+      0.125,
+      0.0001,
+      0.1248,
+      0.1251,
+      0.1248
+     ]
+    },
+    {
+     "id": "125786",
+     "family": "F4-drifting-engine",
+     "cluster": "C26",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.1249,
+      0.1249,
+      0.125,
+      0.125,
+      0.0002,
+      0.0,
+      0.125,
+      0.0001,
+      0.1249,
+      0.125,
+      0.1249
+     ]
+    },
+    {
+     "id": "154101",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0001,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.125
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "18358",
+     "b": "125786",
+     "late_l1": 0.0011,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "18358",
+     "b": "154101",
+     "late_l1": 0.0017,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "125786",
+     "b": "154101",
+     "late_l1": 0.0006,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T026",
+   "reference_table": "0LB---_1LC0RD_0LD0LA_1LE0LF_1RF0LB_0RB0RF",
+   "members": [
+    {
+     "id": "18495",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "id": "25702",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "id": "94115",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "18495",
+     "b": "25702",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "18495",
+     "b": "94115",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "25702",
+     "b": "94115",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T027",
+   "reference_table": "0LB0RC_1RD0LA_1LA---_1RE0LF_1RF1RB_1RA0RD",
+   "members": [
+    {
+     "id": "19442",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "weak-transfer",
+     "ratio": "5/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1875,
+      0.125,
+      0.0625,
+      0.1875,
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625
+     ]
+    },
+    {
+     "id": "23154",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "weak-transfer",
+     "ratio": "7",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1875,
+      0.125,
+      0.0625,
+      0.1875,
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625
+     ]
+    },
+    {
+     "id": "115779",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "weak-transfer",
+     "ratio": "9",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1875,
+      0.125,
+      0.0625,
+      0.1875,
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.0625,
+      0.0625,
+      0.0,
+      0.0625
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "19442",
+     "b": "23154",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "19442",
+     "b": "115779",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "23154",
+     "b": "115779",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T028",
+   "reference_table": "0LB---_0LC0LB_1RD0LE_0RE0RA_1RF0RB_1LB0RC",
+   "members": [
+    {
+     "id": "19849",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "26817",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "95740",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "19849",
+     "b": "26817",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "19849",
+     "b": "95740",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "26817",
+     "b": "95740",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T029",
+   "reference_table": "0LB0LA_1RC1RD_1RB1LE_1LA0RD_1LF0LC_1RD---",
+   "members": [
+    {
+     "id": "21328",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.5,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "119593",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.5,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "160156",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.5,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "21328",
+     "b": "119593",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "21328",
+     "b": "160156",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "119593",
+     "b": "160156",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T030",
+   "reference_table": "0LB0LA_1RC0LD_0RD1RE_1RF0RA_1RA---_1LA0RB",
+   "members": [
+    {
+     "id": "21561",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "114051",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "115768",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "21561",
+     "b": "114051",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "21561",
+     "b": "115768",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "114051",
+     "b": "115768",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T031",
+   "reference_table": "0LB---_1LC0LD_1RE1LB_1LB1LA_1RF0RE_0LD0RB",
+   "members": [
+    {
+     "id": "22262",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.125,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "113824",
+     "family": "F3-log-counter",
+     "cluster": "C23",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.125,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "131953",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.125,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "22262",
+     "b": "113824",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "22262",
+     "b": "131953",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    },
+    {
+     "a": "113824",
+     "b": "131953",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T032",
+   "reference_table": "0LB0RC_1RD0LA_1LA---_1RE1RD_1RF0RB_1RA1LE",
+   "members": [
+    {
+     "id": "24506",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C55",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1809,
+      0.117,
+      0.1064,
+      0.1702,
+      0.117,
+      0.0,
+      0.1064,
+      0.0213,
+      0.0426,
+      0.0957,
+      0.0106,
+      0.0319
+     ]
+    },
+    {
+     "id": "54866",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1809,
+      0.117,
+      0.1064,
+      0.1702,
+      0.117,
+      0.0,
+      0.1064,
+      0.0213,
+      0.0426,
+      0.0957,
+      0.0106,
+      0.0319
+     ]
+    },
+    {
+     "id": "76942",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C55",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1809,
+      0.117,
+      0.1064,
+      0.1702,
+      0.117,
+      0.0,
+      0.1064,
+      0.0213,
+      0.0426,
+      0.0957,
+      0.0106,
+      0.0319
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "24506",
+     "b": "54866",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "24506",
+     "b": "76942",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "54866",
+     "b": "76942",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T033",
+   "reference_table": "---0LB_1LC1LB_1RD0RA_1LB1RE_1RC1RF_1RD0RD",
+   "members": [
+    {
+     "id": "28031",
+     "family": "F7-list-of-counters",
+     "cluster": "C48",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.1389,
+      0.1667,
+      0.1667,
+      0.0833,
+      0.1389,
+      0.0278,
+      0.1111,
+      0.0556,
+      0.0556,
+      0.0,
+      0.0556
+     ]
+    },
+    {
+     "id": "103931",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C55",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.1389,
+      0.1667,
+      0.1667,
+      0.0833,
+      0.1389,
+      0.0278,
+      0.1111,
+      0.0556,
+      0.0556,
+      0.0,
+      0.0556
+     ]
+    },
+    {
+     "id": "167030",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C55",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.1389,
+      0.1667,
+      0.1667,
+      0.0833,
+      0.1389,
+      0.0278,
+      0.1111,
+      0.0556,
+      0.0556,
+      0.0,
+      0.0556
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "28031",
+     "b": "103931",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "28031",
+     "b": "167030",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    },
+    {
+     "a": "103931",
+     "b": "167030",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T034",
+   "reference_table": "0LB0RC_1RD0LE_1RA0RB_1LB0RA_1LD1LF_1LA---",
+   "members": [
+    {
+     "id": "29687",
+     "family": "F7-list-of-counters",
+     "cluster": "C40",
+     "dyn": "weak-transfer",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0005,
+      0.1663,
+      0.0839,
+      0.1663,
+      0.0829,
+      0.0834,
+      0.1663,
+      0.0834,
+      0.1658,
+      0.0005,
+      0.0005,
+      0.0
+     ]
+    },
+    {
+     "id": "102105",
+     "family": "F7-list-of-counters",
+     "cluster": "C40",
+     "dyn": "weak-transfer",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0005,
+      0.1663,
+      0.0839,
+      0.1663,
+      0.0829,
+      0.0834,
+      0.1663,
+      0.0834,
+      0.1658,
+      0.0005,
+      0.0005,
+      0.0
+     ]
+    },
+    {
+     "id": "105641",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "weak-transfer",
+     "ratio": "3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0005,
+      0.1663,
+      0.0839,
+      0.1663,
+      0.0829,
+      0.0834,
+      0.1663,
+      0.0834,
+      0.1658,
+      0.0005,
+      0.0005,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "29687",
+     "b": "102105",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "29687",
+     "b": "105641",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "102105",
+     "b": "105641",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T035",
+   "reference_table": "0LB---_1RC0LD_1RD0RB_1LB0LE_1LF0RC_1RC1LA",
+   "members": [
+    {
+     "id": "37843",
+     "family": "F7-list-of-counters",
+     "cluster": "C45",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0221,
+      0.0,
+      0.2059,
+      0.1838,
+      0.0662,
+      0.1838,
+      0.1838,
+      0.0662,
+      0.0221,
+      0.0441,
+      0.0,
+      0.0221
+     ]
+    },
+    {
+     "id": "84927",
+     "family": "F2-exponential-counter",
+     "cluster": "C10",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.002,
+      0.0,
+      0.2461,
+      0.2441,
+      0.0059,
+      0.2441,
+      0.2441,
+      0.0059,
+      0.002,
+      0.0039,
+      0.0,
+      0.002
+     ]
+    },
+    {
+     "id": "86275",
+     "family": "F2-exponential-counter",
+     "cluster": "C14",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0066,
+      0.0,
+      0.2368,
+      0.2302,
+      0.0198,
+      0.2302,
+      0.2302,
+      0.0198,
+      0.0066,
+      0.0132,
+      0.0,
+      0.0066
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "37843",
+     "b": "84927",
+     "late_l1": 0.4422,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "37843",
+     "b": "86275",
+     "late_l1": 0.3403,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "84927",
+     "b": "86275",
+     "late_l1": 0.1019,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T036",
+   "reference_table": "0LB0RA_1RC1LD_1RE1LF_1RF---_1LC1LA_1LA0LF",
+   "members": [
+    {
+     "id": "39511",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.14,
+      0.24,
+      0.12,
+      0.02,
+      0.12,
+      0.04,
+      0.02,
+      0.0,
+      0.04,
+      0.08,
+      0.06,
+      0.12
+     ]
+    },
+    {
+     "id": "42011",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.14,
+      0.24,
+      0.12,
+      0.02,
+      0.12,
+      0.04,
+      0.02,
+      0.0,
+      0.04,
+      0.08,
+      0.06,
+      0.12
+     ]
+    },
+    {
+     "id": "97509",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.14,
+      0.24,
+      0.12,
+      0.02,
+      0.12,
+      0.04,
+      0.02,
+      0.0,
+      0.04,
+      0.08,
+      0.06,
+      0.12
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "39511",
+     "b": "42011",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "39511",
+     "b": "97509",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "42011",
+     "b": "97509",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T037",
+   "reference_table": "---0LB_1LC1RD_1LE0RB_1LF0LA_0LD1LC_0RB1RF",
+   "members": [
+    {
+     "id": "42170",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0833,
+      0.0833,
+      0.1667,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0833,
+      0.0833,
+      0.1667
+     ]
+    },
+    {
+     "id": "160345",
+     "family": "F7-list-of-counters",
+     "cluster": "C50",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0833,
+      0.0833,
+      0.1667,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0833,
+      0.0833,
+      0.1667
+     ]
+    },
+    {
+     "id": "164391",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0833,
+      0.0833,
+      0.1667,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0833,
+      0.0833,
+      0.1667
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "42170",
+     "b": "160345",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "42170",
+     "b": "164391",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "160345",
+     "b": "164391",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T038",
+   "reference_table": "0LB0RC_1LD0LE_1RA1RC_1RA---_1LF0RB_1LA1LE",
+   "members": [
+    {
+     "id": "42815",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "weak-transfer",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0001,
+      0.1001,
+      0.0,
+      0.1001,
+      0.1001,
+      0.1999,
+      0.0,
+      0.0,
+      0.1999,
+      0.1,
+      0.0001,
+      0.1998
+     ]
+    },
+    {
+     "id": "54596",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C55",
+     "dyn": "weak-transfer",
+     "ratio": "1",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0001,
+      0.1001,
+      0.0,
+      0.1001,
+      0.1001,
+      0.1999,
+      0.0,
+      0.0,
+      0.1999,
+      0.1,
+      0.0001,
+      0.1998
+     ]
+    },
+    {
+     "id": "135173",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "weak-transfer",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0001,
+      0.1001,
+      0.0,
+      0.1001,
+      0.1001,
+      0.1999,
+      0.0,
+      0.0,
+      0.1999,
+      0.1,
+      0.0001,
+      0.1998
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "42815",
+     "b": "54596",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "42815",
+     "b": "135173",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "54596",
+     "b": "135173",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T039",
+   "reference_table": "---0LB_0LC0RA_1LD1LC_1RE0LD_1RB0RF_0RD1RF",
+   "members": [
+    {
+     "id": "46435",
+     "family": "F2-exponential-counter",
+     "cluster": "C15",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0643,
+      0.0643,
+      0.0643,
+      0.0643,
+      0.2428,
+      0.1286,
+      0.0643,
+      0.0643,
+      0.0643,
+      0.0643,
+      0.1141
+     ]
+    },
+    {
+     "id": "91503",
+     "family": "F6-bouncer-like",
+     "cluster": "C35",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0699,
+      0.071,
+      0.0699,
+      0.071,
+      0.2147,
+      0.1421,
+      0.0734,
+      0.071,
+      0.071,
+      0.071,
+      0.0749
+     ]
+    },
+    {
+     "id": "180438",
+     "family": "F2-exponential-counter",
+     "cluster": "C15",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0683,
+      0.0683,
+      0.0683,
+      0.0683,
+      0.2268,
+      0.1366,
+      0.0683,
+      0.0683,
+      0.0683,
+      0.0683,
+      0.0903
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "46435",
+     "b": "91503",
+     "late_l1": 0.1346,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "46435",
+     "b": "180438",
+     "late_l1": 0.0798,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "91503",
+     "b": "180438",
+     "late_l1": 0.0548,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T040",
+   "reference_table": "0LB0RC_1RD0LA_1LA---_1RE0RA_1RF0RB_1RA1LE",
+   "members": [
+    {
+     "id": "48565",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1939,
+      0.1122,
+      0.1224,
+      0.1633,
+      0.1122,
+      0.0,
+      0.102,
+      0.0204,
+      0.0408,
+      0.0918,
+      0.0102,
+      0.0306
+     ]
+    },
+    {
+     "id": "55079",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1939,
+      0.1122,
+      0.1225,
+      0.1633,
+      0.1122,
+      0.0,
+      0.102,
+      0.0204,
+      0.0408,
+      0.0918,
+      0.0102,
+      0.0306
+     ]
+    },
+    {
+     "id": "139962",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C55",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1939,
+      0.1122,
+      0.1225,
+      0.1633,
+      0.1122,
+      0.0,
+      0.102,
+      0.0204,
+      0.0408,
+      0.0918,
+      0.0102,
+      0.0306
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "48565",
+     "b": "55079",
+     "late_l1": 0.0001,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "48565",
+     "b": "139962",
+     "late_l1": 0.0001,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "55079",
+     "b": "139962",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T041",
+   "reference_table": "0LB---_0LC0LD_1RE0RF_1LF0LC_1RD1RE_1LA0RC",
+   "members": [
+    {
+     "id": "48815",
+     "family": "F7-list-of-counters",
+     "cluster": "C51",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1176,
+      0.0,
+      0.0588,
+      0.0588,
+      0.0882,
+      0.1471,
+      0.0882,
+      0.0588,
+      0.0882,
+      0.0588,
+      0.1176,
+      0.1176
+     ]
+    },
+    {
+     "id": "96519",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C57",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1176,
+      0.0,
+      0.0588,
+      0.0588,
+      0.0882,
+      0.1471,
+      0.0882,
+      0.0588,
+      0.0882,
+      0.0588,
+      0.1176,
+      0.1176
+     ]
+    },
+    {
+     "id": "104518",
+     "family": "F6-bouncer-like",
+     "cluster": "C35",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1176,
+      0.0,
+      0.0588,
+      0.0588,
+      0.0882,
+      0.1471,
+      0.0882,
+      0.0588,
+      0.0882,
+      0.0588,
+      0.1176,
+      0.1176
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "48815",
+     "b": "96519",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "48815",
+     "b": "104518",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "96519",
+     "b": "104518",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T042",
+   "reference_table": "---0LB_1LA0RC_1LD1RE_1LE0RF_1RC0LD_1RD1RB",
+   "members": [
+    {
+     "id": "50372",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "id": "87254",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "id": "167198",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "50372",
+     "b": "87254",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "50372",
+     "b": "167198",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "87254",
+     "b": "167198",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T043",
+   "reference_table": "0LB---_1LC1LB_1RD0LE_1RE1RC_1RA0RF_0RC1LA",
+   "members": [
+    {
+     "id": "56722",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C59",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.0,
+      0.1,
+      0.1001,
+      0.1,
+      0.1999,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "126068",
+     "family": "F1-cryptid-like",
+     "cluster": "C05",
+     "dyn": "collatz-like",
+     "ratio": "2/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0999,
+      0.0,
+      0.0999,
+      0.1002,
+      0.1,
+      0.1999,
+      0.0,
+      0.1,
+      0.0999,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "157718",
+     "family": "F1-cryptid-like",
+     "cluster": "C05",
+     "dyn": "collatz-like",
+     "ratio": "2/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0999,
+      0.0,
+      0.0999,
+      0.1002,
+      0.1,
+      0.1999,
+      0.0,
+      0.1,
+      0.0999,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "56722",
+     "b": "126068",
+     "late_l1": 0.0004,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "56722",
+     "b": "157718",
+     "late_l1": 0.0004,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "126068",
+     "b": "157718",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T044",
+   "reference_table": "0LB0LC_0RD0RE_1LE0LF_1LD1RA_1RB0LC_1LC---",
+   "members": [
+    {
+     "id": "59397",
+     "family": "F7-list-of-counters",
+     "cluster": "C45",
+     "dyn": "weak-transfer",
+     "ratio": "3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.1893,
+      0.0607,
+      0.0,
+      0.0,
+      0.25,
+      0.1893,
+      0.0607,
+      0.0
+     ]
+    },
+    {
+     "id": "108865",
+     "family": "F2-exponential-counter",
+     "cluster": "C12",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.1589,
+      0.0911,
+      0.0,
+      0.0,
+      0.25,
+      0.1589,
+      0.0911,
+      0.0
+     ]
+    },
+    {
+     "id": "118323",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.1855,
+      0.0645,
+      0.0,
+      0.0,
+      0.25,
+      0.1855,
+      0.0645,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "59397",
+     "b": "108865",
+     "late_l1": 0.1216,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "59397",
+     "b": "118323",
+     "late_l1": 0.0152,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "108865",
+     "b": "118323",
+     "late_l1": 0.1064,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T045",
+   "reference_table": "0LB0LA_1RC0LD_0RD0RE_1RF0RA_1RB---_1LA0RB",
+   "members": [
+    {
+     "id": "65180",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "97302",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "172498",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "65180",
+     "b": "97302",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "65180",
+     "b": "172498",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "97302",
+     "b": "172498",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T046",
+   "reference_table": "0LB---_1LC0RD_1RB1LE_1LF1RF_1LB1LA_0LC0RB",
+   "members": [
+    {
+     "id": "65352",
+     "family": "F1-cryptid-like",
+     "cluster": "C03",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "76238",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "119197",
+     "family": "F1-cryptid-like",
+     "cluster": "C03",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "65352",
+     "b": "76238",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "65352",
+     "b": "119197",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "76238",
+     "b": "119197",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T047",
+   "reference_table": "0LB---_1RC1LD_1LB0RE_0LC1LA_1RF1LD_1LD0RC",
+   "members": [
+    {
+     "id": "65944",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "divisive",
+     "ratio": "1/2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "126128",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "divisive",
+     "ratio": "1/2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "162473",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "divisive",
+     "ratio": "1/2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "65944",
+     "b": "126128",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "65944",
+     "b": "162473",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "126128",
+     "b": "162473",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T048",
+   "reference_table": "0LB---_1LC0RD_1LE1LB_1RF0LA_1RF0LD_1RB1RF",
+   "members": [
+    {
+     "id": "66704",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "95765",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "139727",
+     "family": "F7-list-of-counters",
+     "cluster": "C50",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "66704",
+     "b": "95765",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "66704",
+     "b": "139727",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "95765",
+     "b": "139727",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T049",
+   "reference_table": "0LB---_1LC1LB_1RD0LE_1RE1RC_1LB0RF_0RC0RA",
+   "members": [
+    {
+     "id": "67137",
+     "family": "F7-list-of-counters",
+     "cluster": "C50",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "127983",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "155900",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "67137",
+     "b": "127983",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "67137",
+     "b": "155900",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "127983",
+     "b": "155900",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T050",
+   "reference_table": "0LB0LA_1RC0LD_0RD1RE_1RF0RA_1RC---_1LA0RB",
+   "members": [
+    {
+     "id": "67635",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "79009",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "95904",
+     "family": "F7-list-of-counters",
+     "cluster": "C46",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "67635",
+     "b": "79009",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "67635",
+     "b": "95904",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "79009",
+     "b": "95904",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T051",
+   "reference_table": "0LB0LC_1RC0LD_0RE0RB_1LB0LF_1LF0RB_1LA---",
+   "members": [
+    {
+     "id": "67879",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "98520",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "122390",
+     "family": "F1-cryptid-like",
+     "cluster": "C04",
+     "dyn": "collatz-like",
+     "ratio": "3/4",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.25,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "67879",
+     "b": "98520",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "67879",
+     "b": "122390",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    },
+    {
+     "a": "98520",
+     "b": "122390",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T052",
+   "reference_table": "0LB---_1LC0RD_1RB0LE_0RF0RC_0LD1LA_1LB1RF",
+   "members": [
+    {
+     "id": "67956",
+     "family": "F2-exponential-counter",
+     "cluster": "C16",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "126204",
+     "family": "F2-exponential-counter",
+     "cluster": "C14",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.0
+     ]
+    },
+    {
+     "id": "162730",
+     "family": "F2-exponential-counter",
+     "cluster": "C11",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "67956",
+     "b": "126204",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "67956",
+     "b": "162730",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "126204",
+     "b": "162730",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T053",
+   "reference_table": "0LB---_0LC0LD_1LE1RA_0RF0RD_1RD0LF_1LB0RC",
+   "members": [
+    {
+     "id": "69016",
+     "family": "F7-list-of-counters",
+     "cluster": "C46",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "70490",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "123261",
+     "family": "F7-list-of-counters",
+     "cluster": "C46",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "69016",
+     "b": "70490",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "69016",
+     "b": "123261",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "70490",
+     "b": "123261",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T054",
+   "reference_table": "0LB---_1LC0LD_1RE1LF_1LB1LA_1RF0RF_0LD0RE",
+   "members": [
+    {
+     "id": "75094",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C29",
+     "dyn": "weak-transfer",
+     "ratio": "730/729",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0001,
+      0.0,
+      0.0001,
+      0.2497,
+      0.0001,
+      0.0001,
+      0.2498,
+      0.0001,
+      0.2498,
+      0.0002,
+      0.0001,
+      0.2499
+     ]
+    },
+    {
+     "id": "100684",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C29",
+     "dyn": "weak-transfer",
+     "ratio": "24/19",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0001,
+      0.0,
+      0.0001,
+      0.2497,
+      0.0001,
+      0.0001,
+      0.2498,
+      0.0001,
+      0.2498,
+      0.0002,
+      0.0001,
+      0.2499
+     ]
+    },
+    {
+     "id": "164326",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C29",
+     "dyn": "weak-transfer",
+     "ratio": "730/729",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0001,
+      0.0,
+      0.0001,
+      0.2497,
+      0.0001,
+      0.0001,
+      0.2498,
+      0.0001,
+      0.2498,
+      0.0002,
+      0.0001,
+      0.2499
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "75094",
+     "b": "100684",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "75094",
+     "b": "164326",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "100684",
+     "b": "164326",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T055",
+   "reference_table": "---1LB_1RC0LD_0RE1RB_1RF1LF_1RD1RC_1LA0LB",
+   "members": [
+    {
+     "id": "88925",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C56",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0711,
+      0.0914,
+      0.1295,
+      0.1623,
+      0.0585,
+      0.0254,
+      0.137,
+      0.0329,
+      0.1294,
+      0.0711,
+      0.0913
+     ]
+    },
+    {
+     "id": "127908",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0711,
+      0.0914,
+      0.1295,
+      0.1623,
+      0.0585,
+      0.0254,
+      0.137,
+      0.0329,
+      0.1294,
+      0.0711,
+      0.0913
+     ]
+    },
+    {
+     "id": "132972",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C53",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0701,
+      0.0926,
+      0.1283,
+      0.1626,
+      0.0583,
+      0.0238,
+      0.1389,
+      0.0344,
+      0.1283,
+      0.0701,
+      0.0926
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "88925",
+     "b": "127908",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "88925",
+     "b": "132972",
+     "late_l1": 0.0123,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "127908",
+     "b": "132972",
+     "late_l1": 0.0123,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T056",
+   "reference_table": "0LB---_0LC1LA_1LD0LE_1RE0LF_0RF0RE_1LB0RC",
+   "members": [
+    {
+     "id": "95020",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "132708",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "134083",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "95020",
+     "b": "132708",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "95020",
+     "b": "134083",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "132708",
+     "b": "134083",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T057",
+   "reference_table": "0LB---_0RC0RB_1LD0RE_0LE1LA_1LF0LB_1RB0LC",
+   "members": [
+    {
+     "id": "97237",
+     "family": "F7-list-of-counters",
+     "cluster": "C46",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "136458",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "id": "159639",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "97237",
+     "b": "136458",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "97237",
+     "b": "159639",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "136458",
+     "b": "159639",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T058",
+   "reference_table": "0LB---_1LC0RD_0LD0LC_1RE0LF_0RF0RA_1RB0RC",
+   "members": [
+    {
+     "id": "99697",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0
+     ]
+    },
+    {
+     "id": "170624",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0
+     ]
+    },
+    {
+     "id": "173562",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "99697",
+     "b": "170624",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "99697",
+     "b": "173562",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "170624",
+     "b": "173562",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T059",
+   "reference_table": "---0LB_1RC0LD_1LD0RE_1RB1LF_1RA0RB_1LB1LD",
+   "members": [
+    {
+     "id": "101395",
+     "family": "F7-list-of-counters",
+     "cluster": "C48",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0286,
+      0.1429,
+      0.1571,
+      0.0286,
+      0.1143,
+      0.1286,
+      0.1429,
+      0.0286,
+      0.0857,
+      0.0571,
+      0.0857
+     ]
+    },
+    {
+     "id": "105740",
+     "family": "F7-list-of-counters",
+     "cluster": "C47",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0286,
+      0.1429,
+      0.1571,
+      0.0286,
+      0.1143,
+      0.1286,
+      0.1429,
+      0.0286,
+      0.0857,
+      0.0571,
+      0.0857
+     ]
+    },
+    {
+     "id": "149962",
+     "family": "F7-list-of-counters",
+     "cluster": "C48",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0286,
+      0.1429,
+      0.1571,
+      0.0286,
+      0.1143,
+      0.1286,
+      0.1429,
+      0.0286,
+      0.0857,
+      0.0571,
+      0.0857
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "101395",
+     "b": "105740",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "101395",
+     "b": "149962",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    },
+    {
+     "a": "105740",
+     "b": "149962",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T060",
+   "reference_table": "0LB0LA_1LC1RD_1RE0LA_1RC0RF_0LD0RC_1RB---",
+   "members": [
+    {
+     "id": "1309",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0833,
+      0.1667,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0417,
+      0.0833,
+      0.0
+     ]
+    },
+    {
+     "id": "75248",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0833,
+      0.1667,
+      0.0833,
+      0.0833,
+      0.125,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0417,
+      0.0833,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "1309",
+     "b": "75248",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T061",
+   "reference_table": "---1LB_0LC1LC_0LD0LB_1LE0LA_1RF0RE_1LB1RE",
+   "members": [
+    {
+     "id": "2090",
+     "family": "F2-exponential-counter",
+     "cluster": "C09",
+     "dyn": "multiplicative",
+     "ratio": "5",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "id": "154944",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "5",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.25
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "2090",
+     "b": "154944",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T062",
+   "reference_table": "0LB1RA_1RC0LC_1RD1LE_1LE0RE_1LF0RD_1LA---",
+   "members": [
+    {
+     "id": "3389",
+     "family": "F7-list-of-counters",
+     "cluster": "C40",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1132,
+      0.0943,
+      0.0472,
+      0.066,
+      0.0566,
+      0.0566,
+      0.0377,
+      0.1604,
+      0.1132,
+      0.1415,
+      0.1132,
+      0.0
+     ]
+    },
+    {
+     "id": "66567",
+     "family": "F7-list-of-counters",
+     "cluster": "C45",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1132,
+      0.0943,
+      0.0472,
+      0.066,
+      0.0566,
+      0.0566,
+      0.0377,
+      0.1604,
+      0.1132,
+      0.1415,
+      0.1132,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "3389",
+     "b": "66567",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T063",
+   "reference_table": "1LB---_1RC0LD_1RE0RC_1LB1LD_1RF0RB_1RA1LD",
+   "members": [
+    {
+     "id": "5380",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.25,
+      0.125,
+      0.125,
+      0.25,
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "173888",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.25,
+      0.125,
+      0.125,
+      0.25,
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "5380",
+     "b": "173888",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T064",
+   "reference_table": "0LB---_1RC0RD_1RE0RB_1LE1LA_0LF0LC_0LB1LD",
+   "members": [
+    {
+     "id": "8754",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.034,
+      0.0,
+      0.161,
+      0.127,
+      0.0511,
+      0.161,
+      0.127,
+      0.034,
+      0.127,
+      0.0511,
+      0.0929,
+      0.034
+     ]
+    },
+    {
+     "id": "124060",
+     "family": "F2-exponential-counter",
+     "cluster": "C09",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0321,
+      0.0,
+      0.1613,
+      0.1292,
+      0.0481,
+      0.1613,
+      0.1292,
+      0.0321,
+      0.1292,
+      0.0481,
+      0.0971,
+      0.0321
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "8754",
+     "b": "124060",
+     "late_l1": 0.0231,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T065",
+   "reference_table": "1LB---_1LC1RB_1LD1LE_1LF0LF_1LA0RE_1RB1LD",
+   "members": [
+    {
+     "id": "9123",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0385,
+      0.0,
+      0.0769,
+      0.2308,
+      0.0385,
+      0.0385,
+      0.0769,
+      0.0769,
+      0.0385,
+      0.2308,
+      0.0385,
+      0.1154
+     ]
+    },
+    {
+     "id": "60438",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0385,
+      0.0,
+      0.0769,
+      0.2308,
+      0.0385,
+      0.0385,
+      0.0769,
+      0.0769,
+      0.0385,
+      0.2308,
+      0.0385,
+      0.1154
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "9123",
+     "b": "60438",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T066",
+   "reference_table": "0LB0RB_1RC0LD_1LE0RC_1LB---_0LF1LB_0RB1LA",
+   "members": [
+    {
+     "id": "9146",
+     "family": "F2-exponential-counter",
+     "cluster": "C09",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0478,
+      0.137,
+      0.0891,
+      0.137,
+      0.2261,
+      0.0891,
+      0.0,
+      0.137,
+      0.0,
+      0.0891,
+      0.0478
+     ]
+    },
+    {
+     "id": "10681",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0471,
+      0.1368,
+      0.0897,
+      0.1368,
+      0.2264,
+      0.0897,
+      0.0,
+      0.1368,
+      0.0,
+      0.0897,
+      0.0471
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "9146",
+     "b": "10681",
+     "late_l1": 0.0041,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T067",
+   "reference_table": "---1LB_1RC1LD_1LE0RF_1LC0LA_1RD0RC_0RE0LD",
+   "members": [
+    {
+     "id": "11019",
+     "family": "F2-exponential-counter",
+     "cluster": "C15",
+     "dyn": "divisive",
+     "ratio": "1/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.1111,
+      0.0833,
+      0.0278,
+      0.1111,
+      0.1389,
+      0.0833,
+      0.1111,
+      0.1111,
+      0.0833,
+      0.0833,
+      0.0556
+     ]
+    },
+    {
+     "id": "36670",
+     "family": "F2-exponential-counter",
+     "cluster": "C10",
+     "dyn": "divisive",
+     "ratio": "1/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.1111,
+      0.0833,
+      0.0278,
+      0.1111,
+      0.1389,
+      0.0833,
+      0.1111,
+      0.1111,
+      0.0833,
+      0.0833,
+      0.0556
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "11019",
+     "b": "36670",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T068",
+   "reference_table": "0LB---_0LC0RD_1LE1LD_1RF0LA_0RB1LC_1RE0RF",
+   "members": [
+    {
+     "id": "11596",
+     "family": "F7-list-of-counters",
+     "cluster": "C52",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0437,
+      0.0,
+      0.0844,
+      0.0435,
+      0.1218,
+      0.0845,
+      0.0844,
+      0.0437,
+      0.0843,
+      0.1219,
+      0.0844,
+      0.2034
+     ]
+    },
+    {
+     "id": "110703",
+     "family": "F6-bouncer-like",
+     "cluster": "C35",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0437,
+      0.0,
+      0.0844,
+      0.0435,
+      0.1217,
+      0.0846,
+      0.0844,
+      0.0437,
+      0.0843,
+      0.1219,
+      0.0844,
+      0.2033
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "11596",
+     "b": "110703",
+     "late_l1": 0.0003,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T069",
+   "reference_table": "---1LB_1LC1LD_1RE0LE_0RE1LA_1LB1RF_1LC0RB",
+   "members": [
+    {
+     "id": "12692",
+     "family": "F7-list-of-counters",
+     "cluster": "C40",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0555,
+      0.1111,
+      0.1667,
+      0.0556,
+      0.0556,
+      0.1111,
+      0.0555,
+      0.0556,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "24566",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0556,
+      0.1111,
+      0.1667,
+      0.0556,
+      0.0556,
+      0.1111,
+      0.0556,
+      0.0556,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "12692",
+     "b": "24566",
+     "late_l1": 0.0002,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T070",
+   "reference_table": "0LB---_1RC0LD_1RD1RA_1LE0RB_1LF0LE_1RD0LB",
+   "members": [
+    {
+     "id": "16113",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0833,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "26463",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0833,
+      0.1667,
+      0.0833,
+      0.1667,
+      0.0,
+      0.0833
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "16113",
+     "b": "26463",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T071",
+   "reference_table": "---1LB_0LC0LD_1RD1RE_1RF1LE_1LA0RF_0LC1RC",
+   "members": [
+    {
+     "id": "18397",
+     "family": "F7-list-of-counters",
+     "cluster": "C49",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.12,
+      0.02,
+      0.1,
+      0.04,
+      0.16,
+      0.06,
+      0.08,
+      0.12,
+      0.12,
+      0.06,
+      0.12
+     ]
+    },
+    {
+     "id": "176216",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "weak-transfer",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.12,
+      0.02,
+      0.1,
+      0.04,
+      0.16,
+      0.06,
+      0.08,
+      0.12,
+      0.12,
+      0.06,
+      0.12
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "18397",
+     "b": "176216",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T072",
+   "reference_table": "---1LB_1LC0RD_1RE0LE_1LC1LF_1LD1RB_0RE1LA",
+   "members": [
+    {
+     "id": "19219",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0555,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.0556,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.1667,
+      0.1111,
+      0.0555
+     ]
+    },
+    {
+     "id": "44531",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0556,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.0556,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.1667,
+      0.1111,
+      0.0556
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "19219",
+     "b": "44531",
+     "late_l1": 0.0002,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T073",
+   "reference_table": "0LB0LC_0LD0LE_1LB0RF_1LF0RA_1LA---_1RC0RF",
+   "members": [
+    {
+     "id": "21494",
+     "family": "F7-list-of-counters",
+     "cluster": "C45",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0003,
+      0.1247,
+      0.0003,
+      0.1249,
+      0.1249,
+      0.2497,
+      0.0002,
+      0.0001,
+      0.1249,
+      0.0,
+      0.2498,
+      0.0003
+     ]
+    },
+    {
+     "id": "142609",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0003,
+      0.1247,
+      0.0003,
+      0.1249,
+      0.1249,
+      0.2497,
+      0.0002,
+      0.0001,
+      0.1249,
+      0.0,
+      0.2498,
+      0.0003
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "21494",
+     "b": "142609",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T074",
+   "reference_table": "0LB---_1RC0LD_1LD0RC_0LE1LF_0RB1LA_1LC1LB",
+   "members": [
+    {
+     "id": "21606",
+     "family": "F3-log-counter",
+     "cluster": "C19",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0455,
+      0.0,
+      0.1136,
+      0.0226,
+      0.1591,
+      0.2956,
+      0.1363,
+      0.0455,
+      0.0908,
+      0.0455,
+      0.0455,
+      0.0
+     ]
+    },
+    {
+     "id": "74449",
+     "family": "F3-log-counter",
+     "cluster": "C22",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0466,
+      0.0,
+      0.1133,
+      0.0201,
+      0.16,
+      0.2999,
+      0.1334,
+      0.0466,
+      0.0868,
+      0.0466,
+      0.0466,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "21606",
+     "b": "74449",
+     "late_l1": 0.0193,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T075",
+   "reference_table": "---1LB_1RC0LB_1RD1RE_1LF0RE_1RC0RD_0LA1RE",
+   "members": [
+    {
+     "id": "21851",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0695,
+      0.0695,
+      0.236,
+      0.0972,
+      0.0556,
+      0.1251,
+      0.0556,
+      0.0832,
+      0.0834,
+      0.0695,
+      0.0556
+     ]
+    },
+    {
+     "id": "71111",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0695,
+      0.0695,
+      0.2359,
+      0.0971,
+      0.0556,
+      0.1251,
+      0.0556,
+      0.0832,
+      0.0835,
+      0.0695,
+      0.0556
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "21851",
+     "b": "71111",
+     "late_l1": 0.0003,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T076",
+   "reference_table": "0LB0LC_1LD1RD_1LE0RF_1LF---_1LA0LE_1RC1RF",
+   "members": [
+    {
+     "id": "25733",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "id": "129932",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.25,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "25733",
+     "b": "129932",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T077",
+   "reference_table": "0LB0LC_0LD0RE_1RE1RB_1RC0RF_1LF---_1LA1RD",
+   "members": [
+    {
+     "id": "26350",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "4",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0,
+      0.0,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667
+     ]
+    },
+    {
+     "id": "132148",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "4",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1667,
+      0.0,
+      0.0,
+      0.1667,
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.0,
+      0.1667,
+      0.1667
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "26350",
+     "b": "132148",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T078",
+   "reference_table": "1LB---_1LC0RD_1LE1LE_1RC1RB_1LF1LA_1RD0LC",
+   "members": [
+    {
+     "id": "27795",
+     "family": "F3-log-counter",
+     "cluster": "C19",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0625,
+      0.0,
+      0.0469,
+      0.2344,
+      0.0625,
+      0.0937,
+      0.0312,
+      0.2188,
+      0.0937,
+      0.0625,
+      0.0156,
+      0.0781
+     ]
+    },
+    {
+     "id": "43527",
+     "family": "F3-log-counter",
+     "cluster": "C19",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "A",
+     "late_use_frac_ref": [
+      0.0625,
+      0.0,
+      0.0469,
+      0.2344,
+      0.0625,
+      0.0937,
+      0.0312,
+      0.2188,
+      0.0938,
+      0.0625,
+      0.0156,
+      0.0781
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "27795",
+     "b": "43527",
+     "late_l1": 0.0001,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T079",
+   "reference_table": "0LB0RC_0RD1LE_0RD1RB_1RA0LF_1LA0LE_1LD---",
+   "members": [
+    {
+     "id": "29537",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0833,
+      0.1667,
+      0.0,
+      0.0833,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0
+     ]
+    },
+    {
+     "id": "129771",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0833,
+      0.1667,
+      0.0,
+      0.0833,
+      0.1667,
+      0.0,
+      0.1667,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "29537",
+     "b": "129771",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T080",
+   "reference_table": "---0LB_1LC0RD_0LE0LC_1RB0RD_1RE1RF_1LA0LF",
+   "members": [
+    {
+     "id": "29825",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "147837",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.2,
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "29825",
+     "b": "147837",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T081",
+   "reference_table": "0LB0RC_0LA1RD_1LE0RB_1LE---_1RF0LC_1RA0RF",
+   "members": [
+    {
+     "id": "30773",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0909,
+      0.0909,
+      0.0909,
+      0.0455,
+      0.159,
+      0.0455,
+      0.0455,
+      0.0,
+      0.0909,
+      0.1136,
+      0.0909,
+      0.1363
+     ]
+    },
+    {
+     "id": "114265",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0909,
+      0.0909,
+      0.0909,
+      0.0455,
+      0.159,
+      0.0455,
+      0.0455,
+      0.0,
+      0.0909,
+      0.1136,
+      0.0909,
+      0.1363
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "30773",
+     "b": "114265",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T082",
+   "reference_table": "0LB1RC_1RD0LD_1LA1LE_1RA0LC_1LF0RE_1LC---",
+   "members": [
+    {
+     "id": "33448",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C28",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0881,
+      0.0592,
+      0.0587,
+      0.0294,
+      0.0886,
+      0.0881,
+      0.0587,
+      0.0294,
+      0.0881,
+      0.3234,
+      0.0881,
+      0.0
+     ]
+    },
+    {
+     "id": "76289",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C28",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0881,
+      0.0593,
+      0.0587,
+      0.0294,
+      0.0888,
+      0.0881,
+      0.0587,
+      0.0294,
+      0.0881,
+      0.3234,
+      0.0881,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "33448",
+     "b": "76289",
+     "late_l1": 0.0003,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T083",
+   "reference_table": "---1LB_1RC1RD_1LA0RB_1LE0LC_1RC1LF_0LE0LD",
+   "members": [
+    {
+     "id": "34042",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0001,
+      0.2498,
+      0.0002,
+      0.0001,
+      0.2499,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.2498,
+      0.2498,
+      0.0
+     ]
+    },
+    {
+     "id": "132224",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0002,
+      0.2495,
+      0.0005,
+      0.0002,
+      0.2498,
+      0.0002,
+      0.0003,
+      0.0002,
+      0.2495,
+      0.2495,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "34042",
+     "b": "132224",
+     "late_l1": 0.0019,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T084",
+   "reference_table": "0LB---_0LC1LA_1LD1LB_0RE0LA_1RF1RD_1LD0RD",
+   "members": [
+    {
+     "id": "34590",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1263,
+      0.0,
+      0.1237,
+      0.1263,
+      0.0,
+      0.1237,
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "37222",
+     "family": "F7-list-of-counters",
+     "cluster": "C45",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0887,
+      0.0,
+      0.1613,
+      0.0887,
+      0.0,
+      0.1613,
+      0.25,
+      0.0,
+      0.0,
+      0.2499,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "34590",
+     "b": "37222",
+     "late_l1": 0.1505,
+     "matched": false,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T085",
+   "reference_table": "---1LB_1LA0LC_1LD0RE_1RE0LB_1RF1RD_1RC1RF",
+   "members": [
+    {
+     "id": "35069",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1666,
+      0.0,
+      0.1667,
+      0.1666,
+      0.0,
+      0.1666,
+      0.0
+     ]
+    },
+    {
+     "id": "172044",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1666,
+      0.0,
+      0.1667,
+      0.1666,
+      0.0,
+      0.1666,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "35069",
+     "b": "172044",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T086",
+   "reference_table": "0LB---_1LC0RD_1LE0LD_1LA0RE_1RB0RF_0LB1RB",
+   "members": [
+    {
+     "id": "36703",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1522,
+      0.0,
+      0.087,
+      0.2174,
+      0.0652,
+      0.0217,
+      0.1522,
+      0.087,
+      0.087,
+      0.0652,
+      0.0217,
+      0.0435
+     ]
+    },
+    {
+     "id": "87181",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1522,
+      0.0,
+      0.087,
+      0.2174,
+      0.0652,
+      0.0217,
+      0.1522,
+      0.087,
+      0.087,
+      0.0652,
+      0.0217,
+      0.0435
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "36703",
+     "b": "87181",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T087",
+   "reference_table": "---1LB_0LC0RB_1RD1LD_1RE1LA_1RB0LF_0LB1LF",
+   "members": [
+    {
+     "id": "38215",
+     "family": "F3-log-counter",
+     "cluster": "C24",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1154,
+      0.2179,
+      0.1154,
+      0.0,
+      0.1154,
+      0.0,
+      0.0513,
+      0.0641,
+      0.0641,
+      0.2564
+     ]
+    },
+    {
+     "id": "111363",
+     "family": "F3-log-counter",
+     "cluster": "C23",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1154,
+      0.2179,
+      0.1154,
+      0.0,
+      0.1154,
+      0.0,
+      0.0513,
+      0.0641,
+      0.0641,
+      0.2564
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "38215",
+     "b": "111363",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T088",
+   "reference_table": "---1LB_1LC1LD_1RE0LF_1LA0LC_1RD0RC_0RB1LE",
+   "members": [
+    {
+     "id": "39050",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0417,
+      0.125,
+      0.0417,
+      0.1667,
+      0.1667,
+      0.0417,
+      0.0417,
+      0.0417,
+      0.1667,
+      0.125,
+      0.0417
+     ]
+    },
+    {
+     "id": "92170",
+     "family": "F6-bouncer-like",
+     "cluster": "C32",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0417,
+      0.125,
+      0.0417,
+      0.1667,
+      0.1667,
+      0.0417,
+      0.0417,
+      0.0417,
+      0.1667,
+      0.125,
+      0.0417
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "39050",
+     "b": "92170",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T089",
+   "reference_table": "---1LB_0LC1LD_1LA1RC_1LE0RF_1LF0LD_1RC1RD",
+   "members": [
+    {
+     "id": "39952",
+     "family": "F3-log-counter",
+     "cluster": "C22",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0714,
+      0.0,
+      0.0714,
+      0.0714,
+      0.2143,
+      0.1429,
+      0.1429,
+      0.0,
+      0.1429,
+      0.0714,
+      0.0714
+     ]
+    },
+    {
+     "id": "133770",
+     "family": "F3-log-counter",
+     "cluster": "C19",
+     "dyn": "weak-transfer",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0714,
+      0.0,
+      0.0714,
+      0.0714,
+      0.2143,
+      0.1429,
+      0.1429,
+      0.0,
+      0.1429,
+      0.0714,
+      0.0714
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "39952",
+     "b": "133770",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T090",
+   "reference_table": "---0LB_1LC0RD_1LD1LB_0RE0RA_0RC0RF_1RB1RE",
+   "members": [
+    {
+     "id": "40254",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0001,
+      0.25,
+      0.0,
+      0.0001,
+      0.2499,
+      0.0,
+      0.0001,
+      0.0,
+      0.2499,
+      0.0,
+      0.2499
+     ]
+    },
+    {
+     "id": "91338",
+     "family": "F2-exponential-counter",
+     "cluster": "C07",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0001,
+      0.25,
+      0.0,
+      0.0001,
+      0.2499,
+      0.0,
+      0.0001,
+      0.0,
+      0.2499,
+      0.0,
+      0.2499
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "40254",
+     "b": "91338",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T091",
+   "reference_table": "1LB---_1RC0LC_1RD0LB_1LC0RE_1RF1RE_1RC1RA",
+   "members": [
+    {
+     "id": "44149",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0833,
+      0.1667,
+      0.1667,
+      0.25,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0833,
+      0.0
+     ]
+    },
+    {
+     "id": "104106",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0833,
+      0.1667,
+      0.1667,
+      0.25,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.0833,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "44149",
+     "b": "104106",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T092",
+   "reference_table": "0LB---_1LC0LB_0LD0LE_1RF1RA_1LB0RF_1RE0RD",
+   "members": [
+    {
+     "id": "45361",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0385,
+      0.0,
+      0.1538,
+      0.0385,
+      0.0,
+      0.1538,
+      0.1154,
+      0.0385,
+      0.1154,
+      0.1154,
+      0.0769,
+      0.1538
+     ]
+    },
+    {
+     "id": "85142",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0385,
+      0.0,
+      0.1538,
+      0.0385,
+      0.0,
+      0.1538,
+      0.1154,
+      0.0385,
+      0.1154,
+      0.1154,
+      0.0769,
+      0.1538
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "45361",
+     "b": "85142",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T093",
+   "reference_table": "0LB---_1RC1RD_1LE0RB_0RC0LD_1LB0LF_1LC0LA",
+   "members": [
+    {
+     "id": "48016",
+     "family": "F2-exponential-counter",
+     "cluster": "C14",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0308,
+      0.1769,
+      0.1462,
+      0.1154,
+      0.1769,
+      0.1538,
+      0.0923,
+      0.0539,
+      0.0539,
+      0.0
+     ]
+    },
+    {
+     "id": "179725",
+     "family": "F2-exponential-counter",
+     "cluster": "C14",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.035,
+      0.1783,
+      0.1433,
+      0.1083,
+      0.1783,
+      0.1751,
+      0.105,
+      0.0383,
+      0.0383,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "48016",
+     "b": "179725",
+     "late_l1": 0.0822,
+     "matched": false,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T094",
+   "reference_table": "---1LB_1LC0LB_0LD0RE_1RB1LA_1RF1RE_1RC1LF",
+   "members": [
+    {
+     "id": "48098",
+     "family": "F3-log-counter",
+     "cluster": "C21",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0417,
+      0.0417,
+      0.125,
+      0.0417,
+      0.0833,
+      0.0,
+      0.0417,
+      0.0833,
+      0.25,
+      0.0833,
+      0.2083
+     ]
+    },
+    {
+     "id": "168016",
+     "family": "F3-log-counter",
+     "cluster": "C21",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0417,
+      0.0417,
+      0.125,
+      0.0417,
+      0.0833,
+      0.0,
+      0.0417,
+      0.0833,
+      0.25,
+      0.0833,
+      0.2083
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "48098",
+     "b": "168016",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T095",
+   "reference_table": "0LB---_1LC1LA_1RD0LD_1LB0RE_0RD0RF_1RE1RD",
+   "members": [
+    {
+     "id": "48788",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "2/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "id": "141950",
+     "family": "F1-cryptid-like",
+     "cluster": "C01",
+     "dyn": "collatz-like",
+     "ratio": "2/3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.25,
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.25,
+      0.25,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "48788",
+     "b": "141950",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T096",
+   "reference_table": "0LB1LA_1RC1LD_1RE---_1LA0RA_1LC1RF_1RD0RE",
+   "members": [
+    {
+     "id": "49956",
+     "family": "F2-exponential-counter",
+     "cluster": "C06",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.2143,
+      0.1429,
+      0.0714,
+      0.1429,
+      0.0714,
+      0.0,
+      0.0,
+      0.2143,
+      0.0,
+      0.0714,
+      0.0714,
+      0.0
+     ]
+    },
+    {
+     "id": "147121",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C31",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.2143,
+      0.1429,
+      0.0714,
+      0.1429,
+      0.0714,
+      0.0,
+      0.0,
+      0.2143,
+      0.0,
+      0.0714,
+      0.0714,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "49956",
+     "b": "147121",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T097",
+   "reference_table": "---1LB_1RC0RC_1LD1RB_1LA0LE_0LF1LE_1LB1LD",
+   "members": [
+    {
+     "id": "50378",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.0,
+      0.25,
+      0.0,
+      0.0833,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "148224",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.0,
+      0.25,
+      0.0,
+      0.0833,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "50378",
+     "b": "148224",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T098",
+   "reference_table": "---1LB_1RC1LD_1RD0LE_0LF0RD_0LD1LE_1RB1LA",
+   "members": [
+    {
+     "id": "51101",
+     "family": "F3-log-counter",
+     "cluster": "C23",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1154,
+      0.0,
+      0.0513,
+      0.0641,
+      0.1154,
+      0.2179,
+      0.0641,
+      0.2564,
+      0.1154,
+      0.0
+     ]
+    },
+    {
+     "id": "72232",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1154,
+      0.0,
+      0.0513,
+      0.0641,
+      0.1154,
+      0.2179,
+      0.0641,
+      0.2564,
+      0.1154,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "51101",
+     "b": "72232",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T099",
+   "reference_table": "0LA1RB_0RC---_1RD0RE_1LE0RF_0LF0LE_1RA0LC",
+   "members": [
+    {
+     "id": "54516",
+     "family": "F7-list-of-counters",
+     "cluster": "C46",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.1667,
+      0.0,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.1667,
+      0.0833,
+      0.0833
+     ]
+    },
+    {
+     "id": "144992",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0833,
+      0.0833,
+      0.0833,
+      0.0,
+      0.1667,
+      0.0,
+      0.0833,
+      0.0833,
+      0.0833,
+      0.1667,
+      0.0833,
+      0.0833
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "54516",
+     "b": "144992",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T100",
+   "reference_table": "0LB---_1RC0RD_1LD0RE_0LE0LD_1RF0LB_0RB0RA",
+   "members": [
+    {
+     "id": "59221",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    },
+    {
+     "id": "59893",
+     "family": "F7-list-of-counters",
+     "cluster": "C41",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.1,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "59221",
+     "b": "59893",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T101",
+   "reference_table": "---1LB_1LC0LB_1LD1LE_1RE1RC_0LA1RF_1RF0RD",
+   "members": [
+    {
+     "id": "60575",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0714,
+      0.0714,
+      0.0,
+      0.0714,
+      0.2143,
+      0.0,
+      0.2142,
+      0.0714,
+      0.1429,
+      0.0,
+      0.1429
+     ]
+    },
+    {
+     "id": "154700",
+     "family": "F2-exponential-counter",
+     "cluster": "C16",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0714,
+      0.0714,
+      0.0,
+      0.0714,
+      0.2143,
+      0.0,
+      0.2142,
+      0.0714,
+      0.1429,
+      0.0,
+      0.1429
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "60575",
+     "b": "154700",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T102",
+   "reference_table": "---1LB_1LC0RD_0LE0RE_0RE0LF_1RB1RF_1LA1RE",
+   "members": [
+    {
+     "id": "66058",
+     "family": "F7-list-of-counters",
+     "cluster": "C51",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.15,
+      0.05,
+      0.15,
+      0.05,
+      0.0,
+      0.05,
+      0.1,
+      0.05,
+      0.15,
+      0.15,
+      0.1
+     ]
+    },
+    {
+     "id": "175040",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.15,
+      0.05,
+      0.15,
+      0.05,
+      0.0,
+      0.05,
+      0.1,
+      0.05,
+      0.15,
+      0.15,
+      0.1
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "66058",
+     "b": "175040",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T103",
+   "reference_table": "---0LB_1LC0LD_1RE1LB_1LE1LB_0LF0RE_1RC1LA",
+   "members": [
+    {
+     "id": "68358",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C30",
+     "dyn": "weak-transfer",
+     "ratio": "129/128",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0001,
+      0.1666,
+      0.1667,
+      0.0,
+      0.0,
+      0.1666,
+      0.1667,
+      0.1667,
+      0.1666,
+      0.0
+     ]
+    },
+    {
+     "id": "72270",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C29",
+     "dyn": "weak-transfer",
+     "ratio": "9/8",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0001,
+      0.1666,
+      0.1667,
+      0.0,
+      0.0,
+      0.1666,
+      0.1667,
+      0.1667,
+      0.1666,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "68358",
+     "b": "72270",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T104",
+   "reference_table": "---1LB_1RC0LD_1RD0RE_1RE0LD_1LA1RF_1RC0RF",
+   "members": [
+    {
+     "id": "69417",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C27",
+     "dyn": "weak-transfer",
+     "ratio": "13/12",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.125,
+      0.0001,
+      0.1249,
+      0.0001,
+      0.1248,
+      0.125,
+      0.1252,
+      0.125,
+      0.1249,
+      0.1249,
+      0.0002
+     ]
+    },
+    {
+     "id": "169745",
+     "family": "F5-cubic-multicounter",
+     "cluster": "C27",
+     "dyn": "weak-transfer",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.125,
+      0.0001,
+      0.1249,
+      0.0001,
+      0.1248,
+      0.125,
+      0.1252,
+      0.125,
+      0.1249,
+      0.1249,
+      0.0002
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "69417",
+     "b": "169745",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T105",
+   "reference_table": "1LB---_1RC0RB_1LD0LC_1RE0LF_1LB0RD_1LE0LA",
+   "members": [
+    {
+     "id": "69718",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C59",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0001,
+      0.0,
+      0.1079,
+      0.2056,
+      0.1079,
+      0.167,
+      0.1179,
+      0.0586,
+      0.1077,
+      0.0687,
+      0.0585,
+      0.0001
+     ]
+    },
+    {
+     "id": "112382",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C59",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0002,
+      0.0,
+      0.1079,
+      0.2052,
+      0.1079,
+      0.1674,
+      0.1182,
+      0.0584,
+      0.1076,
+      0.0687,
+      0.0582,
+      0.0002
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "69718",
+     "b": "112382",
+     "late_l1": 0.0019,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T106",
+   "reference_table": "0LB---_1LC0RD_0LE1LB_1RB0RF_1LD1LA_0LB0RE",
+   "members": [
+    {
+     "id": "71717",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1053,
+      0.0,
+      0.1316,
+      0.2368,
+      0.0789,
+      0.0526,
+      0.1842,
+      0.0526,
+      0.0,
+      0.1053,
+      0.0263,
+      0.0263
+     ]
+    },
+    {
+     "id": "149064",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1053,
+      0.0,
+      0.1316,
+      0.2368,
+      0.0789,
+      0.0526,
+      0.1842,
+      0.0526,
+      0.0,
+      0.1053,
+      0.0263,
+      0.0263
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "71717",
+     "b": "149064",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T107",
+   "reference_table": "0LB---_1LC0RD_1LE1LC_0RE1RA_1RF0LB_1RB1RE",
+   "members": [
+    {
+     "id": "72859",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125
+     ]
+    },
+    {
+     "id": "133909",
+     "family": "F7-list-of-counters",
+     "cluster": "C42",
+     "dyn": "weak-transfer",
+     "ratio": "2/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.125,
+      0.25,
+      0.0,
+      0.125
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "72859",
+     "b": "133909",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T108",
+   "reference_table": "---1LB_1RC0RC_1LD1RB_1LA0LE_0LF1LE_1RB1LD",
+   "members": [
+    {
+     "id": "73071",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.0,
+      0.25,
+      0.0,
+      0.0833,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    },
+    {
+     "id": "117020",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1667,
+      0.0833,
+      0.0,
+      0.25,
+      0.0,
+      0.0833,
+      0.0833,
+      0.25,
+      0.0,
+      0.0833
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "73071",
+     "b": "117020",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T109",
+   "reference_table": "---0LB_1LC1LB_1RD0RA_1LB1RE_1RC1RF_0RD0LE",
+   "members": [
+    {
+     "id": "73584",
+     "family": "F6-bouncer-like",
+     "cluster": "C34",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.125,
+      0.15,
+      0.15,
+      0.075,
+      0.125,
+      0.025,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.05
+     ]
+    },
+    {
+     "id": "129887",
+     "family": "F7-list-of-counters",
+     "cluster": "C48",
+     "dyn": "weak-transfer",
+     "ratio": "3/2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.125,
+      0.15,
+      0.15,
+      0.075,
+      0.125,
+      0.025,
+      0.1,
+      0.05,
+      0.1,
+      0.05,
+      0.05
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "73584",
+     "b": "129887",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T110",
+   "reference_table": "---1LB_1LC0RD_1LE1LF_1RB0RF_1RB1RC_0RA0LC",
+   "members": [
+    {
+     "id": "74982",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    },
+    {
+     "id": "132695",
+     "family": "F7-list-of-counters",
+     "cluster": "C39",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.1667,
+      0.0,
+      0.0,
+      0.1667,
+      0.0,
+      0.1667
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "74982",
+     "b": "132695",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T111",
+   "reference_table": "1LB---_1RC1RB_1LD0RB_1LE0LD_1LF0LC_1LA1RB",
+   "members": [
+    {
+     "id": "78071",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.125,
+      0.25,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "111043",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.25,
+      0.0,
+      0.125,
+      0.25,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "78071",
+     "b": "111043",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T112",
+   "reference_table": "0LB0RC_1RA0RD_1RE0LF_1RF---_0RA1RB_1LC0LE",
+   "members": [
+    {
+     "id": "79385",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.125
+     ]
+    },
+    {
+     "id": "99408",
+     "family": "F2-exponential-counter",
+     "cluster": "C08",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.125
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "79385",
+     "b": "99408",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T113",
+   "reference_table": "---0LB_1LC1LB_0RD0LE_1RF1RD_1LE0LF_1LA1RC",
+   "members": [
+    {
+     "id": "81504",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0001,
+      0.0001,
+      0.4995,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.4995,
+      0.0,
+      0.0001,
+      0.0001,
+      0.0002
+     ]
+    },
+    {
+     "id": "92364",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C54",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0001,
+      0.0001,
+      0.4995,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.4995,
+      0.0,
+      0.0001,
+      0.0001,
+      0.0002
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "81504",
+     "b": "92364",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T114",
+   "reference_table": "0LB0LA_1RC1RD_1RB1LE_1LA0RD_1LF0LC_1LA---",
+   "members": [
+    {
+     "id": "82614",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.5,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "92948",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.5,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "82614",
+     "b": "92948",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T115",
+   "reference_table": "1LB---_1LC0LD_1RE0LF_1LB1LA_1RF0RF_1LB0RE",
+   "members": [
+    {
+     "id": "83065",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0715,
+      0.1785,
+      0.0715,
+      0.0,
+      0.1785,
+      0.0,
+      0.1069,
+      0.1431,
+      0.0715,
+      0.1785
+     ]
+    },
+    {
+     "id": "131775",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.0723,
+      0.1777,
+      0.0723,
+      0.0,
+      0.1777,
+      0.0,
+      0.1054,
+      0.1446,
+      0.0723,
+      0.1777
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "83065",
+     "b": "131775",
+     "late_l1": 0.0078,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T116",
+   "reference_table": "0LB0RC_1LD0RE_1LE1LA_0LC1LF_1RB0RA_1LD---",
+   "members": [
+    {
+     "id": "87823",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1316,
+      0.0263,
+      0.0789,
+      0.2368,
+      0.0,
+      0.1053,
+      0.0789,
+      0.0526,
+      0.1842,
+      0.0526,
+      0.0526,
+      0.0
+     ]
+    },
+    {
+     "id": "89727",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1316,
+      0.0263,
+      0.0789,
+      0.2368,
+      0.0,
+      0.1053,
+      0.0789,
+      0.0526,
+      0.1842,
+      0.0526,
+      0.0526,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "87823",
+     "b": "89727",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T117",
+   "reference_table": "0LB0LA_1RB0RC_1LA1RD_1RE0RC_1RC1RF_1RD---",
+   "members": [
+    {
+     "id": "98225",
+     "family": "F3-log-counter",
+     "cluster": "C21",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1818,
+      0.1364,
+      0.0909,
+      0.1818,
+      0.1818,
+      0.0909,
+      0.0455,
+      0.0455,
+      0.0455,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "140108",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1818,
+      0.1364,
+      0.0909,
+      0.1818,
+      0.1818,
+      0.0909,
+      0.0455,
+      0.0455,
+      0.0455,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "98225",
+     "b": "140108",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T118",
+   "reference_table": "0LB0LC_1RC0LD_0RE0RF_1LA---_1LD0RC_0LA0RB",
+   "members": [
+    {
+     "id": "100726",
+     "family": "F2-exponential-counter",
+     "cluster": "C15",
+     "dyn": "divisive",
+     "ratio": "1/4",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1316,
+      0.0526,
+      0.1053,
+      0.0526,
+      0.1842,
+      0.0789,
+      0.1316,
+      0.0,
+      0.0789,
+      0.1053,
+      0.0526,
+      0.0263
+     ]
+    },
+    {
+     "id": "163738",
+     "family": "F2-exponential-counter",
+     "cluster": "C15",
+     "dyn": "divisive",
+     "ratio": "1/4",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.1316,
+      0.0526,
+      0.1053,
+      0.0526,
+      0.1842,
+      0.0789,
+      0.1316,
+      0.0,
+      0.0789,
+      0.1053,
+      0.0526,
+      0.0263
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "100726",
+     "b": "163738",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T119",
+   "reference_table": "---1LB_1RC0LB_1RD1LC_1LC1RE_1RF0RD_1LA1LF",
+   "members": [
+    {
+     "id": "104840",
+     "family": "F3-log-counter",
+     "cluster": "C24",
+     "dyn": "weak-transfer",
+     "ratio": "11",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0476,
+      0.0476,
+      0.2143,
+      0.119,
+      0.119,
+      0.0714,
+      0.1667,
+      0.0476,
+      0.119,
+      0.0476,
+      0.0
+     ]
+    },
+    {
+     "id": "124655",
+     "family": "F3-log-counter",
+     "cluster": "C21",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0476,
+      0.0476,
+      0.2143,
+      0.119,
+      0.119,
+      0.0714,
+      0.1667,
+      0.0476,
+      0.119,
+      0.0476,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "104840",
+     "b": "124655",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T120",
+   "reference_table": "0LB---_0LC0LA_1LD0RE_1RF1LF_1RC1LB_1LB0RC",
+   "members": [
+    {
+     "id": "104920",
+     "family": "F7-list-of-counters",
+     "cluster": "C37",
+     "dyn": "weak-transfer",
+     "ratio": "8/7",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1875,
+      0.0,
+      0.0625,
+      0.3125,
+      0.0,
+      0.0625,
+      0.1875,
+      0.125,
+      0.0625,
+      0.0
+     ]
+    },
+    {
+     "id": "149506",
+     "family": "F1-cryptid-like",
+     "cluster": "C03",
+     "dyn": "collatz-like",
+     "ratio": "7/5",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1875,
+      0.0,
+      0.0625,
+      0.3125,
+      0.0,
+      0.0625,
+      0.1875,
+      0.125,
+      0.0625,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "104920",
+     "b": "149506",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T121",
+   "reference_table": "0LB---_1LC1LB_1LD0RE_1RC1LA_1RC1RF_0LD0RC",
+   "members": [
+    {
+     "id": "107251",
+     "family": "F7-list-of-counters",
+     "cluster": "C48",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1042,
+      0.0,
+      0.1042,
+      0.0625,
+      0.0625,
+      0.2083,
+      0.0208,
+      0.1042,
+      0.0834,
+      0.125,
+      0.0624,
+      0.0625
+     ]
+    },
+    {
+     "id": "124153",
+     "family": "F8-irregular-sweeper",
+     "cluster": "C56",
+     "dyn": "weak-transfer",
+     "ratio": "1/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1042,
+      0.0,
+      0.1042,
+      0.0625,
+      0.0625,
+      0.2083,
+      0.0208,
+      0.1042,
+      0.0834,
+      0.125,
+      0.0624,
+      0.0625
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "107251",
+     "b": "124153",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T122",
+   "reference_table": "0LB1RC_1LD1LE_1LE0RA_1LF1LA_1LB0RE_1RC---",
+   "members": [
+    {
+     "id": "108051",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "weak-transfer",
+     "ratio": "8/7",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0517,
+      0.1552,
+      0.069,
+      0.1379,
+      0.0172,
+      0.1724,
+      0.0345,
+      0.0345,
+      0.1552,
+      0.1379,
+      0.0345,
+      0.0
+     ]
+    },
+    {
+     "id": "139327",
+     "family": "F3-log-counter",
+     "cluster": "C23",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0517,
+      0.1552,
+      0.069,
+      0.1379,
+      0.0172,
+      0.1724,
+      0.0345,
+      0.0345,
+      0.1552,
+      0.1379,
+      0.0345,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "108051",
+     "b": "139327",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T123",
+   "reference_table": "---0LB_1LC1RD_1LE1LF_1LA0RC_1RB1LD_0RB1LE",
+   "members": [
+    {
+     "id": "110862",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0556,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.0556,
+      0.1111,
+      0.0556
+     ]
+    },
+    {
+     "id": "157488",
+     "family": "F6-bouncer-like",
+     "cluster": "C33",
+     "dyn": "conservative",
+     "ratio": "1",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0556,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.1667,
+      0.0556,
+      0.0555,
+      0.1111,
+      0.0555
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "110862",
+     "b": "157488",
+     "late_l1": 0.0002,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T124",
+   "reference_table": "0LB1LC_1LD0LE_1LB---_1RF1LA_1LA0RD_1RB0RF",
+   "members": [
+    {
+     "id": "112769",
+     "family": "F1-cryptid-like",
+     "cluster": "C03",
+     "dyn": "collatz-like",
+     "ratio": "4/3",
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.125
+     ]
+    },
+    {
+     "id": "152969",
+     "family": "F2-exponential-counter",
+     "cluster": "C09",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.0,
+      0.125,
+      0.125,
+      0.0,
+      0.125,
+      0.125,
+      0.125
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "112769",
+     "b": "152969",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T125",
+   "reference_table": "0LB---_1RC0LD_0RD1RA_1RE0RF_1LF0RB_0LB0LF",
+   "members": [
+    {
+     "id": "114464",
+     "family": "F7-list-of-counters",
+     "cluster": "C46",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "id": "168729",
+     "family": "F7-list-of-counters",
+     "cluster": "C38",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.0,
+      0.2,
+      0.0,
+      0.1,
+      0.1,
+      0.1,
+      0.2
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "114464",
+     "b": "168729",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T126",
+   "reference_table": "0LB0LA_1RC1RD_1RB1LE_1LA0RD_1LF0LC_1RB---",
+   "members": [
+    {
+     "id": "121010",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.0,
+      0.5,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "134470",
+     "family": "F1-cryptid-like",
+     "cluster": "C02",
+     "dyn": "multiplicative",
+     "ratio": "3",
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.0,
+      0.5,
+      0.25,
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "121010",
+     "b": "134470",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T127",
+   "reference_table": "0LB0RA_0RC0LD_1RE0LA_1LC1LF_1LB0RA_1LE---",
+   "members": [
+    {
+     "id": "122751",
+     "family": "F3-log-counter",
+     "cluster": "C19",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "E",
+     "late_use_frac_ref": [
+      0.1964,
+      0.0357,
+      0.1607,
+      0.0893,
+      0.1786,
+      0.0714,
+      0.0893,
+      0.0,
+      0.0536,
+      0.125,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "139516",
+     "family": "F3-log-counter",
+     "cluster": "C19",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.1964,
+      0.0357,
+      0.1607,
+      0.0893,
+      0.1786,
+      0.0714,
+      0.0893,
+      0.0,
+      0.0536,
+      0.125,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "122751",
+     "b": "139516",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T128",
+   "reference_table": "---1LB_1LC1LD_1RE0LD_1RC1LB_1RA0RF_1LE0RC",
+   "members": [
+    {
+     "id": "125689",
+     "family": "F7-list-of-counters",
+     "cluster": "C48",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "F",
+     "late_use_frac_ref": [
+      0.0,
+      0.0323,
+      0.0645,
+      0.0968,
+      0.129,
+      0.1452,
+      0.1129,
+      0.129,
+      0.0323,
+      0.129,
+      0.0323,
+      0.0968
+     ]
+    },
+    {
+     "id": "144461",
+     "family": "F6-bouncer-like",
+     "cluster": "C34",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0323,
+      0.0645,
+      0.0968,
+      0.129,
+      0.1452,
+      0.1129,
+      0.129,
+      0.0323,
+      0.129,
+      0.0323,
+      0.0968
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "125689",
+     "b": "144461",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": true
+    }
+   ]
+  },
+  {
+   "group": "T129",
+   "reference_table": "0LB0RA_1RC1LD_1RA---_1LE1LF_1LA0LF_0RB0LC",
+   "members": [
+    {
+     "id": "128426",
+     "family": "F3-log-counter",
+     "cluster": "C20",
+     "dyn": "irregular-dyn",
+     "ratio": null,
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.1667,
+      0.2778,
+      0.0833,
+      0.1111,
+      0.1111,
+      0.0,
+      0.0833,
+      0.0278,
+      0.0556,
+      0.0278,
+      0.0278,
+      0.0278
+     ]
+    },
+    {
+     "id": "162010",
+     "family": "F2-exponential-counter",
+     "cluster": "C13",
+     "dyn": "multiplicative",
+     "ratio": "2",
+     "start_state_in_reference": "D",
+     "late_use_frac_ref": [
+      0.1667,
+      0.2778,
+      0.0833,
+      0.1111,
+      0.1111,
+      0.0,
+      0.0833,
+      0.0278,
+      0.0556,
+      0.0278,
+      0.0278,
+      0.0278
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "128426",
+     "b": "162010",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": false,
+     "same_dyn": false
+    }
+   ]
+  },
+  {
+   "group": "T130",
+   "reference_table": "---0LB_1LC1RD_1LE0LF_1RE1LA_1RF0LD_0RB0RE",
+   "members": [
+    {
+     "id": "145349",
+     "family": "F1-cryptid-like",
+     "cluster": "C04",
+     "dyn": "collatz-like",
+     "ratio": "7/3",
+     "start_state_in_reference": "C",
+     "late_use_frac_ref": [
+      0.0,
+      0.0952,
+      0.0714,
+      0.0714,
+      0.0476,
+      0.0238,
+      0.1429,
+      0.0952,
+      0.131,
+      0.1667,
+      0.0476,
+      0.1071
+     ]
+    },
+    {
+     "id": "158007",
+     "family": "F1-cryptid-like",
+     "cluster": "C04",
+     "dyn": "collatz-like",
+     "ratio": "7/3",
+     "start_state_in_reference": "B",
+     "late_use_frac_ref": [
+      0.0,
+      0.0952,
+      0.0714,
+      0.0714,
+      0.0476,
+      0.0238,
+      0.1429,
+      0.0952,
+      0.131,
+      0.1667,
+      0.0476,
+      0.1071
+     ]
+    }
+   ],
+   "pairs": [
+    {
+     "a": "145349",
+     "b": "158007",
+     "late_l1": 0.0,
+     "matched": true,
+     "same_family": true,
+     "same_dyn": true
+    }
+   ]
+  }
+ ]
+}

@@ -44,3 +44,4 @@ python3 tools_s1/snap_features.py s36/snap*.jsonl > analysis/snapshots.jsonl
 ```
 
 Nothing here proves anything; it is triage only. No HALT/NONHALT claims are made from it.
+- `sibling_consistency.py analysis > analysis/sibling_consistency.json` — label-noise estimate from same-table siblings (late-window transition-use fingerprint in reference labels; also run inside `report.py`, which writes the same file and the `label_checks` field / tags `family-differs-from-matched-sibling`, `multi-rule-sweeps`).

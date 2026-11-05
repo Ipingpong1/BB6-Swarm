@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 12:40)
+## TL;DR for other sessions (updated 13:25)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
@@ -29,6 +29,9 @@
   stable to < 0.3%; e.g. 65944: 3140 -> 4715 -> 7076 -> ... -> 80720) and moved to F1 (cluster
   `phase-x3/2`); 24 phase-clean (real counters, e.g. 15252 x0' = 2 x0 + 14), 37 phase-irregular
   (unverified, e.g. 25239, 279), 38 too few stages to tell.
+- **Label noise (13:25):** same-table siblings in the same late regime disagree on family in 38 of 266
+  pairs (~14%); 60 machines have several sweep steps with different ratios (tag `multi-rule-sweeps`). See
+  clusters.md "Label reliability checks" before trusting a single family label.
 - Good proof targets: F2 `phase-clean` (integer-ratio transfer => exponential counters), F3 `doubling-records`
   (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
   validator (see "Certificate route" below).
@@ -369,4 +372,27 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Skeptical reading: a single local context over 3–26 entries is weak statistical evidence (few samples,
   growing gaps). It narrows a proof to "F is only ever entered from this local configuration"; it does
   not show it. No certificate attempted.
+
+### 12:45–13:25 — label reliability: same-table siblings as a noise estimate; multi-rule sweeps
+- Idea: same-table members run the identical table, so if they end up in the same late regime their
+  labels should agree. Fingerprint: per-transition use in the 2^34..2^36 window, mapped into the reference
+  table's state names (`tools_s1/sibling_consistency.py`). The L1 distances are bimodal: 266 of 298 pairs < 0.01.
+- Result: among the 266 matched pairs, 228 share a family (86%) and 38 do not (F7/F8 x13, F2/F7 x5,
+  F6/F7 x5, ...). Most disagreements are "definite label vs irregular-dyn/weak-transfer". 5 are confident
+  contradictions (T001 14847 F6 x1 vs 71372/166700 F2 x2; T051 67879/98520 F6 x1 vs 122390 F1 x3/4;
+  T124 112769 F1 x4/3 vs 152969 F2 x2).
+- Cause, checked for T051: all three members use the same two sweep steps (-2,+2) and (-4,+2,+1); the
+  single-ratio detector reports whichever dominates the traced window. So "multi-rule sweeps" (>= 2
+  frequent steps, each >= 30% of the top count, with different exponent ratios) are now tagged: 60 of
+  346 machines with a recorded sweep rule (F5 24, F2 13, F7 10, F6 6, F1 5, F3 2).
+  - F2 with a non-integer secondary step (13, mostly (2,2,3/2), e.g. 54407: steps (+4,-2) and
+    (-2,+6,-2)): counter label doubtful, check at phase level first. 54407/71372 are phase-irregular.
+  - F6 with a non-1 secondary step (67879, 98520, 157647): may not be bouncers.
+- Mistake caught: I first read delta indices as positions in the full shape string and concluded the
+  secondary steps were separator deletions (carry events). Wrong: trace_analyze indexes deltas over the
+  big (>= 4) tokens only, so every delta is on a variable block. Antihydra's top step "deleting" a 0^1
+  block by -2 exposed it. The multi-rule flag (computed from deltas only) was unaffected.
+- No family moves: neither check tells which label is right. Reported as tags (`multi-rule-sweeps`,
+  `family-differs-from-matched-sibling`), `clusters.json` -> `label_checks`, and a new section
+  "Label reliability checks" in clusters.md. 54 machines carry the sibling-conflict tag.
 

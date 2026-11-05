@@ -407,6 +407,41 @@ def main():
     order = sorted(cnt, key=lambda k: (fam_order.index(k.split("|")[0]), -cnt[k], k))
     cid = {k: "C%02d" % (i + 1) for i, k in enumerate(order)}
 
+    # ---- label reliability checks (do not change families; they only flag doubtful labels)
+    # (a) multi-rule sweeps: >= 2 frequent sweep-level macro steps (count >= 30% of the most frequent one) with different
+    #     exponent-unit transfer ratios -> the single dyn label describes only the most frequent step.
+    for m, f in feats.items():
+        td = f["dynf"].get("top_deltas") or []
+        if not td:
+            continue
+        top = td[0]["count"]
+        rs = []
+        for t in td:
+            if t["count"] < 0.3 * top:
+                continue
+            p_ = sum(x for x in t["delta"] if x > 0)
+            n_ = -sum(x for x in t["delta"] if x < 0)
+            rs.append(str(Fraction(p_, n_)) if n_ else ("inf" if p_ else "0"))
+        if len(set(rs)) > 1:
+            f["multi_rule"] = rs
+    # (b) same-table siblings with matching late-window transition use (see tools_s1/sibling_consistency.py)
+    sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+    from sibling_consistency import compute as sib_compute
+    sib_info = {f["id"]: {"use": f["late_stats"].get("use"), "family": f["family"], "cluster": cid[f["ckey"]], "dyn": f["dynf"]["dyn"],
+                          "ratio": (f["dynf"].get("transfer") or {}).get("ratio_exp")} for f in feats.values() if f.get("late_stats")}
+    sib_groups, sib_summary = sib_compute(stg["groups"], sib_info) if stg["groups"] else ([], {})
+    for G in sib_groups:
+        M = {x["id"]: x for x in G["members"]}
+        for pr in G["pairs"]:
+            if not pr["matched"]:
+                continue
+            for a, b in ((pr["a"], pr["b"]), (pr["b"], pr["a"])):
+                feats[byid[a]].setdefault("matched_siblings", []).append(
+                    {"id": b, "group": G["group"], "family": M[b]["family"], "dyn": M[b]["dyn"], "ratio": M[b]["ratio"], "late_l1": pr["late_l1"]})
+    if sib_groups:
+        json.dump({"rule": __import__("sibling_consistency").RULE, "summary": sib_summary, "groups": sib_groups},
+                  open(adir + "/sibling_consistency.json", "w"), indent=1)
+
     # behavioural duplicates: identical width trajectory + identical final tape
     sig = collections.defaultdict(list)
     for m, f in feats.items():
@@ -521,6 +556,11 @@ def main():
                 t.append("late-core-%d-states" % ls["late_core_states"])
         if g in ("LOG", "LOGB") or dyn == "multiplicative":
             t.append("counter-like")
+        if f.get("multi_rule"):
+            t.append("multi-rule-sweeps(ratios %s)" % ",".join(f["multi_rule"]))
+        sc = [x for x in f.get("matched_siblings", []) if x["family"][:2] != f["family"][:2]]
+        if sc:
+            t.append("family-differs-from-matched-sibling(%s)" % ",".join("%s:%s" % (x["id"], x["family"][:2]) for x in sc))
         return t
     sgroups, sedges = sibling_groups(list(feats))
     sib_of = {}
@@ -539,6 +579,8 @@ def main():
             "family_before_phase_check": f["family0"] if f.get("family0") != f["family"] else None,
             "same_table_group": f.get("same_table"),
             "cryptid_flag": f.get("cryptid_flag"),
+            "label_checks": ({"multi_rule_sweep_ratios": f.get("multi_rule"), "matched_same_table_siblings": f.get("matched_siblings")}
+                             if f.get("multi_rule") or f.get("matched_siblings") else None),
             "features": {
                 "steps": f["steps"],
                 "growth": f.get("gbin"),
@@ -687,6 +729,46 @@ def main():
                     round(math.log2(pts[-2][0])), round(math.log2(pts[-1][0])), fam1[0], fam1[-1], fam1[len(fam1) // 2],
                     ", ".join("`%s` (%d cells)" % (f["id"], f["long_run"]["width_cells"]) for m, f in stall) or "none"))
     L.append("- No HALT/NONHALT claims are made by this triage; nothing here is a certificate.\n")
+    # ---- label reliability section
+    if sib_summary or any(f.get("multi_rule") for f in feats.values()):
+        L.append("## Label reliability checks\n")
+        idl = lambda sel: ", ".join("`%s`" % f["id"] for m, f in sorted(sel, key=lambda x: idx.get(x[0], 0))) or "(none)"
+        if sib_summary:
+            S_ = sib_summary
+            L.append("**Same-table siblings as a noise estimate** (`analysis/sibling_consistency.json`, `tools_s1/sibling_consistency.py`). "
+                     "Members of a same-table group run the identical table from different start states. Their per-transition use counts in the late window "
+                     "(between the 2^34 and 2^36 macro-sim snapshots), mapped into the reference table's state names, are compared; L1 distance < %.2f = *matched* "
+                     "(the distribution is bimodal: %d of %d pairs are below 0.01, the rest spread up to 0.2). Matched siblings spend their late time in the same transitions "
+                     "in the same proportions; this fingerprint is dominated by the main sweep loop, so it does not prove the same macro dynamics.\n" % (
+                         S_["match_threshold_l1"], S_["matched_pairs"], S_["pairs_total"]))
+            L.append("- Matched pairs: **%d of %d share a family (%.0f%%)**, %d do not; dynamics label equal in %d, different in %d. Unmatched pairs: %d same family, %d different. "
+                     "So roughly one in seven family labels in a matched pair disagrees with an exact-table sibling in the same late regime — treat single-machine family labels as noisy, especially across the F7/F8 boundary (both are decided by tape-structure thresholds on one 2^28 snapshot)." % (
+                         S_["matched_same_family"], S_["matched_pairs"], 100.0 * S_["matched_same_family"] / max(S_["matched_pairs"], 1), S_["matched_diff_family"],
+                         S_["matched_same_dyn"], S_["matched_diff_dyn"], S_["unmatched_same_family"], S_["unmatched_diff_family"]))
+            L.append("- Family confusions among matched pairs: " + ", ".join("%s ×%d" % kv for kv in S_["matched_family_confusions"].items()) + ".")
+            if S_.get("matched_confident_contradictions"):
+                L.append("- **Confident contradictions** (both siblings have a definite sweep-level label but different ones; at least one sweep-level reading is incomplete): " +
+                         "; ".join("%s `%s` (%s) vs `%s` (%s)" % (c["group"], c["a"], c["a_label"], c["b"], c["b_label"]) for c in S_["matched_confident_contradictions"]) +
+                         ". In T051 all three members use the same two sweep steps, (-2,+2) and (-4,+2,+1); the label follows whichever dominates the traced window, so `122390`'s F1 (×3/4) and its siblings' F6 (×1) are both partial descriptions.")
+            dis = [(m, f) for m, f in feats.items() if any(x["family"][:2] != f["family"][:2] for x in f.get("matched_siblings", []))]
+            L.append("- Machines whose family differs from at least one matched sibling (tag `family-differs-from-matched-sibling`) (%d): %s" % (len(dis), idl(dis)))
+        mr = [(m, f) for m, f in feats.items() if f.get("multi_rule")]
+        if mr:
+            nrule = sum(1 for f in feats.values() if f["dynf"].get("top_deltas"))
+            fc = collections.Counter(f["family"][:2] for m, f in mr)
+            L.append("\n**Multi-rule sweeps** (tag `multi-rule-sweeps`): %d of the %d machines with a recorded sweep rule have two or more frequent sweep-level steps (each used >= 30%% as often as the most frequent) with *different* exponent-unit transfer ratios. Their `dyn` label and family describe only the most frequent step. By family: %s." % (
+                len(mr), nrule, ", ".join("%s %d" % kv for kv in sorted(fc.items()))))
+            def nonint(r):
+                return r not in ("inf", "0") and Fraction(r).denominator > 1
+            f2c = [(m, f) for m, f in mr if f["family"].startswith("F2") and any(nonint(r) for r in f["multi_rule"])]
+            f6c = [(m, f) for m, f in mr if f["family"].startswith("F6") and any(r not in ("1", "0") for r in f["multi_rule"])]
+            f1c = [(m, f) for m, f in mr if f["family"].startswith("F1")]
+            L.append("- F2 (exponential counter) with a non-integer secondary ratio — the counter label may hide Collatz-like steps; check at phase level before attempting a counter proof (%d): %s" % (
+                len(f2c), ", ".join("`%s` (%s)" % (f["id"], ",".join(f["multi_rule"])) for m, f in sorted(f2c, key=lambda x: idx.get(x[0], 0))) or "(none)"))
+            L.append("- F6 (bouncer-like) with a secondary step whose ratio is not 1 — may not be a bouncer (%d): %s" % (
+                len(f6c), ", ".join("`%s` (%s)" % (f["id"], ",".join(f["multi_rule"])) for m, f in sorted(f6c, key=lambda x: idx.get(x[0], 0))) or "(none)"))
+            L.append("- F1 machines with several sweep ratios (%d): %s" % (len(f1c), ", ".join("`%s` (%s)" % (f["id"], ",".join(f["multi_rule"])) for m, f in sorted(f1c, key=lambda x: idx.get(x[0], 0))) or "(none)"))
+        L.append("")
     # ---- triage recommendations
     def ids(sel):
         sel = sorted(sel, key=lambda x: idx.get(x[0], 0))
