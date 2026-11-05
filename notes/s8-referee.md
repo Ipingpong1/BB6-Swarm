@@ -259,6 +259,12 @@ single-transition mutants it still accepts all run 1e7 direct steps without halt
   rule apply to configurations it was not proven for. I will grep every s5 certificate for such names
   before accepting; s5 should reject certificate variables matching `_y\d+` or containing `_\d+`.
 
+### s5 127123 lemma certificate cross-checked (07:35)
+`notes/s5-proofs/127123_lemmas.json` (9 lemmas, one `halts`, no family claim): s5's symcheck proves all;
+my `concrete_check.py` (after fixing my own handling of a head token standing on an unspecified context
+cell, e.g. `... <B (01)^{c} ...` with nothing left of the head) confirms all 66 concrete instances,
+including that every instance of the `halts` lemma really halts. No `_y<n>`-style variable names.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC

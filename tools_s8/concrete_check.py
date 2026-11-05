@@ -74,14 +74,14 @@ def instantiate(cfg, a):
 
 def same_config(full, p, st, ctxL, ctxR, inst, Linf, Rinf):
     """full: list of ints (ctxL + window + ctxR evolved), p: head index, st: state; inst = (tape,pos,state)
-    of the target instance (window coordinates). Closed sides compare zero-stripped; open sides require
-    the context untouched and the window part exactly equal."""
+    of the target instance in window coordinates (pos may be -1 or len(tape): head on a context cell).
+    Expected tape E = ctxL + tape + ctxR with head q = len(ctxL)+pos. Open sides must match exactly
+    (context untouched, head position pinned); closed sides are compared with outer zeros stripped."""
     rt, rp, rs = inst
     if st != rs: return False
-    cur = ''.join(map(str, full)); lc, rc = cur[:p], cur[p:]
-    lr, rr = rt[:rp], rt[rp:]
-    okL = (lc.lstrip('0') == lr.lstrip('0')) if Linf else (lc == ctxL + lr)
-    okR = (rc.rstrip('0') == rr.rstrip('0')) if Rinf else (rc == rr + ctxR)
+    cur = ''.join(map(str, full)); E = ctxL + rt + ctxR; q = len(ctxL) + rp
+    okL = (cur[:p].lstrip('0') == E[:q].lstrip('0')) if Linf else (cur[:p] == E[:q])
+    okR = (cur[p:].rstrip('0') == E[q:].rstrip('0')) if Rinf else (cur[p:] == E[q:])
     return okL and okR
 
 def run_to(tr, inst, target, max_steps, ctxL, ctxR, Linf, Rinf):
@@ -111,7 +111,23 @@ def main():
     # ---- rules (s3) / lemmas (s5)
     rules = []
     for r in cert.get('rules', []): rules.append((r['name'], r['lhs'], r['rhs'], {}))
-    for name, d in cert.get('lemmas', {}).items(): rules.append((name, d['lhs'], d['rhs'], {v: int(b) for v, b in d.get('vars', {}).items()}))
+    for name, d in cert.get('lemmas', {}).items():
+        if d.get('halts'):   # s5 'halts' lemma: every instance must HALT (documentation only; never a rewrite)
+            L = parse_config(d['lhs']); bounds = {v: int(b) for v, b in d.get('vars', {}).items()}
+            vs = sorted(variables(L)); ok = bad = 0
+            for combo in list(itertools.product(vals, repeat=len(vs)))[:128]:
+                a = dict(zip(vs, combo))
+                if any(a.get(v, 0) < lb for v, lb in bounds.items()): continue
+                li = instantiate(L, a)
+                if li is None: continue
+                cl = '0' * 400 if L['Linf'] else ctx(40); cr = '0' * 400 if L['Rinf'] else ctx(40)
+                res = run_to(tr, li, ('', 0, -1), max_steps, cl, cr, L['Linf'], L['Rinf'])
+                if res and res[0] == 'HALT': ok += 1
+                else: bad += 1; print(f'  FAIL halts-lemma {name} with {a}: {res}')
+            checks += ok; fails += bad
+            print(f'halts-lemma {name}: ok={ok} FAIL={bad}')
+            continue
+        rules.append((name, d['lhs'], d['rhs'], {v: int(b) for v, b in d.get('vars', {}).items()}))
     for name, lhs, rhs, bounds in rules:
         L, Rr = parse_config(lhs), parse_config(rhs)
         vs = sorted(variables(L) | variables(Rr))
