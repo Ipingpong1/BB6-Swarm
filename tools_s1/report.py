@@ -4,6 +4,7 @@ Usage: python3 report.py <features_raw.json> <analysis_dir> <holdout.txt> <max_l
 Heuristic triage only. Cluster hypotheses are informal guesses, not claims.
 """
 import json, sys, collections, math
+from fractions import Fraction
 
 GROWTH_TXT = {
     "LIN": "tape width grows ~linearly in time (alpha > 0.8)",
@@ -62,7 +63,14 @@ def dyn_features(r):
     out = {"trace_label": r.get("label"), "transfer": r.get("transfer"), "top_deltas": (r.get("top_deltas") or [])[:3],
            "trace_events": r.get("n_events"), "trace_shapes": r.get("n_shapes")}
     lab = r.get("label") or "none"
-    if "non-integer" in lab and "weak" not in lab:
+    small = False
+    tr = r.get("transfer") or {}
+    try:
+        fr = Fraction(tr.get("ratio_exp", "0"))
+        small = fr.denominator <= 6 and fr.numerator <= 16
+    except Exception:
+        pass
+    if "non-integer" in lab and "weak" not in lab and small:
         dyn = "collatz-like"
     elif lab.startswith("transfer-x") and "weak" not in lab:
         dyn = "multiplicative"
@@ -94,8 +102,45 @@ def dyn_features(r):
     out["run_lengths"] = r.get("run_lengths")
     return out
 
+def write_dynamics_md(adir, feats, cid, idx):
+    rows = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] in ("collatz-like", "multiplicative", "conservative")]
+    if not rows:
+        return
+    L = ["# Sweep-level dynamics of transfer-rule machines (s1-triage)\n",
+         "Machines whose sweep-end configurations follow a dominant *transfer rule* (one block shrinks while another grows), "
+         "from `tools_s1/trace.c` + `tools_s1/trace_analyze.py`; macro-step maps from `tools_s1/macro_fit.py` "
+         "(x_i = exponents of the abstracted shape, macro configuration = start of each maximal run of the transfer rule; "
+         "`[k/n]` = the fitted formula is exact on k of n observed macro steps). **Heuristic, empirically fitted, not proofs.**\n",
+         "Reading guide: non-integer ratio p/q => macro step needs a case split mod q => Collatz-like. "
+         "A side counter that strictly decreases every macro step => the machine's fate is decided when it runs out ('probviously halting' Cryptids look like this). "
+         "A side counter doing a +/- random walk => Antihydra-like. Exact maps with non-decreasing side counters => candidates for an accelerated inductive non-halting proof.\n"]
+    for dyn in ("collatz-like", "multiplicative", "conservative"):
+        sel = sorted([x for x in rows if x[1]["dynf"]["dyn"] == dyn], key=lambda x: idx.get(x[0], 0))
+        L.append("## %s (%d machines)\n" % (dyn, len(sel)))
+        for m, f in sel:
+            d = f["dynf"]
+            tr = d.get("transfer") or {}
+            L.append("- `%s` (id %s, %s) ratio **%s**, delta %s on blocks of length %s; %s" % (
+                m, f["id"], cid[f["ckey"]], tr.get("ratio_exp"), tr.get("delta"), tr.get("block_lens"),
+                (f.get("cryptid_flag") or "")[:90]))
+            td = (d.get("top_deltas") or [{}])[0]
+            if td:
+                L.append("    - shape `%s` (side %s, state %s)" % (td.get("shape", "")[:160], td.get("side"), td.get("state")))
+            mf = d.get("macro_fit")
+            if mf:
+                L.append("    - macro map (q=%s, exact %.0f%% over %s macro steps, growth x%s): %s" % (
+                    mf.get("q"), 100 * (mf.get("exact_frac") or 0), mf.get("n_macro"), mf.get("growth_median"),
+                    "; ".join(mf.get("dominant_rule") or [])))
+                if mf.get("other_rules"):
+                    L.append("    - side counters: %s" % "; ".join((mf.get("other_rules") or [])[:6]))
+                if d.get("macro_verdict"):
+                    L.append("    - reading: %s" % "; ".join(d["macro_verdict"]))
+        L.append("")
+    open(adir + "/dynamics.md", "w").write("\n".join(L))
+
 def main():
     feats = json.load(open(sys.argv[1]))
+    adir = sys.argv[2]
     trace = {}
     if len(sys.argv) > 5:
         for fn in sys.argv[5:]:
@@ -107,6 +152,30 @@ def main():
                 trace[r["machine"]] = dyn_features(r)
     for m, f in feats.items():
         f["dynf"] = trace.get(m, {"dyn": "untraced"})
+    # optional macro-step fits (tools_s1/macro_fit.py output)
+    fits = {}
+    try:
+        for line in open(adir + "/macro_fits.jsonl"):
+            r = json.loads(line)
+            fits[r["machine"]] = r
+    except FileNotFoundError:
+        pass
+    for m, f in feats.items():
+        r = fits.get(m)
+        if not r or "q" not in r:
+            continue
+        f["dynf"]["macro_fit"] = {k: r.get(k) for k in ("q", "exact_frac", "dominant", "dominant_rule", "other_rules", "drift", "growth_median", "n_macro")}
+        dr = r.get("drift") or {}
+        verdict = []
+        if any(v["max"] < 0 for v in dr.values()):
+            verdict.append("side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)")
+        if any(v["min"] < 0 < v["max"] for v in dr.values()):
+            verdict.append("side-counter random walk (Antihydra-like)")
+        if dr and all(v["min"] >= 0 for v in dr.values()) and r.get("exact_frac", 0) >= 0.99:
+            verdict.append("exact macro map with non-decreasing side counters (candidate for an accelerated inductive proof)")
+        if (r.get("growth_median") or 0) > 1.2:
+            verdict.append("dominant counter grows x%.3f per macro step" % r["growth_median"])
+        f["dynf"]["macro_verdict"] = verdict
     adir = sys.argv[2]
     hold = [l.split() for l in open(sys.argv[3]) if l.strip()]
     logmax = int(sys.argv[4])
@@ -224,6 +293,9 @@ def main():
                 "snapshots": f.get("snapshots"),
                 "dynamics": f.get("dynf"),
                 "pow2_frac": f.get("pow2_frac"),
+                "block_classes": f.get("block_classes"),
+                "dominant_block_class": f.get("dominant_block_class"),
+                "max_phases": f.get("max_phases"),
                 "n_nested_groups": f.get("n_nested_groups"),
             },
         }
@@ -242,11 +314,11 @@ def main():
     L = []
     L.append("# BB(6) holdout triage clusters (s1-triage)\n")
     L.append("Generated by `tools_s1/report.py` from a direct simulation of every machine in `holdout.txt` for "
-             "2^%d = %d steps (`tools_s1/sim.c`). **Heuristic triage, not proofs.** Growth exponent alpha is the "
+             "2^%d = %d steps (`tools_s1/sim.c`); the %d machines in the log/linear/super-sqrt growth bins of the first pass were re-run to 2^31 steps and their features come from that run (`steps` field per machine). Sweep-level dynamics come from `tools_s1/trace.c` + `tools_s1/trace_analyze.py` (2000 sweep-end events after step 2^22). **Heuristic triage, not proofs.** Growth exponent alpha is the "
              "slope of log(width) vs log(t) over the second half of the power-of-two checkpoints. Tape snapshots use greedy "
              "macro-compression (blocks up to 12 symbols, `(blk)^n`); `recL`/`recR` = the tape at the first new left/right "
-             "record after the last checkpoints, `head` = head offset from the left end of the visited region.\n" % (logmax, 1 << logmax))
-    L.append("Cluster key = `growth | side | structure`; `side`: 1side = >97% of the extension on one side, skew = >85%, "
+             "record after the last checkpoints, `head` = head offset from the left end of the visited region; `[...]^k` = second-level repetition of a token group.\n" % (logmax, 1 << logmax, sum(1 for f in feats.values() if f["steps"] > (1 << logmax))))
+    L.append("Cluster key = `growth | side | structure | dynamics` (dynamics `*` = merged across dynamics labels because the subgroup was small); `side`: 1side = >97% of the extension on one side, skew = >85%, "
              "2side otherwise. Structure is from the final tape: `regular-exponents` = all big exponents nearly equal (bouncer-like), "
              "`one-big-block` = a single block with exponent >= 16, `few-counters` = 2-4 distinct big exponents, `many-irregular-exponents` = >4 unrelated exponents (unary lists / multi-counters), "
              "`irregular` = >25% of the tape not covered by repeated blocks (binary-counter-like or chaotic).\n")
@@ -254,6 +326,28 @@ def main():
     for k in order:
         h = hyp.get(k, {}).get("short", "")
         L.append("| %s | %d | `%s` | %s |" % (cid[k], cnt[k], k, h))
+    L.append("")
+    # ---- triage recommendations
+    def ids(sel):
+        sel = sorted(sel, key=lambda x: idx.get(x[0], 0))
+        return ", ".join("`%s`" % f["id"] for m, f in sel) if sel else "(none)"
+    known = [(m, f) for m, f in feats.items() if (f.get("cryptid_flag") or "").startswith("KNOWN")]
+    coll = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "collatz-like" and not (f.get("cryptid_flag") or "").startswith("KNOWN")]
+    bouncer = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "additive" or (f.get("sub") == "regular-exponents" and f["dynf"]["dyn"] not in ("collatz-like",))]
+    provable = [(m, f) for m, f in feats.items() if any("accelerated inductive proof" in v for v in f["dynf"].get("macro_verdict", []))]
+    decr = [(m, f) for m, f in feats.items() if any("strictly decreasing" in v for v in f["dynf"].get("macro_verdict", []))]
+    logc = [(m, f) for m, f in feats.items() if f.get("gbin") == "LOG"]
+    lin = [(m, f) for m, f in feats.items() if f.get("gbin") in ("LIN", "P0.7")]
+    mult = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] == "multiplicative"]
+    L.append("## Triage recommendations (heuristic)\n")
+    L.append("- **Known Cryptids — skip unless you have a genuinely new idea** (%d): %s" % (len(known), ids(known)))
+    L.append("- **Collatz-like at the sweep level (non-integer transfer ratio) — likely Cryptid-like, low priority** (%d): %s" % (len(coll), ids(coll)))
+    L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type) (%d): %s" % (len(decr), ids(decr)))
+    L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
+    L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
+    L.append("- **Bouncer-like (additive sweep dynamics or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
+    L.append("- **Clean log growth (constant cells per doubling of time; binary-counter-like) — try counter-specific methods (FAR/CPS with larger windows, carry-rule induction)** (%d): %s" % (len(logc), ids(logc)))
+    L.append("- **Near-linear / super-sqrt drift (translated engine leaving a trail) — try translated-cycler/shift-overflow style arguments with acceleration** (%d): %s" % (len(lin), ids(lin)))
     L.append("")
     crypt = [(m, f) for m, f in feats.items() if f.get("cryptid_flag")]
     if crypt:
@@ -304,6 +398,7 @@ def main():
         L.append(", ".join("`%s`" % f["id"] for m, f in members))
         L.append("\n</details>\n")
     open(adir + "/clusters.md", "w").write("\n".join(L))
+    write_dynamics_md(adir, feats, cid, idx)
     print("clusters:", len(order))
     for k in order:
         print(cid[k], cnt[k], k)

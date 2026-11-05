@@ -379,6 +379,17 @@ def tape_features(d):
         f["literal_frac"] = round(lit / max(tot, 1), 3)
         # exponents of big tokens (for counter/bouncer reasoning)
         f["big_exps"] = [c for b, c in toks if c >= 4][:40]
+        # rotation classes of big blocks: e.g. 100/010/001 are phases of the same cyclic word
+        rc = collections.defaultdict(lambda: [set(), 0])
+        for b, c in toks:
+            if c >= 4 and not b.startswith("["):
+                canon_b = min(b[i:] + b[:i] for i in range(len(b)))
+                rc[canon_b][0].add(b)
+                rc[canon_b][1] += len(b) * c
+        cls = sorted(rc.items(), key=lambda kv: -kv[1][1])
+        f["block_classes"] = [[k, len(v[0]), round(v[1] / max(tot, 1), 3)] for k, v in cls[:4]]
+        f["dominant_block_class"] = cls[0][0] if cls else None
+        f["max_phases"] = max((len(v[0]) for k, v in cls), default=0)
         # nested (2nd-level) repetition counts and power-of-two-likeness of all counts >= 7
         nt = nest_tokens(toks)
         f["n_nested_groups"] = sum(1 for b, c in nt if b.startswith("["))

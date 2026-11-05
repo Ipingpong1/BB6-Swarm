@@ -15,6 +15,7 @@ import json, sys, collections
 from fractions import Fraction
 
 BIG = 4
+MAXMC = 300
 
 def parse_tokens(s):
     toks = []
@@ -66,6 +67,24 @@ def analyze(d):
                 matched += 1
                 break
     res["pair_match_frac"] = round(matched / len(P), 3)
+    # shape-agnostic local transfer: pattern of nonzero deltas (in tape order) over all matched pairs
+    loc = collections.Counter()
+    for (shp, dv, gap), v in deltas.items():
+        nz = tuple(x for x in dv if x != 0)
+        if nz:
+            loc[nz] += v
+    lt = None
+    for nz, v in loc.most_common(5):
+        if any(x < 0 for x in nz) and any(x > 0 for x in nz):
+            lt = (nz, v)
+            break
+    if lt:
+        nz, v = lt
+        pos = sum(x for x in nz if x > 0)
+        neg = -sum(x for x in nz if x < 0)
+        res["local_transfer"] = {"nz_delta": list(nz), "ratio_exp": str(Fraction(pos, neg)), "count": v,
+                                 "frac": round(v / len(P), 3)}
+    res["top_local"] = [[list(k), v] for k, v in loc.most_common(4)]
     top = deltas.most_common(6)
     res["top_deltas"] = [{"delta": list(k[1]), "gap": k[2], "count": v, "nblocks": len(k[1]),
                           "shape": " ".join(b + ("^n" if c is None else "^%d" % c) for b, c in k[0][2])[:200],
@@ -122,10 +141,10 @@ def analyze(d):
                 j = nxt[i][0]
                 inrun.add(j)
         res["n_runs_of_rule"] = len(starts)
-        res["macro_configs"] = [[P[i][0], list(P[i][2])] for i in starts[-12:]]
+        res["macro_configs"] = [[P[i][0], list(P[i][2])] for i in starts[-MAXMC:]]
         # run lengths (number of applications) for last runs
         lens = []
-        for s0 in starts[-12:]:
+        for s0 in starts[-MAXMC:]:
             n, i = 0, s0
             while i in nxt and nxt[i][1] == k:
                 n += 1
