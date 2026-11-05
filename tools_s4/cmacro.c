@@ -43,9 +43,11 @@ static void trans(int q, int d, uint32_t b, int *nb, int *nq, int *nd, int *st) 
   memo_nb[idx] = c; memo_q[idx] = q; memo_d[idx] = p >= K ? 1 : -1; memo_st[idx] = steps;
   *nb = c; *nq = q; *nd = memo_d[idx]; *st = steps;
 }
+static int ovf = 0;
+#define CNTMAX (((uint64_t)1) << 60)
 static void push(blk *S, int *n, uint32_t sym, uint64_t c) {
-  if (S[*n - 1].sym == sym) { if (S[*n - 1].cnt != UINT64_MAX) S[*n - 1].cnt += c; }
-  else { S[*n].sym = sym; S[*n].cnt = c; (*n)++; }
+  if (S[*n - 1].sym == sym) { if (S[*n - 1].cnt != UINT64_MAX) { S[*n - 1].cnt += c; if (S[*n - 1].cnt > CNTMAX) ovf = 1; } }
+  else { S[*n].sym = sym; S[*n].cnt = c; (*n)++; if (c > CNTMAX && c != UINT64_MAX) ovf = 1; }
 }
 static void pr128(u128 v, char *buf) {
   char tmp[64]; int i = 0; if (v == 0) { strcpy(buf, "0"); return; }
@@ -82,6 +84,7 @@ int main(int argc, char **argv) {
       while (n && rb[n - 1] == 0) n--; for (int i = n - 1; i >= 0; i--) push(R, &nr, rb[i], 1); }
     { uint32_t lb[4096]; int n = 0; for (int p = fr - K; p + K - 1 >= lo - K; p -= K) { uint32_t b = 0; for (int i = 0; i < K; i++) b |= (uint32_t)tape[p + i] << i; lb[n++] = b; }
       while (n && lb[n - 1] == 0) n--; for (int i = n - 1; i >= 0; i--) push(L, &nl, lb[i], 1); }
+    ovf = 0;
     int d = mv; uint64_t loops = 0; int status = 0; // 0 run, 1 halt, 2 inf, 3 overflow, 4 loop
     clock_t t0 = clock(); double lim = secs * CLOCKS_PER_SEC;
     while (1) {
@@ -103,6 +106,7 @@ int main(int argc, char **argv) {
         q = nq; d = nd; steps += st;
       }
       if (nl >= MAXSTACK - 2 || nr >= MAXSTACK - 2) { status = 3; break; }
+      if (ovf || (steps >> 120)) { status = 3; break; }
       if ((loops & 0xFFFFF) == 0) { if (clock() - t0 > lim || steps > maxsteps) break; }
     }
     pr128(steps, buf);
