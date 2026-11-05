@@ -1,0 +1,1 @@
+certified machines 153; valid bounds 312 (rejected 0) on 86 machine-sides; max N 1; bounds equal to certificate size - 1: 77; VIOLATIONS 0
