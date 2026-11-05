@@ -389,6 +389,8 @@ def main():
         ph = f.get("phase") or {}
         if f["family"] == "F2-exponential-counter" and ph.get("phase_class") in ("phase-irregular", "phase-clean"):
             sub = ph["phase_class"]
+        if not f["family"].startswith(("F1", "F2")) and ph.get("phase_class") == "phase-collatz":
+            sub = "phase-x%s" % ph.get("phase_ratio")      # Collatz-like stage growth but not moved to F1 (weak sweep rule / coarse key)
         if f["family"] == "F1-cryptid-like" and ph.get("phase_class") == "phase-collatz" and not (f.get("family0") or "").startswith("F1"):
             sub = "phase-x%s" % ph.get("phase_ratio")      # moved to F1 by the phase check (F1 originals keep their sub-cluster)
         if f["family"] == "F3-log-counter":
@@ -1147,6 +1149,9 @@ def main():
             hk = {"long": "Sweep-level rule is an integer transfer (the F2 criterion), but at the phase level (configurations at the start of each sweep-rule run, from a 2^32 shape-change trace) the growth of the counters between stages is irregular: plateaus of nearly constant total followed by jumps of varying factor (e.g. 25239: ×1.50, ×3.01, ×1.73, ×1.13, ×1.50; 279: counters shrink by ×3/4 per phase and are refilled ×3). Hypothesis: residue-dependent macro maps (division by 2 or 4 between phases) — possibly Collatz-like despite the integer sweep ratio. Treat the 'exponential counter' label as unverified."}
         elif sub == "phase-clean":
             hk = {"long": "Integer sweep-level transfer and clean phase-level growth (constant integer ratio or constant increment between stage totals over the last phases of a 2^32 shape-change trace): consistent with a genuine exponential counter. Good candidates for accelerated rule-based proofs."}
+        if sub.startswith("phase-x") and not fam.startswith("F1"):
+            hk = {"long": "Structurally %s, but the largest run (in the x5/4 group: the period-3 run at the left end of the tape, whose content alternates between the 011 and 001 rotation classes as the head sweeps it, e.g. 42170: 101101101101^29479 / 100100100100^29478 at 2^40) grows by a constant NON-integer factor %s per stage over 20-30 stages (stage scan / macro-sim phase events to 2^36-2^40, `analysis/stage_scan.jsonl`, records with `source` in `phase_level.jsonl`), with stage times growing by the square of that factor (t ~ w^2). An integer counter cannot keep a non-integer ratio without residue-dependent rounding, so these are Collatz-like candidates; they stay in this family because their sweep-level rule is weak (no single dominant transfer) and the counter is only part of the tape (25-37%% for the x5/4 group). Several members have identical stage values (72859 = 66704, 178401 = 139727): probably the same dynamics in different tables. Hypothesis: a Collatz-type map on one counter driving the rest of the list." % (
+                FAMILY_TXT[fam][0].lower() if fam in FAMILY_TXT else fam, sub[len("phase-x"):])}
         if sub == "doubling-records":
             hk = {"long": "Record bursts (new cells) arrive at times that double almost exactly, with a constant number of new cells per burst: a clean exponential counter (each increment of a unary end-block or interior counter costs twice the previous). Typical record-time tapes: a long `1^n` block at the growing end that gains 3-5 cells per burst and a nearly frozen short interior (e.g. 14216, 70169, 97431). Should be amenable to an accelerated rule-based proof (the interior changes by a single block per burst)."}
         elif sub == "irregular-record-timing":

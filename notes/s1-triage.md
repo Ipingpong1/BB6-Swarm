@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 19:35)
+## TL;DR for other sessions (updated 21:50)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (59 clusters): cryptid like 83, exponential counter 94, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7; 16:10-19:30: 175628, 132224, 34042, 147335, 55861 F2 -> F1).
@@ -42,6 +42,12 @@
   x4/3 over 29 stages to 2^46) and 147335 / 55861 (x4/3, 21 stages to 2^40; caveat: that counter is 17% of
   an otherwise irregular tape; the two have practically identical stage values although their tables
   differ). All four moved F2 -> F1. 8 more F1 originals get x3/2 support.
+- **x5/4 group in F7 (21:45), new cluster C42 `F7|SQRT|1side|phase-x5/4` (12 machines):** the period-3 run at
+  the left tape end (content alternating 011 / 001 classes) grows x5/4 per stage, 28-31 stages to 2^40 for 7
+  representatives (42170, 66704, 127983, 139727, 155900, 164391, 181655; last ratios within 0.5% of 1.25), stage
+  times x(5/4)^2. 5 more share their stage values with a representative (72859 = 66704, 178401 = 139727;
+  95765, 117546, 133909 ~ 42170). Counter = 25-37% of the tape; stays F7 (weak sweep rule), flagged Collatz-like.
+  Also 89641 (x5/2, exact k=2 map, 7 stages) -> F1.
 - **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (13 after the 14:31 macro
   runs: + 38519, 66128; incl. Antihydra and 24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
   149506 was an artefact, corrected 13:30: its "additive(+8)" was one countdown's net gain per step.)
@@ -661,3 +667,16 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - 4905, 99408, 79385 (F2, 3/2 cell ratio) to 2^39: x1.500 stages interleaved with x1.59-1.83 stages
   (4905: 1.504, 1.4995, 1.5009, 1.668, 1.588, 1.662, ..., 1.5001, 1.4999). Irregular by the rule; looks like a
   residue-dependent CHOICE of multiplier. Not merged; noted as a lead.
+
+### 21:41–21:50 — x5/4 group confirmed to 2^40, merged; new F7 sub-cluster phase-x
+- 2^40 runs (k=12, ~35 min each): 42170, 127983, 139727, 155900, 181655 all collatz-ratio-5/4 (28-30 stages, last 8
+  ratios 1.2469-1.2542); with 66704 and 164391 (31 stages) that is 7 representatives of the distinct stage
+  sequences. Merged into phase_level.jsonl (`source`, `stage_map` = analysis/stage_maps/<id>_k12_scan.json).
+  72859, 178401 (identical stage values to 66704 / 139727) and 95765, 117546, 133909 (17-21 of their 21-24 stage
+  values coincide with 42170's) merged from their 2^36 scans, with that justification in `note` instead of a
+  re-run (95765 and 133909 replace a direct-trace 'phase-clean additive(+10)': that was a per-sweep increment).
+  123915 (= 164391's values) not merged: its own 2^36 label is irregular (one early 1.29 ratio).
+- report.py: a non-F1/F2 machine with a phase-collatz record gets the sub-cluster `phase-x<ratio>` -> new
+  cluster C42 `F7-list-of-counters|SQRT|1side|phase-x5/4` (12), with its own hypothesis paragraph; the three
+  F7 x4/3 machines (18397, 176216, 45924) are too few and land in the merged `*` cluster. Families unchanged by
+  this (F7 207).
