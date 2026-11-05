@@ -438,3 +438,11 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   new ones (analysis/s2/s8_strong_extra99.txt) are being run through every search
   (analysis/s2/s8x_soundness.sh).  Until that finishes, strong-set soundness statements refer to the
   first 824.
+
+### 13:10 -- strong-set soundness now on all 923 halters
+- s8x* sweeps (analysis/s2/s8x_soundness.sh) on the 99 halters s8 added after my first strong-set
+  runs: SAT (8 small variants + the A3 sizes), pushdown n-gram / n-gram+flag / runs mod 2, weighted,
+  TNF, CEGAR, shape DFAs (the S1shape variants): **0 certificates, 0 errors**; attempt counts match
+  variants x orientations x 99 for every sweep.
+- Referee's current soundcheck_strong.py (fetched from swarm/s8-referee) on the export of every s8*
+  attempt: **923/923 seen, 0 NONHALT, 0 violations.**
