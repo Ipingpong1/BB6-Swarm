@@ -11,7 +11,8 @@ def work(args):
     for k in ks:
         t0 = time.time()
         try:
-            r = asc.prove(m, k, time_limit=tl, max_macro=(blind if blind else 100000), ignore_halt=bool(blind))
+            r = asc.prove(m, k, time_limit=tl, max_macro=(blind if blind else int(os.environ.get('ASC_MAX_MACRO', '100000'))), ignore_halt=bool(blind),
+                          max_nodes=int(os.environ.get('ASC_MAX_NODES', '3000')), node_factor=int(os.environ.get('ASC_NODE_FACTOR', '3')))
         except Exception as e:
             r = {'result': 'ERROR', 'reason': repr(e)[:200]}
         log.append((k, r['result'], r.get('reason', ''), r.get('nodes'), round(time.time() - t0, 1)))
