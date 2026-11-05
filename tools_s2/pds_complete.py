@@ -310,6 +310,49 @@ def runsmod_dfa(k, j, c, p):
     return rows
 
 
+def outer_runs_dfa(k, nr, c, p, j, max_states=200000):
+    """Left DFA that remembers the FIRST nr runs of equal blocks read from the far (left) end -- each
+    run's length exact below c, then c + (len - c) mod p -- and the last j blocks (window near the
+    head).  Leading 0-blocks are absorbed (state 0, d(0, 0) = 0).  Targets invariants that depend on
+    the length of the outermost run(s) of the tape, which the window families cannot see."""
+    A = 1 << k
+
+    def inc(v):
+        return v + 1 if v + 1 < c else c + ((v + 1 - c) % p) if v >= c else c
+
+    def win(w, a):
+        return (w + (a,))[-j:] if j else ()
+    init = ("z", (), None, 0, tuple([0] * j))   # phase, finished runs, current symbol, count, window
+    idx = {init: 0}
+    order = [init]
+    rows = []
+    i = 0
+    while i < len(order):
+        ph, done, cur, v, w = order[i]
+        row = []
+        for a in range(A):
+            if ph == "z":
+                ns = init if a == 0 else ("r", (), a, 1, win(w, a))
+            elif ph == "r":
+                if a == cur:
+                    ns = ("r", done, cur, inc(v), win(w, a))
+                elif len(done) + 1 < nr:
+                    ns = ("r", done + ((cur, v),), a, 1, win(w, a))
+                else:
+                    ns = ("f", done + ((cur, v),), None, 0, win(w, a))
+            else:
+                ns = ("f", done, None, 0, win(w, a))
+            if ns not in idx:
+                idx[ns] = len(order)
+                order.append(ns)
+                if len(order) > max_states:
+                    raise MemoryError("outer_runs_dfa too big")
+            row.append(idx[ns])
+        rows.append(row)
+        i += 1
+    return rows
+
+
 def ngram_flag_dfa(k, j, c=1):
     """Product of the last-j-blocks DFA with a counter (capped at c) of NONZERO blocks that have
     scrolled out of the window.  With c >= 1 the abstraction knows when everything beyond the

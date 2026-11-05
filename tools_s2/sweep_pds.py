@@ -33,6 +33,11 @@ FAMILIES["runs5"] = lambda k, j: pds_complete.runs_dfa(k, j, 5)
 FAMILIES["ngflag1"] = lambda k, j: pds_complete.ngram_flag_dfa(k, j, 1)
 FAMILIES["ngflag3"] = lambda k, j: pds_complete.ngram_flag_dfa(k, j, 3)
 FAMILIES["runsmod2"] = lambda k, j: pds_complete.runsmod_dfa(k, j, 2, 2)
+for _nr in (1, 2):
+    for _c in (2, 4):
+        for _p in (1, 2, 3, 4, 6):
+            FAMILIES["outer%dc%dp%d" % (_nr, _c, _p)] = (lambda nr, c, p: lambda k, j:
+                                                       pds_complete.outer_runs_dfa(k, nr, c, p, j))(_nr, _c, _p)
 
 
 def work(args):
