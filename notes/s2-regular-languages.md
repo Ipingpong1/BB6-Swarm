@@ -598,6 +598,6 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   20-29:2 >=30:2.  Best certificate per machine-side: ctl-fool-v1 797, ctl-fool-v2 290, ctl-lb-v1 42.
 - Block size k (min over all k grid offsets; statements about ctl-macro-v1): k = 2: L 354 machines
   (max 9), R 372 (max 8); k = 3: L 376 (max 9), R 388 (max 10).
-- 44 machines have no k = 1 bound on the left side (45 on the right): no sampled crossing or splice
+- 44 machines have no k = 1 bound on the left side (43 on the right): no sampled crossing or splice
   halts within the horizon; for them nothing rules out even a 1-state automaton on that side (the
   other side has to do the work).
