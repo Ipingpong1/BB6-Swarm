@@ -686,3 +686,6 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   counter 25-32% of the tape). Merged; the x5/4 cluster is now C41 with 16 machines. Clean integer stage
   ratios (exponential-counter-like) for 15252, 49956 (F2, x2), 154944 (F2, x3), 70977 (F6, x2), 147121 (F5, x2):
   noted, families not changed.
+- 22:20: 4905 at k=4 (exact, 4-6 runs) to 2^38: per-rotation-class totals at the conversion points 2130, 3195,
+  4798, 8394, 12595, 22118, 33181, 50155, 95572, 143358 -> multiplier x3/2 or ~x7/4 per stage. Deep-dive entry
+  (lead only). 99408, 79385, 53489 look alike in the scan.

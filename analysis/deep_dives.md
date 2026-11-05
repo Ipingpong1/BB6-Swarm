@@ -137,3 +137,13 @@ blocks), run over the whole counter once per stage. At `MACROSIM_K=2` (25 runs; 
 after odd x; within a parity class c changes with the small side list. Only 7 stages (stage times grow x6.25),
 so this is thinner evidence than for 175628. Found by the stage scan (5 stages at k=12, ratios 2.506 .. 2.500),
 which was below the 6-stage label threshold; re-checked at k=2. Observation only, no proof.
+
+## 4905 `1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` — stage multiplier switches between x3/2 and ~x7/4 (lead, F2 unchanged)
+At `MACROSIM_K=4` the tape is 4-6 runs to 2^38: one long period-2 run (1010 / 0101) that is converted into a
+period-4 run (1101 / 1011 / 0111 / 1110) and back once per stage, plus a secondary run of ~x/6 that splits off and
+merges again. Summing counts per rotation class, the counter at the conversion points is 2130, 3195, 4798, 8394,
+12595, 22118, 33181, 50155, 95572, 143358: ratios 1.500, 1.502, 1.750, 1.500, 1.756, 1.500, 1.512, 1.906, 1.500. So
+each stage multiplies by either 3/2 or about 7/4 (1.906 may be a mis-split stage). The choice is not a simple
+function of x mod 4 in this window. Same look in the stage scans of 99408, 79385 (x1.50 interleaved with
+x1.72-1.83) and 53489 (F1: x1.25 and x1.50). Plausibly a Collatz-type map with a residue-dependent multiplier;
+not worked out, nothing proved. The largest-run stage scan cannot label these (ratio not constant).
