@@ -493,3 +493,10 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   TIMEOUT 2); among the NO_CERT attempts the abstract run reaches the sink class in 1,147 (the
   generalisation failure) and stays within observed shapes in 330.  Soundness on the 923 strong
   halters: 0 certificates.
+
+### 14:02 -- lower-bound search on the other 421 holdouts: no bound
+- lbpump (periods <= 8, pumps +-1..3 as filter, then +1..64 / -1..-64, T0 = T1 = 1e6) on the 421
+  machines pump.c had found robust (periods <= 4): **0 bounds** -- no run with period <= 8 has a
+  halting +-1..3 pump.  So for 421/608 machines nothing rules out small regular certificates by
+  single-run pumping; for them the failure of every search above is the only evidence.
+  (analysis/s2/lb/lbpump_robust421_1e6.txt)
