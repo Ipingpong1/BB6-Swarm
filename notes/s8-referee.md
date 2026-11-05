@@ -233,6 +233,8 @@ the ASC macro step crosses the whole run of identical blocks when the head leave
 state/direction (chain), and I was crossing one block. After fixing (and taking the exit direction from
 the last crossed block), all nine pass (1,610 concrete instances) and two deliberately mutated machines
 with the same certificates FAIL both checkers. Lesson logged: my tools are held to the same standard.
+Fuzz of `check_asc.py` on one certificate: all 9 cutoff tests and all machine swaps rejected; the 29
+single-transition mutants it still accepts all run 1e7 direct steps without halting (consistent).
 
 ## Audit log
 
