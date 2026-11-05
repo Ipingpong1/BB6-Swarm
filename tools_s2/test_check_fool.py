@@ -17,7 +17,47 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_fool
 
 
+def mutants_v2(c, rng):
+    n = len(c["vertices"])
+    w = c["witnesses"]
+    i = rng.randrange(len(w))
+    m = copy.deepcopy(c); m["witnesses"][i][3] += 1; yield "steps+1", m
+    if w[i][3] > 0:
+        m = copy.deepcopy(c); m["witnesses"][i][3] -= 1; yield "steps-1", m
+    m = copy.deepcopy(c); del m["witnesses"][i]; yield "drop_witness", m
+    m = copy.deepcopy(c); m["witnesses"][i][2] ^= 1; yield "dir_flip", m
+    m = copy.deepcopy(c); m["N"] += 1; yield "N+1", m
+    m = copy.deepcopy(c); m["side"] = "R" if c["side"] == "L" else "L"; yield "side_flip", m
+    m = copy.deepcopy(c)
+    if len(m["witnesses"][i]) == 4:
+        m["witnesses"][i].append(1)
+    m["witnesses"][i][4] += 1; yield "rep+1", m
+    if len(w[i]) > 4 and w[i][4] > 1:
+        m = copy.deepcopy(c); m["witnesses"][i][4] -= 1; yield "rep-1", m
+    j = rng.randrange(n)
+    m = copy.deepcopy(c); m["vertices"][j][1] += 1; yield "cut+1", m
+    if c["vertices"][j][1] > 0:
+        m = copy.deepcopy(c); m["vertices"][j][1] -= 1; yield "cut-1", m
+    m = copy.deepcopy(c); m["vertices"][j][0] += 1; yield "time+1", m
+    m = copy.deepcopy(c); m["vertices"][j][0] -= 1; yield "time-1", m
+    m = copy.deepcopy(c); m["vertices"].append([c["vertices"][j][0] + 7, 0]); m["N"] += 1; yield "extra_vertex", m
+    rows = c["machine"].split("_")
+    q, b = rng.randrange(len(rows)), rng.randrange(2)
+    t = rows[q][3 * b:3 * b + 3]
+    if "-" not in t:
+        rows2 = list(rows)
+        rows2[q] = rows[q][:3 * b] + t[0] + ("L" if t[1] == "R" else "R") + t[2] + rows[q][3 * b + 3:]
+        m = copy.deepcopy(c); m["machine"] = "_".join(rows2); yield "machine_dirflip", m
+    if n >= 2:
+        a, b2 = rng.sample(range(n), 2)
+        m = copy.deepcopy(c); m["vertices"][a], m["vertices"][b2] = c["vertices"][b2], c["vertices"][a]
+        yield "swap_vertices", m
+
+
 def mutants(c, rng):
+    if c["format"] == "ctl-fool-v2":
+        yield from mutants_v2(c, rng)
+        return
     n = len(c["times"])
     w = c["witnesses"]
     i = rng.randrange(len(w))

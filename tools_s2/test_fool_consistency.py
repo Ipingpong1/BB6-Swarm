@@ -11,7 +11,8 @@ Machines: random 6-state machines with one or two undefined transitions that do 
 20,000 steps; bounds from the fool binary (small T0, both sampling modes), re-checked by check_fool;
 certificates from the SAT search (k = 1, sizes up to 4+4, start side L at step 0).
 
-    python3 test_fool_consistency.py FOOL_BINARY NMACHINES SEED
+    python3 test_fool_consistency.py FOOL_BINARY NMACHINES SEED [FOOLCUT_BINARY]
+(with FOOLCUT_BINARY, ctl-fool-v2 bounds with cuts are tested as well)
 """
 import json
 import os
@@ -44,8 +45,12 @@ def main():
         fn = f.name
     best = {}
     nb = nrej = 0
-    for args in (["200", "80", "7", "2000", "0"], ["50", "80", "1", "2000", "1"]):
-        out = subprocess.run([fbin, fn] + args, capture_output=True, text=True).stdout
+    runs = [[fbin, fn, "200", "80", "7", "2000", "0"], [fbin, fn, "50", "80", "1", "2000", "1"]]
+    if len(sys.argv) > 4:
+        runs.append([sys.argv[4], fn, "200", "40", "7", "2000", "3"])
+    nv2 = 0
+    for cmd in runs:
+        out = subprocess.run(cmd, capture_output=True, text=True).stdout
         for line in out.splitlines():
             c = fool_export.parse(line, 1)
             if not c:
@@ -56,6 +61,7 @@ def main():
                 print("fool bound rejected by check_fool:", c["machine"], why)
                 continue
             nb += 1
+            nv2 += c["format"] == "ctl-fool-v2"
             key = (c["machine"], c["side"])
             if c["N"] > best.get(key, 0):
                 best[key] = c["N"]
@@ -86,6 +92,7 @@ def main():
             if N >= sizes[side]:
                 viol += 1
                 print("VIOLATION", m, side, "N", N, "certificate side size", sizes[side])
+    print("(v2 bounds with cuts among the valid ones: %d)" % nv2)
     print("random non-halters %d (of %d tries); valid fooling bounds %d (rejected %d) on %d machines; "
           "SAT-certified among those %d; bound/certificate pairs tested %d (side size > 1: %d, "
           "N = size-1: %d); VIOLATIONS %d" % (len(pool), tries, nb, nrej, len(machines), ncert, tested,

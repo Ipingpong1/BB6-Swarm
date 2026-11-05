@@ -1,0 +1,216 @@
+{"format": "ctl-fool-v1", "id": "2968", "machine": "1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC", "side": "L", "times": [103646, 106029], "N": 1, "witnesses": [[0, 1, 0, 3718]]}
+{"format": "ctl-fool-v1", "id": "2968", "machine": "1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC", "side": "R", "times": [107335, 106029], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "3292", "machine": "1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC", "side": "L", "times": [101768, 100324], "N": 1, "witnesses": [[0, 1, 1, 9]]}
+{"format": "ctl-fool-v1", "id": "5788", "machine": "1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LD---_0RA0RD", "side": "R", "times": [102926, 104062], "N": 1, "witnesses": [[0, 1, 0, 13]]}
+{"format": "ctl-fool-v1", "id": "8084", "machine": "1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC", "side": "L", "times": [107119, 107120, 105952], "N": 2, "witnesses": [[0, 1, 1, 7], [0, 2, 1, 7], [1, 2, 1, 6]]}
+{"format": "ctl-fool-v1", "id": "8084", "machine": "1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC", "side": "R", "times": [105953, 107120], "N": 1, "witnesses": [[0, 1, 1, 924]]}
+{"format": "ctl-fool-v1", "id": "8646", "machine": "1RB0RD_0LC1LD_1RA1LA_1RE1LB_---0RF_1RA1RF", "side": "L", "times": [100703, 100420], "N": 1, "witnesses": [[0, 1, 0, 18]]}
+{"format": "ctl-fool-v1", "id": "8805", "machine": "1RB1RE_1LC1RC_0RF1LD_1LE0LB_1LB0RA_---1RA", "side": "L", "times": [104766, 107428], "N": 1, "witnesses": [[0, 1, 0, 2721]]}
+{"format": "ctl-fool-v1", "id": "8805", "machine": "1RB1RE_1LC1RC_0RF1LD_1LE0LB_1LB0RA_---1RA", "side": "R", "times": [100923, 102072], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "9146", "machine": "1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---", "side": "R", "times": [102926, 101031], "N": 1, "witnesses": [[0, 1, 0, 3820]]}
+{"format": "ctl-fool-v1", "id": "9516", "machine": "1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---", "side": "L", "times": [101367, 101369, 101368], "N": 2, "witnesses": [[0, 1, 0, 19], [0, 2, 1, 10], [1, 2, 0, 9]]}
+{"format": "ctl-fool-v1", "id": "9516", "machine": "1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---", "side": "R", "times": [106792, 106780], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "10681", "machine": "1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---", "side": "L", "times": [106071, 106075], "N": 1, "witnesses": [[0, 1, 1, 3168]]}
+{"format": "ctl-fool-v1", "id": "10753", "machine": "1RB---_1LC0RF_1RF0LD_0LE1LC_0RC0LC_1RB0RA", "side": "R", "times": [105612, 103006], "N": 1, "witnesses": [[0, 1, 1, 1298]]}
+{"format": "ctl-fool-v1", "id": "12189", "machine": "1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE", "side": "L", "times": [100016, 104942], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "12600", "machine": "1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LE---", "side": "L", "times": [102312, 107144], "N": 1, "witnesses": [[0, 1, 0, 2]]}
+{"format": "ctl-fool-v1", "id": "12891", "machine": "1RB0LD_0RC1RB_0RD0RA_1LE0RD_1LF---_0LA1LA", "side": "L", "times": [106303, 106318], "N": 1, "witnesses": [[0, 1, 0, 27]]}
+{"format": "ctl-fool-v1", "id": "13552", "machine": "1RB0LB_1RC1LC_1LD1RE_---0LA_1RE0RF_1RA0LF", "side": "R", "times": [106296, 106299], "N": 1, "witnesses": [[0, 1, 0, 1860]]}
+{"format": "ctl-fool-v1", "id": "14847", "machine": "1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LA---", "side": "L", "times": [106458, 100637], "N": 1, "witnesses": [[0, 1, 0, 10]]}
+{"format": "ctl-fool-v1", "id": "16609", "machine": "1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LD---", "side": "L", "times": [104230, 106931], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "16925", "machine": "1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB", "side": "R", "times": [101774, 101771], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "18358", "machine": "1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_---0RE", "side": "R", "times": [104077, 105172], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "18397", "machine": "1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB", "side": "R", "times": [102044, 101273], "N": 1, "witnesses": [[0, 1, 1, 19]]}
+{"format": "ctl-fool-v1", "id": "21414", "machine": "1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC", "side": "L", "times": [101603, 102684], "N": 1, "witnesses": [[0, 1, 1, 6]]}
+{"format": "ctl-fool-v1", "id": "21414", "machine": "1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC", "side": "R", "times": [102272, 102273], "N": 1, "witnesses": [[0, 1, 1, 153]]}
+{"format": "ctl-fool-v1", "id": "21494", "machine": "1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE", "side": "R", "times": [106893, 106570], "N": 1, "witnesses": [[0, 1, 1, 3]]}
+{"format": "ctl-fool-v1", "id": "21883", "machine": "1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE", "side": "L", "times": [102535, 102536], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "22465", "machine": "1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LB---", "side": "R", "times": [106558, 101898], "N": 1, "witnesses": [[0, 1, 0, 10]]}
+{"format": "ctl-fool-v1", "id": "25358", "machine": "1RB0LC_1LC0RB_0LE0LD_1LC---_0RA1LF_1LA1LF", "side": "L", "times": [103769, 107311], "N": 1, "witnesses": [[0, 1, 1, 2202]]}
+{"format": "ctl-fool-v1", "id": "25624", "machine": "1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_1RA0RE", "side": "R", "times": [105154, 105155], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "25733", "machine": "1RB1RA_1LC0RA_1LD0LC_0LE0LB_1LF1RF_1LA---", "side": "L", "times": [100968, 103968], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "26127", "machine": "1RB0RA_1LC0RC_1LF0RD_1RA1LE_0LC---_1LD0LA", "side": "R", "times": [107200, 107207], "N": 1, "witnesses": [[0, 1, 0, 6]]}
+{"format": "ctl-fool-v1", "id": "26350", "machine": "1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD", "side": "L", "times": [102833, 100929, 100928], "N": 2, "witnesses": [[0, 1, 0, 3], [0, 2, 0, 3], [1, 2, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "26463", "machine": "1RB0LD_1LC0RD_1LA0LC_1RE0LB_1RB1RF_0LD---", "side": "R", "times": [102233, 103703], "N": 1, "witnesses": [[0, 1, 0, 2]]}
+{"format": "ctl-fool-v1", "id": "26895", "machine": "1RB1LD_1LC0RE_1LA0LD_0LB0LE_0RB0LF_1RE---", "side": "L", "times": [105519, 104829], "N": 1, "witnesses": [[0, 1, 0, 13]]}
+{"format": "ctl-fool-v1", "id": "28668", "machine": "1RB0RA_1RC0RF_0RD1LE_0LE---_1LF1LE_1RA0LC", "side": "R", "times": [106777, 101485], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "31128", "machine": "1RB0LC_0LA1RD_1LA0RE_1RE0RF_1LF---_1LB1RF", "side": "L", "times": [100468, 104067], "N": 1, "witnesses": [[0, 1, 1, 219]]}
+{"format": "ctl-fool-v1", "id": "32161", "machine": "1RB0LB_0RC0LE_1RD0RF_1LB1RB_0LA0RE_1RE---", "side": "R", "times": [103642, 103637], "N": 1, "witnesses": [[0, 1, 1, 18]]}
+{"format": "ctl-fool-v1", "id": "32641", "machine": "1RB0RC_1LA0LD_1RB0RD_1LE0RF_0LB0RB_1RC---", "side": "L", "times": [105716, 105718], "N": 1, "witnesses": [[0, 1, 1, 33]]}
+{"format": "ctl-fool-v1", "id": "32641", "machine": "1RB0RC_1LA0LD_1RB0RD_1LE0RF_0LB0RB_1RC---", "side": "R", "times": [104433, 101246], "N": 1, "witnesses": [[0, 1, 0, 25]]}
+{"format": "ctl-fool-v1", "id": "34590", "machine": "1RB1RC_1LC0RC_0RA0LD_0LE---_0LF1LD_1LC1LE", "side": "R", "times": [103863, 101108], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "35160", "machine": "1RB0LE_0RC---_1RD0LA_1RE0RA_0LF1LD_1LC1RF", "side": "R", "times": [106551, 103012, 101293], "N": 2, "witnesses": [[0, 1, 0, 16], [0, 2, 1, 4], [1, 2, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "35167", "machine": "1RB1RD_0LC1RA_1LA1LC_1RA1LE_1RF0LD_---0RE", "side": "R", "times": [103163, 102962], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "35717", "machine": "1RB0LA_0RC0LE_0RD1RC_1LD1RE_1LA1RF_---0RB", "side": "L", "times": [104545, 101080], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "36364", "machine": "1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1RF", "side": "R", "times": [100343, 103728], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "36498", "machine": "1RB1RA_1LC0RC_---0LD_0LE0RF_1RE0RA_0LF1LB", "side": "L", "times": [107172, 106157], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "36670", "machine": "1RB0LF_1LC0LA_1RA0RD_---1RE_1LA1RC_0LB0RC", "side": "R", "times": [106401, 100334], "N": 1, "witnesses": [[0, 1, 1, 4603]]}
+{"format": "ctl-fool-v1", "id": "37222", "machine": "1RB0LB_0LC0RD_1LA1LB_0RE---_0RF1RD_1RB1RE", "side": "L", "times": [101233, 101232], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "37988", "machine": "1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RA---", "side": "R", "times": [106952, 106951], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "39050", "machine": "1RB0RE_1LC0LE_---1LD_1LE1LB_1RA0LF_0RD1LA", "side": "R", "times": [107172, 107184], "N": 1, "witnesses": [[0, 1, 0, 6]]}
+{"format": "ctl-fool-v1", "id": "40644", "machine": "1RB1LA_1LC0RA_0LF0LD_1RE1LD_1RE0RB_---0LC", "side": "L", "times": [102407, 102408], "N": 1, "witnesses": [[0, 1, 0, 2]]}
+{"format": "ctl-fool-v1", "id": "41157", "machine": "1RB1RC_1LC0LE_1RD1RC_1LB0RA_---0LF_1RD1LF", "side": "L", "times": [103496, 103526], "N": 1, "witnesses": [[0, 1, 1, 3]]}
+{"format": "ctl-fool-v1", "id": "41716", "machine": "1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_---1RA", "side": "R", "times": [103597, 103541], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "43527", "machine": "1RB---_1RC0LF_1RD1RD_1RE1RA_1LF0RC_1LC1LB", "side": "L", "times": [101527, 101529], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "44149", "machine": "1RB0LC_1LA0RD_1RA0LA_1RE1RD_1RA1RF_1LC---", "side": "R", "times": [100743, 105281], "N": 1, "witnesses": [[0, 1, 0, 36]]}
+{"format": "ctl-fool-v1", "id": "44742", "machine": "1RB1RD_1LC1RA_---1LD_1LE0RA_1LF0LE_0RB0LB", "side": "L", "times": [103510, 103509], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "45361", "machine": "1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC---", "side": "R", "times": [102018, 106800], "N": 1, "witnesses": [[0, 1, 0, 57]]}
+{"format": "ctl-fool-v1", "id": "45924", "machine": "1RB0LE_1RC1RE_0RD1RC_1LA0LB_1LF0RB_---1LD", "side": "L", "times": [106242, 100970], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "46435", "machine": "1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE", "side": "L", "times": [107140, 101686], "N": 1, "witnesses": [[0, 1, 1, 43]]}
+{"format": "ctl-fool-v1", "id": "46435", "machine": "1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE", "side": "R", "times": [107180, 107140], "N": 1, "witnesses": [[0, 1, 0, 54]]}
+{"format": "ctl-fool-v1", "id": "48788", "machine": "1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB", "side": "L", "times": [103405, 103407], "N": 1, "witnesses": [[0, 1, 1, 2639]]}
+{"format": "ctl-fool-v1", "id": "49413", "machine": "1RB---_0RC0LA_1LD0RB_1LE0LF_1RC1LF_0LC0LB", "side": "L", "times": [104882, 104832], "N": 1, "witnesses": [[0, 1, 0, 13]]}
+{"format": "ctl-fool-v1", "id": "49413", "machine": "1RB---_0RC0LA_1LD0RB_1LE0LF_1RC1LF_0LC0LB", "side": "R", "times": [101568, 101573], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "49956", "machine": "1RB0RF_1LC0RC_0LD1LC_1RE1LB_1RF---_1LE1RA", "side": "R", "times": [102918, 107477], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "50114", "machine": "1RB---_0RC1RD_1LA0LA_1LE0RB_1LF1LE_1LC0LD", "side": "L", "times": [102396, 102399], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "50372", "machine": "1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE", "side": "L", "times": [106608, 105424], "N": 1, "witnesses": [[0, 1, 1, 7]]}
+{"format": "ctl-fool-v1", "id": "50372", "machine": "1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE", "side": "R", "times": [107062, 107301, 106211], "N": 2, "witnesses": [[0, 1, 0, 6], [0, 2, 1, 397], [1, 2, 1, 6]]}
+{"format": "ctl-fool-v1", "id": "50436", "machine": "1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE0RF", "side": "R", "times": [100143, 105787], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "51276", "machine": "1RB0LF_1RC0RB_0RD0RA_1RE0LD_1LF---_1LA1LF", "side": "R", "times": [105239, 103112], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "52486", "machine": "1RB0LC_1RC1RA_0RD1LE_1RE1RF_1LC0RB_---1RD", "side": "L", "times": [101011, 103026, 103027], "N": 2, "witnesses": [[0, 1, 0, 8], [0, 2, 0, 3], [1, 2, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "52486", "machine": "1RB0LC_1RC1RA_0RD1LE_1RE1RF_1LC0RB_---1RD", "side": "R", "times": [101011, 104715], "N": 1, "witnesses": [[0, 1, 1, 9]]}
+{"format": "ctl-fool-v1", "id": "52677", "machine": "1RB1LA_1LC0RE_---0LD_1LA0LF_1RA1RE_1LA0LB", "side": "L", "times": [102543, 103885], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "53489", "machine": "1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC", "side": "L", "times": [103545, 101035], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "53489", "machine": "1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC", "side": "R", "times": [103545, 101477], "N": 1, "witnesses": [[0, 1, 1, 11]]}
+{"format": "ctl-fool-v1", "id": "54407", "machine": "1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC---", "side": "L", "times": [104946, 104944], "N": 1, "witnesses": [[0, 1, 1, 10]]}
+{"format": "ctl-fool-v1", "id": "54596", "machine": "1RB1RA_0LC0RA_1LF0LD_1LE0RC_1LB1LD_1RB---", "side": "L", "times": [101821, 106243], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "55861", "machine": "1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---", "side": "R", "times": [106659, 106666], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "56722", "machine": "1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1RE", "side": "L", "times": [101986, 101205], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "58767", "machine": "1RB0RF_1LC1RF_1RA0LD_0LC0RE_1LD---_0RC0RD", "side": "R", "times": [106088, 101552], "N": 1, "witnesses": [[0, 1, 0, 13]]}
+{"format": "ctl-fool-v1", "id": "59536", "machine": "1RB0RE_1LC0RE_1LA1LD_0LB1LF_1RC1RA_1LB---", "side": "L", "times": [100882, 105969], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "60274", "machine": "1RB1RE_0RC0RF_1LC1RD_1RA0LE_0RA0LD_0RA---", "side": "L", "times": [104224, 101487, 104233, 104221], "N": 3, "witnesses": [[0, 1, 1, 2711], [0, 2, 0, 2726], [0, 3, 0, 2824], [1, 2, 0, 2717], [1, 3, 0, 2741], [2, 3, 1, 2691]]}
+{"format": "ctl-fool-v1", "id": "60424", "machine": "1RB1LF_1RC1RB_1RD0RB_0LE0LF_---1LD_0LE1LA", "side": "L", "times": [100440, 100031], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "60575", "machine": "1RB0RA_1RC1RD_1LD1LB_0RF1LE_1LE0LC_---1RA", "side": "R", "times": [101337, 100444], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "63327", "machine": "1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1RF", "side": "R", "times": [101075, 101164], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "63822", "machine": "1RB1RD_0LC0LB_0RE0LD_1LB0RB_1RF---_0RA0RC", "side": "R", "times": [104589, 103624], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "64598", "machine": "1RB0LD_1RC0RD_1LA0RC_1RE1LB_1LF0LA_---0LE", "side": "R", "times": [101380, 101385], "N": 1, "witnesses": [[0, 1, 0, 7]]}
+{"format": "ctl-fool-v1", "id": "65826", "machine": "1RB0RC_0RC1RC_0LD0RA_1LE0LF_0LA1LC_---1LA", "side": "L", "times": [104555, 104110], "N": 1, "witnesses": [[0, 1, 0, 2]]}
+{"format": "ctl-fool-v1", "id": "65987", "machine": "1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RA1LB", "side": "L", "times": [101888, 100821], "N": 1, "witnesses": [[0, 1, 1, 20]]}
+{"format": "ctl-fool-v1", "id": "66567", "machine": "1RB0LB_1RC1LD_1LD0RD_1LE0RC_1LF---_0LA1RF", "side": "L", "times": [106746, 105930], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "66813", "machine": "1RB1LC_1RC0RF_1RD0LB_1RE0LD_1LF---_0RA1LA", "side": "R", "times": [103375, 103378], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "67840", "machine": "1RB1RE_1LC0RA_1LD1LB_1LE0LF_1LA0LB_1LB---", "side": "L", "times": [104240, 103470], "N": 1, "witnesses": [[0, 1, 1, 31]]}
+{"format": "ctl-fool-v1", "id": "68184", "machine": "1RB0LF_1LC0RE_0LD1LC_1LA---_0RB1RA_0LE1LF", "side": "L", "times": [100947, 107478], "N": 1, "witnesses": [[0, 1, 1, 3]]}
+{"format": "ctl-fool-v1", "id": "68273", "machine": "1RB1LD_0RC0RF_1LC0LA_0LE1LD_1LA---_0RB0LF", "side": "R", "times": [101154, 100209], "N": 1, "witnesses": [[0, 1, 0, 405]]}
+{"format": "ctl-fool-v1", "id": "68358", "machine": "1RB1RF_0RC0LB_1LD1RE_1LB1RF_---0RF_1RD0RA", "side": "L", "times": [104190, 102193], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "69308", "machine": "1RB1RE_1LC0RA_---1LD_1LA0LF_0LB0LC_1RB0LB", "side": "L", "times": [102102, 107045], "N": 1, "witnesses": [[0, 1, 0, 2]]}
+{"format": "ctl-fool-v1", "id": "69308", "machine": "1RB1RE_1LC0RA_---1LD_1LA0LF_0LB0LC_1RB0LB", "side": "R", "times": [102111, 107030], "N": 1, "witnesses": [[0, 1, 1, 1153]]}
+{"format": "ctl-fool-v1", "id": "69753", "machine": "1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RB---", "side": "R", "times": [102030, 104557], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "69875", "machine": "1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_---0LD", "side": "L", "times": [103568, 107161], "N": 1, "witnesses": [[0, 1, 0, 11]]}
+{"format": "ctl-fool-v1", "id": "71252", "machine": "1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB", "side": "L", "times": [103548, 103917], "N": 1, "witnesses": [[0, 1, 0, 9]]}
+{"format": "ctl-fool-v1", "id": "71372", "machine": "1RB0LC_1LA1RF_1LD0LE_1RE0RA_1LC0RD_0RE---", "side": "R", "times": [103747, 105710], "N": 1, "witnesses": [[0, 1, 0, 10]]}
+{"format": "ctl-fool-v1", "id": "72026", "machine": "1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF", "side": "L", "times": [100646, 100645, 102696], "N": 2, "witnesses": [[0, 1, 0, 3], [0, 2, 0, 58], [1, 2, 0, 53]]}
+{"format": "ctl-fool-v1", "id": "72026", "machine": "1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF", "side": "R", "times": [100645, 102696], "N": 1, "witnesses": [[0, 1, 1, 2462]]}
+{"format": "ctl-fool-v1", "id": "75094", "machine": "1RB1RF_1RC0RA_1LD1RE_1LE0LE_0RA0LD_0RB---", "side": "L", "times": [102886, 102658], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "75665", "machine": "1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD", "side": "L", "times": [101281, 101277, 103227], "N": 2, "witnesses": [[0, 1, 1, 1], [0, 2, 1, 1], [1, 2, 1, 9]]}
+{"format": "ctl-fool-v1", "id": "75665", "machine": "1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD", "side": "R", "times": [105473, 101280], "N": 1, "witnesses": [[0, 1, 1, 9]]}
+{"format": "ctl-fool-v1", "id": "78071", "machine": "1RB1LC_1RC---_1LD1LC_1RE0LC_1RF0RE_1RA0RD", "side": "R", "times": [100162, 102931], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "78424", "machine": "1RB1LA_1LA0RC_1RD1RC_1LE0RC_---0LF_1LE0LA", "side": "L", "times": [100149, 100148], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "82139", "machine": "1RB1LC_1LA0RD_1LA0LA_---1RE_1RB0RF_1RC0RA", "side": "R", "times": [100847, 100850], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "82729", "machine": "1RB1LE_1RC1RF_0RD0LB_1LD0RA_0LA0LE_0RC---", "side": "R", "times": [103135, 105724], "N": 1, "witnesses": [[0, 1, 0, 284]]}
+{"format": "ctl-fool-v1", "id": "83065", "machine": "1RB0LC_1RC0RC_1LD0RB_1LA0LE_1LD1LF_1LD---", "side": "L", "times": [101718, 107171], "N": 1, "witnesses": [[0, 1, 0, 2804]]}
+{"format": "ctl-fool-v1", "id": "83189", "machine": "1RB0LF_1LC1RC_0RA0LD_0LE1RE_0RF0LC_1RC---", "side": "L", "times": [102513, 102514], "N": 1, "witnesses": [[0, 1, 1, 5]]}
+{"format": "ctl-fool-v1", "id": "83242", "machine": "1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD1RF", "side": "R", "times": [101685, 107254], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "83770", "machine": "1RB---_1RC1RF_1LD1RA_1LB0LE_1LF1LF_0RB0LD", "side": "R", "times": [105736, 100135], "N": 1, "witnesses": [[0, 1, 1, 3]]}
+{"format": "ctl-fool-v1", "id": "85142", "machine": "1RB0RA_0RC0RE_1LD1LF_1LE0LC_1RA0LD_0RA---", "side": "L", "times": [105649, 104089], "N": 1, "witnesses": [[0, 1, 1, 23]]}
+{"format": "ctl-fool-v1", "id": "87199", "machine": "1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD", "side": "R", "times": [104212, 104219], "N": 1, "witnesses": [[0, 1, 0, 2721]]}
+{"format": "ctl-fool-v1", "id": "88925", "machine": "1RB1RF_1RC1LC_1LD0LE_---1LE_1RF0LB_0RA1RE", "side": "L", "times": [103969, 103967], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "90097", "machine": "1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA", "side": "L", "times": [101661, 101660, 103552], "N": 2, "witnesses": [[0, 1, 0, 1482], [0, 2, 1, 206], [1, 2, 1, 207]]}
+{"format": "ctl-fool-v1", "id": "90097", "machine": "1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA", "side": "R", "times": [102067, 103552, 102049], "N": 2, "witnesses": [[0, 1, 1, 40], [0, 2, 0, 4], [1, 2, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "91503", "machine": "1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC", "side": "L", "times": [101048, 101047], "N": 1, "witnesses": [[0, 1, 1, 41]]}
+{"format": "ctl-fool-v1", "id": "91503", "machine": "1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC", "side": "R", "times": [104800, 100502], "N": 1, "witnesses": [[0, 1, 1, 3785]]}
+{"format": "ctl-fool-v1", "id": "92170", "machine": "1RB1RD_1LC0RF_1LD0LB_1RE0RB_---1RA_0LA1RC", "side": "L", "times": [100381, 100378, 100392], "N": 2, "witnesses": [[0, 1, 1, 3], [0, 2, 1, 3], [1, 2, 0, 17]]}
+{"format": "ctl-fool-v1", "id": "92948", "machine": "1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF", "side": "L", "times": [106902, 107063], "N": 1, "witnesses": [[0, 1, 0, 1282]]}
+{"format": "ctl-fool-v1", "id": "95916", "machine": "1RB0LE_0RC0RD_1LC0RB_0RE1RD_1LF1LE_0LA---", "side": "R", "times": [105287, 100210, 107194], "N": 2, "witnesses": [[0, 1, 1, 24], [0, 2, 0, 2746], [1, 2, 1, 11]]}
+{"format": "ctl-fool-v1", "id": "97431", "machine": "1RB1LD_1LC0RE_1LA1RC_0LC0LA_0RF0RC_---0RB", "side": "R", "times": [100160, 100159], "N": 1, "witnesses": [[0, 1, 0, 5]]}
+{"format": "ctl-fool-v1", "id": "97939", "machine": "1RB1LF_0RC1RC_1LD0RD_0LE0LA_1RA0LB_---1LD", "side": "L", "times": [104224, 104712], "N": 1, "witnesses": [[0, 1, 0, 45]]}
+{"format": "ctl-fool-v1", "id": "98995", "machine": "1RB0RE_1RC1RE_1LD1LC_0RB0LC_1RF0RB_---1RA", "side": "L", "times": [103011, 105718], "N": 1, "witnesses": [[0, 1, 0, 2692]]}
+{"format": "ctl-fool-v1", "id": "99198", "machine": "1RB1LE_1RC1LF_0RD1RD_1LE0RE_0LA0LB_---1LE", "side": "L", "times": [102324, 102320], "N": 1, "witnesses": [[0, 1, 1, 413]]}
+{"format": "ctl-fool-v1", "id": "99198", "machine": "1RB1LE_1RC1LF_0RD1RD_1LE0RE_0LA0LB_---1LE", "side": "R", "times": [102865, 103748], "N": 1, "witnesses": [[0, 1, 1, 77]]}
+{"format": "ctl-fool-v1", "id": "99431", "machine": "1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1LF", "side": "L", "times": [104715, 101260], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "100726", "machine": "1RB0LE_1RC---_0RD0RE_1LE0RB_0LA0LF_0RC0LD", "side": "R", "times": [103131, 107303], "N": 1, "witnesses": [[0, 1, 1, 45]]}
+{"format": "ctl-fool-v1", "id": "103399", "machine": "1RB1LE_0RC0RA_0RD1RF_1LD1LA_0LA0LE_0LB---", "side": "R", "times": [104758, 104757], "N": 1, "witnesses": [[0, 1, 0, 218]]}
+{"format": "ctl-fool-v1", "id": "105737", "machine": "1RB1RD_1LC0LE_1RA0LB_1RB---_0LF0RC_0RA1LE", "side": "R", "times": [101229, 101228], "N": 1, "witnesses": [[0, 1, 0, 70]]}
+{"format": "ctl-fool-v1", "id": "107208", "machine": "1RB1RE_1LC0RA_0RD1LB_---1RC_1LF1RE_0LB0LE", "side": "L", "times": [100796, 103738], "N": 1, "witnesses": [[0, 1, 0, 8]]}
+{"format": "ctl-fool-v1", "id": "107208", "machine": "1RB1RE_1LC0RA_0RD1LB_---1RC_1LF1RE_0LB0LE", "side": "R", "times": [107338, 100795, 106360], "N": 2, "witnesses": [[0, 1, 1, 1], [0, 2, 1, 1], [1, 2, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "107251", "machine": "1RB1LC_1LA0RE_0LD---_1LB1LD_1RB1RF_0LA0RB", "side": "L", "times": [103491, 103492, 102747], "N": 2, "witnesses": [[0, 1, 1, 3], [0, 2, 0, 3], [1, 2, 0, 30]]}
+{"format": "ctl-fool-v1", "id": "107251", "machine": "1RB1LC_1LA0RE_0LD---_1LB1LD_1RB1RF_0LA0RB", "side": "R", "times": [103491, 100464], "N": 1, "witnesses": [[0, 1, 1, 2326]]}
+{"format": "ctl-fool-v1", "id": "108051", "machine": "1RB0LF_1RC0LB_1RD1RB_1RE1RF_1LA---_0RC1LA", "side": "R", "times": [101667, 103305], "N": 1, "witnesses": [[0, 1, 0, 2]]}
+{"format": "ctl-fool-v1", "id": "110453", "machine": "1RB0LC_1LC0RE_1LD1LC_1LA1RD_1RF1RB_---0RB", "side": "L", "times": [103566, 103377], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "110453", "machine": "1RB0LC_1LC0RE_1LD1LC_1LA1RD_1RF1RB_---0RB", "side": "R", "times": [103566, 103376], "N": 1, "witnesses": [[0, 1, 0, 4]]}
+{"format": "ctl-fool-v1", "id": "110862", "machine": "1RB1RF_1LC1RD_1RA1LD_1RE0LA_---0RC_0LC1RB", "side": "R", "times": [101527, 105536], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "111009", "machine": "1RB0LB_1RC1LC_1LD1RE_---0LA_1LE0RF_1RA0LF", "side": "R", "times": [104037, 105752], "N": 1, "witnesses": [[0, 1, 0, 15]]}
+{"format": "ctl-fool-v1", "id": "111043", "machine": "1RB0RA_1RC0RF_1RD1LE_1RE---_1LF1LE_1RA0LE", "side": "R", "times": [107023, 104188], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "111805", "machine": "1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE", "side": "L", "times": [106811, 105794], "N": 1, "witnesses": [[0, 1, 1, 16]]}
+{"format": "ctl-fool-v1", "id": "111805", "machine": "1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE", "side": "R", "times": [106811, 105795, 105794], "N": 2, "witnesses": [[0, 1, 0, 8], [0, 2, 0, 9], [1, 2, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "113170", "machine": "1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC", "side": "L", "times": [100853, 100852], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "113170", "machine": "1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC", "side": "R", "times": [103409, 101246, 103410, 101639], "N": 3, "witnesses": [[0, 1, 0, 1], [0, 2, 0, 260], [0, 3, 1, 19], [1, 2, 0, 2049], [1, 3, 1, 1], [2, 3, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "113619", "machine": "1RB1RD_0LC1RA_0RA1LC_1RA1LE_1RF0LD_---0RE", "side": "R", "times": [101689, 101930, 106745], "N": 2, "witnesses": [[0, 1, 0, 1], [0, 2, 1, 38], [1, 2, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "113677", "machine": "1RB0LE_1RC---_1RD1RE_1LA0RF_0RC0LA_0LC0RB", "side": "L", "times": [104175, 104174], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "116372", "machine": "1RB0LF_1RC1RB_0RD0RC_1LE1LF_1LD---_0LB1LA", "side": "L", "times": [100538, 106557], "N": 1, "witnesses": [[0, 1, 0, 252]]}
+{"format": "ctl-fool-v1", "id": "116372", "machine": "1RB0LF_1RC1RB_0RD0RC_1LE1LF_1LD---_0LB1LA", "side": "R", "times": [104914, 105588], "N": 1, "witnesses": [[0, 1, 1, 21]]}
+{"format": "ctl-fool-v1", "id": "116538", "machine": "1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF", "side": "L", "times": [102668, 100973], "N": 1, "witnesses": [[0, 1, 0, 28]]}
+{"format": "ctl-fool-v1", "id": "117546", "machine": "1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD0RF", "side": "R", "times": [101748, 104941], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "120990", "machine": "1RB0RC_1LC0RB_1RE1LD_0LB0LF_---0RA_1LB1LD", "side": "L", "times": [106862, 100882], "N": 1, "witnesses": [[0, 1, 1, 28]]}
+{"format": "ctl-fool-v1", "id": "120990", "machine": "1RB0RC_1LC0RB_1RE1LD_0LB0LF_---0RA_1LB1LD", "side": "R", "times": [107127, 100884, 100883], "N": 2, "witnesses": [[0, 1, 0, 1], [0, 2, 0, 28], [1, 2, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "121862", "machine": "1RB0RE_1RC0RC_1LD---_0LB1LE_1RF0LD_1RA1RF", "side": "R", "times": [106302, 107378], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "123029", "machine": "1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB0LF", "side": "L", "times": [105640, 106907], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "123390", "machine": "1RB0RE_1LC0RA_1RE1LD_0LB0LF_1RA1RA_0LD---", "side": "L", "times": [102331, 102332], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "124153", "machine": "1RB0LC_1LA1RD_1LA1LF_0RE---_1RA1RE_0RB0LA", "side": "L", "times": [100789, 102994], "N": 1, "witnesses": [[0, 1, 1, 4584]]}
+{"format": "ctl-fool-v1", "id": "124153", "machine": "1RB0LC_1LA1RD_1LA1LF_0RE---_1RA1RE_0RB0LA", "side": "R", "times": [100789, 100790, 105294], "N": 2, "witnesses": [[0, 1, 1, 3], [0, 2, 0, 3], [1, 2, 0, 30]]}
+{"format": "ctl-fool-v1", "id": "126070", "machine": "1RB1LB_1RC1LD_1LA1RE_1RD0LA_0RB0RF_0RA---", "side": "L", "times": [103770, 102486], "N": 1, "witnesses": [[0, 1, 0, 10]]}
+{"format": "ctl-fool-v1", "id": "126123", "machine": "1RB0RB_1LC---_0LA1LD_1RE0LC_1RF1RE_1RA0RD", "side": "R", "times": [102147, 107444], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "127566", "machine": "1RB0LD_0RC0LE_1RD1RA_0RE1RF_1LF0RC_0LA---", "side": "R", "times": [100810, 100807], "N": 1, "witnesses": [[0, 1, 0, 50]]}
+{"format": "ctl-fool-v1", "id": "127908", "machine": "1RB1LB_1LC0LD_---1LD_1RE0LA_0RF1RD_1RA1RE", "side": "L", "times": [105630, 104447], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "127983", "machine": "1RB1RD_1LC0RE_1LD1LC_1RA0LB_0RD0RF_0LC---", "side": "R", "times": [100664, 105373], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "128933", "machine": "1RB0LF_1LC0RD_1LA1LC_---0RE_0RB1RA_1LC1LF", "side": "R", "times": [105666, 105665, 105667], "N": 2, "witnesses": [[0, 1, 1, 3], [0, 2, 0, 2], [1, 2, 0, 24]]}
+{"format": "ctl-fool-v1", "id": "129533", "machine": "1RB0RE_1LC1LF_1RA1LD_0LB---_1RF1LE_0LB0RA", "side": "L", "times": [104114, 104905], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "129771", "machine": "1RB0LF_0LC0RE_0RA1LD_1LB0LD_0RA1RC_1LA---", "side": "R", "times": [101617, 106376], "N": 1, "witnesses": [[0, 1, 1, 3984]]}
+{"format": "ctl-fool-v1", "id": "132148", "machine": "1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB", "side": "L", "times": [100597, 100592], "N": 1, "witnesses": [[0, 1, 1, 467]]}
+{"format": "ctl-fool-v1", "id": "132148", "machine": "1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB", "side": "R", "times": [100592, 101176], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "132972", "machine": "1RB0LD_0RC1RA_1RD1RB_1RE1LE_1LF0LA_---1LA", "side": "L", "times": [103039, 100057], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "132972", "machine": "1RB0LD_0RC1RA_1RD1RB_1RE1LE_1LF0LA_---1LA", "side": "R", "times": [100054, 100062], "N": 1, "witnesses": [[0, 1, 0, 636]]}
+{"format": "ctl-fool-v1", "id": "135173", "machine": "1RB0RE_1LC---_0RA0LD_1LC1LD_1RF0LA_1RC1RE", "side": "R", "times": [103410, 102266], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "135376", "machine": "1RB1RD_1LC0RD_1RF1RB_1LE0RA_0LB0LE_---0RC", "side": "L", "times": [106202, 104090], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "137865", "machine": "1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE", "side": "L", "times": [103406, 100824], "N": 1, "witnesses": [[0, 1, 0, 5]]}
+{"format": "ctl-fool-v1", "id": "137865", "machine": "1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE", "side": "R", "times": [103607, 100824], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "138104", "machine": "1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RD1LB", "side": "L", "times": [100464, 103862], "N": 1, "witnesses": [[0, 1, 1, 20]]}
+{"format": "ctl-fool-v1", "id": "139315", "machine": "1RB1RE_1LC0LD_1RA0LD_1LA1LB_0RC1RF_1RC---", "side": "R", "times": [103499, 104646], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "139893", "machine": "1RB0LF_1RC1RB_1RD0RA_1RE0RE_1LF---_0LD1LA", "side": "R", "times": [106247, 106250], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "140963", "machine": "1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB", "side": "L", "times": [103780, 100250], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "141118", "machine": "1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RA---_1RB1LF", "side": "L", "times": [103884, 103855], "N": 1, "witnesses": [[0, 1, 0, 2]]}
+{"format": "ctl-fool-v1", "id": "141594", "machine": "1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF", "side": "L", "times": [100196, 102053], "N": 1, "witnesses": [[0, 1, 1, 3]]}
+{"format": "ctl-fool-v1", "id": "142609", "machine": "1RB0RA_1LC0RA_0LF0LD_1LE---_0LC0LB_1LA0RE", "side": "L", "times": [106175, 106174], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "144438", "machine": "1RB1LE_1LC1RE_1LE1LD_1LC0LA_1RF0LA_---0RA", "side": "R", "times": [104998, 102139], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "147101", "machine": "1RB0LF_0LC1LB_0RD1LA_1RE0RA_---1RD_1RC1LF", "side": "L", "times": [102891, 105166], "N": 1, "witnesses": [[0, 1, 1, 3]]}
+{"format": "ctl-fool-v1", "id": "147101", "machine": "1RB0LF_0LC1LB_0RD1LA_1RE0RA_---1RD_1RC1LF", "side": "R", "times": [102891, 106725], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "147121", "machine": "1RB1LC_1LA---_1LD0LA_1RE0LE_0RF1RE_1LB1RD", "side": "L", "times": [103445, 102002], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "147183", "machine": "1RB1RF_1LC0RB_1RD0LC_1LE1RA_0RC1LB_---1RE", "side": "R", "times": [105413, 105414], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "147335", "machine": "1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA", "side": "R", "times": [101538, 101533], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "147851", "machine": "1RB1RA_1RC1LB_1LD0RA_---0LE_1LC0LF_1RE0LB", "side": "L", "times": [103896, 102976], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "149506", "machine": "1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC", "side": "L", "times": [107178, 106163], "N": 1, "witnesses": [[0, 1, 1, 1835]]}
+{"format": "ctl-fool-v1", "id": "149707", "machine": "1RB1RF_1LC1LF_0RE1LD_0LB1LD_---1RC_1RA0RD", "side": "R", "times": [103807, 103806], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "151599", "machine": "1RB1RE_1RC0LD_1LB---_1RA1LD_1RA0RF_1RE0LC", "side": "L", "times": [100165, 103403], "N": 1, "witnesses": [[0, 1, 1, 130]]}
+{"format": "ctl-fool-v1", "id": "151599", "machine": "1RB1RE_1RC0LD_1LB---_1RA1LD_1RA0RF_1RE0LC", "side": "R", "times": [100168, 103374], "N": 1, "witnesses": [[0, 1, 0, 130]]}
+{"format": "ctl-fool-v1", "id": "152404", "machine": "1RB0LD_1LC0RE_---1LD_1LE1LA_1RA0LF_1LC1RE", "side": "R", "times": [100146, 100231], "N": 1, "witnesses": [[0, 1, 0, 57]]}
+{"format": "ctl-fool-v1", "id": "152969", "machine": "1RB0RE_1LC1RD_1LA0LC_0RA1RF_1RD0LB_1RA---", "side": "L", "times": [100793, 107428], "N": 1, "witnesses": [[0, 1, 0, 3115]]}
+{"format": "ctl-fool-v1", "id": "154458", "machine": "1RB0LB_1RC1LE_1LD0RF_---1LB_0LA0LC_1LB1RA", "side": "R", "times": [103038, 100724, 102991], "N": 2, "witnesses": [[0, 1, 0, 4], [0, 2, 0, 131], [1, 2, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "154700", "machine": "1RB1RE_0LC1RF_---1LD_1LE0LD_1LA1LB_1RF0RA", "side": "L", "times": [105934, 102087], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "155803", "machine": "1RB1RA_1RC0RF_1RD0RD_1LE---_0LC1LF_1RA0LE", "side": "R", "times": [103677, 107164], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "157488", "machine": "1RB1LD_1RC1RF_1LA1RD_1RE0LB_---0RA_0LA1RC", "side": "R", "times": [101631, 101150], "N": 1, "witnesses": [[0, 1, 0, 1]]}
+{"format": "ctl-fool-v1", "id": "157718", "machine": "1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC", "side": "R", "times": [100078, 107117], "N": 1, "witnesses": [[0, 1, 1, 1]]}
+{"format": "ctl-fool-v1", "id": "159355", "machine": "1RB1LA_0LC0RE_1LD1LB_1RE1LF_1RC0RA_0RC---", "side": "L", "times": [100784, 102887], "N": 1, "witnesses": [[0, 1, 1, 3]]}
+{"format": "ctl-fool-v1", "id": "159355", "machine": "1RB1LA_0LC0RE_1LD1LB_1RE1LF_1RC0RA_0RC---", "side": "R", "times": [105353, 107301], "N": 1, "witnesses": [[0, 1, 1, 4]]}
+{"format": "ctl-fool-v1", "id": "160345", "machine": "1RB0LE_0RC1RA_1RD0RF_0LE1LD_1RA1LC_---0RE", "side": "R", "times": [103679, 101437], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "164391", "machine": "1RB1LD_1RC0LA_0RD1RB_1RE0RF_0LA1LE_---0RA", "side": "R", "times": [106251, 100498], "N": 1, "witnesses": [[0, 1, 1, 2]]}
+{"format": "ctl-fool-v1", "id": "166072", "machine": "1RB0LD_0RC---_0LD0RF_1LE1LD_0LA0RD_0RB1RA", "side": "R", "times": [100374, 100372], "N": 1, "witnesses": [[0, 1, 0, 6]]}
+{"format": "ctl-fool-v1", "id": "166535", "machine": "1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA", "side": "L", "times": [103834, 101909, 101914], "N": 2, "witnesses": [[0, 1, 1, 10], [0, 2, 1, 10], [1, 2, 0, 9]]}
+{"format": "ctl-fool-v1", "id": "166700", "machine": "1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB", "side": "L", "times": [102596, 102594], "N": 1, "witnesses": [[0, 1, 1, 10]]}
+{"format": "ctl-fool-v1", "id": "167198", "machine": "1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_---0RE", "side": "R", "times": [106788, 104871], "N": 1, "witnesses": [[0, 1, 0, 1529]]}
+{"format": "ctl-fool-v1", "id": "172963", "machine": "1RB1RD_1LC0LC_0RD0LB_1RF0LE_0RD---_0RA1RC", "side": "R", "times": [104988, 106899], "N": 1, "witnesses": [[0, 1, 0, 1693]]}
+{"format": "ctl-fool-v1", "id": "173433", "machine": "1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD", "side": "R", "times": [102115, 107224], "N": 1, "witnesses": [[0, 1, 0, 6]]}
+{"format": "ctl-fool-v1", "id": "174142", "machine": "1RB0LC_1LC0RF_1LD1RC_1LA0RE_1LB1RD_---0RD", "side": "L", "times": [104218, 104226, 104223], "N": 2, "witnesses": [[0, 1, 0, 3], [0, 2, 1, 6], [1, 2, 0, 46]]}
+{"format": "ctl-fool-v1", "id": "175626", "machine": "1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RA---", "side": "R", "times": [103296, 102817], "N": 1, "witnesses": [[0, 1, 0, 3]]}
+{"format": "ctl-fool-v1", "id": "176216", "machine": "1RB1LD_0LC1RC_1RA1RD_1LE0RB_---1LF_0LC0LA", "side": "R", "times": [102609, 102608], "N": 1, "witnesses": [[0, 1, 1, 19]]}
+{"format": "ctl-fool-v1", "id": "179721", "machine": "1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA", "side": "L", "times": [106432, 103080], "N": 1, "witnesses": [[0, 1, 1, 1658]]}
+{"format": "ctl-fool-v1", "id": "180047", "machine": "1RB1LD_0RC1LE_1RD0LA_1RE0RF_1LF0LC_---1LB", "side": "R", "times": [104742, 105032], "N": 1, "witnesses": [[0, 1, 0, 7]]}
+{"format": "ctl-fool-v1", "id": "180739", "machine": "1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD", "side": "L", "times": [105130, 106607], "N": 1, "witnesses": [[0, 1, 1, 1]]}

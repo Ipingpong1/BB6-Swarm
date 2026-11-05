@@ -12,11 +12,13 @@ checkers below decide validity.
 | `check_ctl.py` | `ctl-macro-v1` | k-cell macro blocks at fixed absolute positions, left DFA (reads from the left end), right DFA (reads from the right end), accepted set of (left state, TM state, head side, head block, right state). Checks HALT exclusion, closure under macro steps (including the "word ends, extend by a 0-block" cases), START membership after an optional simulated prefix of T0 steps. Conditions are exact (iff) over reachable DFA states. The full semantics and soundness argument are in the docstring. |
 | `check_wctl.py` | `wctl-macro-v1` | Same, plus integer weights on DFA transitions and a weight-sum interval per accepted tuple (macro-block generalisation of MITM-WFAR). Uses exact per-state weight ranges (Bellman-Ford, ±inf on cycles); conditions are sufficient. |
 | `check_lb.py` | `ctl-lb-v1` | **Impossibility** certificates, never a decision: "no closed language containing the configuration at step T0 whose left (right) automaton, DFA or NFA, has <= N states" (k = 1; with fields `k`, `grid`: no ctl-macro-v1 certificate with that block grid and a <= N-state DFA on that side). Re-simulates T0 steps, checks the run w^e on the tape (strictly on the claimed side, inside every representing word), N <= e (or the number of complete lcm(|w|,k)-periods), a witness for every d <= N, and that every witness configuration (run pumped to e+t*d or e-d copies) halts after exactly the claimed number of steps. The pumping-lemma argument is in the docstring. |
+| `check_fool.py` | `ctl-fool-v1`, `ctl-fool-v2` | **Impossibility** certificates (fooling sets), never a decision: "no closed language containing the configuration at step min(times) whose left (right) automaton, DFA or NFA, has <= N states" (k = 1; scanned cell part of the rest). v1: n reachable configurations, every pair has a halting CROSSING (side part of one + rest of the other); v2: vertices are CUTS (configuration, j cells left of the head) and the splices are prefix(a) + rest(b), which includes removals and t-fold duplications within one configuration (so v2 subsumes the pumping bounds of ctl-lb-v1). Re-simulates every configuration, rebuilds every splice, checks that it halts after exactly the claimed steps and that every pair is covered. Argument in the docstring. |
 
 ```bash
 python3 tools_s2/check_ctl.py CERT.json            # or: --jsonl FILE.jsonl
 python3 tools_s2/check_wctl.py CERT.json
 python3 tools_s2/check_lb.py --jsonl analysis/s2/lb/lb_fragile_1e6.jsonl
+python3 tools_s2/check_fool.py --jsonl analysis/s2/fool/fool_best.jsonl
 ```
 
 How the checkers were tested:
@@ -31,6 +33,10 @@ How the checkers were tested:
   checked against valid ctl-macro-v1 certificates (pumped configurations predicted to be in L must stay
   in L and never halt). `test_lb_consistency.py`: bounds vs certificates on the same machines (so far
   vacuous: random certifiable machines have no halting pumps).
+- `test_check_fool.py`: mutation test for check_fool (v1 and v2); every accepted mutant re-verified
+  with an independent list-based simulator (all genuinely valid: e.g. a duplication far from the
+  halting region halts at the same step). `test_fool_consistency.py`: fooling bounds vs SAT
+  certificates on the same random machines (non-vacuous: bound = certificate size - 1 occurs).
 
 ## Search (untrusted)
 
@@ -43,6 +49,7 @@ How the checkers were tested:
 | `cegar.py`, `cegar_sweep.py` | Counterexample-guided left-DFA learning (shortest abstract counterexample → separation pair → smallest consistent DFA by SAT). |
 | `shape_dfa.py`, `shape2_dfa.py`, `shape_sweep.py` | Left DFA from observed tape shapes (trie of RLE tokens from the far-left end; shape2: periods <= 10 and repeated token groups), completed by `pds_complete`. `shape_sweep.py [--nested]` runs it over a list. |
 | `lbpump.c`, `lbpumpk.c`, `lb_export.py` | Search for `ctl-lb-v1` lower bounds (cell level / block size k); export to JSON for `check_lb.py`. |
+| `fool.c`, `foolcut.c`, `fool_export.py` | Search for fooling-set bounds: sample reachable configurations, compute all crossings (fool.c) or all splices of cuts (foolcut.c), exact maximum clique (branch and bound with colouring bound, node limit) of the "some splice halts" graph; export to `ctl-fool-v1` / `ctl-fool-v2`. |
 
 ## Diagnostics (no claims)
 
