@@ -294,7 +294,9 @@ lower-bound certificates is not a NONHALT verdict and my audit regex does not ac
 ### s4 lower-bound certificates replayed with s4's own checker (08:25)
 `analysis/s4_certs/127123_nohalt_before_1.7e369.json.gz`: 4/4 rules verified, "NO-HALT-BEFORE 1.73326e369
 steps" (2,652,952 loops replayed). These are lower bounds, not NONHALT claims; my audit regex treats
-NO-HALT-BEFORE as non-acceptance. 155226 (1.9e79981) replay running in the background.
+NO-HALT-BEFORE as non-acceptance. 155226 (1.9e79981): 2/2 rules verified, NO-HALT-BEFORE 1.90259e79981 (6,008,771 loops).
+101957 (8.4e61154): 6/6 rules verified, NO-HALT-BEFORE 8.35537e61154 (148,527 loops). All three are
+lower bounds only; none is a NONHALT claim.
 
 ## Audit log
 
