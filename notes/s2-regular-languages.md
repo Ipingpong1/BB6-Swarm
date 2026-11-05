@@ -280,3 +280,15 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - Useful to other sessions (s3/s4/s5/s6): each halting pump is an explicit nearby halting
   configuration that any candidate invariant must exclude; the table lists run offset, period,
   exponent, pump and halting step.
+
+### 07:55-08:00 -- normalisation caveat removed at small sizes; a counting correction
+- `find_ctl_sat.py --no-normalize` (sweep.py `--no-normalize`): no d(0,0)=0 assumption, the
+  empty-side extension cases are encoded explicitly.  Completeness vs exhaustive enumeration over ALL
+  DFAs (no normalisation): 250 random cases, 218 both-found / 32 neither / 0 mismatches.
+  **A_unnorm: k=1 (3,3), (4,4); k=2 (2,2), (3,3) both sides; k=3 (2,2) both sides: UNSAT on all 608**
+  (no timeouts) -> for these sizes the normalisation caveat is gone.  soundA_unnorm: 0 certificates.
+- Correction: analysis/s2/sound_all.txt has 6,089 entries but **6,010 distinct machines** (different
+  holdouts can yield the same cut-off machine).  Earlier lines saying "6,089 halting machines" mean
+  6,089 entries / 6,010 distinct machines.  The s8 strong set has 824 entries, all distinct.
+- pump.c label fix: absolute mode printed the list entry instead of the target exponent (results were
+  right, labels wrong); restarted the absolute-mode run on the 421 robust machines.
