@@ -111,6 +111,21 @@ Independent of the 2^28-2^31 features used for the families. `tokens@2^36` = num
 
 ## Label reliability checks
 
+**At a glance** (per family: phase-level verdict from 2^32 shape-change traces — `collatz` = constant non-integer stage ratio, `clean` = integer ratio / steady increment / integer coordinate rule, `irregular`, `unknown` = too few stages or one running countdown; `sibling conflict` = family differs from at least one same-table sibling in the same late regime; `multi-rule` = several frequent sweep steps with different ratios):
+
+| family | machines | phase collatz | phase clean | phase irregular | phase unknown | sibling conflict | multi-rule |
+|---|---|---|---|---|---|---|---|
+| F1-cryptid-like | 78 | 25 | 0 | 34 | 19 | 5 | 5 |
+| F2-exponential-counter | 99 | 0 | 8 | 37 | 54 | 8 | 13 |
+| F3-log-counter | 89 | 0 | 0 | 12 | 77 | 1 | 2 |
+| F4-drifting-engine | 8 | 0 | 0 | 0 | 8 | 2 | 0 |
+| F5-cubic-multicounter | 45 | 0 | 2 | 30 | 13 | 2 | 14 |
+| F6-bouncer-like | 49 | 0 | 2 | 16 | 31 | 10 | 6 |
+| F7-list-of-counters | 207 | 1 | 3 | 32 | 171 | 16 | 10 |
+| F8-irregular-sweeper | 33 | 0 | 0 | 1 | 32 | 11 | 0 |
+
+Reading: of F1's phase-collatz members, 14 were moved into F1 *by* this check (circular); of the 64 original F1 members only 11 are confirmed at the phase level (incl. 2 of the 3 known Cryptids; the third, 166535, reads irregular). For most other families the phase level says little (few stages within 2^32 steps), so their labels rest on the sweep-level and structural features alone.
+
 **Same-table siblings as a noise estimate** (`analysis/sibling_consistency.json`, `tools_s1/sibling_consistency.py`). Members of a same-table group run the identical table from different start states. Their per-transition use counts in the late window (between the 2^34 and 2^36 macro-sim snapshots), mapped into the reference table's state names, are compared; L1 distance < 0.01 = *matched* (the distribution is bimodal: 266 of 298 pairs are below 0.01, the rest spread from 0.01 to above 0.2). Matched siblings spend their late time in the same transitions in the same proportions; this fingerprint is dominated by the main sweep loop, so it does not prove the same macro dynamics.
 
 - Matched pairs: **230 of 266 share a family (86%)**, 36 do not; dynamics label equal in 233, different in 33. Unmatched pairs: 15 same family, 17 different. So roughly one in seven family labels in a matched pair disagrees with an exact-table sibling in the same late regime — treat single-machine family labels as noisy, especially across the F7/F8 boundary (both are decided by tape-structure thresholds on one 2^28 snapshot).

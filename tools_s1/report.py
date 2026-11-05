@@ -756,6 +756,19 @@ def main():
     if sib_summary or any(f.get("multi_rule") for f in feats.values()):
         L.append("## Label reliability checks\n")
         idl = lambda sel: ", ".join("`%s`" % f["id"] for m, f in sorted(sel, key=lambda x: idx.get(x[0], 0))) or "(none)"
+        L.append("**At a glance** (per family: phase-level verdict from 2^32 shape-change traces — `collatz` = constant non-integer stage ratio, `clean` = integer ratio / steady increment / integer coordinate rule, `irregular`, `unknown` = too few stages or one running countdown; "
+                 "`sibling conflict` = family differs from at least one same-table sibling in the same late regime; `multi-rule` = several frequent sweep steps with different ratios):\n")
+        L.append("| family | machines | phase collatz | phase clean | phase irregular | phase unknown | sibling conflict | multi-rule |\n|---|---|---|---|---|---|---|---|")
+        for fam in sorted(FAMILY_TXT):
+            sel = [f for f in feats.values() if f["family"] == fam]
+            pc = collections.Counter((f.get("phase") or {}).get("phase_class") for f in sel)
+            nconf = sum(1 for f in sel if any(x["family"][:2] != f["family"][:2] for x in f.get("matched_siblings") or []))
+            L.append("| %s | %d | %d | %d | %d | %d | %d | %d |" % (fam, len(sel), pc.get("phase-collatz", 0), pc.get("phase-clean", 0), pc.get("phase-irregular", 0),
+                                                              pc.get("phase-unknown", 0) + pc.get(None, 0), nconf, sum(1 for f in sel if f.get("multi_rule"))))
+        f1orig = [f for f in feats.values() if f["family"].startswith("F1") and (f.get("family0") or f["family"]).startswith("F1")]
+        f1c = sum(1 for f in f1orig if (f.get("phase") or {}).get("phase_class") == "phase-collatz")
+        L.append("\nReading: of F1's phase-collatz members, %d were moved into F1 *by* this check (circular); of the %d original F1 members only %d are confirmed at the phase level (incl. 2 of the 3 known Cryptids; the third, 166535, reads irregular). For most other families the phase level says little (few stages within 2^32 steps), so their labels rest on the sweep-level and structural features alone.\n" % (
+            sum(1 for f in feats.values() if f["family"].startswith("F1") and not (f.get("family0") or "F1").startswith("F1")), len(f1orig), f1c))
         if sib_summary:
             S_ = sib_summary
             L.append("**Same-table siblings as a noise estimate** (`analysis/sibling_consistency.json`, `tools_s1/sibling_consistency.py`). "
