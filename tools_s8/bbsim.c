@@ -174,7 +174,13 @@ int main(int argc, char **argv){
             TM m; if(parse(L[i],&m)){ printf("%s PARSEFAIL\n",L[i]); continue; }
             memset(tape,0,2*cap+3);
             uint64_t s=run(&m,tape,cap,&lo,&hi);
-            if(s) printf("%s HALT %llu\n",L[i],(unsigned long long)s);
+            if(s){
+                /* trace-minimal form: transitions never used before halting -> '---' */
+                int64_t first[MAXS][2]; memset(tape,0,2*cap+3); run_firstuse(&m,tape,cap,first);
+                TM mm=m; for(int a=0;a<m.ns;a++) for(int b=0;b<2;b++) if(first[a][b]<0){ mm.defined[a][b]=0; mm.t[a][b].n=-1; }
+                char out[128]; fmt(&mm,out);
+                printf("%s HALT %llu lo=%lld hi=%lld minimal=%s\n",L[i],(unsigned long long)s,(long long)lo,(long long)hi,out);
+            }
             else printf("%s UNKNOWN %llu\n",L[i],(unsigned long long)cap);
             fflush(stdout);
         }

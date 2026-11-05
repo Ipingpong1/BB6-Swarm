@@ -40,7 +40,7 @@ def main():
     for c in cand: tmp.write(c + '\n')
     tmp.close()
     res = subprocess.run(['tools_s8/bbsim', 'batch', tmp.name, str(cap)], capture_output=True, text=True).stdout
-    rows = []; bad = 0; nonhalt = 0; short = 0
+    rows = []; bad = 0; nonhalt = 0; short = 0; best = {}
     for line in res.splitlines():
         t = line.split()
         m, status = t[0], t[1]
@@ -54,6 +54,14 @@ def main():
         if claimed is not None and claimed != steps:
             bad += 1; print('DISAGREE (step count):', m, 'claimed', claimed, 'sim', steps, src)
         if steps < minsteps: short += 1; continue
+        # behavioural dedup: key = trace-minimal machine (unused transitions -> '---').
+        # keep the representative with the FEWEST '---' (looks most like a holdout).
+        key = [x for x in t if x.startswith('minimal=')][0][8:]
+        score = (m.count('---'), m)
+        if key not in best or score < best[key][0]:
+            best[key] = (score, steps, m, src)
+    dups = 0
+    for key, (score, steps, m, src) in best.items():
         rows.append((steps, m, src))
     rows.sort()
     with open(out, 'w') as f:
@@ -65,7 +73,7 @@ def main():
         f.write('#   python3 tools_s8/soundcheck_strong.py <your results file>\n')
         for steps, m, src in rows: f.write(f'{m} {steps} {src}\n')
     hist = collections.Counter(len(str(s)) - 1 for s, _, _ in rows)
-    print(f'wrote {len(rows)} machines to {out}; dropped {short} short, {nonhalt} not halting within cap; '
+    print(f'wrote {len(rows)} behaviourally-distinct machines to {out}; dropped {short} short, {nonhalt} not halting within cap; '
           f'disagreements={bad}; log10 histogram: {dict(sorted(hist.items()))}')
     sys.exit(1 if bad else 0)
 
