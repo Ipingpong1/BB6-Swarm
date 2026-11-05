@@ -400,3 +400,7 @@ the strong set with zero false NONHALTs. Strong set: 589 direct + 326 macrosim-v
 ### 2026-11-05 10:27 UTC
 No claims anywhere; protected files unchanged; no checker changes (s1, s2, s4 committed search-side
 work only). Strong set: 592 direct + 326 macrosim-verified.
+
+### 2026-11-05 10:48 UTC
+No claims anywhere; no branch committed since 10:17; protected files unchanged; no checker changes.
+Deep evolutionary search (cap 1e8) finished: strong set now 597 direct-verified + 326 macrosim-verified.
