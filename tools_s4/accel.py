@@ -120,9 +120,10 @@ def to_aff(x):
 
 class Poly:
     """Polynomial with Fraction coefficients. monomial = tuple(sorted((var, pow)))"""
-    __slots__ = ('m',)
+    __slots__ = ('m', '_if')
     def __init__(self, m=None):
         self.m = m if m is not None else {}
+        self._if = None
     @staticmethod
     def const(c):
         return Poly({(): Fraction(c)} if c else {})
@@ -187,6 +188,27 @@ class Poly:
                 t *= env[var] ** p
             tot += t
         return tot
+    def int_form(self):
+        f = self._if
+        if f is None:
+            D = 1
+            for c in self.m.values():
+                D = D * c.denominator // math.gcd(D, c.denominator)
+            terms = [(int(c * D), k) for k, c in self.m.items()]
+            f = (D, terms)
+            self._if = f
+        return f
+    def eval_int(self, env):
+        D, terms = self.int_form()
+        tot = 0
+        for c, k in terms:
+            t = c
+            for var, p in k:
+                t *= env[var] ** p if p != 1 else env[var]
+            tot += t
+        q, r = divmod(tot, D)
+        assert r == 0
+        return q
     def degree_in(self, var):
         d = 0
         for k in self.m:
@@ -549,8 +571,7 @@ class Sim:
         return env
 
     def gapply(self, g, env):
-        st = g.steps.eval(env)
-        assert st.denominator == 1
+        st = g.steps.eval_int(env)
         for side, stack in ((L, self.left), (R, self.right)):
             del stack[len(stack) - len(g.win[side]):]
             for sym, kind, val in reversed(g.endwin[side]):
@@ -723,8 +744,16 @@ class Sim:
             dd = -rule.diffs[v]
             nv = env[v] // dd + 1
             if n is None or nv < n: n = nv
-        # steps
-        st = int_sum_steps(rule.steps, env, rule.diffs, n)
+        # steps: precomputed sum polynomial S(vars, N) = sum_{k<N} P(vars + k*diffs)
+        sp = getattr(rule, 'sumpoly', None)
+        if sp is None:
+            K = -11; NV = -12
+            sub = {v: Poly.from_aff(Aff.var(v)) + (Poly({((K, 1),): Fraction(dd)}) if dd else Poly())
+                   for v, dd in rule.diffs.items()}
+            sp = poly_sum_over(rule.steps.subst(sub), K, Poly({((NV, 1),): Fraction(1)}))
+            rule.sumpoly = sp
+        env2 = dict(env); env2[-12] = n
+        st = sp.eval_int(env2)
         # rewrite window
         for side, stack in ((L, self.left), (R, self.right)):
             win = rule.win[side]
