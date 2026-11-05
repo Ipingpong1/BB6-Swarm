@@ -479,7 +479,7 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   `analysis/phase_level.jsonl` (per-machine `steps` / `n_events` record the window). No family moves;
   4 F2 machines moved into the `phase-irregular` sub-clusters.
 
-### 14:20–14:40 — macro-sim phase events (MACROSIM_PHASE) for the 17 F1 machines still unknown
+### 14:20–14:31 — macro-sim phase events (MACROSIM_PHASE) for the 17 F1 machines still unknown
 - New optional mode in `tools_s1/macrosim.c`: sweep-end events at the edge of the materialised tape,
   shape-change filtered like trace.c, same JSON, so `phase_configs.py` runs unchanged. Normal output is
   byte-identical (regression on 40 machines). Calibration at 2^32 vs direct traces: same class + ratio for
