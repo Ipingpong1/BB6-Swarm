@@ -242,6 +242,7 @@ typedef struct {
   int away[2], ringst[2][PRING], ringpos[2];
   char *ring[2][PRING];
   long nev, maxev;
+  int compact;                  // MACROSIM_PHASE_COMPACT=1: W, run count and the 3 largest runs instead of the tape
   uint64_t bytes, maxbytes;     // output budget per machine (MACROSIM_PHASE_MAXMB, default 64 MB)
   uint64_t from;
   char *buf, *shp;
@@ -265,7 +266,7 @@ static void phase_event(Sim *S, Phase *P) {
   if (front->n != 0 || !P->away[a] || S->steps < P->from || P->nev >= P->maxev || P->bytes >= P->maxbytes) return;
   P->away[a] = 0;
   long nr = S->L.n + S->R.n;
-  if (nr > 20000) return;
+  if (nr > (P->compact ? 2000000 : 20000)) return;
   size_t need = (size_t)nr * (K + 24) + 64;
   if (need > P->cap) { P->cap = need * 2; P->buf = realloc(P->buf, P->cap); P->shp = realloc(P->shp, P->cap); }
   // merged run list, far left .. far right
@@ -290,6 +291,38 @@ static void phase_event(Sim *S, Phase *P) {
   uint64_t nl = 0;
   for (long i = 0; i < S->L.n; i++) nl += S->L.r[i].cnt;
   long head_off = (long)nl * K - (S->dir ? 0 : 1);
+  if (P->compact) {
+    // MACROSIM_PHASE_COMPACT=1: [steps, side, state, W cells, merged runs, "3 largest merged runs blk^cnt@index"]
+    uint64_t W = 0, tc[3] = {0, 0, 0}, pc2 = 0;
+    uint32_t tb[3] = {0, 0, 0}, pb2 = 0;
+    long ti[3] = {-1, -1, -1}, nm = 0;
+    int hv = 0;
+    for (long i = 0; i <= nr; i++) {
+      Run r = {0, 0};
+      if (i < nr) { r = i < S->L.n ? S->L.r[i] : S->R.r[S->R.n - 1 - (i - S->L.n)]; W += r.cnt * (uint64_t)K; }
+      if (i < nr && hv && r.blk == pb2) { pc2 += r.cnt; continue; }
+      if (hv) {
+        for (int j = 0; j < 3; j++) if (pc2 > tc[j]) {
+          for (int m = 2; m > j; m--) { tc[m] = tc[m - 1]; tb[m] = tb[m - 1]; ti[m] = ti[m - 1]; }
+          tc[j] = pc2; tb[j] = pb2; ti[j] = nm; break;
+        }
+        nm++;
+      }
+      if (i < nr) { pb2 = r.blk; pc2 = r.cnt; hv = 1; }
+    }
+    char cb[3 * 64 + 96], *c = cb;
+    for (int j = 0; j < 3 && ti[j] >= 0; j++) {
+      for (int b = 0; b < K; b++) *c++ = '0' + ((tb[j] >> b) & 1);
+      c += sprintf(c, "^%llu@%ld ", (unsigned long long)tc[j], ti[j]);
+    }
+    if (c > cb) c--;
+    *c = 0;
+    P->bytes += (uint64_t)(c - cb) + 48;
+    fprintf(phasef, "%s[%llu,%d,%d,%llu,%ld,\"%s\"]", P->nev ? "," : "", (unsigned long long)S->steps, S->dir ? 1 : -1, S->st,
+            (unsigned long long)W, nm, cb);
+    P->nev++;
+    return;
+  }
   P->bytes += (uint64_t)(o - P->buf) + 40;
   fprintf(phasef, "%s[%llu,%d,%d,%ld,\"%s\"]", P->nev ? "," : "", (unsigned long long)S->steps, S->dir ? 1 : -1, S->st, head_off, P->buf);
   P->nev++;
@@ -368,6 +401,7 @@ int main(int argc, char **argv) {
         P.from = 1ULL << (getenv("MACROSIM_PHASE_FROM") ? atoi(getenv("MACROSIM_PHASE_FROM")) : 22);
         P.maxev = getenv("MACROSIM_PHASE_MAXEV") ? atol(getenv("MACROSIM_PHASE_MAXEV")) : 20000;
         P.maxbytes = (uint64_t)(getenv("MACROSIM_PHASE_MAXMB") ? atol(getenv("MACROSIM_PHASE_MAXMB")) : 64) << 20;
+        P.compact = getenv("MACROSIM_PHASE_COMPACT") && atoi(getenv("MACROSIM_PHASE_COMPACT"));
         fprintf(phasef, "{\"id\":\"%s\",\"machine\":\"%s\",\"anchor\":-1,\"k\":%d,\"events\":[", ids[mi], ms[mi], K);
         while (S.steps < lim && !sim_step(&S, lim)) phase_event(&S, &P);
         fprintf(phasef, "],\"steps\":%llu}\n", (unsigned long long)S.steps);

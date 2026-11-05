@@ -56,6 +56,16 @@ Nothing here proves anything; it is triage only. No HALT/NONHALT claims are made
   whose counters are 10^x / 11^y) the exponents are exact block counts. `MACROSIM_PHASE_MAXMB` caps the event output (default 64 MB).
 - `macro_phase_batch.sh <id-machine list> <log2 steps> <out.jsonl> <tmpdir>` — per machine: macrosim phase events -> `phase_configs.py`
   summary line, raw events deleted (keeps disk use small). Used for `analysis/phase_macro.jsonl`.
+- `MACROSIM_PHASE_COMPACT=1` (with `MACROSIM_PHASE`): same shape-change filtered events, but each is only
+  `[steps, side, state, W cells, merged runs, "3 largest runs blk^cnt@index"]` (tiny, so 10^6 events / 2^40 are fine).
+- `stage_scan.py <compact events[.gz]>` — stage growth WITHOUT shape keys: per block that is ever the largest run, visit maxima
+  (or every count if it stays largest), plateau starts (>= 5% jumps), label of the last 8 ratios (collatz-ratio-p/q, clean-xK,
+  additive, irregular, few-stages). Calibration at 2^34 on 22 machines: all 7 known x3/2 ones (9785, 24009, 21328, 65944, 38519,
+  66128, 175628) -> collatz-ratio-3/2; none of the 14 others; 18397 (x4/3 at 2^40) is not yet converged at 2^34 (irregular);
+  166535 floods (27402 events, 4 stages). Machines with only a coordinate rule (15252 x' = 2x + 14) read irregular.
+  Offsets by residue are only meaningful when the block is the machine's natural period (`exact`).
+- `macro_stage_batch.sh <id-machine list> <log2 steps> <out.jsonl> <tmpdir>` — per machine: compact events -> `stage_scan.py`,
+  events kept gzipped as `<tmpdir>/ev_<id>.jsonl.gz` for re-analysis. Used for `analysis/stage_scan.jsonl`.
 - `stage_map.py <events.jsonl> <block> [p/q]` — per-stage values x of the largest token with that block (a stage starts when the
   largest token switches to this block), x mod q and the offset of the next stage from (p/q) x; for checking WHAT a non-integer
   stage ratio depends on (`analysis/stage_maps/`). Observation over a finite window, not a proof.

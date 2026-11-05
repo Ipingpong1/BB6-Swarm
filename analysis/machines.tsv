@@ -65,7 +65,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 18046	1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC	F7-list-of-counters	C46	SQRT	0.568	44729	268435456	1side	many-irregular-exponents	irregular-dyn		w-x2		01	
 18251	1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RA---	F6-bouncer-like	C33	SQRT	0.509	36118	268435456	1side	many-irregular-exponents	conservative	1			001	
 18358	1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_---0RE	F4-drifting-engine	C26	P0.7	0.659	86463	2147483648	1side	few-counters	irregular-dyn				0011	
-18397	1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB	F7-list-of-counters	C52	SQRT	0.499	22162	268435456	skew	few-counters	irregular-dyn				010110110111	
+18397	1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB	F7-list-of-counters	C52	SQRT	0.499	22162	268435456	skew	few-counters	irregular-dyn				010110110111	COLLATZ-LIKE (phase level): no single sweep transfer rule; s
 18495	1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RD---	F7-list-of-counters	C38	SQRT	0.515	39562	268435456	1side	many-irregular-exponents	irregular-dyn		w-8/3~	S03	01	
 19219	1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RD	F6-bouncer-like	C33	SQRT	0.491	26913	268435456	1side	many-irregular-exponents	conservative	1		S39	011111	
 19442	1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD	F7-list-of-counters	C39	SQRT	0.519	30050	268435456	1side	few-counters	weak-transfer	5/3			011111	

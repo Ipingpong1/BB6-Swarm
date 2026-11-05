@@ -517,3 +517,22 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   - 18397 (F7 C52; x4/3 on the plateaus of its 011111011111^n block): k=12 is its natural block (20 runs at
     2^32 vs 10975 at k=6). Long run in progress; not used yet.
 - Also deleted ~9.5 GB of redundant scratch traces (split copies of all_trace.jsonl); scratch is 4.6 GB.
+  - Update 16:14: 18397 at k=12 (natural block) from 2^28 to 2^40 (12 min): 14 plateaus of the 011111011111^n
+    block, ratios 1.341, 1.339, 1.341, 1.337, 1.340, 1.336, 1.334, 1.335, 1.334, 1.3334, 1.3337, 1.778 (= (4/3)^2,
+    one stage not recorded), 1.3333; stage times x16/9 (t ~ w^2). Merged into `phase_level.jsonl` (phase-collatz
+    x4/3, with `source` / `note`). Coarse shape key and no single sweep transfer rule, so by the existing rule it
+    is NOT moved to F1 (stays F7 C52, flagged COLLATZ-LIKE (phase level)). Its same-table sibling 176216 (matched,
+    L1 0.0) has not been phase-checked at this length — worth doing.
+
+### 16:12–16:20 — shape-key-free stage scan (MACROSIM_PHASE_COMPACT + stage_scan.py)
+- Why: phase_configs keys configurations by their abstracted shape; when a small auxiliary structure changes
+  (175628's side list, 18397's rotating block content), the key fragments and the verdict becomes
+  irregular/unknown even though the big counter is perfectly regular (phase_configs on the k=2 175628 run
+  says irregular!). New: compact events (top-3 runs only) + per-block plateau analysis of the largest run.
+- First attempt (separate MACROSIM_STAGE mode emitting at every 5% change) was wrong: a smoothly growing
+  counter then makes every event a new 'stage' (Antihydra: few-stages(1)). Replaced by the existing
+  shape-change filter with compact output. Second bug: labels used all ratios incl. the start-up transient
+  (Antihydra irregular because of one early 1.92); now the last 8 ratios.
+- Calibration at 2^34 (22 machines): 7/7 known x3/2 -> collatz-ratio-3/2, 0/14 false; 18397 not converged at
+  2^34; 166535 floods. Normal macrosim output and full phase output byte-identical to before (regression).
+- Launched on all 608 to 2^36 (394 direct-unknown first; 4 jobs).

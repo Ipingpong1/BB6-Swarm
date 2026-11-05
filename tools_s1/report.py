@@ -492,8 +492,10 @@ def main():
                 (f["dynf"].get("transfer") or {}).get("ratio_exp"), f["dynf"]["macro_collatz"])
         ph = f.get("phase") or {}
         if ph.get("phase_class") == "phase-collatz" and not f.get("cryptid_flag"):
-            f["cryptid_flag"] = "COLLATZ-LIKE (phase level): sweep ratio %s (cells %s) but stage totals grow by a constant ≈%s per stage (%s)" % (
-                (f["dynf"].get("transfer") or {}).get("ratio_exp"), (f["dynf"].get("transfer") or {}).get("ratio_cells"), ph.get("phase_ratio"), ph.get("stage_label"))
+            tr = f["dynf"].get("transfer") or {}
+            f["cryptid_flag"] = "COLLATZ-LIKE (phase level): %s stage totals grow by a constant ≈%s per stage (%s)" % (
+                ("sweep ratio %s (cells %s) but" % (tr.get("ratio_exp"), tr.get("ratio_cells"))) if tr.get("ratio_exp") else "no single sweep transfer rule;",
+                ph.get("phase_ratio"), ph.get("stage_label"))
         if f["dynf"]["dyn"] == "collatz-like" and not f.get("cryptid_flag"):
             tr = f["dynf"].get("transfer") or {}
             f["cryptid_flag"] = "COLLATZ-LIKE (behavioural%s): sweep transfer ratio %s, delta %s" % (
@@ -897,9 +899,12 @@ def main():
         def mc_txt(m, f):
             ph = f.get("phase") or {}
             used = ph.get("source", "").startswith("macrosim") and ph.get("phase_class") == "phase-collatz"
-            return "`%s` (x%s; %s%s)" % (f["id"], f["phase_macro"].get("phase_ratio"), (f.get("family0") or f["family"])[:2],
-                                         ("; re-run at its natural block size, exact stage map `%s` -> used, now %s" % (ph["stage_map"], f["family"][:2])) if used and ph.get("stage_map")
-                                         else ("; " + ph["note"]) if ph.get("note") else "; not used")
+            if not used:
+                return "`%s` (x%s; %s; not used)" % (f["id"], f["phase_macro"].get("phase_ratio"), (f.get("family0") or f["family"])[:2])
+            return "`%s` (x%s; %s; re-checked at its natural block size — %s%s -> merged into phase_level.jsonl, family now %s%s)" % (
+                f["id"], f["phase_macro"].get("phase_ratio"), (f.get("family0") or f["family"])[:2], ph.get("note", ""),
+                "; exact stage map `%s`" % ph["stage_map"] if ph.get("stage_map") else "", f["family"][:2],
+                "" if f["family"].startswith("F1") else " (coarse shape key and no multiplicative sweep rule: not moved)")
         L.append("  - **Macro-sim phase events for the %d machines with no direct-trace stage verdict** (`analysis/phase_macro.jsonl`; `tools_s1/macro_phase_batch.sh`, MACROSIM_PHASE to 2^36, block size chosen per machine by the macro simulator from 1-12): "
                  "by pre-check family — %s. "
                  "These verdicts are **supplementary and NOT used for families or sub-clusters**: the totals are quantised to the block size, which can break 'additive' detection (spurious irregular) and the coordinate rules; all %d macro 'clean' verdicts are additive totals (consistent with t ~ w^2 sweepers, not evidence of a clean counter). "

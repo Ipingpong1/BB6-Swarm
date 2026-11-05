@@ -226869,7 +226869,7 @@
     "irregular-dyn",
     "unary-list(4090 entries, median 3)",
     "same-table-as(176216; T071)",
-    "phase-unknown(few-stages(4), rule-4/3)"
+    "phase-collatz(plateaus:clean-ratio-1.334)"
    ],
    "id": "18397",
    "cluster": "C52",
@@ -226884,7 +226884,7 @@
      "176216"
     ]
    },
-   "cryptid_flag": null,
+   "cryptid_flag": "COLLATZ-LIKE (phase level): no single sweep transfer rule; stage totals grow by a constant \u22484/3 per stage (plateaus:clean-ratio-1.334)",
    "label_checks": {
     "multi_rule_sweep_ratios": null,
     "matched_same_table_siblings": [
@@ -227081,22 +227081,32 @@
      "alpha_late": 0.53
     },
     "phase_level": {
-     "phase_class": "phase-unknown",
-     "phase_ratio": null,
-     "stage_label": "few-stages(4)",
-     "stage_spread": 0.392,
-     "rule_label": "rule-4/3",
+     "phase_class": "phase-collatz",
+     "phase_ratio": "4/3",
+     "stage_label": "plateaus:clean-ratio-1.334",
+     "stage_spread": 0.0009,
+     "rule_label": "no-simple-rule",
      "plateau_ratios": [
-      1.4644,
-      1.4448,
-      1.4017
+      1.3409,
+      1.3387,
+      1.3409,
+      1.3373,
+      1.3401,
+      1.3363,
+      1.3339,
+      1.3345,
+      1.3339,
+      1.3334,
+      1.3337,
+      1.7781,
+      1.3333
      ],
      "main_key": {
       "type": "coarse",
       "side": -1,
       "state": "*",
-      "shape": "011111^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n 1^n",
-      "n": 20
+      "shape": "011111011111^n",
+      "n": 92
      }
     },
     "late_stats": {
