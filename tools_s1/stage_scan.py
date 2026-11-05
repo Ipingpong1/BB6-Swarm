@@ -15,7 +15,7 @@ Label from the last 8 stage ratios (so a start-up transient does not count):
   clean-xK / clean-ratio-r   the same with an integer / no simple ratio,
   additive(+c)       constant differences (5%),
   bounded(..)        last 8 stage values within 10% (a count that drains and refills; no stage growth),
-  irregular(..), few-stages(n < 6), smooth (< 6 stages although >= 200 events: no jumps at all).
+  irregular(..), few-stages(n < 6), smooth (<= 2 stages although >= 200 events: no jumps at all).
 `last_event_step` < `steps` means the event cap (MACROSIM_PHASE_MAXEV) ended the window early.
 For a non-integer p/q also the offsets P[i+1] - (p/q) P[i] (single-stage steps) by P[i] mod q; meaningful only
 when the macro block size equals the main block's period (`exact`), otherwise counts are k-quantised.
@@ -103,7 +103,7 @@ def analyse(d):
     cands.sort(key=lambda x: (-x[0], -x[1]))
     n, sh, b, P, PT = cands[0]
     lab, fr = label(P)
-    if lab.startswith("few-stages") and len(ev) >= 200:
+    if lab.startswith("few-stages") and n <= 2 and len(ev) >= 200:
         lab = "smooth(no stage jumps in %d events)" % len(ev)      # the largest run grows/shrinks gradually
     res["last_event_step"] = ev[-1][0] if ev else None           # < steps when the event cap was hit
     res.update({"main_block": b, "block_period": period(b), "exact": period(b) == len(b) or None, "tape_share": round(sh, 3),
