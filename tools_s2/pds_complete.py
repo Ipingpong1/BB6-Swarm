@@ -270,3 +270,66 @@ def runs_dfa(k, j, c):
         rows.append(row)
         i += 1
     return rows
+
+
+def runsmod_dfa(k, j, c, p):
+    """Like runs_dfa, but a run's count is exact up to c and then tracked modulo p
+    (values c+1 .. c+p cycle).  State 0 = infinite run of 0-blocks (its count is the special value
+    0, which stays 0), so d(0, 0) = 0."""
+    A = 1 << k
+
+    def inc(n):
+        if n == 0:
+            return 0
+        n += 1
+        return n if n <= c + p else c + 1
+    init = ((0, 0),)
+    idx = {init: 0}
+    order = [init]
+    rows = []
+    i = 0
+    while i < len(order):
+        st = order[i]
+        row = []
+        for a in range(A):
+            if st[-1][0] == a:
+                ns = st[:-1] + ((a, inc(st[-1][1])),)
+            else:
+                ns = (st + ((a, 1),))[-j:]
+            if ns not in idx:
+                idx[ns] = len(order)
+                order.append(ns)
+                if len(order) > 200000:
+                    raise MemoryError("runsmod_dfa too big")
+            row.append(idx[ns])
+        rows.append(row)
+        i += 1
+    return rows
+
+
+def ngram_flag_dfa(k, j, c=1):
+    """Product of the last-j-blocks DFA with a counter (capped at c) of NONZERO blocks that have
+    scrolled out of the window.  With c >= 1 the abstraction knows when everything beyond the
+    window is blank, so moving left cannot conjure a nonzero block out of the blank zone.
+    State 0 = (all-zero window, 0)."""
+    A = 1 << k
+    N = A ** j
+    idx = {(0, 0): 0}
+    order = [(0, 0)]
+    rows = []
+    i = 0
+    while i < len(order):
+        w, f = order[i]
+        row = []
+        for a in range(A):
+            out = w // (A ** (j - 1)) if j > 0 else a   # block leaving the window
+            nw = (w * A + a) % N
+            nf = min(c, f + (1 if out != 0 else 0))
+            key = (nw, nf)
+            if key not in idx:
+                idx[key] = len(order)
+                order.append(key)
+            row.append(idx[key])
+        rows.append(row)
+        i += 1
+    return rows

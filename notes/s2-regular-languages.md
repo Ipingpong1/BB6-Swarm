@@ -132,3 +132,33 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - Iterative deepening on DFA size (`search_id`) reports the largest size whose search tree was fully
   exhausted.  On 8002 / 279, 100k nodes exhaust size 4-5 (k=1), 3 (k=2,3), 2-3 (k=4), 1-3 (k=6,8).
 - T1 sweep (k = 2, 3, 4, 6; 15k nodes per search) running.
+
+### 08:05-08:45 -- diagnostics: WHY regular abstractions fail on the holdouts
+- `tools_s2/abs_cex.py`: shortest abstract counterexample (BFS over the pushdown abstraction with
+  explicit bounded stacks) for a fixed left DFA, replayed against the REAL run; reports the first step
+  where the abstract left state / guessed block differs from reality.  (Fixed a first version that only
+  compared guessed blocks and so mis-located the divergence.)
+- 8002 (F6, `(01)^a (10)^b 0^c (10)^d 1`): with an 8-gram the spurious path treats a run 1^8 as 1^7
+  (forgets the 9th cell); with runs-capped-at-c it shortens a capped run; with runs mod 2 it confuses
+  1^7 with a shorter odd run.  => 8002 halts from configurations that differ from reachable ones ONLY
+  in a run length, so a regular invariant would have to pin run lengths; neither caps nor residues
+  do.  Its dynamics (left-record trace) look like an epoch counter: each epoch the left part replays
+  the growth sequence 7, 19, 42, 77, ... towards a persistent right block `(10)^143`, eating a gap
+  `0^c`; halting hinges on the collision = an arithmetic comparison.  New family `runsmod_dfa`
+  (counts exact up to c then mod p): 26 attempts on 8002/15252, all NO_CERT.
+- 175438 (F4 drifting engine): head stays within ~256 cells of the right edge, rare deep excursions
+  with geometric depth distribution (binary-counter carries); tape shows `0 11 0`-separated blocks
+  `1^512`, `1^128`, `1^8` (power-of-two lengths, the growing block stops at 512) -> non-regular
+  relation again.  7846 and 164904 have the same excursion signature.
+- 14216 (F3 log counter, exact doubling records): with an n-gram the spurious path conjures a 1 out of
+  the blank zone beyond the window (real left part is 7 cells long).  Fix = new family
+  `ngram_flag_dfa(k, j, c)` (n-gram x capped count of nonzero blocks that left the window).  That
+  removes this failure mode, but the next counterexample uses far-left context (the far left is a
+  huge unary block + structured interior) which no suffix-based DFA can see.
+- Weighted TNF (complete bases + one +-1 transition pair) on 8002 / 15252: k=1: 16,751 / 15,649
+  complete bases, 1.44M / 1.29M weightings tried, none closed; k=2: 189-530 bases, none.
+- T1 (TNF, k=2,3,4,6) was too slow for its value (~1.5 min per machine per core, exhausting only sizes
+  1-3, which SAT sweep A already covers completely for k<=4); stopped after 18 machines (partial log
+  kept as T1_partial_k2346).  Restarted as T2 on k = 5, 6, 8 only (where SAT cannot go).
+- Positive-control re-verification: all 178 certificates VALID under check_ctl; the background
+  sim_member re-simulation of all 178 hit the tool time limit and was killed (not completed).

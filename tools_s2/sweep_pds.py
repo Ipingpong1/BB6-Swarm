@@ -30,6 +30,9 @@ def fam_ngram(k, j):
 FAMILIES["ngram"] = fam_ngram
 FAMILIES["runs3"] = lambda k, j: pds_complete.runs_dfa(k, j, 3)
 FAMILIES["runs5"] = lambda k, j: pds_complete.runs_dfa(k, j, 5)
+FAMILIES["ngflag1"] = lambda k, j: pds_complete.ngram_flag_dfa(k, j, 1)
+FAMILIES["ngflag3"] = lambda k, j: pds_complete.ngram_flag_dfa(k, j, 3)
+FAMILIES["runsmod2"] = lambda k, j: pds_complete.runsmod_dfa(k, j, 2, 2)
 
 
 def work(args):
