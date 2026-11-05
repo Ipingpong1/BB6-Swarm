@@ -91,7 +91,7 @@ def rule_label(rules):
 def phase_class(stage, rule, spread=None):
     """phase-collatz: stage totals grow by a constant NON-integer simple ratio p/q (q <= 4, within 1%);
     phase-clean: constant integer ratio / constant increment of the totals, or an integer-slope (>= 2) rule on
-    a coordinate; phase-unknown: too few stages; phase-irregular: otherwise."""
+    a coordinate; phase-unknown: too few stages, or the window is one running countdown; phase-irregular: otherwise."""
     lab = (stage or "").split(":")[-1]
     if lab.startswith("clean-ratio-"):
         r = float(lab[len("clean-ratio-"):])
@@ -101,7 +101,7 @@ def phase_class(stage, rule, spread=None):
             return "phase-collatz", str(fr)
     if lab.startswith(("clean-x", "additive")) or (rule or "").startswith("rule-x"):
         return "phase-clean", None
-    if lab.startswith(("few-stages", "few-phases")) or not lab:
+    if lab.startswith(("few-stages", "few-phases", "countdown-run")) or not lab:
         return "phase-unknown", None
     return "phase-irregular", None
 
@@ -113,10 +113,22 @@ def plateaus(tot, jump=1.05):
             P.append(x)
     return P
 
-def stage_label(tot):
-    """Label the main-key totals; if they come in plateaus (several runs per stage), label the plateau starts."""
+def countdown_in_window(mc, w=8):
+    """True if some coordinate strictly decreases at every step over the last w macro configurations: the configs
+    are then successive steps of ONE countdown (a rule run), not stages, and a constant difference of the totals is
+    just the net gain of that rule (e.g. 149506: x0 -20, x1 +28 per step = its 7/5 transfer), not stage growth."""
+    tail = [v for t, v in mc[-w:]]
+    if len(tail) < 3 or len({len(v) for v in tail}) != 1:
+        return False
+    return any(all(b[j] < a[j] for a, b in zip(tail, tail[1:])) for j in range(len(tail[0])))
+
+def stage_label(tot, mc=None):
+    """Label the main-key totals; if they come in plateaus (several runs per stage), label the plateau starts.
+    A raw 'additive' label is not accepted while a countdown is running in the window (see countdown_in_window)."""
     P = plateaus(tot)
     raw = _label(tot)
+    if raw.startswith("additive") and mc is not None and countdown_in_window(mc):
+        raw = "countdown-run(%s)" % raw[len("additive"):]
     if raw.startswith(("clean", "additive")):
         return raw, P
     if len(P) < 0.7 * len(tot):          # several events per stage: label the stage (plateau) starts
@@ -198,7 +210,7 @@ def main():
             out["coord_rules"] = coord_rules(mc)
             out["rule_label"] = rule_label(out["coord_rules"])
             LAST.clear()
-            out["stage_label"], P = stage_label(tot)
+            out["stage_label"], P = stage_label(tot, mc)
             out["stage_spread"] = round(LAST["spread"], 4) if "spread" in LAST else None
             out["phase_class"], out["phase_ratio"] = phase_class(out["stage_label"], out["rule_label"], out["stage_spread"])
             out["plateau_totals"] = P[-20:]

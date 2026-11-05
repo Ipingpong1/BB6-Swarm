@@ -30,8 +30,9 @@
   `phase-x3/2`); 24 phase-clean (real counters, e.g. 15252 x0' = 2 x0 + 14), 37 phase-irregular
   (unverified, e.g. 25239, 279), 38 too few stages to tell.
 - **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (incl. Antihydra and
-  24009, but NOT 166535: one of three known Cryptids reads "irregular"); contradicts 149506 (three
-  independent signals). See clusters.md "F1 labels with independent doubt signals" before skipping an F1 machine.
+  24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
+  149506 was an artefact, corrected 13:30: its "additive(+8)" was one countdown's net gain per step.)
+  See clusters.md "F1 labels with independent doubt signals" before skipping an F1 machine.
 - **Label noise (12:45):** same-table siblings in the same late regime disagree on family in 38 of 266
   pairs (~14%); 50 machines have several sweep steps with different ratios (tag `multi-rule-sweeps`). See
   clusters.md "Label reliability checks" before trusting a single family label.
@@ -441,4 +442,17 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   149506, 70770, 122390).
 - F3: 5 phase-clean (additive), 10 irregular, 74 too few stages (log counters have few stages by
   2^32, as expected). F4: all 8 too few stages. No new phase-collatz machines, so no family moves.
+
+### 13:22–13:35 — CORRECTION: phase-level "additive(+c)" labels inside a running countdown
+- Checking 149506 (my "contradicted" F1 example) showed the claim was wrong. Its 367 phase-level configs
+  are successive steps of ONE countdown, [x0, x1, 300] -> [x0 - 20, x1 + 28, 300] (168, 148, ..., 28;
+  all three blocks are 4 cells), i.e. exactly its 7/5 transfer. The totals rise by +8 per step because
+  that is the rule's net gain, not because stages grow additively (only 2 plateaus). When x0 runs out,
+  the residue x0 mod 20 matters, so this is consistent with a Collatz-like 7/5 machine.
+- Bug: `phase_configs.stage_label` accepted a raw "additive" label on per-config totals even when the
+  configs were steps of one rule run. Fix: if some coordinate strictly decreases at every step over the
+  last 8 configs (a countdown is running), the label becomes `countdown-run(+c)` -> phase-unknown, and
+  plateau-level labelling is used when there are enough plateaus.
+- Recomputing all 608 phase labels; earlier "phase-clean (additive)" results, including the F2 sub-cluster
+  `phase-clean` and the F3 additive ones, are re-checked by this run.
 
