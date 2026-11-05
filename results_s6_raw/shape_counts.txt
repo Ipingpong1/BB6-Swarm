@@ -1,0 +1,608 @@
+279 1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+696 1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+726 1RB1LD_0LC0RA_1RA1LC_1RE0LC_---1RF_0RD0RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+1125 1RB0RE_1RC0RE_1LD1RB_1LA0LA_1RF0LC_---0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+1309 1RB1LD_1LC0RF_0RD0LB_1LB0LE_1LA---_0RA0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+1965 1RB1RC_0LC1RE_1RA0LD_1LB0RD_0RF---_0RA0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+2090 1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+2327 1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+2336 1RB0LD_0RC---_1LD0RF_0LE0RA_0RA1LF_0LA1LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+2968 1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+3006 1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+3292 1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC 3000:too many shapes 3000:too many shapes 678:ok 3000:too many shapes
+3389 1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+3919 1RB0LA_0RC---_1RD0LE_0LC0RE_1RF0RB_1LA1RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+4176 1RB0RC_1LC1RE_0LE0LD_1LC0LB_0RA0RF_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+4320 1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LE--- 1074:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+4608 1RB0LE_1RC1RF_1RD0RA_1LE0RC_1LC0LD_0RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+4905 1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 461:ok
+5088 1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_---1RA 1760:ok 2339:ok 3000:too many shapes 3000:too many shapes
+5380 1RB1LD_1LC---_1RE0LD_1LC1LD_1RF0RE_1RA0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+5788 1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LD---_0RA0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+6741 1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB 1621:ok 3000:too many shapes 607:ok 3000:too many shapes
+7085 1RB1RA_1LC0RF_1LD1LC_1LE0LB_0LF---_1RA1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+7846 1RB0LA_1RC---_0LD1RD_0RA0RE_0RF1RC_1LF0LA 1678:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+8002 1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB 3000:too many shapes 59:ok 3000:too many shapes 163:ok
+8084 1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC 3000:too many shapes 90:ok 3000:too many shapes 588:ok
+8646 1RB0RD_0LC1LD_1RA1LA_1RE1LB_---0RF_1RA1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+8754 1RB0RE_1RC0RA_0LD0LB_0LA1LE_1LC1LF_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+8805 1RB1RE_1LC1RC_0RF1LD_1LE0LB_1LB0RA_---1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+9074 1RB1RA_1LC1LE_1RA1LD_0LB0LC_1LF0RE_1LB--- 2226:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+9123 1RB1LF_1LC1RB_1LF1LD_1LE0RD_1LB---_1LA0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+9129 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+9146 1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA--- 3000:too many shapes 2312:ok 3000:too many shapes 3000:too many shapes
+9169 1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+9516 1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC--- 3000:too many shapes 253:ok 3000:too many shapes 2595:ok
+9785 1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA 48:ok 287:ok 216:ok 663:ok
+10442 1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD 3000:too many shapes 276:ok 3000:too many shapes 687:ok
+10642 1RB1RD_1LC0LE_1LD0LB_0RB0RA_1RD1LF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+10681 1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD--- 3000:too many shapes 2757:ok 3000:too many shapes 3000:too many shapes
+10690 1RB0LE_1RC1RA_1RD0RF_1RE0RA_1LA1LD_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+10753 1RB---_1LC0RF_1RF0LD_0LE1LC_0RC0LC_1RB0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+11019 1RB0RD_1RC0LF_1LA0LB_---1RE_1LB1RA_0LC0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+11545 1RB1LD_1LC0RD_0LA0RB_0LE1LF_1RF0LC_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+11596 1RB0LF_1RC0RB_0RD1LE_0LE0RA_1LC1LA_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+12189 1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+12600 1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+12692 1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+12891 1RB0LD_0RC1RB_0RD0RA_1LE0RD_1LF---_0LA1LA 131:ok 900:ok 1115:ok 3000:too many shapes
+12989 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+13552 1RB0LB_1RC1LC_1LD1RE_---0LA_1RE0RF_1RA0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+13743 1RB0LC_0LC1RF_1LE1RD_0RC1RC_0LA1LA_---1RA 112:ok 623:ok 2011:ok 1605:ok
+13768 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+14216 1RB1LE_1RC0RB_1RD1LF_1LA0LC_1LD0LA_---0RE 1203:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+14847 1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+15053 1RB1LC_0RC0RB_1LD0LA_1LE---_1LF1RA_1LA1LC 1507:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+15252 1RB0LF_1LC0LD_1RD1LB_---1RE_0RA1RE_1LA0LE 3000:too many shapes 115:ok 3000:too many shapes 716:ok
+15414 1RB---_0RC0LD_1LB1RC_0LE0LF_1RD1LE_1RF1RA 340:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+16113 1RB0LC_1RC1RF_1LD0RA_1LE0LD_1RC0LA_0LA--- 3000:too many shapes 3000:too many shapes 691:ok 3000:too many shapes
+16554 1RB0RD_1RC0RA_0LA0LE_1LC1RF_1LA1LC_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+16609 1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LD--- 3000:too many shapes 767:ok 3000:too many shapes 3000:too many shapes
+16925 1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB 3000:too many shapes 1387:ok 3000:too many shapes 3000:too many shapes
+17454 1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA 3000:too many shapes 177:ok 3000:too many shapes 363:ok
+17826 1RB0LD_1RC0RB_1LA0RD_1LA0RE_1RF---_0LC0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+18046 1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+18251 1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RA--- 3000:too many shapes 3000:too many shapes 2015:ok 3000:too many shapes
+18358 1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_---0RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+18397 1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+18495 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+19219 1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+19442 1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+19849 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+20053 1RB0LC_1LC0RD_1LF1LA_1LB1RE_1RB1LE_---0LE 690:ok 401:ok 1291:ok 1059:ok
+20489 1RB1RE_1LC1RD_1LA1LC_0RA0RB_1RF0LE_1RA--- 2590:ok 2054:ok 3000:too many shapes 3000:too many shapes
+21160 1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC--- 3000:too many shapes 3000:too many shapes 1233:ok 3000:too many shapes
+21328 1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE 2034:ok 210:ok 3000:too many shapes 358:ok
+21414 1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+21494 1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+21561 1RB---_0LC0LB_1RF0LD_1RE0RB_1LB0RC_0RD1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+21606 1RB0LA_0RC1RF_0LD1RE_1LA0RB_0RD---_1RA1RD 2956:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+21851 1RB0RC_1RC1RA_1LD0RA_0LE1RA_---1LF_1RB0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+21883 1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE 3000:too many shapes 124:ok 3000:too many shapes 546:ok
+22247 1RB---_1LC0RF_0RA0LD_1LE1LA_1RF0LF_0LC0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+22262 1RB1RF_1RC0RA_1LD1RB_1LE0LD_0RA0LB_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+22465 1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LB--- 3000:too many shapes 3000:too many shapes 468:ok 3000:too many shapes
+23154 1RB0LE_1RC0LD_1RD1RA_1RE0RB_0LA0RF_1LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+23160 1RB1RA_1RC0RE_0RD1LE_0LE---_1LF0LC_0RA1LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+23376 1RB1LE_0LC1RE_---1LD_0RD1LA_0RF1RF_1RA0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+23933 1RB0LB_0RC0LD_1LD1RE_0LA0RF_0RD1RB_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+24009 1RB1RA_0RC1RC_1LD0LF_0LE1LE_1RA0LB_---0LC 50:ok 213:ok 567:ok 705:ok
+24506 1RB---_0RC0LA_1LD0RB_1LE1LD_1LF0LC_1LB1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+24566 1RB0LB_1LC1RE_1LA1LD_0RB1LF_1LA0RC_---1LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25221 1RB0RB_1RC0LE_1LD1LA_---0LC_1RF1LE_1RA0RA 1358:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25239 1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD 89:ok 434:ok 1249:ok 1412:ok
+25358 1RB0LC_1LC0RB_0LE0LD_1LC---_0RA1LF_1LA1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25604 1RB0RD_1LC1RE_0LD1LC_1RA0LA_1RF0RC_---1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25624 1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_1RA0RE 1535:ok 1518:ok 3000:too many shapes 3000:too many shapes
+25702 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25733 1RB1RA_1LC0RA_1LD0LC_0LE0LB_1LF1RF_1LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25821 1RB0RB_1RC1RA_0LD1LC_0RA1LE_1LF0LC_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25839 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+25899 1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD 3000:too many shapes 3000:too many shapes 1595:ok 3000:too many shapes
+26127 1RB0RA_1LC0RC_1LF0RD_1RA1LE_0LC---_1LD0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+26350 1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD 3000:too many shapes 223:ok 3000:too many shapes 703:ok
+26463 1RB0LD_1LC0RD_1LA0LC_1RE0LB_1RB1RF_0LD--- 3000:too many shapes 3000:too many shapes 919:ok 3000:too many shapes
+26817 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+26895 1RB1LD_1LC0RE_1LA0LD_0LB0LE_0RB0LF_1RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+27281 1RB1RF_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+27795 1RB1RF_1LC0RE_1LE1LD_1RE0LC_1RA1RA_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+28031 1RB1RA_1LC0LF_1RA1LD_1LB1LE_1LC0LC_---0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+28035 1RB0LB_0RC0LD_1LD1RE_0LA0RF_1RB0RD_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+28668 1RB0RA_1RC0RF_0RD1LE_0LE---_1LF1LE_1RA0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+28830 1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD 3000:too many shapes 173:ok 3000:too many shapes 752:ok
+29537 1RB0RA_0RC0LE_0LD1RA_1LB0RF_0LD1LC_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+29687 1RB---_0RC0LF_1LD0RE_1RC0LB_1RD1RA_1LB0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+29824 1RB0RF_1RC0RA_1LD1RB_1LE0LD_1LB0LB_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+29825 1RB0RA_1LC0RA_0LD0LC_1RD1RE_1LF0LE_---0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+30773 1RB---_1LC0RF_1LD0LC_0RE0LF_0RD1LA_1RB0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+30875 1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_---1LA 3000:too many shapes 3000:too many shapes 893:ok 3000:too many shapes
+31128 1RB0LC_0LA1RD_1LA0RE_1RE0RF_1LF---_1LB1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+31371 1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE 36:ok 276:ok 708:ok 1614:ok
+31480 1RB0RE_1LC0LB_1RD0LB_1RF0LA_1RC---_0RA0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+32070 1RB1LF_0LC0RE_1LA1RD_0LB1LB_1RC1RD_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+32161 1RB0LB_0RC0LE_1RD0RF_1LB1RB_0LA0RE_1RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+32304 1RB0RC_0LC0LE_1RA0RD_1LB1RF_1LC1LB_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+32641 1RB0RC_1LA0LD_1RB0RD_1LE0RF_0LB0RB_1RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+32883 1RB0RA_1LC0RE_0LD0LB_1LA1LF_1RA0LF_1LC--- 3000:too many shapes 1312:ok 3000:too many shapes 3000:too many shapes
+33448 1RB0LB_1RC0LD_0LA1RD_1LC1LE_1LF0RE_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+33818 1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE 2643:ok 3000:too many shapes 3000:too many shapes 2258:ok
+34042 1RB1LF_1LC0RD_---1LD_1RB1RE_1LA0LB_0LA0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+34090 1RB1LF_1LC1RB_1LE1LD_1LB0RD_1LF---_1LA0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+34517 1RB0LA_1LC0RD_0LD1LA_1LF0RE_1LB1RE_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+34590 1RB1RC_1LC0RC_0RA0LD_0LE---_0LF1LD_1LC1LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+35069 1RB0LC_1LC0RE_1LD1LB_1LA1LD_1RF0RA_---1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+35160 1RB0LE_0RC---_1RD0LA_1RE0RA_0LF1LD_1LC1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+35167 1RB1RD_0LC1RA_1LA1LC_1RA1LE_1RF0LD_---0RE 3000:too many shapes 79:ok 3000:too many shapes 487:ok
+35366 1RB1LF_0RC1RD_1LA1LD_1LE0RA_---1LC_0LA1LA 163:ok 585:ok 2791:ok 2632:ok
+35717 1RB0LA_0RC0LE_0RD1RC_1LD1RE_1LA1RF_---0RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+36364 1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+36498 1RB1RA_1LC0RC_---0LD_0LE0RF_1RE0RA_0LF1LB 139:ok 1766:ok 3000:too many shapes 3000:too many shapes
+36670 1RB0LF_1LC0LA_1RA0RD_---1RE_1LA1RC_0LB0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+36703 1RB0LE_0RC---_1RD0LA_1RE0RA_1LC0LF_0RC1LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+36869 1RB0LE_0LC0RA_1LE0RD_0RB---_0LF0LD_1LA0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+37222 1RB0LB_0LC0RD_1LA1LB_0RE---_0RF1RD_1RB1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+37401 1RB0RE_1LC1RA_1LD0LC_1LA0LA_1RA0RF_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+37843 1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RB1LF_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+37988 1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RA--- 3000:too many shapes 740:ok 3000:too many shapes 3000:too many shapes
+38215 1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB 914:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+38519 1RB1RF_1LC1RD_1LA1LC_1RA0RE_1RD1LA_---0LE 283:ok 784:ok 1153:ok 1423:ok
+39050 1RB0RE_1LC0LE_---1LD_1LE1LB_1RA0LF_0RD1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+39511 1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+39952 1RB0RF_1LC1LF_1RD1LC_---1RE_0RC1RF_1RA0LB 2792:ok 2387:ok 3000:too many shapes 3000:too many shapes
+40254 1RB1RE_0LC0LF_0LA0LD_1LE1LC_1RA0LB_---0RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+40361 1RB1RF_1LC0RE_1RD0LC_0LB0RA_1LD1RD_1RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+40600 1RB1RF_1LC0LB_1RE0LD_1LB0RF_0RA0RC_1RE--- 3000:too many shapes 1305:ok 3000:too many shapes 3000:too many shapes
+40644 1RB1LA_1LC0RA_0LF0LD_1RE1LD_1RE0RB_---0LC 250:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+41157 1RB1RC_1LC0LE_1RD1RC_1LB0RA_---0LF_1RD1LF 661:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+41677 1RB1RA_0LC1RF_0LD1LD_1LE1LC_0RB0RA_---1RE 1012:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+41716 1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_---1RA 3000:too many shapes 3000:too many shapes 793:ok 3000:too many shapes
+41852 1RB1RA_1RC---_1RD0LD_1LE1RF_0RA1LD_0RC0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+42011 1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+42170 1RB0RF_0LC1LB_1RD1LA_1RE0LC_0RA1RD_---0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+42815 1RB1RF_0RC0LE_1RD0RF_1LB---_1LB1LE_1RA0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+43527 1RB---_1RC0LF_1RD1RD_1RE1RA_1LF0RC_1LC1LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+43701 1RB0LE_1LC0RE_0RA0LD_1LA0LF_0LC0RA_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+44149 1RB0LC_1LA0RD_1RA0LA_1RE1RD_1RA1RF_1LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+44531 1RB1RE_1LC0RC_1RA1LD_1RB0LA_0LC1RF_---1RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+44742 1RB1RD_1LC1RA_---1LD_1LE0RA_1LF0LE_0RB0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+44840 1RB0LC_1RC0RA_1LA0LD_1LE0RB_1LC1LF_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+44966 1RB0LA_1RC---_1RD1RA_1LE1RF_1LC1LE_0RC0RD 2624:ok 2103:ok 3000:too many shapes 3000:too many shapes
+45197 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+45336 1RB0LA_0RC1LF_0RD0LA_1LD0LE_1RB1LF_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+45361 1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+45924 1RB0LE_1RC1RE_0RD1RC_1LA0LB_1LF0RB_---1LD 3000:too many shapes 2612:ok 3000:too many shapes 3000:too many shapes
+46435 1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+47099 1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC--- 3000:too many shapes 138:ok 3000:too many shapes 237:ok
+48016 1RB1RE_1LC0RA_1LA0LD_1LB0LF_0RB0LE_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+48098 1RB0RA_0RC0LD_1LA1RF_1LE1LD_1LB1RE_---1RA 253:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+48565 1RB0LE_1RC0RE_1RD0RA_1RE1LC_0LA0RF_1LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+48709 1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_---1LB 3000:too many shapes 45:ok 3000:too many shapes 568:ok
+48788 1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB 3000:too many shapes 163:ok 3000:too many shapes 509:ok
+48815 1RB0LD_0RC---_0RD0RF_1LE0LA_1LF1LE_1RA0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+49413 1RB---_0RC0LA_1LD0RB_1LE0LF_1RC1LF_0LC0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+49767 1RB1LC_0RC0RB_1LD0LA_1LE---_1LF0LA_1LA0LB 1066:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+49956 1RB0RF_1LC0RC_0LD1LC_1RE1LB_1RF---_1LE1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+50114 1RB---_0RC1RD_1LA0LA_1LE0RB_1LF1LE_1LC0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+50372 1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE 3000:too many shapes 78:ok 3000:too many shapes 537:ok
+50378 1RB0RB_1LC1RA_1LF0LD_0LE1LD_1LA1LC_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+50436 1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+50923 1RB1RA_0LC0RE_1LF1LD_1LA0LA_1LC1RB_---1LC 3000:too many shapes 78:ok 3000:too many shapes 1028:ok
+51101 1RB1LE_1RC1LD_1RD0LF_0LA0RD_---1LB_0LD1LF 843:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+51276 1RB0LF_1RC0RB_0RD0RA_1RE0LD_1LF---_1LA1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+51709 1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_---1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+52486 1RB0LC_1RC1RA_0RD1LE_1RE1RF_1LC0RB_---1RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+52677 1RB1LA_1LC0RE_---0LD_1LA0LF_1RA1RE_1LA0LB 413:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+52729 1RB0LE_0LC0RF_1LD1LC_1RA0RD_0LA1LA_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+53104 1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_0RB--- 1278:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+53125 1RB0RE_0LC1LE_0RD1LD_1RA1LF_1LC0RA_0LB--- 3000:too many shapes 3000:too many shapes 856:ok 3000:too many shapes
+53489 1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC 34:ok 275:ok 1048:ok 1338:ok
+54294 1RB0RA_0RC0LE_1LD1RF_1LB1RD_1LD1LE_---1RA 241:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+54407 1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+54516 1RB0LD_0LB1RC_0RD---_1RE0RF_1LF0RA_0LA0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+54596 1RB1RA_0LC0RA_1LF0LD_1LE0RC_1LB1LD_1RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+54866 1RB1RA_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+55074 1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA 219:ok 391:ok 1114:ok 801:ok
+55079 1RB---_0RC0LA_1LD0RB_1LE0LB_1LF0LC_1LB1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+55410 1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1LA_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+55861 1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+55875 1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA 3000:too many shapes 2329:ok 3000:too many shapes 660:ok
+56057 1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB 2969:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+56722 1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+57056 1RB1LF_0RC0RB_0LD1RB_1LE0LB_0LA1LC_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+58362 1RB1RD_1LC0LE_1RA0LB_1RA1RF_0RA0RC_1RE--- 3000:too many shapes 166:ok 3000:too many shapes 377:ok
+58579 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+58767 1RB0RF_1LC1RF_1RA0LD_0LC0RE_1LD---_0RC0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 2977:ok
+58953 1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+59221 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+59397 1RB0LE_0RC0RA_1LC1RD_0LB0LE_1LA0LF_1LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+59536 1RB0RE_1LC0RE_1LA1LD_0LB1LF_1RC1RA_1LB--- 3000:too many shapes 752:ok 3000:too many shapes 3000:too many shapes
+59893 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+60274 1RB1RE_0RC0RF_1LC1RD_1RA0LE_0RA0LD_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+60424 1RB1LF_1RC1RB_1RD0RB_0LE0LF_---1LD_0LE1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+60438 1RB1LA_1RC1RE_1RD0RD_1LA1RC_1RF0LE_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+60498 1RB0LB_0RC0LE_1RD0RF_1LB1RB_0LA1RB_1RE--- 2931:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+60575 1RB0RA_1RC1RD_1LD1LB_0RF1LE_1LE0LC_---1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+60779 1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+61234 1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+63327 1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+63822 1RB1RD_0LC0LB_0RE0LD_1LB0RB_1RF---_0RA0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+64598 1RB0LD_1RC0RD_1LA0RC_1RE1LB_1LF0LA_---0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+64715 1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+65140 1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RA--- 1225:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+65180 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+65208 1RB1LE_0RC0RB_1RD1RF_1LA0LE_0LD0LB_---0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+65352 1RB1RF_1RC0LD_1LB1RA_1RE1LE_0RC0LB_0RB--- 2074:ok 3000:too many shapes 651:ok 3000:too many shapes
+65692 1RB0RA_0RC0LE_1LC0LD_1RA1LF_---1LD_1LD1LB 1927:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+65826 1RB0RC_0RC1RC_0LD0RA_1LE0LF_0LA1LC_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+65944 1RB1LC_1LA0RD_0LB1LF_1RE1LC_1LC0RB_0LA--- 3000:too many shapes 3000:too many shapes 508:ok 3000:too many shapes
+65980 1RB1LC_1LA1RF_0RD1RD_0RA0LE_1LA0LE_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+65987 1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RA1LB 3000:too many shapes 1068:ok 3000:too many shapes 3000:too many shapes
+66058 1RB0LF_0RC0LC_1LA1LD_1RE1LC_---1RA_0LC0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+66128 1RB0RE_1RC0RF_1LD1RA_1LB1LD_1RA1LB_---0LD 239:ok 674:ok 1276:ok 1351:ok
+66280 1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+66567 1RB0LB_1RC1LD_1LD0RD_1LE0RC_1LF---_0LA1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+66704 1RB0LE_1RC1RA_1LD0RE_1LA1LD_1LD0RF_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+66813 1RB1LC_1RC0RF_1RD0LB_1RE0LD_1LF---_0RA1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+67116 1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0LC--- 1313:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+67137 1RB0LE_1RC1RB_1LD0RA_1LA1LC_0LC0LF_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+67596 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+67635 1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+67840 1RB1RE_1LC0RA_1LD1LB_1LE0LF_1LA0LB_1LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+67879 1RB---_0RC0RD_1LD0RF_0LE0LC_1RA0LC_1RC0RA 3000:too many shapes 2982:ok 3000:too many shapes 3000:too many shapes
+67956 1RB0LC_1LA0RE_0LD0LB_1RA1LD_0RC1RF_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+68184 1RB0LF_1LC0RE_0LD1LC_1LA---_0RB1RA_0LE1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+68273 1RB1LD_0RC0RF_1LC0LA_0LE1LD_1LA---_0RB0LF 250:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+68358 1RB1RF_0RC0LB_1LD1RE_1LB1RF_---0RF_1RD0RA 2384:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+68492 1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+69016 1RB1LF_1LC0RD_0LD0LC_1RE0LA_0RA0RC_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+69308 1RB1RE_1LC0RA_---1LD_1LA0LF_0LB0LC_1RB0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+69417 1RB0RA_1RC0RD_1RD0LC_1LE1RA_---1LF_1RB0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+69718 1RB0LE_1LC0RA_1RD0RC_1LA0LD_1LB0LF_1LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+69753 1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+69875 1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_---0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+69987 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+70028 1RB1RD_0LC1RA_1RA1LC_0RB1LE_1RF0LD_---0RE 3000:too many shapes 86:ok 3000:too many shapes 600:ok
+70169 1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RC--- 1004:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+70273 1RB1LD_1RC0RB_1LA1LE_1LC0LA_1LF0RD_0LB--- 1259:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+70490 1RB0LC_0RC0RB_1LD0RE_0LE0LB_1LA1RF_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+70770 1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD 3000:too many shapes 319:ok 3000:too many shapes 2545:ok
+70977 1RB0LE_1RC0RF_0RD0RB_1RE0RC_1LA0LA_1RA--- 3000:too many shapes 1880:ok 3000:too many shapes 1202:ok
+71111 1RB1RD_1LC0RD_0LE1RD_1RA0RB_---1LF_1RA0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+71252 1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB 1000:ok 3000:too many shapes 2665:ok 3000:too many shapes
+71372 1RB0LC_1LA1RF_1LD0LE_1RE0RA_1LC0RD_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+71477 1RB0RC_1RC1LB_1LD1RA_1LE0LB_---1LF_0LF0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+71717 1RB0RE_1LC0RA_0LD1LB_1LA1LF_0LB0RD_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+72026 1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+72107 1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+72232 1RB1LC_1RC0LF_0LD0RC_1RA1LE_---1LA_0LC1LF 1096:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+72270 1RB0RF_1LC1RA_0RD0LC_1LB1RE_---0RA_1RC1RA 2158:ok 2713:ok 3000:too many shapes 3000:too many shapes
+72859 1RB0LC_1RC1RA_1LD0RE_1LA1LD_0RA1RF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+73071 1RB0RB_1LC1RA_1LF0LD_0LE1LD_1RA1LC_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+73584 1RB0RF_1LC1RD_1LA1LC_1RA1RE_0RB0LD_---0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+74449 1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LA--- 2865:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+74982 1RB0RD_1LC0RA_1LF1LD_0RE0LC_---1LB_1RB1RC 3000:too many shapes 2141:ok 3000:too many shapes 3000:too many shapes
+74998 1RB0LC_0LC0RF_1RD1LC_0RA1LE_---0LD_1LF1LA 350:ok 205:ok 839:ok 692:ok
+75094 1RB1RF_1RC0RA_1LD1RE_1LE0LE_0RA0LD_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+75248 1RB0RD_1RC0LF_0LA0RB_1RE---_1LB1RA_0LE0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+75404 1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+75625 1RB0RE_0RC---_1LD1LE_1LE1LD_1RF0LC_1RA1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+75665 1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+76238 1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB--- 2057:ok 3000:too many shapes 1472:ok 3000:too many shapes
+76289 1RB0LA_1RC---_1RD1RA_0RE1LC_1LF0RF_1LD0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+76942 1RB1LE_0LC0RF_1RD0LB_1RE1RD_1RA0RC_1LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+77294 1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_---0LA 3000:too many shapes 2215:ok 3000:too many shapes 3000:too many shapes
+77933 1RB0LA_0RC0RF_0RD0RA_1LD0LE_0LA1LE_---1LB 1308:ok 754:ok 3000:too many shapes 3000:too many shapes
+78071 1RB1LC_1RC---_1LD1LC_1RE0LC_1RF0RE_1RA0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+78424 1RB1LA_1LA0RC_1RD1RC_1LE0RC_---0LF_1LE0LA 2398:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+78977 1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD 3000:too many shapes 109:ok 3000:too many shapes 308:ok
+79009 1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+79385 1RB0LF_0RC1RD_0LD0RA_1RC0RE_1RF---_1LA0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+80070 1RB0RE_1LC1LF_1RA0LD_1LB1LA_1RB1RC_---0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+81504 1RB1RA_0LC0RF_1LD1LC_1RE1LB_---0RA_1RF0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+82139 1RB1LC_1LA0RD_1LA0LA_---1RE_1RB0RF_1RC0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+82614 1RB---_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD 2323:ok 317:ok 3000:too many shapes 563:ok
+82729 1RB1LE_1RC1RF_0RD0LB_1LD0RA_0LA0LE_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+82928 1RB---_1LC1RF_0LE0RD_0RB0LC_1RD0LD_0RC0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+83065 1RB0LC_1RC0RC_1LD0RB_1LA0LE_1LD1LF_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+83189 1RB0LF_1LC1RC_0RA0LD_0LE1RE_0RF0LC_1RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+83242 1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+83770 1RB---_1RC1RF_1LD1RA_1LB0LE_1LF1LF_0RB0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+84927 1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LC1RF_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+85142 1RB0RA_0RC0RE_1LD1LF_1LE0LC_1RA0LD_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+85227 1RB0LB_0RC0LD_1LD1RE_0LA0RF_0RD1RF_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+86275 1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RA1LF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+86694 1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_---1LB 44:ok 449:ok 664:ok 2426:ok
+87181 1RB0RF_1LC0RD_1LA0LD_1LE0RA_0LB---_0LB1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+87199 1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+87254 1RB1RE_1LC0RA_1RD0LB_1LB1RC_1LF0RD_---0LE 3000:too many shapes 70:ok 3000:too many shapes 488:ok
+87823 1RB---_0RC1RA_1RD1RF_1LE0LF_1RB0LD_0RE0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+88925 1RB1RF_1RC1LC_1LD0LE_---1LE_1RF0LB_0RA1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+89542 1RB1LE_0LC0LB_1RD1LC_1RD1RA_1RF0LA_---1RE 3000:too many shapes 99:ok 3000:too many shapes 302:ok
+89641 1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD 3000:too many shapes 437:ok 3000:too many shapes 620:ok
+89727 1RB1RF_1LC0LF_1RD0LB_0RA1RE_1RD---_0RC0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+90097 1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA 3000:too many shapes 2436:ok 3000:too many shapes 922:ok
+91338 1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_---0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+91443 1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+91503 1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+92022 1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+92170 1RB1RD_1LC0RF_1LD0LB_1RE0RB_---1RA_0LA1RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+92364 1RB1RA_1LC1RE_---0LD_1LE1LD_0RA0LF_1LF0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+92633 1RB0LF_1RC0RA_1LD0RB_0LE0LC_0LA0LC_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+92948 1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF 2398:ok 135:ok 3000:too many shapes 417:ok
+93459 1RB0RD_1LC0RA_1LA0LB_1RE0LC_1RA1RF_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+93836 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+94115 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+95020 1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+95029 1RB0RB_1LC0LF_1RD0LB_1RE1RC_0RA---_1LA1RE 3000:too many shapes 203:ok 3000:too many shapes 568:ok
+95121 1RB0RF_1RC1LB_1LD1RE_1LB0LD_1RF0RC_1RA--- 1173:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+95740 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+95765 1RB0LE_1RC1RB_1LD0RE_1LA1LC_1RB0LF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+95904 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_1RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+95916 1RB0LE_0RC0RD_1LC0RB_0RE1RD_1LF1LE_0LA--- 704:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+95984 1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+96519 1RB0RE_1RC0LE_0RD---_0RE0RA_1LF0LB_1LA1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+96840 1RB1LC_1LC0RD_0LE1LA_---1RA_1RF0LA_0RF0RB 164:ok 1208:ok 2619:ok 3000:too many shapes
+97059 1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_0RA0LA 1196:ok 1277:ok 3000:too many shapes 3000:too many shapes
+97237 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+97302 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+97431 1RB1LD_1LC0RE_1LA1RC_0LC0LA_0RF0RC_---0RB 2927:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+97509 1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+97525 1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD 3000:too many shapes 392:ok 3000:too many shapes 2142:ok
+97939 1RB1LF_0RC1RC_1LD0RD_0LE0LA_1RA0LB_---1LD 2173:ok 3000:too many shapes 2333:ok 3000:too many shapes
+98225 1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RE--- 1406:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+98520 1RB0RE_1LC0RA_0LD0LB_1RE0LB_1RF---_0RB0RC 3000:too many shapes 591:ok 3000:too many shapes 1260:ok
+98843 1RB---_1RC1RF_1LD1RE_1LB1LD_0RB0RC_1RA0LF 2213:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+98995 1RB0RE_1RC1RE_1LD1LC_0RB0LC_1RF0RB_---1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+99198 1RB1LE_1RC1LF_0RD1RD_1LE0RE_0LA0LB_---1LE 1435:ok 3000:too many shapes 1899:ok 3000:too many shapes
+99408 1RB---_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+99431 1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+99697 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+100124 1RB1LA_1RC1RD_0LA0LD_1RE1LC_0RF0LF_---0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+100296 1RB0LC_1LC0RE_1LD1LC_1LA1RD_---0RF_0LB0RD 748:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+100684 1RB0RE_1LC1RD_1LD0LD_0RE0LC_1RA1RF_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+100726 1RB0LE_1RC---_0RD0RE_1LE0RB_0LA0LF_0RC0LD 2125:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+101395 1RB0LE_1LC1RD_1LA0RB_1RC1RB_1LF0LC_---0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+101586 1RB0LC_1RC0RF_1LA0LD_0LE0RA_0RB1LD_0LA--- 3000:too many shapes 847:ok 3000:too many shapes 3000:too many shapes
+101957 1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD 50:ok 245:ok 1027:ok 1772:ok
+102105 1RB0LC_1LA0RD_0RB0LF_1RA1RE_1RC---_1LC0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+103399 1RB1LE_0RC0RA_0RD1RF_1LD1LA_0LA0LE_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+103424 1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE--- 3000:too many shapes 107:ok 3000:too many shapes 259:ok
+103746 1RB0LE_0RC0RA_1RD1RF_1LA0LD_1LD0RF_1RB--- 3000:too many shapes 1314:ok 3000:too many shapes 3000:too many shapes
+103901 1RB1LC_0LC---_1RE1LD_1RD0LA_1RF0RC_0RA1RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+103931 1RB0RF_1LC1RD_1LA1LC_1RA1RE_1RB0RB_---0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+104106 1RB0LB_1RC0LA_1LB0RD_1RE1RD_1RB1RF_1LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+104518 1RB0RD_1RC1RB_1LD0LA_1LE0RA_0LF---_0LA0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+104840 1RB1LA_1LA1RC_1RD0RB_1LE1LD_---1LF_1RA0LF 1201:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+104920 1RB0LC_0RC0RF_1RD0LE_1LA1RA_1LC1RB_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 465:ok
+104936 1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD--- 3000:too many shapes 177:ok 3000:too many shapes 418:ok
+105641 1RB0LC_1LA0RD_1LB1LF_0LA0RE_1RD0RA_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+105737 1RB1RD_1LC0LE_1RA0LB_1RB---_0LF0RC_0RA1LE 3000:too many shapes 377:ok 3000:too many shapes 2787:ok
+105740 1RB1LD_1RC0LA_1LA0RE_1LB1LA_1RF0RB_---0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+106698 1RB0RD_0LC0LF_1RD1LB_0RE---_1RA0LC_0LA1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+106785 1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+107208 1RB1RE_1LC0RA_0RD1LB_---1RC_1LF1RE_0LB0LE 3000:too many shapes 105:ok 3000:too many shapes 516:ok
+107251 1RB1LC_1LA0RE_0LD---_1LB1LD_1RB1RF_0LA0RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+107543 1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+108051 1RB0LF_1RC0LB_1RD1RB_1RE1RF_1LA---_0RC1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+108865 1RB---_1RC0RA_1LD0RB_0LE0LC_1RE1LF_0RD0RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+110152 1RB0LA_0LC0RD_0RE1LA_0RC1LB_1LE0LF_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+110453 1RB0LC_1LC0RE_1LD1LC_1LA1RD_1RF1RB_---0RB 2815:ok 356:ok 3000:too many shapes 2867:ok
+110703 1RB0RA_0RC1LD_0LD0RE_1LB1LE_1RA0LF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+110862 1RB1RF_1LC1RD_1RA1LD_1RE0LA_---0RC_0LC1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+111009 1RB0LB_1RC1LC_1LD1RE_---0LA_1LE0RF_1RA0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+111043 1RB0RA_1RC0RF_1RD1LE_1RE---_1LF1LE_1RA0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+111363 1RB1LB_1RC1LE_1RD0LF_0LA0RD_---1LD_0LD1LF 843:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+111805 1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE 3000:too many shapes 273:ok 3000:too many shapes 2995:ok
+112145 1RB0LB_0RC0LF_1LD1RE_0LA0RB_0RD0RF_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+112382 1RB0RF_1RC0LE_1LD0LC_1RE0RD_1LB0RA_1RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+112769 1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+113170 1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC 3000:too many shapes 239:ok 3000:too many shapes 1519:ok
+113619 1RB1RD_0LC1RA_0RA1LC_1RA1LE_1RF0LD_---0RE 3000:too many shapes 96:ok 3000:too many shapes 603:ok
+113677 1RB0LE_1RC---_1RD1RE_1LA0RF_0RC0LA_0LC0RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+113824 1RB0RE_1LC1RA_1LD0LC_0RE0LA_1RA1RF_0RA--- 2924:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+114051 1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+114206 1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_1RC--- 1286:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+114265 1RB0RA_0LC0RF_0LB1RD_1LE---_1RA0LF_1LE0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+114464 1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+114477 1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0RB--- 1000:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+115768 1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+115779 1RB0LC_1RC1RE_1RD0RA_0LE0RF_1RA0LD_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+116343 1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA--- 3000:too many shapes 89:ok 3000:too many shapes 296:ok
+116372 1RB0LF_1RC1RB_0RD0RC_1LE1LF_1LD---_0LB1LA 3000:too many shapes 1857:ok 3000:too many shapes 3000:too many shapes
+116538 1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF 1380:ok 66:ok 3000:too many shapes 223:ok
+117020 1RB1LD_1RC0RC_1LD1RB_1LF0LE_0LA1LE_---1LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+117456 1RB1LE_0RC1RA_0LD0RB_1LA1LF_0LC1RF_---0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+117546 1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+118184 1RB1LA_1RC0RF_1RD---_0LE1RB_---0LA_1LD1RF 331:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+118323 1RB0RF_1LC0RA_0LD0LB_1RD1LE_0RC0RA_1RA--- 3000:too many shapes 2569:ok 3000:too many shapes 3000:too many shapes
+119197 1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD--- 2609:ok 3000:too many shapes 1101:ok 3000:too many shapes
+119593 1RB0RF_1LC---_1RD0LC_0RE0RD_1LF1LC_1LE1RA 2387:ok 227:ok 3000:too many shapes 468:ok
+120990 1RB0RC_1LC0RB_1RE1LD_0LB0LF_---0RA_1LB1LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+121010 1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC--- 2389:ok 204:ok 3000:too many shapes 458:ok
+121862 1RB0RE_1RC0RC_1LD---_0LB1LE_1RF0LD_1RA1RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+122192 1RB0LE_1LC0RA_1LD0RC_1LE1LF_1LA0LC_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+122390 1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB 3000:too many shapes 2298:ok 3000:too many shapes 3000:too many shapes
+122751 1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RA--- 2722:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+123029 1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+123261 1RB0LC_0RC0RE_1RD1LF_1LE0RA_0LA0LE_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+123390 1RB0RE_1LC0RA_1RE1LD_0LB0LF_1RA1RA_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+123915 1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+124060 1RB1RF_0RC0RE_0RD1RA_1LE0LA_1LB0LD_0RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+124153 1RB0LC_1LA1RD_1LA1LF_0RE---_1RA1RE_0RB0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+124651 1RB0LF_1LC0RE_0LD1LC_1LA---_0RB1RA_1LC1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+124655 1RB1LC_1LA1RB_1LD0LA_1RE1RD_---1RF_1LB0RF 958:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+124869 1RB0LA_1RC1RA_1RD1RE_1LC---_0RB1LF_1RA0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+124880 1RB0RD_1LC1RE_1LD0LC_0LE0LC_0RA0RF_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+125234 1RB0LD_1LC1RE_1LF0RA_1LA1LD_1RC0RE_---1LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+125689 1RB0LF_1LC0LA_---1RD_1RF1RE_1LF1RD_1LB0RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+125786 1RB0RA_1RC1RF_1LD0LC_1RA1LE_1RA0LC_---0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+126068 1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+126070 1RB1LB_1RC1LD_1LA1RE_1RD0LA_0RB0RF_0RA--- 3000:too many shapes 3000:too many shapes 694:ok 3000:too many shapes
+126123 1RB0RB_1LC---_0LA1LD_1RE0LC_1RF1RE_1RA0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+126128 1RB1LC_1LC0RF_0LF1LD_0LE---_1RF1LC_1LE0RA 3000:too many shapes 3000:too many shapes 307:ok 3000:too many shapes
+126204 1RB0LC_1LA0RD_0LD1LF_0RE0RA_1LB1RE_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+126530 1RB0RE_1LC0RA_1LA1LD_1LA---_0RF0LB_0LD1RE 3000:too many shapes 654:ok 3000:too many shapes 3000:too many shapes
+127123 1RB0RE_1LC0RA_1RF0RD_---1LE_0LB1LE_1LE1RC 3000:too many shapes 121:ok 3000:too many shapes 833:ok
+127566 1RB0LD_0RC0LE_1RD1RA_0RE1RF_1LF0RC_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+127908 1RB1LB_1LC0LD_---1LD_1RE0LA_0RF1RD_1RA1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+127983 1RB1RD_1LC0RE_1LD1LC_1RA0LB_0RD0RF_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+128126 1RB0LB_0RC0LD_1LD1RE_0LA0RF_0RD0LC_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+128426 1RB---_0LC0RB_1RA1LD_1LE1LF_1LB0LF_0RC0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+128933 1RB0LF_1LC0RD_1LA1LC_---0RE_0RB1RA_1LC1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+129533 1RB0RE_1LC1LF_1RA1LD_0LB---_1RF1LE_0LB0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+129771 1RB0LF_0LC0RE_0RA1LD_1LB0LD_0RA1RC_1LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+129887 1RB1RA_1LC0LF_1RA1LD_1LB1LE_0LC0RD_---0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+129932 1RB0LF_1RC0RB_0RD0RA_1RE1LE_1RF---_1LA1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+130046 1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_0LC--- 2117:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+130302 1RB---_1LC0LC_1RD1LB_1LE1RD_0LA1LF_1LD0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+130321 1RB---_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+130861 1RB1LA_1LC0RE_1LF1LD_1RE0LC_1LB1RA_---0LA 541:ok 230:ok 1002:ok 811:ok
+131324 1RB1RF_1RC0RB_0RD1LF_1LE1RE_1LA---_1RA0LC 3000:too many shapes 903:ok 3000:too many shapes 2180:ok
+131775 1RB0RE_1LC0RD_1LD0LD_1RA0LC_1RA1RF_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+131953 1RB0RA_0LC0RE_1LE1LD_0LE---_1LF0LC_1RA1LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+131976 1RB0LF_1RC0RB_1LD0RA_0LE0LC_1LB1LF_1LD--- 3000:too many shapes 1392:ok 3000:too many shapes 3000:too many shapes
+132148 1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB 3000:too many shapes 278:ok 3000:too many shapes 732:ok
+132224 1RB0RC_1LC1RF_1RE0LD_1LC1LA_---1RD_0RB0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+132322 1RB---_1LC1RE_0LD0LC_1RD0RB_1RF0RB_0LF1RA 1364:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+132695 1RB1RE_1LC1LA_1RA0LD_1LC0LE_0LF0RA_---1RC 3000:too many shapes 1825:ok 3000:too many shapes 3000:too many shapes
+132708 1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+132972 1RB0LD_0RC1RA_1RD1RB_1RE1LE_1LF0LA_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+133227 1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA 3000:too many shapes 2560:ok 3000:too many shapes 3000:too many shapes
+133258 1RB0LB_0RC0LD_1LD1RE_0LA0RB_0RD1RF_1LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+133770 1RB0LC_1RC0RA_1LD1LA_1RE1LD_---1RF_0RD1RA 3000:too many shapes 2556:ok 3000:too many shapes 3000:too many shapes
+133909 1RB0LE_1RC1RB_1LD0RA_1LA1LC_0LC1LF_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+134083 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+134427 1RB1LC_1LC0RD_0LE1LA_0RF1RA_1LA0LA_---0RB 172:ok 808:ok 1722:ok 2638:ok
+134470 1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA 2287:ok 284:ok 3000:too many shapes 562:ok
+135173 1RB0RE_1LC---_0RA0LD_1LC1LD_1RF0LA_1RC1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+135376 1RB1RD_1LC0RD_1RF1RB_1LE0RA_0LB0LE_---0RC 2168:ok 1364:ok 3000:too many shapes 3000:too many shapes
+136111 1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_---0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+136458 1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+136824 1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA1RF_---1RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+137602 1RB0LD_0RC1RA_1LD1RC_1LE0RF_---1LA_1LF0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+137865 1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE 3000:too many shapes 55:ok 3000:too many shapes 186:ok
+138104 1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RD1LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+139315 1RB1RE_1LC0LD_1RA0LD_1LA1LB_0RC1RF_1RC--- 3000:too many shapes 677:ok 3000:too many shapes 3000:too many shapes
+139325 1RB1RA_1LC1LB_1RE0LD_1RA0LB_---0RF_1RC0RA 527:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+139327 1RB1RD_1LC---_1RF0LD_0RE1LC_1RA1RF_1RE0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+139516 1RB---_1RC0LE_0LD0RF_1LB0RE_0RC0LE_1RD1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+139727 1RB1RD_1LC0RE_1LD1LC_1RA0LE_1LC0RF_0RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+139893 1RB0LF_1RC1RB_1RD0RA_1RE0RE_1LF---_0LD1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+139962 1RB0RD_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+140043 1RB1LA_1LC0RE_---0LD_1RE0LF_1RA1RE_1LA0LB 469:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+140108 1RB---_1RC0RD_1RD1RA_1LE1RB_0LF0LE_1RF0RD 1309:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+140963 1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+141118 1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RA---_1RB1LF 763:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+141594 1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF 708:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+141950 1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB--- 3000:too many shapes 90:ok 3000:too many shapes 369:ok
+142609 1RB0RA_1LC0RA_0LF0LD_1LE---_0LC0LB_1LA0RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+143478 1RB0RF_1RC1RE_0LD---_1LE1LD_1RF0RF_0RA0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+144438 1RB1LE_1LC1RE_1LE1LD_1LC0LA_1RF0LA_---0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+144461 1RB1RF_1LC0RF_1LE0LD_1RC0LB_---1RA_1LB1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+144803 1RB1RC_1RC1RB_1LD0RA_1LE1LD_1LF0LC_0LA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+144815 1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB 33:ok 257:ok 961:ok 1324:ok
+144929 1RB---_1RC1RB_1LD0RB_1LE0LD_0LF0LC_1LA1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+144992 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0LE1RF_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+145349 1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD 2885:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+145615 1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD--- 3000:too many shapes 79:ok 3000:too many shapes 182:ok
+145825 1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_---0RB 116:ok 662:ok 2197:ok 2469:ok
+147101 1RB0LF_0LC1LB_0RD1LA_1RE0RA_---1RD_1RC1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+147121 1RB1LC_1LA---_1LD0LA_1RE0LE_0RF1RE_1LB1RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+147183 1RB1RF_1LC0RB_1RD0LC_1LE1RA_0RC1LB_---1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+147335 1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+147837 1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+147851 1RB1RA_1RC1LB_1LD0RA_---0LE_1LC0LF_1RE0LB 845:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+148028 1RB1LC_1LA1RD_1LA0LA_1LD0RE_0RF1RB_---0RC 2556:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+148224 1RB1RD_1LC0LC_1RD1LB_1RF0RE_0RA1RE_---1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+149024 1RB1RD_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+149064 1RB0LD_0RC1RA_1RD1RF_1LA0LE_0RA0LC_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+149506 1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 1416:ok
+149707 1RB1RF_1LC1LF_0RE1LD_0LB1LD_---1RC_1RA0RD 3000:too many shapes 126:ok 3000:too many shapes 496:ok
+149962 1RB0LC_1LC0RE_1RA1LD_1LA1LC_1RF0RA_---0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+150065 1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF0LE_1RA--- 1447:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+151599 1RB1RE_1RC0LD_1LB---_1RA1LD_1RA0RF_1RE0LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+151747 1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD 92:ok 392:ok 1550:ok 1567:ok
+151878 1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE 929:ok 133:ok 3000:too many shapes 862:ok
+152108 1RB1RA_1LC0RE_1LE0LD_0LB1LB_1RA0LF_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+152404 1RB0LD_1LC0RE_---1LD_1LE1LA_1RA0LF_1LC1RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+152765 1RB1RA_0LC0RA_1RC1LD_0LB1LE_1LF0RC_---0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+152797 1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RC--- 1660:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+152969 1RB0RE_1LC1RD_1LA0LC_0RA1RF_1RD0LB_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+153488 1RB0LF_1LC0RC_1RA1LD_0RB0LE_1LC0LB_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+154101 1RB1RF_1LC0LB_1RE1LD_1RE0LB_1RA0RE_---0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+154458 1RB0LB_1RC1LE_1LD0RF_---1LB_0LA0LC_1LB1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+154700 1RB1RE_0LC1RF_---1LD_1LE0LD_1LA1LB_1RF0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+154944 1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_---1LC 1872:ok 2045:ok 3000:too many shapes 2047:ok
+155226 1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE 3000:too many shapes 127:ok 3000:too many shapes 363:ok
+155590 1RB0RB_1LC0LE_1RD1LB_1RA0RD_1LB0LF_0LB--- 2312:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+155803 1RB1RA_1RC0RF_1RD0RD_1LE---_0LC1LF_1RA0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+155900 1RB0LC_1RC1RA_1LD0RE_1LA1LD_0RA0RF_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+156554 1RB0RC_1LC1LA_1RD0LB_1RE1RC_1RA0RF_1RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+156951 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+157319 1RB0RB_1LC1RA_0LE1LD_0RE1LF_---1LA_1LD0LC 2270:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+157488 1RB1LD_1RC1RF_1LA1RD_1RE0LB_---0RA_0LA1RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+157503 1RB0RB_1LC1RA_0LF0LD_1LE1RB_1RA1LC_---1LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+157647 1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LD1RF_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+157718 1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+158007 1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA 2857:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+159080 1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE 95:ok 387:ok 1597:ok 1714:ok
+159355 1RB1LA_0LC0RE_1LD1LB_1RE1LF_1RC0RA_0RC--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+159639 1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+159749 1RB1LE_1RC0RB_1LD1RC_1LA1LE_1LF0LA_1LC--- 1344:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+160156 1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LA--- 1902:ok 230:ok 3000:too many shapes 509:ok
+160345 1RB0LE_0RC1RA_1RD0RF_0LE1LD_1RA1LC_---0RE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+161169 1RB1RD_0RC0RD_0LD1LE_1LC0RB_1LF---_1LA0LE 3000:too many shapes 616:ok 3000:too many shapes 3000:too many shapes
+162010 1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_0LD0RE 2756:ok 3000:too many shapes 3000:too many shapes 2396:ok
+162473 1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RB--- 3000:too many shapes 3000:too many shapes 276:ok 3000:too many shapes
+162730 1RB1LA_1RC0LD_1LB0RE_0LA0LC_0RD1RF_0RB--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+163183 1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF1RC_1RA--- 1685:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+163594 1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LF---_1LC--- 1165:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+163738 1RB0LD_0RC0RF_1LD0RB_1LE---_0LA0LB_0LE0RA 2255:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+164326 1RB0RB_0LC0RA_1LE1LD_0LE---_1LF0LC_1RA1LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+164391 1RB1LD_1RC0LA_0RD1RB_1RE0RF_0LA1LE_---0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+164766 1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+164904 1RB0LA_1RC---_0LD1RD_0RB0RE_0RF0LD_1LF0LA 1538:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+165234 1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA 3000:too many shapes 110:ok 3000:too many shapes 649:ok
+165799 1RB---_1RC0LE_1RD1RF_1LB0LB_0RD0LD_0RC0RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+166072 1RB0LD_0RC---_0LD0RF_1LE1LD_0LA0RD_0RB1RA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+166286 1RB1LB_1RC0RD_0LA1RE_0RF1LC_1LA0RB_---1LC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+166535 1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA 3000:too many shapes 302:ok 3000:too many shapes 234:ok
+166700 1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+166820 1RB1RA_1RC1LB_1LD0RA_1LB0LE_1LF1LD_---0LD 2388:ok 497:ok 3000:too many shapes 2917:ok
+167030 1RB1RE_1RC0RF_1LD1RA_1LB1LD_1RC0RC_---0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+167198 1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_---0RE 3000:too many shapes 82:ok 3000:too many shapes 423:ok
+168016 1RB1RA_1RC1LB_0LD0RA_1RF1LE_---1LF_1LC0LF 243:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+168729 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+168752 1RB---_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+168919 1RB0LD_1LC1RE_1LA1RC_1RA0LC_0RF---_0LD1RB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+169745 1RB0LA_1LC1RF_---1LD_1RE0LA_1RA0RB_1RE0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+170561 1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB 200:ok 1137:ok 2549:ok 3000:too many shapes
+170624 1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+172044 1RB1RD_1RC1RB_1LD0RA_1RA0LE_1LF0LC_---1LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+172498 1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+172963 1RB1RD_1LC0LC_0RD0LB_1RF0LE_0RD---_0RA1RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+173393 1RB0RC_1LC0RB_1LD0LD_1RA1LE_---0LF_1LB1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+173433 1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 1374:ok
+173562 1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+173741 1RB1LD_0RC0LF_1LD1RE_0LA0RB_0RD1RB_0LD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+173888 1RB0RD_1RC1LE_1LD---_1RF0LE_1LD1LE_1RA0RF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+174142 1RB0LC_1LC0RF_1LD1RC_1LA0RE_1LB1RD_---0RD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+174393 1RB1LE_0RC---_1RD0LA_1RE0RB_0LA0LF_0LD1LF 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+174634 1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA 2398:ok 38:ok 3000:too many shapes 215:ok
+175040 1RB1RD_1LC0RF_0LA0RA_1LE1RA_---1LB_0RA0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+175438 1RB1RF_0RC1RD_1LC1LA_0LE1RE_1RA0RB_---0LC 1881:ok 3000:too many shapes 3000:too many shapes 3000:too many shapes
+175626 1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RA--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+175628 1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA 3000:too many shapes 286:ok 3000:too many shapes 861:ok
+176107 1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 637:ok
+176216 1RB1LD_0LC1RC_1RA1RD_1LE0RB_---1LF_0LC0LA 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+178401 1RB1RD_1LC0RE_1LD1LC_1RA0LB_0RD0RF_0RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+179721 1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA 3000:too many shapes 3000:too many shapes 1026:ok 3000:too many shapes
+179725 1RB0RF_1RC0LD_1RD0RA_1LB1LE_0LB0RE_0RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+180047 1RB1LD_0RC1LE_1RD0LA_1RE0RF_1LF0LC_---1LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+180268 1RB1LF_1RC0RA_0RD1RA_1RE1LA_0LA---_1RF0LD 3000:too many shapes 2401:ok 3000:too many shapes 3000:too many shapes
+180313 1RB0RA_1RC0LC_0LD1RF_1RA1LE_1LD0LB_0RE--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+180438 1RB0RE_0LC0RF_1LD1LC_1RA0LD_0RD1RE_---0LB 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+180739 1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+181043 1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_---0RC 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+181063 1RB1RB_0LC0LD_0LE1LD_1LB0RE_1RA0RF_1RD--- 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes
+181655 1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB0LE 3000:too many shapes 3000:too many shapes 3000:too many shapes 3000:too many shapes

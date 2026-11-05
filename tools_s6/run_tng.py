@@ -11,12 +11,13 @@ SCHEDULE = [(2, 1), (3, 1), (2, 2), (3, 2), (2, 3), (4, 2), (3, 3), (5, 2), (4, 
 def work(args):
     m, sim_steps = args
     t0 = time.time()
-    words, halted = collect_words(m, sim_steps)
-    if halted:
+    blind = sim_steps < 0          # soundness testing: learner sees only |sim_steps| steps
+    words, halted = collect_words(m, abs(sim_steps), dense=abs(sim_steps), samples=1)
+    if halted and not blind:
         return m, {'result': 'HALTS_IN_SIM'}, []
     log = []
     for K, n in SCHEDULE:
-        if time.time() - t0 > 120: break
+        if time.time() - t0 > 60: break
         r = decide(m, K, n, words=words, max_iter=300, max_states=60000)
         log.append((K, n, r['result'], r.get('reason', ''), r.get('iter')))
         if r['result'] == 'NONHALT':
