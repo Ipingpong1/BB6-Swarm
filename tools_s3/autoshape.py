@@ -84,6 +84,7 @@ def generalize(key, vecs):
             if len(vals) >= 8:
                 for qq in (6, 4, 3, 2):
                     if all((x - m) % qq == 0 for x in vals): q = qq; break
+            if m > LBCAP: m = m - ((m - LBCAP) // q) * q   # cap the lower bound, keep the residue
             expr[j] = (v, m, q); free.append(j)
     strs = []
     for e in expr:
@@ -106,6 +107,7 @@ def guess_shapes(m, ops=300000, thr=3):
         cnt[sh] += len(vecs)
     return cnt, info
 
+LBCAP = 6
 class Timeout(Exception): pass
 def _alarm(sig, frm): raise Timeout()
 

@@ -22,5 +22,6 @@ if __name__ == '__main__':
         r = subprocess.run([os.path.join(HERE, 'tmsim'), m, '2000000', '0'], capture_output=True, text=True).stdout.split()
         if kind == 'halt' and r[0] == 'HALT' and int(r[1]) >= 50:
             print('h%d' % got, m); got += 1
-        if kind == 'run' and r[0] == 'RUN' and int(r[2].split('=')[1]) >= 30:
+        w = int(r[2].split('=')[1]) if r[0] == 'RUN' else 0
+        if kind == 'run' and r[0] == 'RUN' and w >= 30 and (len(sys.argv) < 5 or w <= int(sys.argv[4])):
             print('r%d' % got, m); got += 1

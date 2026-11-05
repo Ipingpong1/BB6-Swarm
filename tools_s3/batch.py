@@ -5,7 +5,7 @@ import sys, os, json, subprocess, time
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-CERTDIR = os.path.join(HERE, '..', 'results', 's3-certs')
+CERTDIR = os.environ.get('CERTDIR', os.path.join(HERE, '..', 'results', 's3-certs'))
 
 def work(args):
     mid, m, ops, ns, tl, thr = args
