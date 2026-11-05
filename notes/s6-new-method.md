@@ -233,3 +233,15 @@ bbchallenge tooling has to be checked by the human against the live status and r
   `results_s6_raw/asc_bigbudget.*`.
 - 21328 (F2, 210 shapes) with a 10-min budget: "too many nodes" (20000) — the abstract exploration
   keeps generating unobserved shapes (collapse-like), so more budget alone did not help there.
+- **Second, empirical guard for ASC certificates** (`tools_s6/cert_sim_check.py`, self-contained):
+  simulates the machine and checks that every configuration at an abstract-step boundary lies in some
+  certificate node (shape, linear constraints, residues). *False alarm first:* my first version checked
+  every macro step, including the configurations *inside* chain steps (which certificates do not claim
+  to cover, since a chain step soundly summarises n identical non-halting passes) and so rejected most
+  valid certificates; after aligning it with the certificate's step boundaries it passes all
+  39 RepWL + 68 bouncer certificates (3000 abstract steps each).
+- **Checker sensitivity test** (`tools_s6/mutate_cert_test.py`, 30 valid bouncer certificates x 3
+  corruptions): delete a node / tighten one constraint by 1 / drop one allowed residue.
+  `check_asc.py` rejected **90/90**; the simulation guard caught 26/30, 30/30, 21/30 (it only sees
+  violations within 2000 steps); **0 cases** of a corrupted certificate accepted by `check_asc.py` but
+  shown wrong by simulation.
