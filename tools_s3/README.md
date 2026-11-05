@@ -39,5 +39,5 @@
 - `gen_dev.py` (random development / soundness sets)
 
 ## Validation summary (see notes/s3-counters.md)
-- dev set of 60 random sublinear-growth machines: 46 valid certificates, all also pass `concrete_validate.py`;
+- dev set of 60 random sublinear-growth machines: 46 valid certificates (first prover version), 50 valid with the final prover; all pass `concrete_validate.py`;
 - 31 long-running halting champions (sligocki Machines/): 0 certificates.

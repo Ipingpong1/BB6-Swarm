@@ -7,7 +7,7 @@
   residue/threshold/comparison case splits, closed shape sets) + `tools_s3/autoprove.py` (untrusted prover with
   loop acceleration) + independent concrete validator. Soundness evidence: checker negative tests pass;
   randomized differential tests of the step engine and normalizer (6000+ cases, 0 failures); 0/31 halting
-  champions certified; 46/60 random sublinear dev machines certified (all also validated by direct simulation).
+  champions certified; 50/60 random sublinear dev machines certified with the final prover (46/60 earlier), all also validated by direct simulation.
 - Holdouts: no certificate on the 80 fixed-shape holdouts (+F5/F6/F2/F3 families and census NOHALT machines tried).
   Analysis shows why:
   * **Overflow-type Cryptids** (closed-form macro maps per 2-adic class; halt iff a counter hits 2^k - c):
