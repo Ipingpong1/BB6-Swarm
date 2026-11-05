@@ -322,3 +322,15 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   6,089 entries / 6,010 distinct machines.  The s8 strong set has 824 entries, all distinct.
 - pump.c label fix: absolute mode printed the list entry instead of the target exponent (results were
   right, labels wrong); restarted the absolute-mode run on the 421 robust machines.
+
+### 08:20 -- referee cross-checks of this branch (from swarm/s8-referee notes)
+- check_wctl.py read in full at 92b108e: "no loophole found by reading".
+- Independent re-verification path for ctl-macro-v1 (tools_s8/convert_s2.py -> cell-level NFA, adds the
+  in-block intermediate configurations, ctl_check.py --start-steps T0): 18/18 of my certificates on six
+  small non-halting machines VALID here and ACCEPT there; cutoff and machine-swap fuzz rejected by both.
+  s8's path accepts more single-transition mutants (24/28 vs 8/28) because check_ctl.py requires the
+  WHOLE language (including tuples unreachable from the start) to avoid halting heads -- stricter,
+  still sound.
+- No session has any claim in results/ yet (checked 08:18).
+- Strong-set soundness, this branch: SAT (8 variants), pushdown n-gram / n-gram+flag / runs mod 2,
+  weighted, CEGAR, shape DFAs: 0 certificates on all 824; TNF step running.
