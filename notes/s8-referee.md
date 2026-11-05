@@ -307,6 +307,13 @@ statement and carries no risk of a false decision. Because it prints "VALID", `a
 explicitly refuses certificates with format `ctl-lb*` (and outputs mentioning "no closed language" or
 "NO-HALT-BEFORE") as proofs of any claim.
 
+### s2 `tools_s2/check_fool.py` ("ctl-fool-v1/v2" fooling-set lower bounds), read in full at 561c0b6 (15:50)
+Like `check_lb.py`: certifies that no closed-tape-language certificate whose side automaton has ≤ N
+states exists, via a fooling set of n = N+1 configurations whose pairwise crossings/splices (verified
+by direct simulation to halt after exactly s steps) would all have to be in the language if two of
+them shared an automaton state. Correct as an impossibility statement; never a halting decision.
+`audit_claims.py` now refuses `ctl-fool*` formats (and "no closed language" outputs) as proofs.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
@@ -473,3 +480,7 @@ changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
 ### 2026-11-05 15:28 UTC
 No claims anywhere; no branch committed since 14:32 (swarm idle ~1 h); protected files unchanged; no
 checker changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
+
+### 2026-11-05 15:48 UTC
+No claims anywhere; only s2 committed (new impossibility checker `check_fool.py`, reviewed above);
+protected files unchanged. Strong set unchanged: 597 direct-verified + 326 macrosim-verified.

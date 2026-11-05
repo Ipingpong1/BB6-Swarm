@@ -52,7 +52,7 @@ def main():
                     fmt = ''
                     try: fmt = str(json.load(open(certpath)).get('format', '')) if certpath.endswith('.json') else ''
                     except Exception: pass
-                    lower_bound = fmt.startswith('ctl-lb') or 'no closed language' in tail or 'NO-HALT-BEFORE' in tail
+                    lower_bound = fmt.startswith('ctl-lb') or fmt.startswith('ctl-fool') or 'no closed language' in tail or 'NO-HALT-BEFORE' in tail
                     if lower_bound: problems.append('certificate is a lower-bound/impossibility certificate, not a proof of the claim')
                     ok = (not lower_bound) and r.returncode == 0 and re.search(r'\bVALID\b|\bACCEPT\b|\bverified\b|^OK\b|RESULT NONHALT\b|RESULT HALT\b', tail, re.M) is not None and not re.search(r'INVALID|FAIL|REJECT|UNDECIDED|NO-HALT-BEFORE', tail)
                     verdict = 'checker-accepts' if ok else 'checker-REJECTS'
