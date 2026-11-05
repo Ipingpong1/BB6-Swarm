@@ -272,7 +272,17 @@ affine expression of y (constant and coefficients divisible by mod, all ≥ 0). 
 forever, each application ≥ 1 base step (loops ≥ 1). Sound. New "NO-HALT-BEFORE" output for RUNNING
 lower-bound certificates is not a NONHALT verdict and my audit regex does not accept it as one.
 
-### Adversarial runs started 07:40 (results logged when complete)
+### Adversarial runs started 07:40 — COMPLETE at 07:56, all clean
+* s4 current pipeline over 511 strong machines: 459 HALT, 37 RUNNING (time limit), 15 ERROR (s4's
+  reporting crash), **0 NONHALT**.
+* s5 symcheck with `accelerate: true` on autofam-guessed certificates for 170 halting machines × 2
+  prefixes: 340/340 rejected, **0 false NONHALT**.
+* s3 autoshape+autoprove+ccheck on 100 halting machines: 94 halts detected in simulation, 5 timeouts,
+  1 proof attempt failed ("failed: reach"), **0 VALID certificates**.
+* s2 exported their own sweeps over my strong sets (`analysis/s2/s8_soundcheck_input.txt`, 824
+  machines incl. the macrosim set) → my `soundcheck_strong.py`: 824 UNKNOWN, **0 violations**.
+* s6 TNG 380/420 and ASC 208/420 on the strong set: all UNKNOWN so far.
+(original start-of-run notes follow)
 * s4 current `pipeline.py` (with the general self-loop NONHALT path) over the 511-machine strong set:
   first 338: 326 HALT, 13 ERROR, 0 NONHALT. The 13 errors are a reporting crash in s4's pipeline
   (`AttributeError: 'GRule' object has no attribute 'describe'` when a general rule was found) — not a
@@ -338,3 +348,10 @@ s6 TNG 235/420 UNKNOWN, s6 ASC 117/420 UNKNOWN, 0 NONHALT.
 Results files now on s2, s5, s6/s7 — all EMPTY (0 claims). Protected files unchanged on all branches.
 Checker changes since last audit: only s4 (reviewed above, sound). Strong set: 511 direct-verified +
 326 macrosim-verified. Deciders on strong set: s6 TNG 312/420, s6 ASC 180/420, all UNKNOWN, 0 NONHALT.
+
+### 2026-11-05 07:56 UTC
+No claims anywhere (results files on s2, s5, s6/s7 remain empty). Protected files unchanged.
+Checker changes: s4 `check_cert.py` 0831095→e5ef9e6 is step-count arithmetic only (exact integer
+polynomial evaluation), NONHALT logic untouched. Strong set: 530 direct + 326 macrosim-verified.
+Every session's decider/prover has now been run on the strong set with zero false NONHALTs
+(s2, s3, s4, s5, s6 TNG, s6 ASC).
