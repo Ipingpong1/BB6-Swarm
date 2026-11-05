@@ -287,7 +287,8 @@ def main():
     for m, f in feats.items():
         if m in lr:
             f["long_run"] = lr[m]
-    for fn, key in (("/transition_stats.jsonl", "late_stats"), ("/snapshots.jsonl", "long_snapshots"), ("/phase_level.jsonl", "phase")):
+    for fn, key in (("/transition_stats.jsonl", "late_stats"), ("/snapshots.jsonl", "long_snapshots"), ("/phase_level.jsonl", "phase"),
+                    ("/rare_contexts_2e36.jsonl", "rare_ctx")):
         try:
             for line in open(adir + fn):
                 r = json.loads(line)
@@ -495,6 +496,9 @@ def main():
         if nhf and nhf["visits_to_halting_state"] <= 50:
             t.append("rare-near-halt(%d visits, %d context%s)" % (nhf["visits_to_halting_state"], nhf["distinct_local_contexts"],
                                                                 "" if nhf["distinct_local_contexts"] == 1 else "s"))
+        rc = f.get("rare_ctx")
+        if rc:
+            t.append("halting-entry-contexts-to-2^%d(%d entries, %d context%s)" % (round(math.log2(rc["steps"])), rc["n_entries"], rc["n_contexts"], "" if rc["n_contexts"] == 1 else "s"))
         st = f.get("same_table")
         if st:
             t.append("same-table-as(%s; %s)" % (",".join(st["others"]), st["group"]))
@@ -725,6 +729,14 @@ def main():
     rare2 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
              and f["near_halt"]["distinct_local_contexts"] > 1]
     L.append("- **Rare near-halt machines: the state holding the halting transition is entered <= 20 times in 2^29 steps, always in the SAME local tape context** — the whole halting question reduces to 'is that state only ever entered in this context?'; candidates for a halting-context invariant proof (and the big sibling groups S01-S03 are all of this kind; members differ only in the rarely-used state) (%d): %s" % (len(rare1), ids(rare1)))
+    rcm = [(m, f) for m, f in rare1 if f.get("rare_ctx")]
+    if rcm:
+        one = [(m, f) for m, f in rcm if f["rare_ctx"]["single_context"]]
+        more = [(m, f) for m, f in rcm if not f["rare_ctx"]["single_context"]]
+        L.append("  - **Checked to 2^%d by direct simulation of every entry** (`analysis/rare_contexts_2e36.jsonl`, 6 cells either side): still exactly one entry context for %d of %d: %s. New contexts appeared for (%d): %s." % (
+            round(math.log2(min(f["rare_ctx"]["steps"] for m, f in rcm))), len(one), len(rcm),
+            ", ".join("`%s` (%d entries)" % (f["id"], f["rare_ctx"]["n_entries"]) for m, f in sorted(one, key=lambda x: idx.get(x[0], 0))),
+            len(more), ", ".join("`%s` (%d contexts)" % (f["id"], f["rare_ctx"]["n_contexts"]) for m, f in sorted(more, key=lambda x: idx.get(x[0], 0))) or "(none)"))
     L.append("- Rare near-halt machines with several entry contexts (%d): %s" % (len(rare2), ids(rare2)))
     silent = sorted([(f["near_halt"]["within_steps"] / max(f["near_halt"]["silent_since"], 1), m, f) for m, f in feats.items()
                      if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20], key=lambda x: -x[0])
