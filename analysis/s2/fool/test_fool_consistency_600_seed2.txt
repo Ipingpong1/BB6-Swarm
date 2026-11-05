@@ -1,0 +1,2 @@
+(v2 bounds with cuts among the valid ones: 26)
+random non-halters 600 (of 875 tries); valid fooling bounds 92 (rejected 0) on 45 machines; SAT-certified among those 45; bound/certificate pairs tested 61 (side size > 1: 61, N = size-1: 15); VIOLATIONS 0
