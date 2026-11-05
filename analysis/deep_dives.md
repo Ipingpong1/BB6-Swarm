@@ -67,3 +67,25 @@ All three are recovered automatically, consistent with the published description
   may well be Cryptid-like; but the single fixed entry context suggests trying a halting-context
   invariant (prove X1 only happens inside a specific periodic block) with CPS/FAR-style methods using the
   core's block structure (block length 4) as the alphabet.
+
+## 25239 `1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD` and 279 — "exponential counters" that are not clean at the phase level
+
+Both are F2 (integer sweep-level transfer ratio x3), but neither had >= 8 macro configurations in the
+original trace window. A shape-change trace (`TRACE_SHAPECHANGE=1`, one event per sweep-rule run) to
+2^32 and macro-sim snapshots to 2^36 show that the integer sweep ratio does not make them clean counters:
+
+- **25239**: one block of N ones is split into two counters `1^a 0 1^(N-a)`; the left counter feeds the
+  right one at x3 (`a -= 2, b += 6` per two sweeps), so a stage ends with N' = N + 2a. Between x3
+  transfers there are redistribution phases with the total fixed and split points that move irregularly
+  (N ≈ 13,609: splits 3404 / 10205, 4040 / 9574, 4963 / 8659). Stage totals: 3,032 → 4,538 → 13,608 →
+  23,542 → 26,484 → 39,728 → (2^34) 201,8xx → (2^36) 201,8xx; ratios 1.50, 3.00, 1.73, 1.12, 1.50, ...
+  From 2^34 to 2^36 (5e10 steps) the number of ones stays at ~201,820 while the four counters change:
+  `1^4203 0 1^181819 B> 1^3187 0 1^12609` → `1^20733 0 1^22338 B> 1^106128 0 1^52626`.
+- **279**: phase-level configurations `(x0, x1, x2, x3, x4)` of shape `011^n 0111^n 0111^n 0111^n 0111^n`:
+  (1767, 2364, 1900) → (1329, 1772, 4280) → (999, 1328, 6068) → refill (7572, 10104, 7420) →
+  (5676, 7572, 17540) → (23997, 32004, 25132). x1/x0 stays 4/3 while both shrink by x3/4 per phase and
+  x2 grows; then everything is folded back with total x~3. Division by 4 per phase implies residue
+  dependence.
+- Reading: phase-level dynamics with non-integer factors (3/4, 3/2) and plateaus — the structure seen in
+  Collatz-like machines, hidden behind an integer sweep ratio. These are reported as the F2 sub-cluster
+  `phase-irregular`; their 'exponential counter' label should be treated as unverified.
