@@ -42,11 +42,12 @@
   x4/3 over 29 stages to 2^46) and 147335 / 55861 (x4/3, 21 stages to 2^40; caveat: that counter is 17% of
   an otherwise irregular tape; the two have practically identical stage values although their tables
   differ). All four moved F2 -> F1. 8 more F1 originals get x3/2 support.
-- **x5/4 group in F7 (21:45), new cluster C42 `F7|SQRT|1side|phase-x5/4` (12 machines):** the period-3 run at
+- **x5/4 group in F7 (21:45), new cluster C41 `F7|SQRT|1side|phase-x5/4` (16 machines):** the period-3 run at
   the left tape end (content alternating 011 / 001 classes) grows x5/4 per stage, 28-31 stages to 2^40 for 7
   representatives (42170, 66704, 127983, 139727, 155900, 164391, 181655; last ratios within 0.5% of 1.25), stage
   times x(5/4)^2. 5 more share their stage values with a representative (72859 = 66704, 178401 = 139727;
-  95765, 117546, 133909 ~ 42170). Counter = 25-37% of the tape; stays F7 (weak sweep rule), flagged Collatz-like.
+  95765, 117546, 133909 ~ 42170; 22:14: + 50436, 67137, 123915, 160345 to 2^40). Counter = 25-37% of the tape;
+  stays F7 (weak sweep rule), flagged Collatz-like.
   Also 89641 (x5/2, exact k=2 map, 7 stages) -> F1.
 - **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (13 after the 14:31 macro
   runs: + 38519, 66128; incl. Antihydra and 24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
@@ -680,3 +681,8 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   cluster C42 `F7-list-of-counters|SQRT|1side|phase-x5/4` (12), with its own hypothesis paragraph; the three
   F7 x4/3 machines (18397, 176216, 45924) are too few and land in the merged `*` cluster. Families unchanged by
   this (F7 207).
+- 22:14: near-constant-ratio query on the v3 scan -> 50436, 67137, 123915, 160345 (F7 C38; x~1.25 but one early
+  outlier in the last-8 window). 2^40 runs: all collatz-ratio-5/4 (28-32 stages, last ratios 1.2453-1.2534,
+  counter 25-32% of the tape). Merged; the x5/4 cluster is now C41 with 16 machines. Clean integer stage
+  ratios (exponential-counter-like) for 15252, 49956 (F2, x2), 154944 (F2, x3), 70977 (F6, x2), 147121 (F5, x2):
+  noted, families not changed.

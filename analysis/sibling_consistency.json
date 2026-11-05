@@ -313,7 +313,7 @@
     {
      "id": "126123",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -357,7 +357,7 @@
     {
      "id": "155803",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -677,7 +677,7 @@
     {
      "id": "58767",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C40",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -2051,7 +2051,7 @@
     {
      "id": "50436",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "D",
@@ -2073,7 +2073,7 @@
     {
      "id": "117546",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "E",
@@ -2095,7 +2095,7 @@
     {
      "id": "123029",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C40",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "B",
@@ -2117,7 +2117,7 @@
     {
      "id": "123915",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "C",
@@ -2511,7 +2511,7 @@
     {
      "id": "45197",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -2533,7 +2533,7 @@
     {
      "id": "93836",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -2783,7 +2783,7 @@
     {
      "id": "12989",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -2805,7 +2805,7 @@
     {
      "id": "25839",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -2827,7 +2827,7 @@
     {
      "id": "67596",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -2881,7 +2881,7 @@
     {
      "id": "13768",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -2903,7 +2903,7 @@
     {
      "id": "69987",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -2925,7 +2925,7 @@
     {
      "id": "156951",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -3219,7 +3219,7 @@
     {
      "id": "154101",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -3273,7 +3273,7 @@
     {
      "id": "18495",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -3295,7 +3295,7 @@
     {
      "id": "25702",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -3317,7 +3317,7 @@
     {
      "id": "94115",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -3371,7 +3371,7 @@
     {
      "id": "19442",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "weak-transfer",
      "ratio": "5/3",
      "start_state_in_reference": "C",
@@ -3393,7 +3393,7 @@
     {
      "id": "23154",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "weak-transfer",
      "ratio": "7",
      "start_state_in_reference": "B",
@@ -3415,7 +3415,7 @@
     {
      "id": "115779",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "weak-transfer",
      "ratio": "9",
      "start_state_in_reference": "D",
@@ -3469,7 +3469,7 @@
     {
      "id": "19849",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -3491,7 +3491,7 @@
     {
      "id": "26817",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -3513,7 +3513,7 @@
     {
      "id": "95740",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -3665,7 +3665,7 @@
     {
      "id": "21561",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -3687,7 +3687,7 @@
     {
      "id": "114051",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -3709,7 +3709,7 @@
     {
      "id": "115768",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -4057,7 +4057,7 @@
     {
      "id": "29687",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C40",
      "dyn": "weak-transfer",
      "ratio": "1",
      "start_state_in_reference": "F",
@@ -4079,7 +4079,7 @@
     {
      "id": "102105",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C40",
      "dyn": "weak-transfer",
      "ratio": "3",
      "start_state_in_reference": "D",
@@ -4351,7 +4351,7 @@
     {
      "id": "42170",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "D",
@@ -4373,7 +4373,7 @@
     {
      "id": "160345",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "C",
@@ -4395,7 +4395,7 @@
     {
      "id": "164391",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "B",
@@ -5135,7 +5135,7 @@
     {
      "id": "65180",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -5157,7 +5157,7 @@
     {
      "id": "97302",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -5179,7 +5179,7 @@
     {
      "id": "172498",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -5429,7 +5429,7 @@
     {
      "id": "66704",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "B",
@@ -5451,7 +5451,7 @@
     {
      "id": "95765",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "E",
@@ -5473,7 +5473,7 @@
     {
      "id": "139727",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "C",
@@ -5527,7 +5527,7 @@
     {
      "id": "67137",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "E",
@@ -5549,7 +5549,7 @@
     {
      "id": "127983",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "D",
@@ -5571,7 +5571,7 @@
     {
      "id": "155900",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "C",
@@ -5625,7 +5625,7 @@
     {
      "id": "67635",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -5647,7 +5647,7 @@
     {
      "id": "79009",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -5941,7 +5941,7 @@
     {
      "id": "70490",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -6213,7 +6213,7 @@
     {
      "id": "95020",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -6235,7 +6235,7 @@
     {
      "id": "132708",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -6257,7 +6257,7 @@
     {
      "id": "134083",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -6333,7 +6333,7 @@
     {
      "id": "136458",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -6355,7 +6355,7 @@
     {
      "id": "159639",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -6409,7 +6409,7 @@
     {
      "id": "99697",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -6431,7 +6431,7 @@
     {
      "id": "170624",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -6453,7 +6453,7 @@
     {
      "id": "173562",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -6725,7 +6725,7 @@
     {
      "id": "3389",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C40",
      "dyn": "weak-transfer",
      "ratio": "3/2",
      "start_state_in_reference": "D",
@@ -7145,7 +7145,7 @@
     {
      "id": "12692",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C40",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -7287,7 +7287,7 @@
     {
      "id": "176216",
      "family": "F7-list-of-counters",
-     "cluster": "C38",
+     "cluster": "C40",
      "dyn": "weak-transfer",
      "ratio": "3",
      "start_state_in_reference": "D",
@@ -7407,7 +7407,7 @@
     {
      "id": "142609",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "F",
@@ -7865,7 +7865,7 @@
     {
      "id": "30773",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -7887,7 +7887,7 @@
     {
      "id": "114265",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "F",
@@ -8825,7 +8825,7 @@
     {
      "id": "50378",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -8847,7 +8847,7 @@
     {
      "id": "148224",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -8967,7 +8967,7 @@
     {
      "id": "144992",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -9005,7 +9005,7 @@
     {
      "id": "59221",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -9027,7 +9027,7 @@
     {
      "id": "59893",
      "family": "F7-list-of-counters",
-     "cluster": "C41",
+     "cluster": "C42",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -9425,7 +9425,7 @@
     {
      "id": "72859",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "E",
@@ -9447,7 +9447,7 @@
     {
      "id": "133909",
      "family": "F7-list-of-counters",
-     "cluster": "C42",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "B",
@@ -9485,7 +9485,7 @@
     {
      "id": "73071",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -9507,7 +9507,7 @@
     {
      "id": "117020",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -9605,7 +9605,7 @@
     {
      "id": "74982",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -9627,7 +9627,7 @@
     {
      "id": "132695",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C39",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -10527,7 +10527,7 @@
     {
      "id": "168729",
      "family": "F7-list-of-counters",
-     "cluster": "C39",
+     "cluster": "C38",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
