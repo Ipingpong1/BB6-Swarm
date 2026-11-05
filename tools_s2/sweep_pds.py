@@ -36,7 +36,7 @@ FAMILIES["runsmod2"] = lambda k, j: pds_complete.runsmod_dfa(k, j, 2, 2)
 
 
 def work(args):
-    mid, mach, variants, maxtrans, family = args
+    mid, mach, variants, maxtrans, family, T0 = args
     out = []
     for (k, j) in variants:
         for orient in ("orig", "mirror"):
@@ -45,12 +45,12 @@ def work(args):
             try:
                 left = FAMILIES[family](k, j)
                 for side in ("L", "R") if k > 1 else ("L",):
-                    st, info = pds_complete.complete(m, k, left, 0, side, max_trans=maxtrans)
+                    st, info = pds_complete.complete(m, k, left, T0, side, max_trans=maxtrans)
                     if st == "FOUND":
                         break
             except MemoryError:
                 st, info = "MEMORY", None
-            rec = {"id": mid, "machine": mach, "k": k, "j": j, "family": family, "orient": orient,
+            rec = {"id": mid, "machine": mach, "k": k, "j": j, "family": family, "orient": orient, "start_steps": T0,
                    "status": st, "secs": round(time.time() - t, 3)}
             if st == "NO_CERT":
                 rec["halting_head"] = info["halting_head"]
@@ -76,10 +76,11 @@ def main():
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--maxtrans", type=int, default=2_000_000)
     ap.add_argument("--family", default="ngram")
+    ap.add_argument("--start", type=int, default=0, help="certificate starts after this many TM steps")
     a = ap.parse_args()
     variants = [tuple(int(x) for x in v.split(":")) for v in a.variants.split(",")]
     ms = load(a.machines)
-    jobs = [(mid, mach, variants, a.maxtrans, a.family) for mid, mach in ms]
+    jobs = [(mid, mach, variants, a.maxtrans, a.family, a.start) for mid, mach in ms]
     found = 0; nerr = 0
     t0 = time.time()
     with open(a.out + ".attempts.jsonl", "a") as fa, open(a.out + ".found.jsonl", "a") as ff, \
