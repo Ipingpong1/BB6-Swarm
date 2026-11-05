@@ -238,3 +238,6 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
    capture a sweep over an unbounded list of counters or binary-counter carries. For Collatz-like
    machines, reach is limited by big-integer arithmetic (quadratic), far below specialised Cryptid
    searches (e.g. Antihydra is known far beyond my 1e51401 steps).
+- Caveat on the map ratios < 1 (3/4: 96840, 134427, 36498; 2/3: 15414): these GRules are transfers,
+  e.g. 96840 `11^(y+1) ... 11^(4z+11)` -> `11^(y+z+5) ... 11^(3z+8)` (one block loses z, another gains
+  z) — conservative redistribution, not a shrinking countdown, so not a halting lead by itself.
