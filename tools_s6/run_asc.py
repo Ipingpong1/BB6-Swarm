@@ -18,7 +18,7 @@ def work(args):
         if r['result'] == 'HALTS_IN_SIM':
             return m, 'HALT_SIM', log, None
         if r['result'] == 'NONHALT':
-            cert = {'machine': m, 'k': k, 'cert': r['cert']}
+            cert = {'machine': m, 'k': k, 'cert': r['cert'], 'mod': r.get('mod')}
             ok, msg = check_asc.check(cert)
             log.append(('check', ok, msg))
             if ok:
