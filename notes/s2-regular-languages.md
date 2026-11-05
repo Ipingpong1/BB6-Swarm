@@ -260,3 +260,21 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   full battery (pds n-gram k=1 j=12, n-gram+flag j=10, runs j=4, runs mod 2, k=2 n-gram j=5 / runs
   j=3 at both alignments, both orientations; CEGAR 200 iterations both orientations; shape DFAs):
   all fail.  CEGAR k=2 on 8002 / 14216 (200 iterations): DFA grows 1 -> 7 / 9 states, no convergence.
+
+### 07:50 -- pumping triage, all 608 (analysis/s2/pump_summary.md)
+- T0 = T1 = 1e6, single-run pumps p in {+-1,+-2,+-3,+-4,+-6,+-12,+60}: **187 fragile** (>= 1 pumped
+  configuration halts within 1e6 steps), **421 with no halting pump**.  Of the 187, 144 are
+  *non-locally* fragile (a run >= 50 cells from the head, pumped by as little as +-1, leads to a halt
+  >= 1000 steps later; e.g. 7085: run 1,895 cells left of the head, +1 -> halts after 479,190 steps).
+- Meaning for the FAR family: for the 187 fragile machines, any closed language containing the pumped
+  configuration is impossible, so a regular certificate would have to count those runs exactly
+  (unbounded runs -> impossible for a fixed DFA unless the run is bounded in the real dynamics).
+  This is strong, concrete evidence that a large part of the list needs arithmetic invariants.
+  The 421 "no halting pump" machines are the only reasonable regular-CTL targets (CEGAR running on
+  them: C_robust).  Caveat: "no halting pump within 1e6 steps" is not robustness forever, and
+  multi-run perturbations were not tested.
+- Per family (fragile / no halting pump): F1 15/49, F2 31/77, F3 36/53, F4 2/6, F5 18/29, F6 11/41,
+  F7 47/134, F8 27/32.
+- Useful to other sessions (s3/s4/s5/s6): each halting pump is an explicit nearby halting
+  configuration that any candidate invariant must exclude; the table lists run offset, period,
+  exponent, pump and halting step.
