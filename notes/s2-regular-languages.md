@@ -39,3 +39,40 @@ Job: closed-tape-language (CTL / FAR-family) certificates, pushed beyond existin
   test every macro-boundary configuration for membership (a halting run would expose a bad cert).
 - `tools_s2/gen_halters.c`: random 6-state machines halting after >= 1000 (and >= 1e5) steps,
   replacing the missing tm.py soundset.
+
+### 06:25-06:55 -- tests, soundness sets, first sweeps
+- Differential checker test finished: **5,461 random certificates, 0 disagreements** checker vs brute
+  force (2,862 valid / 2,599 invalid; seeds 11-14, k=1..3, 1-3 state DFAs).
+- SAT finder completeness test (`test_finder_complete.py`): exhaustive enumeration of all DFA pairs
+  (d(0,0)=0) + fixpoint vs SAT over sizes <= (n,m): **300/300 agree**. So SAT "UNSAT" is a real
+  "no certificate of this size" (modulo the d(0,0)=0 normalisation and weak symmetry breaking).
+- Soundness material (tm.py soundset unavailable):
+  - `gen_halters.c` (random 6-state machines, first-use trick: the transition first used last is
+    replaced by a halt, so the machine halts exactly then). Uniform random machines that halt late
+    are very rare: only 6 machines with >= 300 steps in ~110 s (analysis/s2/halters_300.txt).
+  - **Holdout-derived halters** (`gen_holdout_halters.py`): for every holdout M and every transition
+    tau it uses (first use at step t), M[tau := halt] halts exactly at step t and behaves like the
+    holdout until then. 6,078 machines (median t = 6, p90 = 31, 90 with t >= 1000, max 49,251);
+    all 6,078 halting times re-verified by an independent direct simulation.
+  - BB(2..6) champions (padded to 6 states); BB2/3/4 reproduce 6/21/107 steps.
+  - Combined soundness set analysis/s2/sound_all.txt: 6,089 halting machines.
+- **Sweep A (SAT, all 608 holdouts)**, conflict budget 50k, all attempts ended UNSAT (no timeouts):
+
+  | variant (k, n, m) | 1,3,3 | 1,4,4 | 2,2,2 | 2,3,3 | 2,4,4 | 3,2,2 | 3,3,3 | 4,2,2 |
+  |---|---|---|---|---|---|---|---|---|
+  | holdouts decided | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+  (k=1 rows are inside mitm_dfa's explored space; included as a sanity check of the "0" baseline.)
+- **Soundness sweep A** (same 8 variants on the 6,089 halting machines): **0 certificates** (correct).
+- **Positive control**: 200 random 6-state machines that do not halt in 1e4 steps and use >= 8
+  transitions: 178/200 certified (k=1 n=m=2: 93, k=1 n=m=3: +60, k=2: +23, k=3: +2). So the pipeline
+  does find certificates when they exist, and the macro variants add power at equal DFA size.
+  All 178 re-verified VALID by check_ctl.
+- New: `pds_complete.py` = fixed left DFA -> pushdown system (control = left state x TM state x side,
+  stack = head block . right blocks . BOT), post* by Schwoon's saturation algorithm; complete for the
+  given left DFA (decides whether ANY right side exists). Right DFA = subset construction of the
+  reversed P-automaton; output is a normal ctl-macro-v1 certificate checked by check_ctl.
+  `test_pds.py`: 400 random trials vs exhaustive right-DFA enumeration: 290 both-found, 79 neither,
+  1 pds-only (needs a right DFA larger than enumerated), **0 completeness bugs, 0 invalid certs**.
+  Certificates for mirrored machines are converted back (`unmirror_cert`): 219/219 valid on the
+  original machine.

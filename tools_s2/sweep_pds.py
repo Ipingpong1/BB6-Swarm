@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""
+sweep_pds.py -- pushdown completion of structured left DFAs over a machine list.
+
+    python3 sweep_pds.py MACHINES OUT_PREFIX "k:j,k:j,..." [--procs 4] [--maxtrans N] [--family ngram]
+
+For each machine and variant, tries the machine as given and mirrored (certificates for the mirror
+are converted back and re-checked on the original machine).  Writes OUT_PREFIX.attempts.jsonl and
+OUT_PREFIX.found.jsonl (only certificates that pass check_ctl).
+"""
+import argparse
+import json
+import multiprocessing as mp
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pds_complete
+import check_ctl
+from sweep import load
+
+FAMILIES = {}
+
+
+def fam_ngram(k, j):
+    return pds_complete.ngram_dfa(k, j)
+
+
+FAMILIES["ngram"] = fam_ngram
+
+
+def work(args):
+    mid, mach, variants, maxtrans, family = args
+    out = []
+    for (k, j) in variants:
+        for orient in ("orig", "mirror"):
+            m = mach if orient == "orig" else pds_complete.mirror(mach)
+            t = time.time()
+            try:
+                left = FAMILIES[family](k, j)
+                for side in ("L", "R") if k > 1 else ("L",):
+                    st, info = pds_complete.complete(m, k, left, 0, side, max_trans=maxtrans)
+                    if st == "FOUND":
+                        break
+            except MemoryError:
+                st, info = "MEMORY", None
+            rec = {"id": mid, "machine": mach, "k": k, "j": j, "family": family, "orient": orient,
+                   "status": st, "secs": round(time.time() - t, 3)}
+            if st == "NO_CERT":
+                rec["halting_head"] = info["halting_head"]
+            cert = None
+            if st == "FOUND":
+                cert = info if orient == "orig" else pds_complete.unmirror_cert(info, mach)
+                ok, why = check_ctl.check(json.loads(json.dumps(cert)))
+                rec["checked"] = ok
+                rec["check_msg"] = why
+                if not ok:
+                    cert = None
+            out.append((rec, cert))
+            if cert is not None:
+                return out
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("machines")
+    ap.add_argument("out")
+    ap.add_argument("variants")
+    ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--maxtrans", type=int, default=2_000_000)
+    ap.add_argument("--family", default="ngram")
+    a = ap.parse_args()
+    variants = [tuple(int(x) for x in v.split(":")) for v in a.variants.split(",")]
+    ms = load(a.machines)
+    jobs = [(mid, mach, variants, a.maxtrans, a.family) for mid, mach in ms]
+    found = 0
+    t0 = time.time()
+    with open(a.out + ".attempts.jsonl", "a") as fa, open(a.out + ".found.jsonl", "a") as ff, \
+            mp.Pool(a.procs) as pool:
+        for i, res in enumerate(pool.imap_unordered(work, jobs)):
+            for rec, cert in res:
+                fa.write(json.dumps(rec) + "\n")
+                if cert is not None:
+                    ff.write(json.dumps(cert) + "\n")
+                    found += 1
+            fa.flush(); ff.flush()
+            if (i + 1) % 50 == 0:
+                print("%d/%d machines, %d found, %.0fs" % (i + 1, len(jobs), found, time.time() - t0), flush=True)
+    print("DONE %d machines, %d found, %.0fs" % (len(jobs), found, time.time() - t0))
+
+
+if __name__ == "__main__":
+    main()
