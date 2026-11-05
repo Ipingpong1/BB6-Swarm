@@ -34,3 +34,31 @@ all learned from simulation (dense first 3000 steps + 3000 samples up to 2·10^4
 DFA (minimized), closure-checked; on failure the successor word of the counterexample is added to the
 data (CEGAR) until closed / a halting word enters L / budget. Parameters tried per machine:
 (K,n) ∈ (2,1),(3,1),(2,2),(3,2),(2,3),(4,2),(3,3),(5,2),(4,3), ≤60 s per machine.
+
+Soundness of the learner itself (claims are only made when the learner's own closure check passes;
+the independent checker is run on every certificate as a second gate):
+- blind on 150 holdout-mutants that halt after 300–90k steps (learner sees 200 steps):
+  **1350 attempts, all "halting word in learned language", 0 claims, soundcheck violations: 0.**
+
+### 3. Learner v2 — block-exponent patterns with arithmetic constraints = ASC (see s6 notes)
+The brief asks for "a regular expression over tape blocks with exponents, plus head position and
+state". TNG's tokens have *capped* exponents (regular). The literal version with *variable*
+exponents is the s6 ASC prover: a pattern is a macro-run shape `0^inf B1^x1 ... <q ... Bm^xm 0^inf`
+learned from simulation, with linear constraints and residues mod 12 on the exponents mined from
+the observed configurations, and closure proven by symbolic macro steps + Houdini. Certificates are
+checked by `tools_s6/check_asc.py`.
+"Pattern learned" for ASC = the shape set observed in simulation is bounded: 217/608 machines have
+<3000 shapes in 3·10^4 macro steps at the best block size (k ≤ 4); the other 391 keep producing new
+shapes (lists of counters / binary counters / irregular), so no finite pattern set was learned.
+
+### Interim results on holdouts
+- TNG: 232 + (part 2 running) machines processed, **0 closed**; failure reason for every
+  (machine, parameter) pair: "halting word in learned language" (the least TNG-closed language
+  containing the data contains a halting configuration) or CEGAR budget.
+- ASC: running on the 217 bounded-shape machines; so far 0 closed.
+- Diagnostic (`tools_s6/witness.py`): for 87254 and 70028 there are configurations with an *observed*
+  shape whose counts satisfy every constraint mined from the data (bounds, differences, ratios,
+  affine hull, residues mod 12) and which halt (after 2919 and 85218 steps). So no invariant in the
+  learned template language can work for these two; their non-halting depends on a non-linear
+  property of the counts they actually reach (both run doubling phases `c -> 2c+2` whose remainder
+  decides the next phase).
