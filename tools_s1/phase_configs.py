@@ -120,7 +120,8 @@ def countdown_in_window(mc, w=8):
     tail = [v for t, v in mc[-w:]]
     if len(tail) < 3 or len({len(v) for v in tail}) != 1:
         return False
-    return any(all(b[j] < a[j] for a, b in zip(tail, tail[1:])) for j in range(len(tail[0])))
+    # strictly decreasing at every step, or (slower countdown) never increasing and smaller at the end
+    return any(all(b[j] <= a[j] for a, b in zip(tail, tail[1:])) and tail[-1][j] < tail[0][j] for j in range(len(tail[0])))
 
 def stage_label(tot, mc=None):
     """Label the main-key totals; if they come in plateaus (several runs per stage), label the plateau starts.
@@ -129,6 +130,8 @@ def stage_label(tot, mc=None):
     raw = _label(tot)
     if raw.startswith("additive") and mc is not None and countdown_in_window(mc):
         raw = "countdown-run(%s)" % raw[len("additive"):]
+    elif raw.startswith("additive") and len(tot) < 8:
+        raw = "few-phases"                 # an additive claim on raw totals needs a full 8-config window
     if raw.startswith(("clean", "additive")):
         return raw, P
     if len(P) < 0.7 * len(tot):          # several events per stage: label the stage (plateau) starts
@@ -152,7 +155,7 @@ def _label(tot):
     med = sorted(r)[len(r) // 2]
     spread = (max(r) - min(r)) / med
     md = sorted(dif)[len(dif) // 2]
-    if md > 0 and all(abs(x - md) <= 0.05 * md + 2 for x in dif):
+    if md > 0 and all(abs(x - md) <= max(0.05 * md, 1) for x in dif):     # was 0.05 md + 2: too loose for small md
         return "additive(+%d)" % md
     base = min(r)
     if spread > 0.05 and base > 1.05:
