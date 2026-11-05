@@ -128,3 +128,12 @@ Found by the macro-sim phase batch (stage totals x3/2 at k=12), then re-run with
   where a halt could come from) was not worked out.
 - Status: observation over 21 stages / 2^48 steps; NOT a proof of anything. Not in our known-Cryptid calibration list;
   it may well be known elsewhere. Family F1 (Cryptid-like) via the phase-level rule.
+
+## 89641 `1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD` — x5/2 per stage (moved F2 -> F1)
+Same pattern as 175628 one ratio up. Sweep rule 4 cells -> 10 cells (the dynamics.md ratio-5 transfer on 2-cell
+blocks), run over the whole counter once per stage. At `MACROSIM_K=2` (25 runs; exact block counts) to 2^37,
+`analysis/stage_maps/89641_k2.tsv`: the 11^x counter (99.7% of the tape) takes the values 1170, 2930, 7330, 18355,
+45895, 114755, 286895, ratios 2.5043 ... 2.5001, i.e. x' = (5x + c)/2 with c = 10, 10, 60 after even x and 15, 35, 15
+after odd x; within a parity class c changes with the small side list. Only 7 stages (stage times grow x6.25),
+so this is thinner evidence than for 175628. Found by the stage scan (5 stages at k=12, ratios 2.506 .. 2.500),
+which was below the 6-stage label threshold; re-checked at k=2. Observation only, no proof.

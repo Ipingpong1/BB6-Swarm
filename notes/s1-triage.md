@@ -619,3 +619,7 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
     is small (~2000 blocks), 9-17% of the tape and follows a switch of the largest run. Running 66704 and
     164391 to 2^40 (k=12).
   - clean x2 (integer): 15252, 49956 (F2), 147121 (F5), 70977 (F6).
+- 20:31: 89641 at k=2 (exact) to 2^37 (8 min): 7 stages 1170 ... 286895, ratios 2.5043, 2.5017, 2.5041, 2.5004,
+  2.5004, 2.5001; x' = (5x + c)/2, c = 10, 10, 60 (even x) / 15, 35, 15 (odd x). Merged (phase-collatz 5/2,
+  `analysis/stage_maps/89641_k2.tsv`) -> F1 C03 by the existing rule (multiplicative sweep rule, ratio 5 on
+  2-cell blocks = 5/2 in cells). Deep-dive entry added. F1 84, F2 93.

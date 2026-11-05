@@ -8,8 +8,8 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 
 | family | size | description |
 |---|---|---|
-| F1-cryptid-like | 83 | Cryptid-like / Collatz-like |
-| F2-exponential-counter | 94 | Exponential (multiplicative) counters |
+| F1-cryptid-like | 84 | Cryptid-like / Collatz-like |
+| F2-exponential-counter | 93 | Exponential (multiplicative) counters |
 | F3-log-counter | 89 | Log-growth counters |
 | F4-drifting-engine | 8 | Drifting engines |
 | F5-cubic-multicounter | 45 | Cubic-time multi-counters |
@@ -23,8 +23,8 @@ Independent of the 2^28-2^31 features used for the families. `tokens@2^36` = num
 
 | family | n | fully described | median tokens@2^36 | median token growth | token growth < 0.05 | token growth > 0.3 | stable shape |
 |---|---|---|---|---|---|---|---|
-| F1-cryptid-like | 83 | 78 | 8 | 0.00 | 61 | 0 | 12 |
-| F2-exponential-counter | 94 | 66 | 37 | 0.05 | 33 | 0 | 6 |
+| F1-cryptid-like | 84 | 79 | 8 | 0.00 | 62 | 0 | 12 |
+| F2-exponential-counter | 93 | 65 | 37 | 0.05 | 32 | 0 | 6 |
 | F3-log-counter | 89 | 89 | 48 | 0.05 | 42 | 0 | 1 |
 | F4-drifting-engine | 8 | 5 | 33 | 0.04 | 3 | 0 | 0 |
 | F5-cubic-multicounter | 45 | 42 | 12 | 0.00 | 37 | 0 | 6 |
@@ -38,13 +38,13 @@ Independent of the 2^28-2^31 features used for the families. `tokens@2^36` = num
 |---|---|---|---|
 | C01 | 47 | `F1-cryptid-like|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
 | C02 | 12 | `F1-cryptid-like|SQRT|1side|phase-x3/2` | Cryptid-like / Collatz-like |
-| C03 | 9 | `F1-cryptid-like|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
-| C04 | 8 | `F1-cryptid-like|*|*|*` | Cryptid-like / Collatz-like |
+| C03 | 9 | `F1-cryptid-like|*|*|*` | Cryptid-like / Collatz-like |
+| C04 | 9 | `F1-cryptid-like|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
 | C05 | 7 | `F1-cryptid-like|SQRT|1side|phase-x4/3` | Cryptid-like / Collatz-like |
 | C06 | 16 | `F2-exponential-counter|SQRT|1side|phase-irregular` | Exponential (multiplicative) counters |
 | C07 | 14 | `F2-exponential-counter|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
-| C08 | 8 | `F2-exponential-counter|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
-| C09 | 8 | `F2-exponential-counter|SQRT|1side|phase-clean` | Exponential (multiplicative) counters |
+| C08 | 8 | `F2-exponential-counter|SQRT|1side|phase-clean` | Exponential (multiplicative) counters |
+| C09 | 7 | `F2-exponential-counter|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
 | C10 | 7 | `F2-exponential-counter|SQRT|2side|few-counters` | two-sided, 2-4 counters |
 | C11 | 7 | `F2-exponential-counter|SQRT|2side|phase-irregular` | Exponential (multiplicative) counters |
 | C12 | 6 | `F2-exponential-counter|CBRT|*|*` | Exponential (multiplicative) counters |
@@ -115,8 +115,8 @@ Independent of the 2^28-2^31 features used for the families. `tokens@2^36` = num
 
 | family | machines | phase collatz | phase clean | phase irregular | phase unknown | sibling conflict | multi-rule |
 |---|---|---|---|---|---|---|---|
-| F1-cryptid-like | 83 | 32 | 0 | 37 | 14 | 5 | 5 |
-| F2-exponential-counter | 94 | 0 | 8 | 38 | 48 | 8 | 13 |
+| F1-cryptid-like | 84 | 33 | 0 | 37 | 14 | 5 | 5 |
+| F2-exponential-counter | 93 | 0 | 8 | 38 | 47 | 8 | 13 |
 | F3-log-counter | 89 | 0 | 0 | 12 | 77 | 1 | 2 |
 | F4-drifting-engine | 8 | 0 | 0 | 0 | 8 | 2 | 0 |
 | F5-cubic-multicounter | 45 | 0 | 2 | 30 | 13 | 2 | 14 |
@@ -124,7 +124,7 @@ Independent of the 2^28-2^31 features used for the families. `tokens@2^36` = num
 | F7-list-of-counters | 207 | 3 | 3 | 31 | 170 | 16 | 10 |
 | F8-irregular-sweeper | 33 | 0 | 0 | 1 | 32 | 11 | 0 |
 
-Reading: of F1's phase-collatz members, 19 were moved into F1 *by* this check (circular); of the 64 original F1 members only 13 are confirmed at the phase level (incl. 2 of the 3 known Cryptids; the third, 166535, reads irregular). For most other families the phase level says little (few stages within 2^32 steps), so their labels rest on the sweep-level and structural features alone.
+Reading: of F1's phase-collatz members, 20 were moved into F1 *by* this check (circular); of the 64 original F1 members only 13 are confirmed at the phase level (incl. 2 of the 3 known Cryptids; the third, 166535, reads irregular). For most other families the phase level says little (few stages within 2^32 steps), so their labels rest on the sweep-level and structural features alone.
 
 **Same-table siblings as a noise estimate** (`analysis/sibling_consistency.json`, `tools_s1/sibling_consistency.py`). Members of a same-table group run the identical table from different start states. Their per-transition use counts in the late window (between the 2^34 and 2^36 macro-sim snapshots), mapped into the reference table's state names, are compared; L1 distance < 0.01 = *matched* (the distribution is bimodal: 266 of 298 pairs are below 0.01, the rest spread from 0.01 to above 0.2). Matched siblings spend their late time in the same transitions in the same proportions; this fingerprint is dominated by the main sweep loop, so it does not prove the same macro dynamics.
 
@@ -154,9 +154,9 @@ Reading: of F1's phase-collatz members, 19 were moved into F1 *by* this check (c
   - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (10): `12189`, `16609`, `20053`, `24009`, `37988`, `59536`, `92633`, `139315`, `147121`, `155226`
 - **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (0): (none)
 - **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (98): `279`, `2090`, `3006`, `4905`, `5088`, `5788`, `8084`, `8754`, `9146`, `10681`, `12600`, `15053`, `16113`, `16609`, `21328`, `25239`, `25899`, `26350`, `26463`, `26895`, `28830`, `29825`, `30875`, `32883`, `33818`, `34042`, `34590`, `37988`, `39511`, `40254`, `40600`, `41677`, `41716`, `42011`, `46435`, `48016`, `54407`, `55861`, `55875`, `56057`, `59536`, `65140`, `67956`, `69875`, `71252`, `71372`, `75404`, `79385`, `80070`, `82614`, `84927`, `86275`, `89542`, `89641`, `91338`, `92948`, `93459`, `95984`, `97059`, `97509`, `99408`, `101957`, `103746`, `107543`, `108865`, `111805`, `113170`, `118323`, `119593`, `121010`, `124060`, `126204`, `131976`, `132148`, `132224`, `134470`, `139315`, `140963`, `147335`, `147837`, `150065`, `152108`, `152969`, `154700`, `154944`, `155226`, `159749`, `160156`, `162010`, `162730`, `165234`, `166700`, `168752`, `175628`, `179721`, `179725`, `180047`, `180438`
-  - **Phase-level check** (608 machines traced: F1 64, F2 113, F3 89, F4 8, F5 45, F6 49, F7 207, F8 33 by their pre-check family; shape-change trace to 2^32 — re-run to 2^34 / 20000 events for the 73 F1+F2 machines with too few stages at 2^32, which gave a verdict for only 6 (all irregular); per-machine `steps` and `n_events` in `analysis/phase_level.jsonl`; 10 records instead come from macro-sim phase events at longer range, field `source`: `18397`, `34042`, `38519`, `55861`, `66128`, `112769`, `132224`, `147335`, `175628`, `176216`): growth of the counters between successive runs of the main sweep rule. **Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio, stable to < 1.5% (moved to F1 when the sweep rule is a clean integer transfer or the main shape is exact) (35): `3292` (x3/2), `9785` (x3/2), `18397` (x4/3; NOT moved: coarse shape key, F7), `21328` (x3/2), `24009` (x3/2), `30875` (x4/3), `34042` (x4/3), `38519` (x3/2), `45924` (x4/3; NOT moved: coarse shape key, F7), `48788` (x4/3), `53125` (x3/2), `55861` (x4/3), `65944` (x3/2), `66128` (x3/2), `76238` (x4/3), `82614` (x3/2), `91443` (x4/3), `92948` (x3/2), `107543` (x4/3), `116538` (x3/2), `119593` (x3/2), `121010` (x3/2), `126128` (x3/2), `132224` (x4/3), `134470` (x3/2), `141950` (x4/3), `147335` (x4/3), `155226` (x3/2), `160156` (x3/2), `162473` (x3/2), `174634` (x3/2), `175628` (x3/2), `176107` (x4/3), `176216` (x4/3; NOT moved: coarse shape key, F7), `179721` (x3/2). Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (15): `15252`, `16113`, `16609`, `37988`, `49956`, `50372`, `59536`, `68184`, `69753`, `95765`, `107208`, `124651`, `127123`, `133909`, `139315`. **Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (165): `279`, `4320`, `4608`, `4905`, `6741`, `9516`, `12189`, `12600`, `13743`, `14847`, `15414`, `16925`, `18046`, `20053`, `21160`, `21494`, `21883`, `22465`, `25221`, `25239`, `25358`, `25604`, `25624`, `26127`, `26350`, `26463`, `28830`, `29824`, `30773`, `31371`, `32070`, `32883`, `34517`, `34590`, `35160`, `35366`, `35717`, `36498`, `36670`, `40254`, `40600`, `40644`, `44840`, `45361`, `48709`, `48815`, `49767`, `50923`, `51709`, `52677`, `53489`, `54407`, `54596`, `55074`, `55875`, `56057`, `57056`, `59397`, `60274`, `60575`, `65140`, `65352`, `65980`, `66058`, `67116`, `67879`, `67956`, `68273`, `68358`, `69417`, `69875`, `70169`, `70770`, `71252`, `71372`, `72270`, `73071`, `74449`, `74982`, `74998`, `75094`, `75248`, `77294`, `77933`, `78424`, `79385`, `84927`, `86694`, `87254`, `89542`, `91338`, `92633`, `95029`, `95916`, `95984`, `96519`, `96840`, `97059`, `97525`, `98225`, `100684`, `101395`, `101957`, `103746`, `103901`, `104518`, `104920`, `105740`, `108865`, `110453`, `112769`, `113170`, `113824`, `114265`, `114477`, `116372`, `118184`, `119197`, `122192`, `125689`, `126070`, `126530`, `128933`, `130861`, `131324`, `131976`, `132148`, `133227`, `134427`, `136824`, `137602`, `138104`, `139325`, `140043`, `144461`, `144815`, `145825`, `147101`, `147121`, `149506`, `149707`, `149962`, `150065`, `151747`, `152108`, `152765`, `154101`, `154700`, `155590`, `159080`, `161169`, `164326`, `165234`, `166072`, `166286`, `166535`, `166700`, `166820`, `167198`, `168752`, `169745`, `170561`, `173433`, `175040`, `181043`. Too few stages in 2^32 steps to tell (393). Correction (13:35): an 'additive' label on per-configuration totals is no longer accepted while a countdown is running in the window (successive configurations are then steps of one rule run, e.g. 149506's x0 -20 / x1 +28 = its 7/5 transfer) or with fewer than 8 configurations, and the tolerance is max(5%, 1); this removed 37 of the earlier 52 'clean' labels (16 of the 24 F2 phase-clean machines). Clean totals but a NON-integer residue-dependent coordinate rule (Collatz-flavoured; do not treat as clean counters) (2): `68184` (rule-1/3), `124651` (rule-1/3).
+  - **Phase-level check** (608 machines traced: F1 64, F2 113, F3 89, F4 8, F5 45, F6 49, F7 207, F8 33 by their pre-check family; shape-change trace to 2^32 — re-run to 2^34 / 20000 events for the 73 F1+F2 machines with too few stages at 2^32, which gave a verdict for only 6 (all irregular); per-machine `steps` and `n_events` in `analysis/phase_level.jsonl`; 11 records instead come from macro-sim phase events at longer range, field `source`: `18397`, `34042`, `38519`, `55861`, `66128`, `89641`, `112769`, `132224`, `147335`, `175628`, `176216`): growth of the counters between successive runs of the main sweep rule. **Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio, stable to < 1.5% (moved to F1 when the sweep rule is a clean integer transfer or the main shape is exact) (36): `3292` (x3/2), `9785` (x3/2), `18397` (x4/3; NOT moved: coarse shape key, F7), `21328` (x3/2), `24009` (x3/2), `30875` (x4/3), `34042` (x4/3), `38519` (x3/2), `45924` (x4/3; NOT moved: coarse shape key, F7), `48788` (x4/3), `53125` (x3/2), `55861` (x4/3), `65944` (x3/2), `66128` (x3/2), `76238` (x4/3), `82614` (x3/2), `89641` (x5/2), `91443` (x4/3), `92948` (x3/2), `107543` (x4/3), `116538` (x3/2), `119593` (x3/2), `121010` (x3/2), `126128` (x3/2), `132224` (x4/3), `134470` (x3/2), `141950` (x4/3), `147335` (x4/3), `155226` (x3/2), `160156` (x3/2), `162473` (x3/2), `174634` (x3/2), `175628` (x3/2), `176107` (x4/3), `176216` (x4/3; NOT moved: coarse shape key, F7), `179721` (x3/2). Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (15): `15252`, `16113`, `16609`, `37988`, `49956`, `50372`, `59536`, `68184`, `69753`, `95765`, `107208`, `124651`, `127123`, `133909`, `139315`. **Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (165): `279`, `4320`, `4608`, `4905`, `6741`, `9516`, `12189`, `12600`, `13743`, `14847`, `15414`, `16925`, `18046`, `20053`, `21160`, `21494`, `21883`, `22465`, `25221`, `25239`, `25358`, `25604`, `25624`, `26127`, `26350`, `26463`, `28830`, `29824`, `30773`, `31371`, `32070`, `32883`, `34517`, `34590`, `35160`, `35366`, `35717`, `36498`, `36670`, `40254`, `40600`, `40644`, `44840`, `45361`, `48709`, `48815`, `49767`, `50923`, `51709`, `52677`, `53489`, `54407`, `54596`, `55074`, `55875`, `56057`, `57056`, `59397`, `60274`, `60575`, `65140`, `65352`, `65980`, `66058`, `67116`, `67879`, `67956`, `68273`, `68358`, `69417`, `69875`, `70169`, `70770`, `71252`, `71372`, `72270`, `73071`, `74449`, `74982`, `74998`, `75094`, `75248`, `77294`, `77933`, `78424`, `79385`, `84927`, `86694`, `87254`, `89542`, `91338`, `92633`, `95029`, `95916`, `95984`, `96519`, `96840`, `97059`, `97525`, `98225`, `100684`, `101395`, `101957`, `103746`, `103901`, `104518`, `104920`, `105740`, `108865`, `110453`, `112769`, `113170`, `113824`, `114265`, `114477`, `116372`, `118184`, `119197`, `122192`, `125689`, `126070`, `126530`, `128933`, `130861`, `131324`, `131976`, `132148`, `133227`, `134427`, `136824`, `137602`, `138104`, `139325`, `140043`, `144461`, `144815`, `145825`, `147101`, `147121`, `149506`, `149707`, `149962`, `150065`, `151747`, `152108`, `152765`, `154101`, `154700`, `155590`, `159080`, `161169`, `164326`, `165234`, `166072`, `166286`, `166535`, `166700`, `166820`, `167198`, `168752`, `169745`, `170561`, `173433`, `175040`, `181043`. Too few stages in 2^32 steps to tell (392). Correction (13:35): an 'additive' label on per-configuration totals is no longer accepted while a countdown is running in the window (successive configurations are then steps of one rule run, e.g. 149506's x0 -20 / x1 +28 = its 7/5 transfer) or with fewer than 8 configurations, and the tolerance is max(5%, 1); this removed 37 of the earlier 52 'clean' labels (16 of the 24 F2 phase-clean machines). Clean totals but a NON-integer residue-dependent coordinate rule (Collatz-flavoured; do not treat as clean counters) (2): `68184` (rule-1/3), `124651` (rule-1/3).
   - **Macro-sim phase events for the 382 machines with no direct-trace stage verdict** (`analysis/phase_macro.jsonl`; `tools_s1/macro_phase_batch.sh`, MACROSIM_PHASE to 2^36, block size chosen per machine by the macro simulator from 1-12): by pre-check family — F2: 1 collatz / 1 clean / 16 irregular / 32 unknown; F3: 1 clean / 11 irregular / 65 unknown; F4: 4 clean / 4 unknown; F5: 10 irregular / 3 unknown; F6: 2 clean / 6 irregular / 23 unknown; F7: 1 collatz / 26 clean / 10 irregular / 134 unknown; F8: 5 clean / 5 irregular / 22 unknown. These verdicts are **supplementary and NOT used for families or sub-clusters**: the totals are quantised to the block size, which can break 'additive' detection (spurious irregular) and the coordinate rules; all 39 macro 'clean' verdicts are additive totals (consistent with t ~ w^2 sweepers, not evidence of a clean counter). Non-integer stage ratio (2): `18397` (x4/3; F7; re-checked at its natural block size — k=12 to 2^40: 14 plateaus of the 011111011111^n block, ratios 1.341, 1.339, 1.341, 1.337, 1.340, 1.336, 1.334, 1.335, 1.334, 1.3334, 1.3337, 1.778 (= (4/3)^2, one stage not recorded), 1.3333; stage times grow x16/9 (t ~ w^2) -> merged into phase_level.jsonl, family now F7 (coarse shape key and no multiplicative sweep rule: not moved)); `175628` (x3/2; F2; re-checked at its natural block size — MACROSIM_K=2 to 2^48 (macro vs direct check OK at 1.4e10 steps): 21 recorded stages of the big 10^x counter, x' = (3x + c)/2 with c in {1, 7, -5} for odd x and c in {4, -2} for even x; which c also depends on a small auxiliary block list; exact stage map `analysis/stage_maps/175628_k2.tsv` -> merged into phase_level.jsonl, family now F1).
-  - **Shape-key-free stage scan** (`analysis/stage_scan.jsonl`, `tools_s1/stage_scan.py` on compact macro-sim phase events to 2^36, 608 machines; 57 F2 machines re-run further (150 s each, reaching 2^36..2^44; field `batch`) — no new non-integer ratio among them; stage = plateau of the LARGEST run's count, so a changing auxiliary structure no longer fragments the key; calibrated at 2^34: 7/7 known x3/2 machines found, 0/14 false): by pre-check family — F1: 19 collatz / 31 irregular / 14 few-stages; F2: 18 collatz / 1 additive / 74 irregular / 4 smooth / 16 few-stages; F3: 5 additive / 10 irregular / 74 few-stages; F4: 2 irregular / 4 smooth / 2 few-stages; F5: 1 bounded / 42 irregular / 2 few-stages; F6: 1 clean-x / 1 additive / 2 bounded / 32 irregular / 10 smooth / 3 few-stages; F7: 2 additive / 5 bounded / 150 irregular / 35 smooth / 15 few-stages; F8: 6 bounded / 22 irregular / 5 smooth. Agreement with the phase-level check: 29 of 35 phase-collatz machines are collatz-ratio here; the others (6): `18397` (irregular(ratios 1.78..1.94)), `34042` (irregular(ratios 1.32..1.39)), `45924` (irregular(ratios 1.11..1.78)), `76238` (few-stages(5)), `141950` (irregular(ratios 1.33..1.78)), `176216` (irregular(ratios 1.78..1.85)). Non-integer stage ratio here, not phase-collatz in `phase_level.jsonl`, already F1 — extra support for the F1 label (8): `20053`, `22465`, `48709`, `55074`, `74998`, `89542`, `126070`, `130861`. **Non-integer stage ratio here, NOT F1 — new Collatz-like candidates, unverified (block counts are k-quantised unless `exact`)** (0): (none). Scan verdicts do not set families by themselves: a candidate outside F1 is re-run at longer range and merged into `phase_level.jsonl` only if the ratio holds (done so far: `34042`, `55861`, `132224`, `147335`).
+  - **Shape-key-free stage scan** (`analysis/stage_scan.jsonl`, `tools_s1/stage_scan.py` on compact macro-sim phase events to 2^36, 608 machines; 57 F2 machines re-run further (150 s each, reaching 2^36..2^44; field `batch`) — no new non-integer ratio among them; stage = plateau of the LARGEST run's count, so a changing auxiliary structure no longer fragments the key; calibrated at 2^34: 7/7 known x3/2 machines found, 0/14 false): by pre-check family — F1: 19 collatz / 31 irregular / 14 few-stages; F2: 18 collatz / 1 additive / 74 irregular / 4 smooth / 16 few-stages; F3: 5 additive / 10 irregular / 74 few-stages; F4: 2 irregular / 4 smooth / 2 few-stages; F5: 1 bounded / 42 irregular / 2 few-stages; F6: 1 clean-x / 1 additive / 2 bounded / 32 irregular / 10 smooth / 3 few-stages; F7: 2 additive / 5 bounded / 150 irregular / 35 smooth / 15 few-stages; F8: 6 bounded / 22 irregular / 5 smooth. Agreement with the phase-level check: 29 of 36 phase-collatz machines are collatz-ratio here; the others (7): `18397` (irregular(ratios 1.78..1.94)), `34042` (irregular(ratios 1.32..1.39)), `45924` (irregular(ratios 1.11..1.78)), `76238` (few-stages(5)), `89641` (few-stages(5)), `141950` (irregular(ratios 1.33..1.78)), `176216` (irregular(ratios 1.78..1.85)). Non-integer stage ratio here, not phase-collatz in `phase_level.jsonl`, already F1 — extra support for the F1 label (8): `20053`, `22465`, `48709`, `55074`, `74998`, `89542`, `126070`, `130861`. **Non-integer stage ratio here, NOT F1 — new Collatz-like candidates, unverified (block counts are k-quantised unless `exact`)** (0): (none). Scan verdicts do not set families by themselves: a candidate outside F1 is re-run at longer range and merged into `phase_level.jsonl` only if the ratio holds (done so far: `34042`, `55861`, `89641`, `132224`, `147335`).
 - **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (49): `1309`, `4608`, `8002`, `9123`, `14847`, `16925`, `18251`, `19219`, `25358`, `34090`, `35717`, `39050`, `44531`, `44742`, `44840`, `50372`, `60438`, `65826`, `67879`, `70977`, `72026`, `73584`, `75248`, `82139`, `87254`, `91503`, `92170`, `95029`, `98520`, `104518`, `106698`, `110703`, `110862`, `113677`, `127123`, `127566`, `130302`, `133227`, `135376`, `144461`, `157488`, `157503`, `157647`, `165799`, `166286`, `167198`, `174393`, `175040`, `181063`
 - **Rare near-halt machines: the state holding the halting transition is entered <= 20 times in 2^29 steps, always in the SAME local tape context** — the whole halting question reduces to 'is that state only ever entered in this context?'; candidates for a halting-context invariant proof (and the big sibling groups S01-S03 are all of this kind; members differ only in the rarely-used state) (42): `9129`, `12989`, `13768`, `18495`, `19849`, `25702`, `25839`, `26817`, `34517`, `45197`, `58579`, `59221`, `59893`, `65180`, `67596`, `67635`, `69987`, `72107`, `79009`, `93836`, `94115`, `95020`, `95740`, `95904`, `97237`, `97302`, `99697`, `114051`, `114464`, `115768`, `121010`, `132708`, `134083`, `136458`, `156951`, `159639`, `160156`, `164766`, `168729`, `170624`, `172498`, `173562`
   - **Checked to 2^36 by direct simulation of every entry** (`analysis/rare_contexts_2e36.jsonl`, 6 cells either side of the head + state entered): exactly one entry context for 35 of 42: `9129` (3 entries), `12989` (3 entries), `13768` (5 entries), `18495` (5 entries), `25702` (4 entries), `25839` (3 entries), `26817` (7 entries), `45197` (4 entries), `58579` (3 entries), `59893` (8 entries), `65180` (5 entries), `67635` (7 entries), `69987` (8 entries), `72107` (3 entries), `79009` (7 entries), `93836` (3 entries), `94115` (5 entries), `95020` (4 entries), `95740` (7 entries), `95904` (3 entries), `97237` (3 entries), `97302` (5 entries), `114051` (3 entries), `114464` (3 entries), `115768` (3 entries), `121010` (25 entries), `132708` (4 entries), `134083` (6 entries), `136458` (7 entries), `156951` (8 entries), `159639` (7 entries), `160156` (26 entries), `164766` (8 entries), `168729` (4 entries), `172498` (6 entries). Single context within 5 cells but two variants differing only in the outermost cell (6 cells from the head; invisible to the earlier 4-cell window, so not new behaviour by itself) (7): `19849` (5 entries), `34517` (22 entries), `59221` (5 entries; variant first seen at t=1.87e+10 > 2^31), `67596` (7 entries), `99697` (4 entries), `170624` (12 entries), `173562` (12 entries). Context varies within 5 cells (0): (none). Caveat: a single local context is evidence for a halting-context invariant, not a proof — a proof must show the state is never entered with the halting symbol under the head.
@@ -181,7 +181,7 @@ Reading: of F1's phase-collatz members, 19 were moved into F1 *by* this check (c
 - `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (id 17454, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]
 - `1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB` (id 18397, C52): COLLATZ-LIKE (phase level): no single sweep transfer rule; stage totals grow by a constant ≈4/3 per stage (plateaus:clean-ratio-1.334)
 - `1RB0LC_1LC0RD_1LF1LA_1LB1RE_1RB1LE_---0LE` (id 20053, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]
-- `1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC---` (id 21160, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 0, 3, -3, 1]
+- `1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC---` (id 21160, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 0, 3, -3, 1]
 - `1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE` (id 21328, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
 - `1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LB---` (id 22465, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [9, -2]
 - `1RB1RA_0RC1RC_1LD0LF_0LE1LE_1RA0LB_---0LC` (id 24009, C01): KNOWN CRYPTID: mxdys 'probviously halting' BB(6) Cryptid (sligocki validator test_62_mxdys_halt_cryptid1; C(a,b,c) = $ 1^2a+1 C> 0^2b 1^c 01 $)
@@ -189,7 +189,7 @@ Reading: of F1's phase-collatz members, 19 were moved into F1 *by* this check (c
 - `1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE` (id 31371, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
 - `1RB1LF_0LC0RE_1LA1RD_0LB1LB_1RC1RD_0LD---` (id 32070, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/4, delta [2, 0, -8, 8]
 - `1RB1LF_1LC0RD_---1LD_1RB1RE_1LA0LB_0LA0LE` (id 34042, C05): COLLATZ-LIKE (phase level): sweep ratio 2 (cells 4/3) but stage totals grow by a constant ≈4/3 per stage (stage-scan:collatz-ratio-4/3)
-- `1RB0LA_1LC0RD_0LD1LA_1LF0RE_1LB1RE_1RD---` (id 34517, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+- `1RB0LA_1LC0RD_0LD1LA_1LF0RE_1LB1RE_1RD---` (id 34517, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 - `1RB1LF_0RC1RD_1LA1LD_1LE0RA_---1LC_0LA1LA` (id 35366, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]
 - `1RB1RF_1LC1RD_1LA1LC_1RA0RE_1RD1LA_---0LE` (id 38519, C01): COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.500)
 - `1RB0LE_1RC1RE_0RD1RC_1LA0LB_1LF0RB_---1LD` (id 45924, C40): COLLATZ-LIKE (phase level): sweep ratio 4 (cells 2) but stage totals grow by a constant ≈4/3 per stage (plateaus:clean-ratio-1.334)
@@ -202,35 +202,36 @@ Reading: of F1's phase-collatz members, 19 were moved into F1 *by* this check (c
 - `1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---` (id 55861, C05): COLLATZ-LIKE (phase level): sweep ratio 4 (cells 3/2) but stage totals grow by a constant ≈4/3 per stage (stage-scan:collatz-ratio-4/3)
 - `1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 55875, C01): COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
 - `1RB1RD_1LC0LE_1RA0LB_1RA1RF_0RA0RC_1RE---` (id 58362, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-3, 4]
-- `1RB1RF_1RC0LD_1LB1RA_1RE1LE_0RC0LB_0RB---` (id 65352, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]
+- `1RB1RF_1RC0LD_1LB1RA_1RE1LE_0RC0LB_0RB---` (id 65352, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]
 - `1RB1LC_1LA0RD_0LB1LF_1RE1LC_1LC0RB_0LA---` (id 65944, C02): COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.500)
 - `1RB1LC_1LA1RF_0RD1RD_0RA0LE_1LA0LE_0RC---` (id 65980, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/4, delta [8, 0, -8, 0, 2, 0]
 - `1RB0RE_1RC0RF_1LD1RA_1LB1LD_1RA1LB_---0LD` (id 66128, C01): COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
-- `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 7/2, delta [6, 1, -2, 0]
-- `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770, C04): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/2, delta [3, -2]
+- `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 7/2, delta [6, 1, -2, 0]
+- `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770, C03): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/2, delta [3, -2]
 - `1RB0LC_0LC0RF_1RD1LC_0RA1LE_---0LD_1LF1LA` (id 74998, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
 - `1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB---` (id 76238, C01): COLLATZ-LIKE (phase level): sweep ratio 4/3 (cells 4/3) but stage totals grow by a constant ≈4/3 per stage (plateaus:clean-ratio-1.333)
 - `1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD` (id 78977, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]
 - `1RB---_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD` (id 82614, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
 - `1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_---1LB` (id 86694, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]
 - `1RB1LE_0LC0LB_1RD1LC_1RD1RA_1RF0LA_---1RE` (id 89542, C01): COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
+- `1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD` (id 89641, C03): COLLATZ-LIKE (phase level): sweep ratio 5 (cells 5/2) but stage totals grow by a constant ≈5/2 per stage (stage-scan:collatz-ratio-5/2)
 - `1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC` (id 91443, C01): COLLATZ-LIKE (phase level): sweep ratio 4/3 (cells 4/3) but stage totals grow by a constant ≈4/3 per stage (plateaus:clean-ratio-1.333)
-- `1RB0LF_1RC0RA_1LD0RB_0LE0LC_0LA0LC_0LB---` (id 92633, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, -2, 3]
+- `1RB0LF_1RC0RA_1LD0RB_0LE0LC_0LA0LC_0LB---` (id 92633, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, -2, 3]
 - `1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF` (id 92948, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
 - `1RB1LC_1LC0RD_0LE1LA_---1RA_1RF0LA_0RF0RB` (id 96840, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
-- `1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD` (id 97525, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/5, delta [-3, 4, -2]
+- `1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD` (id 97525, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/5, delta [-3, 4, -2]
 - `1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE---` (id 103424, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]
 - `1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD---` (id 104936, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]
 - `1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA---` (id 107543, C05): COLLATZ-LIKE (phase level): sweep ratio 2 (cells 4/3) but stage totals grow by a constant ≈4/3 per stage (plateaus:clean-ratio-1.335)
 - `1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE` (id 111805, C16): STUDIED: example machine in sligocki Code/Tape_Pattern_Sim.py with pattern '0^inf 1^a 10^b C> 1^c 0^inf' (cryptid status unknown here)
-- `1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LB---` (id 112769, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 4, -3, 0, 0, 0, 0]
+- `1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LB---` (id 112769, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 4, -3, 0, 0, 0, 0]
 - `1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---` (id 116343, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]
 - `1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF` (id 116538, C01): COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (clean-ratio-1.494)
-- `1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD---` (id 119197, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]
+- `1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD---` (id 119197, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]
 - `1RB0RF_1LC---_1RD0LC_0RE0RD_1LF1LC_1LE1RA` (id 119593, C01): COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈7/3 per step
 - `1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---` (id 121010, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
-- `1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB` (id 122390, C04): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/4, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 2, 1]
-- `1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD` (id 126068, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+- `1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB` (id 122390, C03): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 3/4, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 2, 1]
+- `1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD` (id 126068, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 - `1RB1LB_1RC1LD_1LA1RE_1RD0LA_0RB0RF_0RA---` (id 126070, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]
 - `1RB1LC_1LC0RF_0LF1LD_0LE---_1RF1LC_1LE0RA` (id 126128, C02): COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.500)
 - `1RB1LA_1LC0RE_1LF1LD_1RE0LC_1LB1RA_---0LA` (id 130861, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]
@@ -239,23 +240,23 @@ Reading: of F1's phase-collatz members, 19 were moved into F1 *by* this check (c
 - `1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA` (id 134470, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
 - `1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---` (id 141950, C01): COLLATZ-LIKE (phase level): sweep ratio 2/3 (cells 4/3) but stage totals grow by a constant ≈4/3 per stage (clean-ratio-1.331)
 - `1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB` (id 144815, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
-- `1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD` (id 145349, C04): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
+- `1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD` (id 145349, C03): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
 - `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---` (id 145615, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [5, -3]
 - `1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_---0RB` (id 145825, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [2, -2, 1]
 - `1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA` (id 147335, C05): COLLATZ-LIKE (phase level): sweep ratio 4 (cells 3/2) but stage totals grow by a constant ≈4/3 per stage (stage-scan:collatz-ratio-4/3)
-- `1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC` (id 149506, C03): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/5, delta [-5, 7, 0, 0]
+- `1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC` (id 149506, C04): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/5, delta [-5, 7, 0, 0]
 - `1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD` (id 151747, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -2, -2]
 - `1RB1RA_0LC0RA_1RC1LD_0LB1LE_1LF0RC_---0LD` (id 152765, C01): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 8/5, delta [-5, 8]
 - `1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE` (id 155226, C01): COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
-- `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC` (id 157718, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-- `1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA` (id 158007, C04): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
+- `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC` (id 157718, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+- `1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA` (id 158007, C03): COLLATZ-LIKE (behavioural, UNSTABLE under later start): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
 - `1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE` (id 159080, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]
 - `1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LA---` (id 160156, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
 - `1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RB---` (id 162473, C02): COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.500)
 - `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` (id 165234, C01): COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
 - `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA` (id 166535, C01): KNOWN CRYPTID: Lucy's Moonlight (nickdrozd/busy-beaver-stuff test/prog_data.py CRYPTIDS set: MOONLIGHT); also sligocki validator test_62_racheline_halt_cryptid ('probviously halting'; C(a,b,c) = 0^inf 1011^a 1^b 10^c C> 0^inf)
-- `1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB` (id 170561, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
-- `1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD` (id 173433, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0, 0, 0, 0]
+- `1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB` (id 170561, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
+- `1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD` (id 173433, C04): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0, 0, 0, 0]
 - `1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA` (id 174634, C01): COLLATZ-LIKE (phase level): sweep ratio 3/2 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (clean-ratio-1.500)
 - `1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA` (id 175628, C02): COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant ≈3/2 per stage (plateaus:clean-ratio-1.501)
 - `1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD` (id 176107, C05): COLLATZ-LIKE (phase level): sweep ratio 1/3 (cells 4/3) but stage totals grow by a constant ≈4/3 per stage (clean-ratio-1.334)
@@ -505,7 +506,7 @@ Machines with identical width trajectory and identical final tape statistics (li
 - `1RB---_0RC1RA_1RD1RF_1LE0LF_1RB0LD_0RE0LC` (87823), `1RB0LD_0RC1RA_1RD1RF_1LA0LE_0RA0LC_0RA---` (149064)
 - `1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RE---` (69987), `1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1LD---` (164766)
 
-# Family F1-cryptid-like — Cryptid-like / Collatz-like (83 machines)
+# Family F1-cryptid-like — Cryptid-like / Collatz-like (84 machines)
 
 Known Cryptids plus machines whose sweep-level transfer rule has a non-integer ratio p/q with p >= 2 (Antihydra: 3/2). Each macro step needs a case split modulo q, and the fate of the machine depends on the long-run statistics of residues -- the hallmark of Collatz-like Cryptids. **Low priority for proof attempts** unless a specific machine's fitted macro map shows a deterministic structure (e.g. a side counter that is never decremented).
 
@@ -555,7 +556,30 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C03 — `F1-cryptid-like|SQRT|1side|many-irregular-exponents` (9 machines)
+## C03 — `F1-cryptid-like|*|*|*` (9 machines)
+
+Growth: *; median alpha 0.36 (range 0.11–0.64). Median tape density (fraction of 1s) 0.59. Record pattern: bursty ×5, one-sided-R ×2, one-sided-L ×1, alternating-burst ×1. Dynamics labels: collatz-like ×8, multiplicative ×1. Transfer ratios (exponent units): 2/3 ×2, 7/3 ×2, 7/2 ×1, 3/2 ×1, 5 ×1, 4/5 ×1. Median growth of the largest exponent between macro configurations: 1.339. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **Hypothesis:** (family-level; no cluster-specific hypothesis) Known Cryptids plus machines whose sweep-level transfer rule has a non-integer ratio p/q with p >= 2 (Antihydra: 3/2). Each macro step needs a case split modulo q, and the fate of the machine depends on the long-run statistics of residues -- the hallmark of Collatz-like Cryptids. **Low priority for proof attempts** unless a specific machine's fitted macro map shows a deterministic structure (e.g. a side counter that is never decremented). Merged cluster (subgroups with < 4 machines combined, so members can differ more than in other clusters): `SQRT|2side|few-counters` ×2, `LOGB|skew|irregular` ×2, `CBRT|skew|few-counters` ×1, `CBRT|1side|few-counters` ×1, `SQRT|1side|phase-x5/2` ×1, `CBRT|2side|few-counters` ×1, `P0.7|1side|many-irregular-exponents` ×1. **CRYPTID-LIKE cluster (9 members): 8 Collatz-like at sweep level; 1 at phase level (stage totals x5/2); resemblance by macro-step side counters: antihydra-like ×1.**
+
+- `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492; alpha 0.328; width 2930; bursty)
+    - recR t=137351812 st=D head=2652 w=2653: `1^485 (01)^1083 10`
+    - final t=268435456 st=C head=1283 w=2930: `1^328 0^2 (10)^476 1^3 (01)^40 0^2 (101)^521`
+    - t=68719488969≈2^36 (macro sim): `1^1447 <D (01)^7569 0^2 10 1^2 (011)^776 0110 1^2 (01)^1322 0^2 (101)^855`
+- `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770; alpha 0.363; width 6387; one-sided-R)
+    - recR t=134235580 st=B head=4621 w=4622: `(01)^828 0^3 (10)^1475 (01)^4 0^3 10`
+    - final t=268435456 st=B head=2143 w=6387: `(01)^309 0^3 (10)^760 01 0^2 (10)^2115 (01)^6`
+    - t=68719476815≈2^36 (macro sim): `(10)^31095 0^2 (10)^1500 <C 1 0^2 (10)^43386 0^3 1`
+- `1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD` (id 89641; alpha 0.492; width 29927; one-sided-L)
+    - recL t=134248513 st=A head=0 w=23049: `010 1^13776 0 1^6 (01)^4591 1^5 (01)^4 1^5 (01)^4 1 1^4 0 1^6 (01)^4 1^5 0 1^11 (01)^6 1^4 01`
+    - final t=268435456 st=E head=24719 w=29927: `1^2 0 1^4 (01)^12356 1^522 0 1^6 (01)^2299 1^5 (01)^4 1^5 (01)^4 1 1^4 0 1^6 (01)^4 1^5 0 1^11 (01)^6 1^4 01`
+    - t=68719629354≈2^36 (macro sim): `1^2 0 1^3 (10)^203916 D> 1^8 010 1^6 (01)^3 0 (10)^33186 1010 1^11 010 1^6 010 1^11 010 1^6 (01)^4 1^5 0 1^6 (01)^4 1^5 0 1^11 (01)^6 1^4 01`
+
+<details><summary>all members</summary>
+
+`68492`, `70770`, `89641`, `97525`, `122390`, `126068`, `145349`, `157718`, `158007`
+
+</details>
+
+## C04 — `F1-cryptid-like|SQRT|1side|many-irregular-exponents` (9 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.47 (range 0.46–0.52). Median tape density (fraction of 1s) 0.69. Record pattern: one-sided-L ×5, one-sided-R ×4. Dynamics labels: collatz-like ×9. Transfer ratios (exponent units): 4/3 ×4, 3/2 ×4, 7/5 ×1. Median growth of the largest exponent between macro configurations: 2.560. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like. **CRYPTID-LIKE cluster (9 members): 9 Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like ×2, probviously-halting-like ×1.**
 
@@ -575,29 +599,6 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 <details><summary>all members</summary>
 
 `21160`, `34517`, `65352`, `92633`, `112769`, `119197`, `149506`, `170561`, `173433`
-
-</details>
-
-## C04 — `F1-cryptid-like|*|*|*` (8 machines)
-
-Growth: *; median alpha 0.36 (range 0.11–0.64). Median tape density (fraction of 1s) 0.65. Record pattern: bursty ×5, one-sided-R ×2, alternating-burst ×1. Dynamics labels: collatz-like ×8. Transfer ratios (exponent units): 2/3 ×2, 7/3 ×2, 7/2 ×1, 3/2 ×1, 4/5 ×1, 3/4 ×1. Median growth of the largest exponent between macro configurations: 1.339. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **Hypothesis:** (family-level; no cluster-specific hypothesis) Known Cryptids plus machines whose sweep-level transfer rule has a non-integer ratio p/q with p >= 2 (Antihydra: 3/2). Each macro step needs a case split modulo q, and the fate of the machine depends on the long-run statistics of residues -- the hallmark of Collatz-like Cryptids. **Low priority for proof attempts** unless a specific machine's fitted macro map shows a deterministic structure (e.g. a side counter that is never decremented). Merged cluster (subgroups with < 4 machines combined, so members can differ more than in other clusters): `SQRT|2side|few-counters` ×2, `LOGB|skew|irregular` ×2, `CBRT|skew|few-counters` ×1, `CBRT|1side|few-counters` ×1, `CBRT|2side|few-counters` ×1, `P0.7|1side|many-irregular-exponents` ×1. **CRYPTID-LIKE cluster (8 members): 8 Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like ×1.**
-
-- `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492; alpha 0.328; width 2930; bursty)
-    - recR t=137351812 st=D head=2652 w=2653: `1^485 (01)^1083 10`
-    - final t=268435456 st=C head=1283 w=2930: `1^328 0^2 (10)^476 1^3 (01)^40 0^2 (101)^521`
-    - t=68719488969≈2^36 (macro sim): `1^1447 <D (01)^7569 0^2 10 1^2 (011)^776 0110 1^2 (01)^1322 0^2 (101)^855`
-- `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770; alpha 0.363; width 6387; one-sided-R)
-    - recR t=134235580 st=B head=4621 w=4622: `(01)^828 0^3 (10)^1475 (01)^4 0^3 10`
-    - final t=268435456 st=B head=2143 w=6387: `(01)^309 0^3 (10)^760 01 0^2 (10)^2115 (01)^6`
-    - t=68719476815≈2^36 (macro sim): `(10)^31095 0^2 (10)^1500 <C 1 0^2 (10)^43386 0^3 1`
-- `1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD` (id 97525; alpha 0.323; width 2738; alternating-burst)
-    - recR t=136385147 st=C head=2161 w=2162: `1^3 0 1^314 (01)^921 0^2`
-    - final t=268435456 st=A head=683 w=2738: `1^515 (01)^84 (10)^399 1^1257`
-    - t=68719480820≈2^36 (macro sim): `1^2882 (01)^2229 A> 1010 1^10382`
-
-<details><summary>all members</summary>
-
-`68492`, `70770`, `97525`, `122390`, `126068`, `145349`, `157718`, `158007`
 
 </details>
 
@@ -624,7 +625,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-# Family F2-exponential-counter — Exponential (multiplicative) counters (94 machines)
+# Family F2-exponential-counter — Exponential (multiplicative) counters (93 machines)
 
 A dominant transfer rule with integer ratio k>=2 (or 1/q, 'divisive'), or a 1:1 sweep rule whose macro configurations grow by an integer factor >= 2: a block is consumed to produce k times as many units of another (e.g. 28830 `1^2 (01)^n 1^m`, delta (+2,-1)). Counter values grow geometrically between macro steps. These are the classic shape of machines that are provable with an accelerated rule system plus an inductive invariant (sligocki-style rule validation), provided the boundary cases (when the consumed block runs out) are finite in number. **Good proof targets.**
 
@@ -674,30 +675,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C08 — `F2-exponential-counter|SQRT|1side|few-counters` (8 machines)
-
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.47–0.60). Median tape density (fraction of 1s) 0.53. Record pattern: one-sided-R ×4, one-sided-L ×3, bursty ×1. Dynamics labels: multiplicative ×6, divisive ×2. Transfer ratios (exponent units): 5 ×2, 2 ×2, 1/2 ×2, 3 ×1, 10 ×1. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
-
-- `1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB` (id 2090; alpha 0.501; width 38850; one-sided-R)
-    - recR t=134226472 st=C head=28392 w=28393: `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^6 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^36 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01 ... 2 (01)^229 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0`
-    - final t=268435456 st=E head=14644 w=38850: `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^6 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^36 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01 ... (01)^229 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2`
-    - t=68719703597≈2^36 (macro sim): `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 ..(923 tokens).. 0^2 1^2 (01)^1506 0^2 1^4242 0^2 1^2 (01)^3560 0^3 (10)^3 1 (01)^6354 0101 0^2 10 1^1516 0^2 1^2 (01)^33478 0101 0^3 10101 (01)^2268 0^2 10 1^87974 0^2 1^2 (01)^76739 101 <E 1^263918`
-- `1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---` (id 9146; alpha 0.491; width 25092; one-sided-L)
-    - recR t=125211268 st=B head=17059 w=17060: `1 0^2 (10)^5680 (010)^1891 (10)^11 0^2`
-    - final t=268435456 st=B head=14932 w=25092: `1 0^2 (10)^4799 (01)^5335 0^2 (101)^1599 (01)^11`
-    - t=68719476745≈2^36 (macro sim): `1 0^2 (10)^3 1 (01)^56238 <E (10)^20195 1^2 (01)^36666 0101 0^2 10 1^2 01 (101)^25476 10 1^2 (01)^21008 1010 (10)^36798 1 0^2 (10)^4 1 (01)^22800 (10)^11 0101`
-- `1RB0RD_1RC0RA_0LA0LE_1LC1RF_1LA1LC_0RB---` (id 16554; alpha 0.52; width 29264; one-sided-R)
-    - recR t=134224478 st=A head=20313 w=20314: `10011 0^2 1^2 0^3 1001 0^2 1^2 0^81 (1001)^10 0100 (1001)^1893 01001 0^3 1 0^2 1010 1^2 (01)^6289 0^2`
-    - final t=268435456 st=B head=29199 w=29264: `10011 0^2 1^2 0^3 1001 0^2 1^2 0^61 10011 0^2 1^2 0^3 1001 0^2 1^2 001 0^2 (10)^4 (01100100)^3 (0110)^4846 0 1^3 0 1^2 (01)^4835 (10)^32 1`
-    - t=68719476747≈2^36 (macro sim): `(1001)^3 001 0^2 1 0^4092 1 0^2 (10)^4 1 (01)^2268 010100 1^2 0^2 1^2 (0011)^2523 0^2 1^2 0^2 10 1^2 01 <E (10110)^3 (10)^79821 1^2 001 0^2 1011010 1^2 (01)^73239`
-
-<details><summary>all members</summary>
-
-`2090`, `9146`, `16554`, `32304`, `89641`, `124060`, `152969`, `180047`
-
-</details>
-
-## C09 — `F2-exponential-counter|SQRT|1side|phase-clean` (8 machines)
+## C08 — `F2-exponential-counter|SQRT|1side|phase-clean` (8 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.47–0.51). Median tape density (fraction of 1s) 0.74. Record pattern: one-sided-L ×5, one-sided-R ×3. Dynamics labels: multiplicative ×5, conservative ×3. Transfer ratios (exponent units): 3 ×4, 1 ×3, 2 ×1. Median growth of the largest exponent between macro configurations: 2.012. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** Integer sweep-level transfer and clean phase-level growth (constant integer ratio or constant increment between stage totals over the last phases of a 2^32 shape-change trace): consistent with a genuine exponential counter. Good candidates for accelerated rule-based proofs.
 
@@ -717,6 +695,29 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 <details><summary>all members</summary>
 
 `15252`, `16113`, `16609`, `37988`, `49956`, `59536`, `107208`, `139315`
+
+</details>
+
+## C09 — `F2-exponential-counter|SQRT|1side|few-counters` (7 machines)
+
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.47–0.60). Median tape density (fraction of 1s) 0.53. Record pattern: one-sided-R ×4, one-sided-L ×2, bursty ×1. Dynamics labels: multiplicative ×5, divisive ×2. Transfer ratios (exponent units): 2 ×2, 1/2 ×2, 5 ×1, 3 ×1, 10 ×1. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
+
+- `1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB` (id 2090; alpha 0.501; width 38850; one-sided-R)
+    - recR t=134226472 st=C head=28392 w=28393: `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^6 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^36 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01 ... 2 (01)^229 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0`
+    - final t=268435456 st=E head=14644 w=38850: `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^6 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^36 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01 ... (01)^229 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2`
+    - t=68719703597≈2^36 (macro sim): `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 ..(923 tokens).. 0^2 1^2 (01)^1506 0^2 1^4242 0^2 1^2 (01)^3560 0^3 (10)^3 1 (01)^6354 0101 0^2 10 1^1516 0^2 1^2 (01)^33478 0101 0^3 10101 (01)^2268 0^2 10 1^87974 0^2 1^2 (01)^76739 101 <E 1^263918`
+- `1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---` (id 9146; alpha 0.491; width 25092; one-sided-L)
+    - recR t=125211268 st=B head=17059 w=17060: `1 0^2 (10)^5680 (010)^1891 (10)^11 0^2`
+    - final t=268435456 st=B head=14932 w=25092: `1 0^2 (10)^4799 (01)^5335 0^2 (101)^1599 (01)^11`
+    - t=68719476745≈2^36 (macro sim): `1 0^2 (10)^3 1 (01)^56238 <E (10)^20195 1^2 (01)^36666 0101 0^2 10 1^2 01 (101)^25476 10 1^2 (01)^21008 1010 (10)^36798 1 0^2 (10)^4 1 (01)^22800 (10)^11 0101`
+- `1RB0RD_1RC0RA_0LA0LE_1LC1RF_1LA1LC_0RB---` (id 16554; alpha 0.52; width 29264; one-sided-R)
+    - recR t=134224478 st=A head=20313 w=20314: `10011 0^2 1^2 0^3 1001 0^2 1^2 0^81 (1001)^10 0100 (1001)^1893 01001 0^3 1 0^2 1010 1^2 (01)^6289 0^2`
+    - final t=268435456 st=B head=29199 w=29264: `10011 0^2 1^2 0^3 1001 0^2 1^2 0^61 10011 0^2 1^2 0^3 1001 0^2 1^2 001 0^2 (10)^4 (01100100)^3 (0110)^4846 0 1^3 0 1^2 (01)^4835 (10)^32 1`
+    - t=68719476747≈2^36 (macro sim): `(1001)^3 001 0^2 1 0^4092 1 0^2 (10)^4 1 (01)^2268 010100 1^2 0^2 1^2 (0011)^2523 0^2 1^2 0^2 10 1^2 01 <E (10110)^3 (10)^79821 1^2 001 0^2 1011010 1^2 (01)^73239`
+
+<details><summary>all members</summary>
+
+`2090`, `9146`, `16554`, `32304`, `124060`, `152969`, `180047`
 
 </details>
 
