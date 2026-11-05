@@ -38,6 +38,10 @@ def work(args):
         out.update(summary(sim))
         if sim.status != 'RUNNING':
             out['rules_text'] = [r.describe(sim.mac) for r in sim.rule_list[:50]]
+            import os
+            cdir = os.environ.get('CERTDIR')
+            if cdir:
+                json.dump(accel.export_cert(sim, tmstr, k, off, 20000), open(os.path.join(cdir, '%s_%s.json' % (mid, sim.status)), 'w'))
         else:
             out['rules_text'] = [r.describe(sim.mac) for r in sorted(sim.rule_list, key=lambda r: -r.uses)[:8]]
         return out

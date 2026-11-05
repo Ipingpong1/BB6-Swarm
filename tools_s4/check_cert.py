@@ -292,7 +292,59 @@ def apply_rule_sym(rule, cfg):
     return steps
 
 
+def run_proof(M, rule, verified, start):
+    """symbolically run rule['loops'] loops from window with start counts (dict var -> Lin)"""
+    left = []; right = []
+    for side, stack in ((0, left), (1, right)):
+        for b in reversed(rule['win'][side]):
+            if 'fixed' in b:
+                stack.append([b['sym'], b['fixed']])
+            else:
+                stack.append([b['sym'], start[b['var']]])
+    cfg = [rule['q'], rule['d'], left, right]
+    script = {i: name for i, name in rule.get('script', [])}
+    steps = P()
+    for i in range(rule['loops']):
+        if i in script:
+            sub = verified.get(script[i])
+            if sub is None or sub.get('general'):
+                raise Fail('script references unverified/later/general rule %s' % script[i])
+            steps = steps + apply_rule_sym(sub, cfg)
+        else:
+            steps = steps + macro_step_sym(M, cfg)
+    if (cfg[0], cfg[1]) != (rule['q'], rule['d']): raise Fail('end state mismatch')
+    return cfg, steps
+
+
+def verify_general(M, rule, verified):
+    """General rule: start counts mod*y + min (y >= 0); end counts are claimed affine expressions."""
+    if rule['loops'] < 1: raise Fail('loops < 1')
+    start = {}
+    for side in (0, 1):
+        for b in rule['win'][side]:
+            if 'var' in b:
+                if b['mod'] < 1 or b['min'] < 0: raise Fail('bad mod/min')
+                start[b['var']] = Lin(b['min'], {b['var']: b['mod']})
+    cfg, steps = run_proof(M, rule, verified, start)
+    for side, stack in ((0, cfg[2]), (1, cfg[3])):
+        ew = rule['endwin'][side]
+        if len(stack) != len(ew): raise Fail('end window size mismatch')
+        for i, b in enumerate(ew):
+            sym, c = stack[-1 - i]
+            if sym != b['sym']: raise Fail('end symbol mismatch')
+            if 'fixed' in b:
+                if isinstance(c, Lin) or c != b['fixed']: raise Fail('end fixed count mismatch')
+            else:
+                e = b['expr']
+                if not cnt_lin(c).same(e): raise Fail('end expression mismatch')
+                if not (e.ge(0) or (e.isconst() and e.c >= 0)): raise Fail('end count not provably >= 0')
+    rule['steps'] = steps
+    return True
+
+
 def verify_rule(M, rule, verified):
+    if rule.get('general'):
+        return verify_general(M, rule, verified)
     if rule['loops'] < 1: raise Fail('loops < 1')
     for v, dd in rule['diffs'].items():
         if dd < 0:
@@ -311,7 +363,8 @@ def verify_rule(M, rule, verified):
     for i in range(rule['loops']):
         if i in script:
             sub = verified.get(script[i])
-            if sub is None: raise Fail('script references unverified/later rule %s' % script[i])
+            if sub is None or sub.get('general'):
+                raise Fail('script references unverified/later/general rule %s' % script[i])
             steps = steps + apply_rule_sym(sub, cfg)
         else:
             steps = steps + macro_step_sym(M, cfg)
@@ -383,6 +436,24 @@ def match_concrete(rule, left, right):
     return env
 
 
+def match_general(rule, left, right):
+    env = {}
+    for side, stack in ((0, left), (1, right)):
+        win = rule['win'][side]
+        if len(win) > len(stack): return None
+        for i, b in enumerate(win):
+            sym, c = stack[-1 - i]
+            if sym != b['sym']: return None
+            if 'fixed' in b:
+                if c != b['fixed']: return None
+            else:
+                if c == INF: return None
+                n = c - b['min']
+                if n < 0 or n % b['mod']: return None
+                env[b['var']] = n // b['mod']
+    return env
+
+
 def run_main(cert, rules, M, max_loops):
     tm = M.tm
     k = cert['k']
@@ -399,6 +470,25 @@ def run_main(cert, rules, M, max_loops):
         loops += 1
         applied = False
         for r in byqd.get((q, d), ()):
+            if r.get('general'):
+                env = match_general(r, left, right)
+                if env is None: continue
+                st = r['steps'].value(env)
+                assert st.denominator == 1
+                steps += int(st)
+                for side, stack in ((0, left), (1, right)):
+                    del stack[len(stack) - len(r['win'][side]):]
+                    for b in reversed(r['endwin'][side]):
+                        if 'fixed' in b: cnt = b['fixed']
+                        else:
+                            e = b['expr']
+                            cnt = e.c + sum(a * env[v] for v, a in e.t.items())
+                            assert cnt >= 0
+                            if cnt == 0: continue
+                        push(stack, b['sym'], cnt)
+                applied = True
+                apps += 1
+                break
             env = match_concrete(r, left, right)
             if env is None: continue
             dec = [(v, -dd) for v, dd in r['diffs'].items() if dd < 0]
@@ -454,6 +544,25 @@ def run_main(cert, rules, M, max_loops):
 
 
 def load_rule(j):
+    if j.get('type') == 'general':
+        def lb(b):
+            e = {'sym': b['sym']}
+            if 'fixed' in b: e['fixed'] = INF if b['fixed'] == 'inf' else int(b['fixed'])
+            else: e['var'] = b['var']; e['min'] = int(b['min']); e['mod'] = int(b['mod'])
+            return e
+        def le(b):
+            e = {'sym': b['sym']}
+            if 'fixed' in b: e['fixed'] = INF if b['fixed'] == 'inf' else int(b['fixed'])
+            else:
+                ex = dict(b['expr'])
+                cc = int(ex.pop('const'))
+                e['expr'] = Lin(cc, {v: int(a) for v, a in ex.items()})
+            return e
+        return {'name': j['name'], 'general': True, 'q': 'ABCDEFGH'.index(j['state']),
+                'd': 1 if j['dir'] == 'R' else -1,
+                'win': [[lb(b) for b in j['left']], [lb(b) for b in j['right']]],
+                'endwin': [[le(b) for b in j['end_left']], [le(b) for b in j['end_right']]],
+                'loops': int(j['loops']), 'script': [tuple(x) for x in j.get('script', [])]}
     win = []
     for side in ('left', 'right'):
         w = []

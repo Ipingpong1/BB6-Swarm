@@ -345,6 +345,34 @@ class Rule:
             self.name, self.level, self.loops, left, head, right, diffs or '(none)', self.steps)
 
 
+class GRule:
+    """General (residue) rule: start window var blocks have count m*y + c (y >= 0),
+    end window counts are affine in the y's. Applied once per loop."""
+    def __init__(self, q, d, win, mods, endwin, steps, loops, level, name, script):
+        self.q, self.d, self.win, self.mods, self.endwin = q, d, win, mods, endwin
+        self.steps, self.loops, self.level, self.name, self.script = steps, loops, level, name, script
+        self.uses = 0
+        self.general = True
+
+    def describe(self, mac):
+        def sb(b):
+            sym, kind, val = b
+            s = mac.sym_str(sym)
+            if kind == 'c': return '%s^%s' % (s, 'inf' if val == INF else val)
+            m, c = self.mods[val]
+            return '%s^(%s*y%d+%d)' % (s, m, val, c) if m != 1 else '%s^(y%d+%d)' % (s, val, c)
+        def eb(b):
+            sym, kind, val = b
+            s = mac.sym_str(sym)
+            if kind == 'c': return '%s^%s' % (s, 'inf' if val == INF else val)
+            return '%s^(%s)' % (s, repr(val).replace('x', 'y'))
+        st = chr(65 + self.q)
+        head = ('<%s' % st) if self.d == L else ('%s>' % st)
+        a = ' '.join(sb(b) for b in reversed(self.win[0])) + ' ' + head + ' ' + ' '.join(sb(b) for b in self.win[1])
+        e = ' '.join(eb(b) for b in reversed(self.endwin[0])) + ' ' + head + ' ' + ' '.join(eb(b) for b in self.endwin[1])
+        return 'GRule %s (level %d, %d loops): %s  -->  %s' % (self.name, self.level, self.loops, a, e)
+
+
 def strip_blk(b):
     c = b[1]
     if c == 1: return (b[0], 1)
@@ -380,6 +408,12 @@ class Sim:
         self.status = 'RUNNING'
         self.rules = {}
         self.shapes = []
+        self.grules = {}
+        self.gshapes = []
+        self.gfails = {}
+        self.general = True
+        self.gen_time = 0.0
+        self._modfail = None
         self.rule_list = []
         self.past = {}
         self.recursive = recursive
@@ -470,12 +504,195 @@ class Sim:
         if len(a[0]) != len(b[0]) or len(a[1]) != len(b[1]): return None
         out = []
         for x, y in zip(a[0] + a[1], b[0] + b[1]):
+            if isinstance(x, list): x = x[1]
+            if isinstance(y, list): y = y[1]
             if x == INF or y == INF:
                 if x != y: return None
                 out.append(0)
             else:
                 out.append(y - x)
         return tuple(out)
+
+    def try_grules(self, sl, sr, RMAX):
+        lf, rt = self.left, self.right
+        nl, nr = len(lf), len(rt)
+        q, d = self.q, self.d
+        for a, b in self.gshapes:
+            if a > nl or b > nr: continue
+            if a <= RMAX and b <= RMAX:
+                key = (q, d, tuple(sl[:a]), tuple(sr[:b]))
+            else:
+                key = (q, d, tuple(strip_blk(lf[-i]) for i in range(1, a + 1)),
+                       tuple(strip_blk(rt[-i]) for i in range(1, b + 1)))
+            lst = self.grules.get(key)
+            if not lst: continue
+            for g in lst:
+                env = self.gmatch(g)
+                if env is not None:
+                    return g, env
+        return None, None
+
+    def gmatch(self, g):
+        env = {}
+        for side, stack in ((L, self.left), (R, self.right)):
+            for i, (sym, kind, val) in enumerate(g.win[side]):
+                b = stack[-1 - i]
+                if b[0] != sym: return None
+                if kind == 'c':
+                    if b[1] != val: return None
+                else:
+                    if b[1] == INF: return None
+                    m, c = g.mods[val]
+                    n = b[1] - c
+                    if n < 0 or n % m: return None
+                    env[val] = n // m
+        return env
+
+    def gapply(self, g, env):
+        st = g.steps.eval(env)
+        assert st.denominator == 1
+        for side, stack in ((L, self.left), (R, self.right)):
+            del stack[len(stack) - len(g.win[side]):]
+            for sym, kind, val in reversed(g.endwin[side]):
+                cnt = val if kind == 'c' else val.eval(env)
+                if cnt == 0: continue
+                assert cnt > 0
+                if stack and stack[-1][0] == sym:
+                    stack[-1][1] += cnt
+                else:
+                    stack.append([sym, cnt])
+        self.steps += int(st)
+        self.loops += 1
+        self.rule_apps += 1
+        g.uses += 1
+
+    def prove_general(self, r, key, delta):
+        """Try residue-generalised proofs for the current window."""
+        q0, d0 = self.q, self.d
+        base = [[], []]
+        counts = {}
+        for side, stack in ((L, self.left), (R, self.right)):
+            n = min(r, len(stack))
+            for i in range(n):
+                b = stack[-1 - i]
+                if b[1] == 1 or b[1] == INF:
+                    base[side].append((b[0], 'c', b[1]))
+                else:
+                    v = self.new_var()
+                    counts[v] = b[1]
+                    base[side].append((b[0], 'v', v))
+        if not counts:
+            return None
+        mods = {v: 1 for v in counts}
+        consts = {v: (counts[v] % 1) or 1 for v in counts}
+        for it in range(12):
+            mc = {v: (mods[v], consts[v]) for v in counts}
+            self._modfail = None
+            try:
+                g = self.attempt_general(q0, d0, base, mc, delta)
+            except ProofFail as e:
+                g = None
+                changed = False
+                if len(e.args) > 1:
+                    for v in e.args[1]:
+                        if v in consts and consts[v] + mods[v] <= counts[v]:
+                            # raise the constant (stay in the same residue class as the concrete count)
+                            nc = consts[v] + mods[v] * max(1, (consts[v] // mods[v]))
+                            if nc > counts[v]: nc = counts[v]
+                            consts[v] = nc; changed = True
+                if self._modfail is not None:
+                    vs, dd = self._modfail
+                    for v in vs:
+                        if v in mods and mods[v] % dd:
+                            mods[v] = mods[v] * dd // math.gcd(mods[v], dd)
+                            consts[v] = counts[v] % mods[v] or mods[v]
+                            changed = True
+                if changed:
+                    continue
+                return None
+            if g is None:
+                if self._modfail is not None:
+                    vs, dd = self._modfail
+                    changed = False
+                    for v in vs:
+                        if v in mods and mods[v] % dd:
+                            mods[v] = mods[v] * dd // math.gcd(mods[v], dd)
+                            consts[v] = counts[v] % mods[v] or mods[v]
+                            changed = True
+                    if changed: continue
+                return None
+            # check it matches the current configuration (it must, by construction)
+            g.name = 'G%d' % (len(self.rule_list) + 1)
+            self.add_grule(g)
+            return g
+        return None
+
+    def add_grule(self, g):
+        rkey = (g.q, g.d, tuple(strip_blk([s, val if kind == 'c' else 2]) for s, kind, val in g.win[0]),
+                tuple(strip_blk([s, val if kind == 'c' else 2]) for s, kind, val in g.win[1]))
+        self.grules.setdefault(rkey, []).append(g)
+        shp = (len(g.win[0]), len(g.win[1]))
+        if shp not in self.gshapes:
+            self.gshapes.append(shp)
+            self.gshapes.sort(key=lambda s: -(s[0] + s[1]))
+        self.rule_list.append(g)
+
+    def attempt_general(self, q0, d0, win, mc, delta):
+        symstack = [[], []]
+        for side in (L, R):
+            symstack[side] = [[sym, Aff(mc[val][1], {val: mc[val][0]}) if kind == 'v' else val]
+                              for sym, kind, val in reversed(win[side])]
+        sc = {v: mc[v][1] for v in mc}
+        q1, d1, stacks, steps, minc, notight, level, untouched = self.sym_run(q0, d0, symstack, delta, sc)
+        script = list(self._last_script)
+        if (q1, d1) != (q0, d0):
+            return None
+        win = [list(win[0]), list(win[1])]
+        for side in (L, R):
+            u = untouched[side]
+            if u > 0:
+                win[side] = win[side][:len(win[side]) - u]
+                stacks[side] = stacks[side][u:]
+        used = set(v for side in (L, R) for (_, kind, v) in win[side] if kind == 'v')
+        endwin = [[], []]
+        for side in (L, R):
+            st = stacks[side]
+            w = win[side]
+            if len(st) != len(w):
+                return None
+            for i, (sym, kind, val) in enumerate(w):
+                b = st[-1 - i]
+                if b[0] != sym:
+                    return None
+                c = b[1]
+                if kind == 'c':
+                    if isinstance(c, Aff) or (c == INF) != (val == INF) or (c == 1) != (val == 1):
+                        return None
+                    endwin[side].append((sym, 'c', c))
+                else:
+                    ca = to_aff(c) if c != INF else None
+                    if ca is None: return None
+                    if not ca.always_ge(0) and not (ca.is_const() and ca.c >= 0):
+                        return None
+                    if not set(ca.t) <= used: return None
+                    endwin[side].append((sym, 'e', ca))
+        for mon in steps.m:
+            for (var, p) in mon:
+                if var not in used:
+                    return None
+        mods = {v: mc[v] for v in used}
+        # reject rules that are plain diff rules (handled better by Diff rules)
+        diffform = all(m == 1 for (m, c) in mods.values())
+        for side in (L, R):
+            for (sym, kind, val), (s2, k2, v2) in zip(win[side], endwin[side]):
+                if kind == 'v':
+                    if not (len(v2.t) == 1 and v2.t.get(val) == mods[val][0]):
+                        diffform = False
+        if diffform:
+            return None
+        g = GRule(q0, d0, [tuple(win[0]), tuple(win[1])], mods, [tuple(endwin[0]), tuple(endwin[1])],
+                  steps, delta, level, '?', script)
+        return g
 
     # ---- rule matching (concrete)
     def match_concrete(self, rule):
@@ -552,50 +769,106 @@ class Sim:
         check = 0
         hl = []; hr = []
         hbase = self.loops
+        RADII = self.RADII
+        RMAX = RADII[-1]
+        past = self.past
+        rules = self.rules
         while self.status == 'RUNNING':
-            keys = self.keys()
-            rule, env = self.try_rules(keys)
+            lf = self.left; rt = self.right
+            nl = len(lf); nr = len(rt)
+            q = self.q; d = self.d
+            lb = lf[:-RMAX - 1:-1]; rb = rt[:-RMAX - 1:-1]
+            sl = [(b[0], 1 if b[1] == 1 else (-1 if b[1] == INF else 0)) for b in lb]
+            sr = [(b[0], 1 if b[1] == 1 else (-1 if b[1] == INF else 0)) for b in rb]
+            # try proven rules
+            rule = None
+            for a, b in self.shapes:
+                if a > nl or b > nr: continue
+                if a <= RMAX and b <= RMAX:
+                    key = (q, d, tuple(sl[:a]), tuple(sr[:b]))
+                else:
+                    key = (q, d, tuple(strip_blk(lf[-i]) for i in range(1, a + 1)),
+                           tuple(strip_blk(rt[-i]) for i in range(1, b + 1)))
+                rl = rules.get(key)
+                if rl is not None:
+                    env = self.match_concrete(rl)
+                    if env is not None:
+                        rule = rl
+                        break
             if rule is not None:
-                hl.append(len(self.left) - len(rule.win[L])); hr.append(len(self.right) - len(rule.win[R]))
+                hl.append(nl - len(rule.win[L])); hr.append(nr - len(rule.win[R]))
                 if not self.apply_concrete(rule, env):
                     break
                 if not self.recursive:
-                    self.past.clear()
+                    past.clear()
+                check += 1
+                if check >= 2000:
+                    check = 0
+                    if time.time() - t0 > time_limit: break
+                    if max_steps is not None and self.steps > max_steps: break
                 continue
+            if self.gshapes:
+                g, genv = self.try_grules(sl, sr, RMAX)
+                if g is not None:
+                    hl.append(nl - len(g.win[L])); hr.append(nr - len(g.win[R]))
+                    self.gapply(g, genv)
+                    check += 1
+                    if check >= 2000:
+                        check = 0
+                        if time.time() - t0 > time_limit: break
+                        if max_steps is not None and self.steps > max_steps: break
+                    continue
             # log for rule detection
-            hl.append(len(self.left)); hr.append(len(self.right))
-            for r, key in keys:
-                cv = self.window_counts(r)
-                pc = self.past.get(key)
+            hl.append(nl); hr.append(nr)
+            loops = self.loops
+            for r in RADII:
+                key = (q, d, tuple(sl[:r]), tuple(sr[:r]))
+                pc = past.get(key)
                 if pc is None:
-                    self.past[key] = [self.loops, None, cv, None]
-                    continue
-                delta = self.loops - pc[0]
-                dv = self.count_diff(pc[2], cv)
-                if pc[1] != delta or pc[3] != dv or dv is None:
-                    pc[0] = self.loops; pc[1] = delta; pc[2] = cv; pc[3] = dv
-                    continue
-                t0l = pc[0]
-                pc[0] = self.loops; pc[2] = cv
-                fk = (r, key, delta)
-                if self.fails.get(fk, 0) >= 2:
-                    continue
-                # touched-extent precheck (avoid proofs that would hit the window wall)
-                i0 = t0l - hbase
-                if i0 < 0:
-                    continue
-                nlh = len(self.left); nrh = len(self.right)
-                dl = nlh - min(hl[i0:]) + 1
-                dr = nrh - min(hr[i0:]) + 1
-                if (dl > r and nlh > r) or (dr > r and nrh > r):
-                    continue
-                newrule = self.prove(r, key, delta)
-                if newrule is not None:
+                    past[key] = [loops, None, lb[:r], rb[:r], None]
+                else:
+                    delta = loops - pc[0]
+                    if pc[1] != delta:
+                        pc[0] = loops; pc[1] = delta; pc[2] = lb[:r]; pc[3] = rb[:r]; pc[4] = None
+                    else:
+                        cl = [b[1] for b in lb[:r]]; cr = [b[1] for b in rb[:r]]
+                        dv = self.count_diff((tuple(pc[2]), tuple(pc[3])), (tuple(cl), tuple(cr)))
+                        old = pc[4]
+                        t0l = pc[0]
+                        pc[0] = loops; pc[2] = cl; pc[3] = cr; pc[4] = dv
+                        if self.general and dv is not None and old is not None and old != dv and len(old) == len(dv):
+                            gk = (r, key, delta)
+                            if self.gfails.get(gk, 0) < 2 and self.gen_time < 0.15 * (time.time() - t0) + 0.3:
+                                i0 = t0l - hbase
+                                if i0 >= 0:
+                                    dl = nl - min(hl[i0:]) + 1
+                                    dr = nr - min(hr[i0:]) + 1
+                                    if not ((dl > r and nl > r) or (dr > r and nr > r)):
+                                        tg = time.time()
+                                        g = self.prove_general(r, key, delta)
+                                        self.gen_time += time.time() - tg
+                                        check += 500
+                                        if g is not None:
+                                            past.clear()
+                                            break
+                                        self.gfails[gk] = self.gfails.get(gk, 0) + 1
+                        if dv is not None and old == dv:
+                            fk = (r, key, delta)
+                            if self.fails.get(fk, 0) < 2:
+                                i0 = t0l - hbase
+                                if i0 >= 0:
+                                    dl = nl - min(hl[i0:]) + 1
+                                    dr = nr - min(hr[i0:]) + 1
+                                    if not ((dl > r and nl > r) or (dr > r and nr > r)):
+                                        newrule = self.prove(r, key, delta)
+                                        check += 100
+                                        if newrule is not None:
+                                            break
+                                        self.fails[fk] = self.fails.get(fk, 0) + 1
+                if nl <= r and nr <= r:
                     break
-                self.fails[fk] = self.fails.get(fk, 0) + 1
             if self.status != 'RUNNING':
                 break
-            # rule just proven? apply on next iteration
             if not self.step():
                 break
             check += 1
@@ -604,8 +877,8 @@ class Sim:
                 if time.time() - t0 > time_limit: break
                 if self.loops > max_loops: break
                 if max_steps is not None and self.steps > max_steps: break
-                if len(self.past) > 200000 or len(hl) > 400000:
-                    self.past.clear()
+                if len(past) > 200000 or len(hl) > 400000:
+                    past.clear()
                     hl = []; hr = []
                     hbase = self.loops
         return self.status
@@ -903,6 +1176,7 @@ class Sim:
                 if all(a % dd == 0 for a in e.t.values()):
                     nv = Aff(e.c // dd + 1, {x: a // dd for x, a in e.t.items()})
                 else:
+                    self._modfail = (list(e.t.keys()), dd)
                     return None
             if n is None:
                 n = nv
@@ -981,6 +1255,28 @@ def export_cert(sim, tmstr, k, off, nmin, claim=None):
     mac = sim.mac
     rules = []
     for r in sim.rule_list:
+        if getattr(r, 'general', False):
+            def gb(b, r=r):
+                sym, kind, val = b
+                s = mac.sym_str(sym)
+                if kind == 'c':
+                    return {'sym': s, 'fixed': 'inf' if val == INF else val}
+                m, c = r.mods[val]
+                return {'sym': s, 'var': 'y%d' % val, 'mod': m, 'min': c}
+            def ge(b):
+                sym, kind, val = b
+                s = mac.sym_str(sym)
+                if kind == 'c':
+                    return {'sym': s, 'fixed': 'inf' if val == INF else val}
+                e = {'const': val.c}
+                for v, a in val.t.items(): e['y%d' % v] = a
+                return {'sym': s, 'expr': e}
+            rules.append({'name': r.name, 'type': 'general', 'state': chr(65 + r.q), 'dir': 'R' if r.d == R else 'L',
+                          'left': [gb(b) for b in r.win[L]], 'right': [gb(b) for b in r.win[R]],
+                          'end_left': [ge(b) for b in r.endwin[L]], 'end_right': [ge(b) for b in r.endwin[R]],
+                          'loops': r.loops, 'level': r.level,
+                          'script': [[i, nm] for i, nm in r.script]})
+            continue
         def blk(b):
             sym, kind, val = b
             s = mac.sym_str(sym)
