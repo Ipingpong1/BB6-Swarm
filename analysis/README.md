@@ -50,3 +50,11 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 - A machine's tape snapshots: `clusters.json` -> `machines[m].features.snapshots` (2^28 detailed sim) and
   `machines[m].features.long_snapshots` (2^30..2^36 macro sim); or `grep '"id": "25239"' analysis/snapshots.jsonl`.
 - Halting-state entries up to 2^36: `grep '"id": "9129"' analysis/transition_stats.jsonl`.
+- How reliable is a machine's label? `clusters.json` -> `machines[m].label_checks`: `multi_rule_sweep_ratios`
+  (several frequent sweep steps with different ratios: the dyn label covers only the most frequent one),
+  `matched_same_table_siblings` (siblings in the same late regime with their families) and
+  `sibling_majority_family` (an alternative label). Tags `multi-rule-sweeps`, `family-differs-from-matched-sibling`,
+  and the phase-level class tag (`phase-collatz` / `phase-clean` / `phase-irregular` / `phase-unknown`).
+  Summary: clusters.md "Label reliability checks".
+- Every entry into the halting state up to 2^36 for the 42 rare near-halt machines, with its 13-cell
+  context: `grep '"id": "19849"' analysis/rare_contexts_2e36.jsonl`.

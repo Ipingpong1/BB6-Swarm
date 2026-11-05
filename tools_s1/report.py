@@ -389,8 +389,8 @@ def main():
         ph = f.get("phase") or {}
         if f["family"] == "F2-exponential-counter" and ph.get("phase_class") in ("phase-irregular", "phase-clean"):
             sub = ph["phase_class"]
-        if f["family"] == "F1-cryptid-like" and ph.get("phase_class") == "phase-collatz":
-            sub = "phase-x%s" % ph.get("phase_ratio")
+        if f["family"] == "F1-cryptid-like" and ph.get("phase_class") == "phase-collatz" and not (f.get("family0") or "").startswith("F1"):
+            sub = "phase-x%s" % ph.get("phase_ratio")      # moved to F1 by the phase check (F1 originals keep their sub-cluster)
         if f["family"] == "F3-log-counter":
             bt = f.get("burst_time_ratio")
             if bt and 1.9 <= bt["median"] <= 2.05 and bt["max"] - bt["min"] <= 0.4:
@@ -761,7 +761,7 @@ def main():
             L.append("**Same-table siblings as a noise estimate** (`analysis/sibling_consistency.json`, `tools_s1/sibling_consistency.py`). "
                      "Members of a same-table group run the identical table from different start states. Their per-transition use counts in the late window "
                      "(between the 2^34 and 2^36 macro-sim snapshots), mapped into the reference table's state names, are compared; L1 distance < %.2f = *matched* "
-                     "(the distribution is bimodal: %d of %d pairs are below 0.01, the rest spread up to 0.2). Matched siblings spend their late time in the same transitions "
+                     "(the distribution is bimodal: %d of %d pairs are below 0.01, the rest spread from 0.01 to above 0.2). Matched siblings spend their late time in the same transitions "
                      "in the same proportions; this fingerprint is dominated by the main sweep loop, so it does not prove the same macro dynamics.\n" % (
                          S_["match_threshold_l1"], S_["matched_pairs"], S_["pairs_total"]))
             L.append("- Matched pairs: **%d of %d share a family (%.0f%%)**, %d do not; dynamics label equal in %d, different in %d. Unmatched pairs: %d same family, %d different. "
@@ -819,6 +819,22 @@ def main():
         if sel:
             L.append("  - resemblance (from fitted macro steps): **%s** (%d): %s" % (kind, len(sel), ids(sel)))
     L.append("  - robustness: the transfer ratio was re-measured with tracing started at step 2^26 instead of 2^22; these %d Collatz-like labels were NOT stable (treat as uncertain): %s" % (len(coll_unstable), ids(coll_unstable)))
+    f1all = [(m, f) for m, f in feats.items() if f["family"].startswith("F1") and (f.get("family0") or f["family"]).startswith("F1")]
+    f1o = [(m, f) for m, f in f1all if (f.get("phase") or {}).get("phase_class")]
+    if f1o:
+        byf = collections.defaultdict(list)
+        for m, f in f1o:
+            byf[f["phase"]["phase_class"]].append((m, f))
+        ah = next((f for m, f in f1o if f["id"] == "9785"), None)
+        known_txt = "; ".join("%s: %s (%s)" % (f["id"], f["phase"]["phase_class"], f["phase"].get("stage_label")) for m, f in f1o if (f.get("cryptid_flag") or "").startswith("KNOWN"))
+        L.append("  - **Phase-level check of the F1 machines themselves** (%d of %d F1 machines that were F1 before the phase check; shape-change trace to 2^32): "
+                 "confirmed — stage totals grow by a constant non-integer ratio (%d): %s. "
+                 "**Contradicted — clean integer / additive stage growth; the sweep-level Collatz-like reading may describe only part of the dynamics, so check before skipping these** (%d): %s. "
+                 "Irregular stage growth (plateaus and jumps of varying factor; consistent with residue-dependent maps but not a confirmation) (%d): %s. Too few stages to tell (%d). "
+                 "Known Cryptids as calibration: %s." % (
+                     len(f1o), len(f1all), len(byf["phase-collatz"]), ", ".join("`%s` (x%s)" % (f["id"], f["phase"]["phase_ratio"]) for m, f in sorted(byf["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
+                     len(byf["phase-clean"]), ", ".join("`%s` (%s)" % (f["id"], f["phase"].get("stage_label")) for m, f in sorted(byf["phase-clean"], key=lambda x: idx.get(x[0], 0))) or "(none)",
+                     len(byf["phase-irregular"]), ids(byf["phase-irregular"]), len(byf["phase-unknown"]), known_txt or "(not traced)"))
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
