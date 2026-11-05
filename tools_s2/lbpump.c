@@ -13,9 +13,12 @@
 // d in 1..N at least one of C+d, C-d halts, then no such certificate has a left automaton with <= N
 // states.  The same holds for runs right of the head and the right automaton (reading from the right).
 //
+// Repeating the loop t times also puts C+t*d in L (t >= 1), so d is covered by ANY halting pump +t*d;
+// removal is only used once (C-d), which keeps the argument valid for NFAs as well.
 // For every machine: simulate T0 steps, find maximal runs (period <= PMAX, >= EMIN copies) not
-// containing the head, and for each run find the largest N (d = 1, 2, ... until neither C+d nor C-d
-// halts within T1 steps; N <= e).  Prints the best run per side with its witnesses (d, sign, steps).
+// containing the head; for runs where some pump in +-1..3 halts, compute all pumps +1..DMAX and
+// -1..-min(e,DMAX) (T1 steps each) and the largest N <= e such that every d <= N is covered.
+// Prints the best run per side with its witnesses "d+steps*t" / "d-steps*1".
 //   gcc -O2 -o lbpump lbpump.c && ./lbpump MACHINES T0 T1 [DMAX]
 #include <stdio.h>
 #include <stdlib.h>
@@ -101,13 +104,30 @@ int main(int argc, char **argv) {
             int side = pos >= start + len ? 0 : 1;            // 0: run left of head
             long Nrun = 0;
             char wit[4096]; int wl = 0; wit[0] = 0;
-            for (long d = 1; d <= be && d <= DMAX; d++) {
-                long hp = pumped(lo, hi, pos, q, start, len, bp, d, T1);
-                long hm = -1;
-                if (hp < 0) hm = pumped(lo, hi, pos, q, start, len, bp, -d, T1);
-                if (hp < 0 && hm < 0) break;
+            // cheap filter: some pump in +-1..3 must halt
+            int any = 0;
+            for (long d = 1; d <= 3 && !any; d++) {
+                if (pumped(lo, hi, pos, q, start, len, bp, d, T1) >= 0) any = 1;
+                else if (d <= be && pumped(lo, hi, pos, q, start, len, bp, -d, T1) >= 0) any = 1;
+            }
+            if (!any) continue;
+            // halting steps of all pumps +1..DMAX and -1..-min(e, DMAX)
+            static long Hp[1025], Hm[1025];
+            long DM = DMAX > 1024 ? 1024 : DMAX;
+            for (long d = 1; d <= DM; d++) {
+                Hp[d] = pumped(lo, hi, pos, q, start, len, bp, d, T1);
+                Hm[d] = d <= be ? pumped(lo, hi, pos, q, start, len, bp, -d, T1) : -1;
+            }
+            // N: every d <= N has a witness: +t*d halts (t >= 1, t*d <= DM) or -d halts; N <= e
+            for (long d = 1; d <= be && d <= DM; d++) {
+                long t = 0;
+                for (long tt = 1; tt * d <= DM; tt++) if (Hp[tt * d] >= 0) { t = tt; break; }
+                if (t) {
+                    if (wl < 3900) wl += snprintf(wit + wl, 4096 - wl, " %ld+%ld*%ld", d, Hp[t * d], t);
+                } else if (Hm[d] >= 0) {
+                    if (wl < 3900) wl += snprintf(wit + wl, 4096 - wl, " %ld-%ld*1", d, Hm[d]);
+                } else break;
                 Nrun = d;
-                if (wl < 3900) wl += snprintf(wit + wl, 4096 - wl, " %ld%c%ld", d, hp >= 0 ? '+' : '-', hp >= 0 ? hp : hm);
             }
             if (Nrun > bestN[side]) {
                 bestN[side] = Nrun;

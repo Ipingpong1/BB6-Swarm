@@ -31,9 +31,11 @@ classified by its last 12 cells, or by its last 6 two-cell blocks, with ANY regu
 
 Why (diagnostics, no claims): shortest spurious paths always exploit a forgotten run length or
 far-left gap; pumping a single run of a reachable configuration halts for 187/608 machines (144
-non-locally), i.e. their invariants depend on exact lengths of distant runs.  The FAR family
-(regular, weighted-by-one-counter) looks exhausted on this list; arithmetic invariants are needed
-(s3 / s6 territory).
+non-locally), i.e. their invariants depend on the lengths of distant runs -- exactly OR only modulo
+some p (a +-1 pump that halts is also what a parity-tracking, hence regular, invariant predicts; see
+the rigorous lower bounds (ctl-lb-v1) below, which are small).  The FAR family as searched here
+(regular, weighted-by-one-counter) found nothing; my reading (not a proof) is that arithmetic
+invariants are needed for most of the list (s3 / s6 territory).
 
 ## Environment observations (2026-11-05)
 - `tools/tm.py` and `BB6_holdouts_608.txt` are not present on any branch (S1 noted the same).
@@ -384,3 +386,36 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - s8A3 (the same SAT sizes plus k=2 (5,5), side L, on the s8 strong set, 824 halters): 0 certificates;
   8 timeouts (3 at k=2 (5,5), 5 at k=3 (5,5)) -- a timeout is not a certificate, so the soundness
   result is unaffected.
+
+### 12:00-12:45 -- rigorous size LOWER BOUNDS for regular CTLs (ctl-lb-v1); shape DFAs on all 608
+- Idea (a twist that yields rigorous statements instead of searches): pumping lemma.  If a reachable
+  configuration C has a run p w^e s strictly left of the head, e >= N, and for every d in 1..N some
+  C + t*d (t >= 1) or C - d halts, then NO closed language containing C has a left automaton (DFA or
+  NFA, reading the left part from its left end) with <= N states, whatever the right side is.
+  (An accepting run repeats a state within N copies of w; repeating / removing that loop keeps the
+  configuration in L.)  Same for runs right of the head and the right automaton.  Covers FAR (direct,
+  left DFA), MITM-DFA, and ctl-macro-v1 with k = 1, with the start at or before the step of C.
+- `tools_s2/lbpump.c` (search, C), `tools_s2/lb_export.py`, `tools_s2/check_lb.py` (independent
+  stdlib checker: re-simulates T0 steps, checks the run is on the tape and strictly on the claimed
+  side, that a nonzero cell lies at or beyond the run's outer end (so the run is inside every word that
+  represents C), N <= e, a witness for every d, and that every witness halts after exactly the claimed
+  number of steps).  Soundness subtlety caught on the first run: 18/103 bounds came from runs at the
+  tape's edge; the checker first rejected them all, the precise condition (run's outer end inside the
+  nonzero hull) accepts them for the right reason.
+- Tests: mutation test (`test_check_lb.py`): 1909/1919 + 1437/1442 mutants rejected; every accepted
+  mutant inspected: genuinely valid (a run shifted into an equal neighbour cell gives the identical
+  pumped tape; one larger pump halts at the same step).  Falsification test against valid ctl-macro-v1
+  certificates (`test_lb_consistency.py`): vacuous so far -- random machines that SAT certifies have no
+  halting pumps (0 bounds among 30,000 random non-halters, 1 among 3,000).  A direct test of the
+  argument on valid certificates (`test_pump_membership.py`: pumped configurations predicted to be in L
+  must stay in L and never halt) is running.
+- Results on the 187 pumping-fragile holdouts (T0 = T1 = 1e6, |w| <= 8, d <= 64; analysis/s2/lb/):
+  **124 bounds on 107 machines, all VALID by check_lb**.  Distribution of the best bound per machine
+  and side: L: N=1:19, 2:18, 3:4, 4:9, 5:4, 6:4, 8:1, 9:1; R: N=1:24, 2:15, 3:2, 4:11, 5:7, 6:2, 7:2,
+  9:1.  Largest: 163594 (L, 9), 124869 (R, 9), 168919 (L, 8), 31128 (L 6, R 7), 69753 (R 7).
+- What this says: these machines provably have no regular CTL with a small automaton on that side
+  (e.g. no FAR certificate for 163594 whose left DFA has <= 9 states).  It does NOT reach the sizes the
+  existing deciders search (MITM-DFA ~12), so it does not explain their failure by itself.  The bound
+  is capped by the run length e and most fragile runs are short or only parity-sensitive (d = 2 not
+  covered), i.e. the +-1 fragility of 187 machines is mostly NOT a proof of non-regularity -- the
+  earlier heuristic reading in this log was too strong (corrected in the SUMMARY).

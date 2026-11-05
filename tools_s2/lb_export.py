@@ -26,8 +26,9 @@ def parse(line):
             if tok == "|":
                 break
             sg = "+" if "+" in tok else "-"
-            d, s = tok.split(sg)
-            wits.append([int(d), sg, int(s)])
+            d, rest = tok.split(sg)
+            steps, mult = rest.split("*") if "*" in rest else (rest, "1")
+            wits.append([int(d), sg, int(steps), int(mult)])
         out.append({"format": "ctl-lb-v1", "id": mid, "machine": mach, "T0": T0, "side": side,
                     "run_start": rs, "w": w, "e": e, "N": N, "witnesses": wits})
     return out

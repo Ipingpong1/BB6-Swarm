@@ -23,6 +23,11 @@ def mutants(c, rng):
     if c["witnesses"][i][2] > 0:
         mk("steps-1", lambda d: d["witnesses"][i].__setitem__(2, d["witnesses"][i][2] - 1))
     mk("drop_witness", lambda d: d["witnesses"].pop(i))
+    w0 = c["witnesses"][i]
+    t0 = w0[3] if len(w0) > 3 else 1
+    mk("t+1", lambda d: d["witnesses"].__setitem__(i, [w0[0], w0[1], w0[2], t0 + 1]))
+    if t0 > 1:
+        mk("t-1", lambda d: d["witnesses"].__setitem__(i, [w0[0], w0[1], w0[2], t0 - 1]))
     mk("N+1", lambda d: d.__setitem__("N", d["N"] + 1))
     mk("sign_flip", lambda d: d["witnesses"][i].__setitem__(1, "-" if d["witnesses"][i][1] == "+" else "+"))
     mk("run_start+1", lambda d: d.__setitem__("run_start", d["run_start"] + 1))

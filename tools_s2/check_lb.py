@@ -16,10 +16,11 @@ certificates cannot exist for it:
 Format:
   {"format": "ctl-lb-v1", "machine": M, "T0": steps, "side": "L"|"R",
    "run_start": offset of the run's first cell relative to the head cell, "w": "01..", "e": copies,
-   "N": bound, "witnesses": [[d, "+"|"-", s], ...]}
-Witness [d, sign, s]: the configuration with the run changed to e+d (sign +) resp. e-d (sign -)
-copies of w (inserted / removed at the run's right end; cells beyond shift, the head with them if it is
-beyond) halts after exactly s steps (step s+1 would use an undefined transition).
+   "N": bound, "witnesses": [[d, "+"|"-", s, t], ...]}
+Witness [d, sign, s, t] (t defaults to 1): the configuration with the run changed to e+t*d (sign +,
+t >= 1) resp. e-d (sign -, t must be 1) copies of w (inserted / removed at the run's right end; cells
+beyond shift, the head with them if it is beyond) halts after exactly s steps (step s+1 would use an
+undefined transition).
 
 Checked here:
   * the machine runs T0 steps from blank without halting;
@@ -30,10 +31,12 @@ Checked here:
     head and every nonzero cell);
   * N <= e, and every d in 1..N has a witness (and e-d >= 0 for "-");
   * every witness configuration halts after exactly the claimed number of steps.
-Argument (pumping lemma): for an automaton with n <= N states, the (sets of) states after p w^0 ..
-p w^n repeat: state(p w^i) = state(p w^(i+d)), 0 <= i < i+d <= n.  As e >= n, state(p w^(e+d)) =
-state(p w^(e-d)) = state(p w^e) (for NFAs: pump the loop of an accepting path), so both pumped
-configurations would be in L; one of them halts (witness), contradicting (2)+(3).
+Argument (pumping lemma): let the automaton have n <= N states and take an accepting run on the
+configuration (exists: the configuration is in L).  As e >= N >= n, two of its states after p w^0 ..
+p w^n coincide: a loop reading w^d with 1 <= d <= n starts after p w^i, i + d <= n <= e.  Repeating
+the loop t more times (t >= 1) or removing it once gives accepting runs for p w^(e+t*d) s and
+p w^(e-d) s, so these configurations are in L, and so is everything they reach.  The witness for
+this d halts, contradicting (2)+(3).  Works for DFAs and NFAs alike.
 
     python3 check_lb.py CERT.json | --jsonl FILE
 """
@@ -109,11 +112,14 @@ def check(c):
     cover = {}
     for wit in c["witnesses"]:
         d, sg, s = int(wit[0]), wit[1], int(wit[2])
-        if not (1 <= d <= N) or sg not in "+-" or s < 0:
+        t = int(wit[3]) if len(wit) > 3 else 1
+        if not (1 <= d <= N) or sg not in "+-" or s < 0 or t < 1:
             return False, "bad witness %r" % (wit,)
+        if sg == "-" and t != 1:
+            return False, "a '-' witness must have t = 1"
         if sg == "-" and e - d < 0:
             return False, "witness removes more copies than exist"
-        dp = d * p
+        dp = t * d * p
         t2 = {}
         if sg == "+":   # p w^e s  ->  p w^(e+d) s : insert w^d at b, cells >= b move right by dp
             for x, v in tape.items():
@@ -131,7 +137,7 @@ def check(c):
         hpos = pos + shift if pos >= b else pos
         rr = run(delta, t2, hpos, q, s)
         if rr != ("HALT", s):
-            return False, "witness d=%d%s does not halt after exactly %d steps (%r)" % (d, sg, s, rr[:2])
+            return False, "witness d=%d%s t=%d does not halt after exactly %d steps (%r)" % (d, sg, t, s, rr[:2])
         cover[d] = True
     missing = [d for d in range(1, N + 1) if d not in cover]
     if missing:
