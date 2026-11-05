@@ -383,9 +383,11 @@ def main():
         known = [f for f in mem if f.get("cryptid_flag", "") and f["cryptid_flag"].startswith("KNOWN")]
         coll = [f for f in mem if f["dynf"]["dyn"] == "collatz-like"]
         wcoll = [f for f in mem if (f["dynf"].get("coarse_dyn") or "").endswith("~")]
-        if known or len(coll) >= 0.5 * len(mem):
-            cluster_flags[k] = "CRYPTID-LIKE cluster: %d/%d members Collatz-like at sweep level%s." % (
-                len(coll), len(mem), (", contains known Cryptid(s) " + ", ".join(f["id"] for f in known)) if known else "")
+        if known or len(coll) >= 0.5 * len(mem) or k.startswith("F1-"):
+            rs = collections.Counter(f["dynf"].get("cryptid_resemblance", "").split(" (")[0] for f in mem if f["dynf"].get("cryptid_resemblance"))
+            cluster_flags[k] = "CRYPTID-LIKE cluster: %d/%d members Collatz-like at sweep level%s%s." % (
+                len(coll), len(mem), (", contains known Cryptid(s) " + ", ".join(f["id"] for f in known)) if known else "",
+                ("; resemblance by macro-step side counters: " + ", ".join("%s ×%d" % kv for kv in rs.most_common())) if rs else "")
         elif len(wcoll) >= 0.5 * len(mem):
             cluster_flags[k] = "POSSIBLY CRYPTID-LIKE cluster: %d/%d members have a stable non-integer windowed transfer ratio (approximate measurement)." % (len(wcoll), len(mem))
     for f in feats.values():

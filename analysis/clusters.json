@@ -273,17 +273,17 @@
   "C01": {
    "key": "F1-cryptid-like|SQRT|1side|few-counters",
    "size": 47,
-   "flag": "CRYPTID-LIKE cluster: 42/47 members Collatz-like at sweep level, contains known Cryptid(s) 9785, 24009, 166535."
+   "flag": "CRYPTID-LIKE cluster: 42/47 members Collatz-like at sweep level, contains known Cryptid(s) 9785, 24009, 166535; resemblance by macro-step side counters: antihydra-like \u00d720, countdown-with-refills \u00d76, probviously-halting-like \u00d74."
   },
   "C02": {
    "key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
    "size": 9,
-   "flag": "CRYPTID-LIKE cluster: 9/9 members Collatz-like at sweep level."
+   "flag": "CRYPTID-LIKE cluster: 9/9 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d72, probviously-halting-like \u00d71."
   },
   "C03": {
    "key": "F1-cryptid-like|*|*|*",
    "size": 8,
-   "flag": "CRYPTID-LIKE cluster: 8/8 members Collatz-like at sweep level."
+   "flag": "CRYPTID-LIKE cluster: 8/8 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d71."
   },
   "C04": {
    "key": "F2-exponential-counter|SQRT|1side|few-counters",
