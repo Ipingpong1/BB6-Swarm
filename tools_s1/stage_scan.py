@@ -12,7 +12,8 @@ k-blocks; the candidate with the most stages wins, field `blocking`; STAGE_SCAN_
     phase_configs.plateaus) -> stage values P_B.
 The events must be shape-change filtered (otherwise a smoothly growing counter yields an event every few % and
 every event looks like a new stage). Main block = the B with the most stages (ties: larger share of the tape).
-Label from the last 8 stage ratios (so a start-up transient does not count):
+Label from the last 8 stage ratios (so a start-up transient does not count; a single stage value below its
+predecessor among the last 10 is treated as a split stage and removed, marked '[1 split stage removed]'):
   collatz-ratio-p/q  ratios within 1.5% of their median, median within 0.5% of a non-integer p/q, q <= 4
                      ('^2' / '^3': the block is the largest run only every 2nd / 3rd stage),
   clean-xK / clean-ratio-r   the same with an integer / no simple ratio,
@@ -50,9 +51,17 @@ def parse_top(s):
         out.append((b, int(c), int(i)))
     return out
 
-def label(P):
+def label(P, fix_split=True):
     if len(P) < 6:
         return "few-stages(%d)" % len(P), None
+    # one isolated split stage (the largest run briefly splits: a value below its predecessor, e.g. 123029's
+    # 0.0668 x 18.66 = 1.246) is removed before labelling; two or more drops are left alone (drain / refill)
+    tail = P[-10:]
+    drops = [i for i in range(1, len(tail)) if tail[i] < tail[i - 1]]
+    if fix_split and len(drops) == 1 and len(P) >= 7:
+        j = len(P) - len(tail) + drops[0]
+        lab, fr = label(P[:j] + P[j + 1:], fix_split=False)
+        return lab + "[1 split stage removed]", fr
     last = P[-8:]
     if min(last) > 0 and max(last) / min(last) < 1.10:
         return "bounded(stage values %d..%d)" % (min(last), max(last)), None    # drains and refills; no stage growth

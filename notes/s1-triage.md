@@ -693,3 +693,7 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   ratios after it 1.2477-1.2523. The glitch is inside the last-8 window, so the rule says irregular and it is NOT
   merged (no hand overrides); its 2^40 scan replaces the 2^36 entry in stage_scan.jsonl. Almost certainly a
   member of the x5/4 group; a stage detector robust to a single split stage would catch it.
+- 22:55: stage_scan.py: a single stage value below its predecessor among the last 10 is treated as a split
+  stage and removed before labelling (marked '[1 split stage removed]'; two or more drops are left alone, so
+  drain/refill machines are not smoothed). Calibration unchanged (7/7 known x3/2, 18397, 0/14 false); 123029 ->
+  collatz-ratio-5/4[1 split stage removed]. Re-scan of all kept events running; stage_scan.jsonl is still v3.
