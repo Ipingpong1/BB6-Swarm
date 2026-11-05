@@ -85,9 +85,10 @@ class Prover:
         lhs = parse_config(r['lhs']); rhs = parse_config(r['rhs'])
         self.ck.rules[r['name']] = (lhs, rhs, lhs.vars() | rhs.vars())
     # ------------------------------------------------------------------ core simulation
-    def simulate(self, c, stop, maxops=3000, depth=0, ctx=None, accel=True, nsteps=0):
+    def simulate(self, c, stop, maxops=3000, depth=0, ctx=None, accel=True, nsteps=0, hist0=None, ops0=0, turns0=0):
         """returns proof (list) from c; stop(c, nsteps) -> instruction list or None to close branch."""
-        proof = []; hist = {}; ops = 0; turns = 0
+        proof = []; hist = dict(hist0) if hist0 else {}; ops = ops0; turns = turns0
+        self._cur = (lambda: (hist, ops, turns))
         while True:
             r = stop(c, nsteps)
             if r is not None:
@@ -126,7 +127,7 @@ class Prover:
                 if 'undetermined' in msg:
                     var = self.split_var(c)
                     if var is None: raise Fail('cannot split: %s' % msg)
-                    br = self.split_branches(c, var, 'lt', 1, stop, maxops - ops, depth, nsteps, ctx)
+                    br = self.split_branches(c, var, 'lt', 1, stop, maxops - ops + ops, depth, nsteps, ctx, hist=hist, ops=ops, turns=turns)
                     proof.append(['split', var, 'lt', 1, br]); return proof
                 raise Fail(msg + ' at %r' % (c,))
             # record what basic did
@@ -151,13 +152,20 @@ class Prover:
             else: break
         vs = sorted(c.vars())
         return vs[0] if vs else None
-    def split_branches(self, c, var, kind, k, stop, maxops, depth, nsteps, ctx):
+    def split_branches(self, c, var, kind, k, stop, maxops, depth, nsteps, ctx, hist=None, ops=0, turns=0):
         subs = K.split_subs(var, kind, k, [None] * (k if kind == 'mod' else k + 1))
         out = []
         for s in subs:
             c2 = c.subst(s)
             stop2 = stop.rebind(s) if hasattr(stop, 'rebind') else stop
-            out.append(self.simulate(c2, stop2, maxops, depth + 1, ctx, nsteps=nsteps))
+            h2 = None
+            if hist:
+                h2 = {}
+                for sg, (pi, pexps, pn, pops, pturns) in hist.items():
+                    h2[sg] = (pi, [e.subst(s) for e in pexps], pn, pops, pturns)
+            # concrete branches get a larger budget (they are plain simulations)
+            mo = maxops if c2.vars() else max(maxops, 60000)
+            out.append(self.simulate(c2, stop2, mo, depth + 1, ctx, nsteps=nsteps, hist0=h2, ops0=ops, turns0=turns))
         return out
     # ------------------------------------------------------------------ loop acceleration
     def accelerate(self, c, pn, n, pexps, exps, deltas, loopops, stop, maxops, depth, nsteps, ctx):
