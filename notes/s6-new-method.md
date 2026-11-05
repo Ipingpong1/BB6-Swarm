@@ -182,3 +182,10 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
 regular model checking from program verification, macro machines and chain steps from the BB
 literature, RepWL/CPS-style shape abstractions from bbchallenge. Whether the combination exists in
 bbchallenge tooling has to be checked by the human against the live status and repos.
+- **Deep accelerated simulation of all 608** (`results_s6_raw/deep_all.jsonl`, auto block size, 2·10^6
+  macro steps): **no machine halts**. Reach: max 6.2·10^11 base steps (6741), median only ~1·10^8 —
+  below s1's direct simulation (2^28–2^31), so for most machines this adds nothing; chain-step
+  acceleration is weak on these machines (state-alternating sweeps).
+- **TNG vs ASC on the same positive-control set** (BB(5) RepWL machines): TNG 8/29 so far vs ASC
+  39/60 — the relational shape language is much stronger than token-n-gram regular languages on this
+  class.
