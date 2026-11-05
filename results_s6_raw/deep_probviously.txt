@@ -1,1 +1,10 @@
-12189 RUNNING macro_steps 30000000 base_steps 30000000 runs (5860, 510) 12.6s
+12189 auto k = 8 ratio 8.0 RUNNING macro_steps 30000000 base_steps 228728289 runs (183, 2546) 12.9s 
+16609 auto k = 8 ratio 12.3 RUNNING macro_steps 30000000 base_steps 406462501 runs (19, 5) 12.2s 
+20053 auto k = 8 ratio 9.5 RUNNING macro_steps 30000000 base_steps 287698714 runs (2, 7) 13.6s 
+24009 auto k = 8 ratio 15.5 RUNNING macro_steps 30000000 base_steps 478794032 runs (2, 7) 12.3s 
+37988 auto k = 8 ratio 12.3 RUNNING macro_steps 30000000 base_steps 406465134 runs (6, 23) 12.5s 
+59536 auto k = 8 ratio 19.0 RUNNING macro_steps 30000000 base_steps 518919623 runs (26, 2) 11.7s 
+92633 auto k = 8 ratio 6485.1 RUNNING macro_steps 30000000 base_steps 35962248793586 runs (10, 2) 13.1s 
+139315 auto k = 8 ratio 12.3 RUNNING macro_steps 30000000 base_steps 406462935 runs (5, 20) 11.9s 
+147121 auto k = 8 ratio 10.5 RUNNING macro_steps 30000000 base_steps 372406955 runs (345, 3) 12.6s 
+155226 auto k = 32 ratio 6437.0 RUNNING macro_steps 30000000 base_steps 26430131090409 runs (5, 2) 15.1s 

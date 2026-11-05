@@ -1,0 +1,3 @@
+{"machine": "1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_---1LB", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1050, 15.2], [2, "FAIL", "halting branch feasible", 74, 0.3], [3, "FAIL", "time", 121, 16.5]]}
+{"machine": "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA", "result": "UNKNOWN", "log": [[1, "FAIL", "halting branch feasible", 49, 1.1], [2, "FAIL", "time", 502, 15.0], [3, "FAIL", "time", 152, 15.0]]}
+{"machine": "1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD", "result": "UNKNOWN", "log": [[1, "FAIL", "time", 1926, 15.0], [2, "FAIL", "time", 235, 15.1], [3, "FAIL", "time", 299, 15.1]]}

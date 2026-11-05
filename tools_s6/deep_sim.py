@@ -42,8 +42,20 @@ def deep(m, k, max_macro, report_every=0):
         q, d = q2, d2
     return 'RUNNING', max_macro, base, (len(L), len(R))
 
+def best_k(m, ks=(1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 20, 24, 32), probe=200000):
+    best = None
+    for k in ks:
+        res, it, base, info = deep(m, k, probe)
+        if res == 'HALT': return k, float('inf')
+        ratio = base / max(it, 1)
+        if best is None or ratio > best[1]: best = (k, ratio)
+    return best
+
 if __name__ == '__main__':
     m, k, mx = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    if k == 0:
+        k, ratio = best_k(m)
+        print('auto k =', k, 'ratio', round(ratio, 1))
     t0 = time.time()
     res, it, base, info = deep(m, k, mx)
     print(res, 'macro_steps', it, 'base_steps', base, 'runs', info if res != 'HALT' else '', f'{time.time()-t0:.1f}s')
