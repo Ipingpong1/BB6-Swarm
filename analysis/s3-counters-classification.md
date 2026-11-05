@@ -37,7 +37,8 @@ One-parameter families with halting instances (N<=30, from `tools_s3/onepar_batc
 macro maps contain halting branches: 9516, 9785, 12891, 13743, 15053, 16113, 20053, 21883, 24009, 25239,
 26350, 28830, 31371, 53489, 35167, 35366, 48098, 48709, 50923, 55875, 101957.
 
-## Candidates with NO halting branch observed (digit-recursive macro maps)
+## Candidates with NO halting branch observed in their one-parameter families (digit-recursive macro maps)
+(17454 and 21328 were later shown to have halting branches in their *extended* intermediate state spaces; whether those are reachable is again a Collatz-type question.)
 These are the only fixed-shape/counter holdouts where a *total* macro map (hence non-halting) is plausible. In all
 of them the successor of a one-parameter family depends on the base-2 or base-3 digits of N (a recursion over
 digits), so a proof needs an invariant that captures the intermediate recursion stages (a growing prefix /
@@ -45,7 +46,7 @@ stack in 17454 and 21328) — beyond finite sets of affine shapes. Data from `to
 
 | id | machine | family | observations |
 |---|---|---|---|
-| 17454 | `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` | `1^N 0 C>` -> `1^M A>` | N=3..200: all return (179: >3e11 steps, inner loop of 8+ levels); level system on prefixes 1^x (10)^y, see notes |
+| 17454 | `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` | `1^N 0 C>` -> `1^M A>` | **DEMOTED: synthetic two-block-prefix level configs halt (see notes)**; N=3..200: all return (179: >3e11 steps, inner loop of 8+ levels); level system on prefixes 1^x (10)^y, see notes |
 | 104936, 47099 | `1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD---`, `1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC---` | analogous to 17454 | same family-map values as 17454 (104936) / same structure (47099) |
 | 21328 | `1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE` | `1^N B>` | N even: N+3; 1 mod 4: (3N+17)/2; 7 mod 8: (9N+85)/4; 19 mod 32: (81N+1069)/16; 27 mod 64: (243N+3263)/32; ...; N=3..200: no halt (43, 123 long) |
 | 16925 | `1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB` | `<E 1^N 0 1` | 2 mod 4: 3N/2+4; 3 mod 4: (3N+1)/2; 1 mod 16: (5N+23)/4; other classes deeper; N=3..120: all return |
