@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 21:50)
+## TL;DR for other sessions (updated 23:05)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (58 clusters): cryptid like 84, exponential counter 93, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7; 16:10-19:30: 175628, 132224, 34042, 147335, 55861, 89641 F2 -> F1).
@@ -46,9 +46,11 @@
   the left tape end (content alternating 011 / 001 classes) grows x5/4 per stage, 28-31 stages to 2^40 for 7
   representatives (42170, 66704, 127983, 139727, 155900, 164391, 181655; last ratios within 0.5% of 1.25), stage
   times x(5/4)^2. 5 more share their stage values with a representative (72859 = 66704, 178401 = 139727;
-  95765, 117546, 133909 ~ 42170; 22:14: + 50436, 67137, 123915, 160345 to 2^40). Counter = 25-37% of the tape;
-  stays F7 (weak sweep rule), flagged Collatz-like.
-  Also 89641 (x5/2, exact k=2 map, 7 stages) -> F1.
+  95765, 117546, 133909 ~ 42170; 22:14: + 50436, 67137, 123915, 160345 to 2^40; 23:00: + 123029). Counter = 25-38%
+  of the tape;  stays F7 (weak sweep rule), flagged Collatz-like.
+  Also 89641 (x5/2, exact k=2 map, 7 stages) -> F1. Leads, not merged: 4905 / 99408 / 79385 / 53489 switch
+  between x3/2 and ~x7/4 (or x5/4) per stage (deep_dives.md). Cheap flag: tag `non-integer-cell-ratio`
+  (integer block ratio, non-integer cell ratio; 14/34 of such F2 machines turned out Collatz-like vs 1/74).
 - **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (13 after the 14:31 macro
   runs: + 38519, 66128; incl. Antihydra and 24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
   149506 was an artefact, corrected 13:30: its "additive(+8)" was one countdown's net gain per step.)
