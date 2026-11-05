@@ -52,7 +52,13 @@ How the checkers were tested:
 - `gen_holdout_halters.py`: for every holdout M and transition τ that M uses (first use at step t),
   M[τ := halt] halts at exactly step t. 6,078 machines, independently re-verified.
 - `gen_halters.c`: random 6-state halters (first-use trick).
-- `analysis/s2/sound_all.txt`: 6,089 halting machines (the above + BB(2..6) champions).
+- `analysis/s2/sound_all.txt`: 6,089 entries / 6,010 distinct halting machines (the above + BB(2..6)
+  champions).
+- `analysis/s2/s8_strong_all.txt`: s8-referee's strong set (824 halters, 1e4 .. 1e13 steps).
 
-Every search method was run on `sound_all.txt`; no certificate was ever produced for a halting
-machine (see `notes/s2-regular-languages.md`).
+Soundness runs (no certificate was ever produced for a halting machine):
+- on `sound_all.txt`: SAT (normalised and unnormalised), pushdown n-gram and n-gram+flag, weighted,
+  CEGAR;
+- on the s8 strong set: SAT (incl. the larger A3 sizes), pushdown n-gram / n-gram+flag / runs mod 2,
+  weighted, CEGAR, shape DFAs, TNF; checked with the referee's `soundcheck_strong.py` (0 violations).
+Details and numbers: `notes/s2-regular-languages.md`.
