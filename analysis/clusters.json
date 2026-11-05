@@ -195725,11 +195725,11 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.07..18.66)",
+     "label": "irregular(ratios 1.25..18.66)",
      "main_block": "011",
      "k": 12,
-     "n_stages": 24,
-     "steps": 68719476758
+     "n_stages": 30,
+     "steps": 1099511627787
     }
    },
    "features": {

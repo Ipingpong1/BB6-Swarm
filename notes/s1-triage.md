@@ -689,3 +689,7 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - 22:20: 4905 at k=4 (exact, 4-6 runs) to 2^38: per-rotation-class totals at the conversion points 2130, 3195,
   4798, 8394, 12595, 22118, 33181, 50155, 95572, 143358 -> multiplier x3/2 or ~x7/4 per stage. Deep-dive entry
   (lead only). 99408, 79385, 53489 look alike in the scan.
+- 22:50: 123029 (F7 C40) to 2^40: x5/4 except one mis-detected stage boundary (ratios 0.0668 x 18.66 = 1.246), the 7
+  ratios after it 1.2477-1.2523. The glitch is inside the last-8 window, so the rule says irregular and it is NOT
+  merged (no hand overrides); its 2^40 scan replaces the 2^36 entry in stage_scan.jsonl. Almost certainly a
+  member of the x5/4 group; a stage detector robust to a single split stage would catch it.
