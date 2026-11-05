@@ -405,4 +405,19 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   features. Added `label_checks.sibling_majority_family` (strict majority among matched siblings;
   differs from the own family for 9 machines, e.g. 122390 F1 -> F6, 56722 F8 -> F1). Offered as an
   alternative label, no moves.
+  k-means ARI vs families dropped 0.54 -> 0.50 (structural-only 0.20 -> 0.17); partly expected, because
+  literal_frac is a k-means feature and the new rule overrides it. Net: not clearly better or worse. Kept
+  because it follows the family definitions. Easy to revert: one `if` in `report.py:family_of`.
+
+### 12:45–13:00 — STALLED: order of sweep rules as a Collatz signature (logged, moving on)
+- Idea: for multi-rule machines, a periodic rule order means a fixed combined ratio (clean); a rule word
+  (runs collapsed) whose factor complexity matches a first-order Markov surrogate means a data-dependent
+  choice (Collatz-like). Tool: `tools_s1/rule_sequence.py` (6000 sweep-end events from 2^22).
+- Calibration failed. Known Cryptids 166535 and 24009 are "single-rule" at the sweep level (all 5988
+  paired steps x4/3; 5983 of 5989 steps x3/2): their data-dependent choice happens far less often than
+  sweep ends, so a sweep-level window this size cannot see it. The F2 multi-rule machines (54407,
+  34590, 95984) switch rules only 7-22 times in the window (stage-wise switching), so there is too little data.
+  The F5 machines that look "data-dependent" may be pairing artefacts (unpaired events are dropped).
+- Not used in the report. Right level for this question: the phase-level check (stage totals), which
+  already says phase-irregular for 54407/71372/34590/84927/95984. Batch traces stopped.
 
