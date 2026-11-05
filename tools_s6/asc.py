@@ -208,30 +208,41 @@ def candidates(shape, obs, ratios=(1, 2, 3)):
         for e in affine_hull_equalities(vs, obs): C.add(e)
     return C
 
-_ent_cache = {}
 def _vars(c): return {v for v, _ in c[0]}
+
+class Hyp:
+    """Hypothesis set with a variable index; entailment proven from growing neighbourhoods."""
+    def __init__(self, P):
+        self.P = list(dict.fromkeys(P))
+        self.vs = [frozenset(v for v, _ in c[0]) for c in self.P]
+        self.idx = {}
+        for i, vs in enumerate(self.vs):
+            for v in vs: self.idx.setdefault(v, []).append(i)
+        self.cache = {}
+    def ent(self, phi):
+        r = self.cache.get(phi)
+        if r is not None: return r
+        r = self._ent(phi); self.cache[phi] = r
+        return r
+    def _ent(self, phi):
+        gv = frozenset(v for v, _ in phi[0])
+        if not gv:
+            return phi[1] >= 0
+        V = set(gv); chosen = set()
+        for hop in range(4):
+            cand = set()
+            for v in V: cand.update(self.idx.get(v, ()))
+            cand -= chosen
+            if hop == 0: cand = {i for i in cand if self.vs[i] <= V}
+            if not cand and hop > 0: break
+            chosen |= cand
+            for i in cand: V |= self.vs[i]
+            if len(chosen) > 120: break
+            if entails([self.P[i] for i in chosen], phi, cap=1500): return True
+        return False
+
 def ent(P, phi):
-    """Entailment proven from growing hypothesis neighbourhoods (any subset proof is a proof) + cache."""
-    gv = _vars(phi)
-    if not gv:
-        return phi[1] >= 0 or infeasible(P)
-    V = set(gv); sel = []; rest = list(P)
-    for hop in range(4):
-        if hop == 0: take = [c for c in rest if _vars(c) <= V]
-        else: take = [c for c in rest if _vars(c) & V]
-        if not take and hop > 0: break
-        tk = set(map(id, take))
-        rest = [c for c in rest if id(c) not in tk]
-        sel += take
-        for c in take: V |= _vars(c)
-        key = (frozenset(sel), phi)
-        r = _ent_cache.get(key)
-        if r is None:
-            r = entails(sel, phi, cap=1500)
-            if len(_ent_cache) > 300000: _ent_cache.clear()
-            _ent_cache[key] = r
-        if r: return True
-    return False
+    return Hyp(P).ent(phi)
 
 def infeasible_rel(P, C):
     """Prove P & C infeasible using C plus nearby hypotheses (subset infeasible => all infeasible)."""
@@ -285,6 +296,7 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
     edge_cache = {}
     work = [init]; inq = {init}
     preds = {}
+    disc = {}
     rounds = 0
     while work:
         if time.time() - t0 > time_limit: return {'result': 'FAIL', 'reason': 'time', 'nodes': len(inv)}
@@ -296,21 +308,28 @@ def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False,
             PC = P + C
             if C and infeasible_rel(P, C): continue
             if kind == 'halt':
+                chain = []; x = a
+                while x in disc and len(chain) < 12:
+                    px, pc = disc[x]
+                    chain.append((repr(px), 'observed' if px in obs else 'unobserved', [show(c) for c in pc],
+                                  [show(c) for c in sorted(inv[px])][:10]))
+                    x = px
                 return {'result': 'FAIL', 'reason': 'halting branch feasible', 'node': repr(a), 'nodes': len(inv),
-                        'inv': [show(c) for c in inv[a]]}
+                        'inv': [show(c) for c in inv[a]], 'chain': chain, 'observed': a in obs}
             if kind == 'sink': continue
             preds.setdefault(b, set()).add(a)
             if b not in inv:
                 if len(inv) >= max_nodes: return {'result': 'FAIL', 'reason': 'too many nodes', 'nodes': len(inv)}
-                add_node(b); order.append(b)
+                add_node(b); order.append(b); disc[b] = (a, C)
                 if b not in obs:
                     inv[b] |= propagate(inv[a] | set(C), ex)
                 if b not in inq: work.append(b); inq.add(b)
+            H = Hyp(PC)
             for v in var_names(b):    # canonical form guarantees counts >= 1
-                assert ent(PC, subst(mk({v: 1}, -1), ex)), ('count>=1 violated', a, b, v)
+                assert H.ent(subst(mk({v: 1}, -1), ex)), ('count>=1 violated', a, b, v)
             removed = False
             for phi in list(inv[b]):
-                if not ent(PC, subst(phi, ex)):
+                if not H.ent(subst(phi, ex)):
                     inv[b].discard(phi); removed = True
             if removed and b not in inq:
                 work.append(b); inq.add(b)

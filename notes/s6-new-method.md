@@ -80,3 +80,29 @@ see them. Collatz-like (F1, 64) are believed to be number-theory-hard.
 
 Order of work: 1 (cheap, gives the closure-checking infrastructure), then 2 (most promising for the
 counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
+
+### Log entries
+
+- **Reference tools.** Running sligocki's Macro_Simulator (to get a proof-system baseline) was
+  *blocked by the session's permission policy* (executing downloaded code). I only read his
+  `Proof_System.py`: it proves single rules between configurations with the same stripped shape
+  (exponent 1 kept, others abstracted) and declares INF_REPEAT when one rule re-applies with
+  non-decreasing exponents. It does not close over a *set* of shapes with case splits — that gap is
+  what ASC targets.
+- **TNG (idea 1) on holdouts, first pass** (109 machines, 9 parameter settings each, unbatched CEGAR):
+  0 closed. Every setting ends with "halting word in learned language" or the 300-iteration CEGAR
+  budget. Re-running all 608 with batched CEGAR (64 counterexamples per DFA rebuild, ~20x faster)
+  and 15 settings up to (K,n)=(8,3),(5,4).
+- **Shape census for ASC** (`results_s6_raw/shape_counts.txt`): number of distinct run-length macro
+  shapes in 3·10^4 macro steps, best block size k∈{1,2,3,4}: <50: 7, <200: 44, <1000: 76, <3000: 90,
+  >=3000: 391. So 391/608 have unbounded structure (lists of counters, binary counters) at the level
+  of macro runs and are out of reach of ASC v1 (would need list widening, idea 3). The machines with
+  the fewest shapes are mostly the known/flagged Collatz-like ones (9785 Antihydra, 24009, 31371,
+  53489, 144815, 174634, ...) — few counters, arithmetic dynamics.
+- **Case study 8002** `1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB` (F6 "bouncer-like"): phase 1
+  `1^a (01)^b -> 1^(a-2) (01)^(b+2)` per sweep; when a is exhausted, phase 2 grows `(10)^c` inside the
+  (01)-region with `c -> 3c+2` (8, 26, 80, 242, ...). The phase change outcome depends on how 3c+2
+  lines up with the remaining region — a non-linear relation. ASC k=2 fails: Houdini collapses
+  (candidate `R0 <= 1` at an observed node is pruned because unobserved shapes reached through weak
+  invariants feed it), and a halting shape becomes reachable. Diagnosis: not expressible with linear
+  templates; looks Collatz-like despite the F6 label.

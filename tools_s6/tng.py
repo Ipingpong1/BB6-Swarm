@@ -194,7 +194,14 @@ def decide(m, K, n, sim_steps=20000, max_iter=400, max_states=100000, words=None
         if dfa is None:
             return {'result': 'FAIL', 'reason': 'dfa too big', 'iter': it}
         N, s0, F, d = dfa
-        r = closure_check(ns, T, N, s0, F, d)
+        r = closure_check(ns, T, N, s0, F, d, maxcex=64)
+        if isinstance(r, list):
+            new = False
+            for _, w1, w2 in r:
+                new |= g.add_word(w2)
+            if not new:
+                return {'result': 'FAIL', 'reason': 'internal: counterexample added nothing', 'iter': it}
+            continue
         if r is None:
             return {'result': 'NONHALT', 'iter': it, 'dfa': {'nstates': N, 'start': s0, 'accept': sorted(F), 'delta': d},
                     'sizes': (len(g.SL), len(g.SR), len(g.SH))}

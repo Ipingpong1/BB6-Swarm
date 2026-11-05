@@ -39,7 +39,7 @@ def minimize(N, start, acc, delta, nsym):
         if A[i]: nacc.add(c)
     return M, cls[0], nacc, nd
 
-def closure_check(n, T, N, s0, F, d):
+def closure_check(n, T, N, s0, F, d, maxcex=1):
     """Same conditions as check_dfa.py, but returns a counterexample:
        ('C0', None) | ('C1', word) | ('C2', word_in_L, succ_word_not_in_L) | None if closed.
        Words are lists of symbol indices."""
@@ -96,6 +96,18 @@ def closure_check(n, T, N, s0, F, d):
     pre = list(par.keys())
     for q in range(n):
         for b in range(2):
+            if T[q][b] is None:
+                h = H(q, b)
+                for s in pre:
+                    suf = acc_suffix(d[s][h])
+                    if suf is not None:
+                        return ('C1', prefix(s) + [h] + suf)
+    found = []
+    def rec(w1, w2):
+        found.append(('C2', w1, w2))
+        return len(found) >= maxcex
+    for q in range(n):
+        for b in range(2):
             h = H(q, b); tr = T[q][b]
             for s in pre:
                 if tr is None:
@@ -109,19 +121,19 @@ def closure_check(n, T, N, s0, F, d):
                         cex = incl_cex(d[d[s][h]][c], d[d[s][w]][H(q2, c)])
                         if cex is not None:
                             u = prefix(s)
-                            return ('C2', u + [h, c] + cex, u + [w, H(q2, c)] + cex)
+                            if rec(u + [h, c] + cex, u + [w, H(q2, c)] + cex): return found
                     if d[s][h] in F and d[d[s][w]][H(q2, 0)] not in F:
                         u = prefix(s)
-                        return ('C2', u + [h], u + [w, H(q2, 0)])
+                        if rec(u + [h], u + [w, H(q2, 0)]): return found
                 else:
                     for c in (0, 1):
                         cex = incl_cex(d[d[s][c]][h], d[d[s][H(q2, c)]][w])
                         if cex is not None:
                             u = prefix(s)
-                            return ('C2', u + [c, h] + cex, u + [H(q2, c), w] + cex)
+                            if rec(u + [c, h] + cex, u + [H(q2, c), w] + cex): return found
             if tr is not None and tr[1] == -1:
                 w, mv, q2 = tr
                 cex = incl_cex(d[s0][h], d[d[s0][H(q2, 0)]][w])
                 if cex is not None:
-                    return ('C2', [h] + cex, [H(q2, 0), w] + cex)
-    return None
+                    if rec([h] + cex, [H(q2, 0), w] + cex): return found
+    return found if found else None
