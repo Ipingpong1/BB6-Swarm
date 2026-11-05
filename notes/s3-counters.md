@@ -90,3 +90,22 @@ need rules parameterized by t.)
   halting instances) -- too weak to separate Cryptids (Antihydra instances do not halt within budget);
   `fammap.py` / `onepar.py` (tabulate one-parameter macro maps N -> N' by exact simulation, fit affine maps
   per residue class) -- this is what cracked 101957.
+
+### 11:00-12:00 one-parameter macro maps over the 80 fixed-shape holdouts (`onepar_batch.py`)
+For each holdout: the 4 most frequent 1-exponent edge shapes K, instances N=3..30, exact simulation to the next
+1-exponent shape. Findings (empirical, N<=30 unless stated):
+- **Digit-dependent ("shift-overflow-like") maps are the norm.** The successor value depends on trailing digits of N
+  in base 2 or 3, with growth factors like 5/2, 7/4, 11/8 (101957), 4/3, 16/9 (30875), 8/3 (17454/104936/47099).
+- Families WITH halting instances (halt for specific small N; Cryptid-like if the orbit can hit them):
+  9516, 9785 (Antihydra: halts for all even N in `1^N 0 1 A>`), 12891, 13743, 15053, 16113, 20053, 21883,
+  24009, 25239, 26350, 28830, 31371 & 53489 (halt at N=2^k-3 / 2^k-5, overflow-type), 35167, 35366, 48098,
+  48709, 50923, 55875, 101957 (N=2^k-1).
+- Families with NO halting instance found (and erratic digit-dependent maps): 8002, 10442, 9146 & 10681
+  (9N/4+3 | 63N/8+7/8: mod-8 branching, Collatz-like), 17454 & 104936 (identical maps), 47099, 30875, 58362,
+  65352, 65944, 70770, 76238, 78977, 95029, 96840, 103424, 107543, 119197, 126128, 141950, 145615, 160156, 162473.
+  These are the only candidates where a *total* macro map (=> provable) is conceivable; all have digit
+  recursion, i.e. the invariant needs shapes for the intermediate digit-processing stages.
+- 8002: family `1^N E>`: N odd -> 2N+8; N even -> digit-dependent (24->332->1142->3340->12916->32612->108606).
+- 30875: `<D 1 0 1^N 0 1 1`: N=1 mod 3 -> (4N-1)/3; N=0,3,2,5 mod 9 -> (16N-9)/9, (16N+15)/9, (16N+31)/9, (16N-17)/9;
+  N=6,8 mod 9 deeper. But the real trajectory also grows extra right-hand blocks (`0 1^7`), so it is not a
+  closed 1-parameter system.

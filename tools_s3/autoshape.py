@@ -64,7 +64,7 @@ def fill(key, exprs):
 
 def generalize(key, vecs):
     """variables with lower bounds; exact pairwise affine relations e_j = k*e_i + c (k in 1..4)."""
-    n = len(vecs[0]); names = 'abcdefghijklmnopqrstuvwxyz'
+    n = len(vecs[0]); names = list('abcdefghijklmnopqrstuvwxyz') + ['v%d' % i for i in range(200)]
     expr = [None] * n; free = []
     for j in range(n):
         for i in free:
