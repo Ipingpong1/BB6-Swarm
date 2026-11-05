@@ -216,6 +216,16 @@ reach fall back to s4's `check_cert.py` (reviewed) plus a direct re-derivation w
 * ASC certificates for 5 small machines cross-checked with `concrete_check.py` (ASC branch, incl. the
   sweep-into-0^∞ terminal case): all instances OK.
 
+### Checker diffs reviewed at 07:15
+* s3 `ccheck.py` e35b740→d4d4d56: new `regroup` instruction rewrites maximal literal runs as
+  constant-exponent blocks; the result is checked to expand to the identical bit string (raises
+  otherwise). Pure representation change. Sound.
+* s4 `check_cert.py` 4ae43ea→0da7d09: general rules may now be applied symbolically inside other
+  proofs; the window counts must be provably mod·y'+min with y' a non-negative-coefficient affine
+  expression (constant and every coefficient divisible by mod, all ≥ 0); end counts provably ≥ 0;
+  state/direction unchanged by construction. Sound.
+* s2: only search-side files changed (cegar, pds, prestar); checkers untouched.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
