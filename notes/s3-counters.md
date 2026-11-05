@@ -32,3 +32,26 @@ Session s3-counters, branch `swarm/s3-counters`. Job: arithmetic machines (count
   mod-3 branching) -> not provable by a finite affine shape set. Agrees with s1's label (5/3). Dropped.
 - 10442: two-phase machine ((10)^a 1^b sweeps a+=2,b-=2; b=1: (a,1)->(3,2a+4); b=2: right-side sub-counter
   phase). Tractable but long; parked for the automatic prover.
+
+### 07:20-09:00 automatic prover + recurrence extraction
+- `tools_s3/autoprove.py` (untrusted prover): symbolic simulation + loop acceleration (detects recurring tape
+  structure with constant exponent deltas; proves 1-iteration rule R1 by simulation and n-fold rule R* by
+  induction; applies R* with affine n after residue / threshold / comparison ("race") splits); closes branches
+  by unification with a shape list. `autoshape.py` guesses shapes from edge events (lower bounds, parity,
+  pairwise affine relations). `prove.py` / `batch.py` drivers; every certificate is re-verified by a separate
+  `ccheck.py` process.
+- ccheck gained the `ge` split (x>=y+k | x=y+j | y=x+z+1, z fresh); tests added (all pass).
+- Validation: autoprove+ccheck produce a valid certificate for sligocki's test bouncer
+  `1RB0RC_0LC---_1RD1RC_0LE1RA_1RD1LE` (rules 1^a A> 1^n -> 1^(a+2n) A>, shape 0^inf 1^a A> 0^inf).
+- Batch over the 80 fixed-shape holdouts (first version): 0 certificates. Failure modes: 35 'reached halting
+  transition' (shapes include unreachable halting configs, or genuine Collatz-like halting branch), 29 'op
+  limit' (symbolic run degenerates into literal bits / nested loops not accelerated), 4 timeouts.
+- `tools_s3/recur.py`: phase graph + exact affine transition fits from simulation.
+- Machine notes (all heuristic):
+  * 70028: 2-counter map with halving; (a,b) at `<E (10)^a 1^b` wanders irregularly -> chaotic/Collatz-like.
+  * 126128: `(011)^a 0 1^b` sweeps a+1,b-2; resets add tails -> likely Collatz-like.
+  * 25239: `1^(2a+3) 0 1^b` sweeps (a-1,b+6); reset map residue-dependent -> unclear, likely Collatz-like.
+  * 48098: list of counters with carries (`<B 1^a 0 1^35 0 1^20`, a+2 per doubling); bell-counter-like. Needs
+    nested induction; parked.
+  * 9516: two-sided 2-counter machine; nested loops (inner 4-op cycle shifting a 00-defect through (01)^k).
+  * 87254/95029 (siblings): conservative 1^a (01)^b transfer + complicated resets.

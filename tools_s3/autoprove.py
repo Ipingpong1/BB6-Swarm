@@ -95,7 +95,7 @@ class Prover:
             if ops > maxops: raise Fail('op limit at %r' % (c,))
             # loop detection
             sg, exps, n = signature(c)
-            if accel and sg in hist and depth < 6 and self.budget > 0:
+            if accel and sg in hist and depth < 8 and self.budget > 0:
                 pi, pexps, pn, pops, pturns = hist[sg]
                 deltas = [a - b for a, b in zip(exps, pexps)]
                 if turns > pturns and all(d.is_const() for d in deltas) and any(d.c < 0 for d in deltas):
@@ -170,9 +170,10 @@ class Prover:
             # prove R1 by simulation (fresh prover state for the inner run)
             name1 = 'R%d' % self.nrule
             inner_stop = EqStop(self.ck, rhs1); p1 = None
-            for acc in ((False, True) if depth < 2 else (False,)):
+            for acc in ((False, True) if depth < 5 else (False,)):
+                lim = (2 * loopops + 40) if not acc else max(200, 6 * loopops + 100)
                 try:
-                    p1 = self.simulate(lhs1.copy(), inner_stop, max(200, 6 * loopops + 50), depth + 1, ctx, accel=acc)
+                    p1 = self.simulate(lhs1.copy(), inner_stop, lim, depth + 1, ctx, accel=acc)
                     break
                 except Fail as e:
                     self.budget -= 1

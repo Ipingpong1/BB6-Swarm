@@ -75,17 +75,21 @@ def generalize(key, vecs):
                 if all(y == k * x + c for x, y in zip(xs, ys)) and c + k * min(xs) >= 0:
                     found = (k, c); break
             if found:
-                k, c = found; base = expr[i]   # expr[i] = 'v+m'
-                v, m = base
+                k, c = found; v, m, q = expr[i]
                 const = k * m + c
                 if const < 0: continue
-                expr[j] = ('%s%s' % ('' if k == 1 else str(k), v), const, k, i); break
+                expr[j] = ('%s%s' % ('' if k * q == 1 else str(k * q), v), const, k, i); break
         if expr[j] is None:
-            v = names[len(free)]; m = min(vv[j] for vv in vecs)
-            expr[j] = (v, m); free.append(j)
+            v = names[len(free)]; vals = [vv[j] for vv in vecs]; m = min(vals); q = 1
+            if len(vals) >= 8:
+                for qq in (6, 4, 3, 2):
+                    if all((x - m) % qq == 0 for x in vals): q = qq; break
+            expr[j] = (v, m, q); free.append(j)
     strs = []
     for e in expr:
-        if len(e) == 2: strs.append('%s+%d' % e if e[1] else e[0])
+        if len(e) == 3:
+            v, m, q = e; vs = v if q == 1 else '%d%s' % (q, v)
+            strs.append('%s+%d' % (vs, m) if m else vs)
         else: strs.append('%s+%d' % (e[0], e[1]) if e[1] else e[0])
     return fill(key, strs)
 
