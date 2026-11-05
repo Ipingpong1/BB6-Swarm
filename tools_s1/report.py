@@ -398,6 +398,8 @@ def main():
             elif bt:
                 sub = "irregular-record-timing"
         f["ckey"] = "%s|%s|%s|%s" % (f["family"], g, side, sub)
+    for f in feats.values():
+        f["ckey0"] = f["ckey"]             # key before merging small subgroups
     # merge small clusters: drop structure, then side, then growth
     for level in range(3):
         cnt = collections.Counter(f["ckey"] for f in feats.values())
@@ -1050,6 +1052,13 @@ def main():
                     incs.append("%s:+%d" % (f["id"], sorted(dw)[len(dw) // 2]))
             dtxt += " Median width increase per doubling of t (≈ cells per counter digit if binary): " + ", ".join(incs[:30]) + "."
         cl = cluster_flags.get(k)
+        if not h:
+            fh = FAMILY_TXT[k.split("|")[0]][1]
+            i0 = fh.find("Hypothesis:")
+            h = "(family-level; no cluster-specific hypothesis) " + (fh[i0 + len("Hypothesis:"):].strip() if i0 >= 0 else fh)
+        if "*" in k:
+            sub0 = collections.Counter(f["ckey0"].split("|", 1)[1] for m, f in members)
+            h += " Merged cluster (subgroups with < 4 machines combined, so members can differ more than in other clusters): " + ", ".join("`%s` ×%d" % kv for kv in sub0.most_common()) + "."
         L.append(auto + " " + dtxt + (" " + DYN_TXT.get(dyn, "") if DYN_TXT.get(dyn) else "") + (" **Hypothesis:** " + h if h else "") + (" **%s**" % cl if cl else ""))
         L.append("")
         ex = members[:3] if not hyp.get(k, {}).get("examples") else [x for x in members if x[0] in hyp[k]["examples"]][:3] or members[:3]
