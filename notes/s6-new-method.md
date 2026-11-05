@@ -195,3 +195,9 @@ bbchallenge tooling has to be checked by the human against the live status and r
   `(10)^a` shrinking by 2 per sweep while the frontier advances 6 (next phase a ~ 3x, parity carried).
   `tools_s6/closest.py` lists the remaining bounded-shape machines whose ASC failures were resource
   limits only and/or without a halting witness.
+- **70028 epochs** (accelerated run, k=2, 6·10^7 macro steps = 1.03·10^11 base steps): the shape
+  `(B facing R, (10)^1 | (01)^y (11)^z)` occurs in two epochs only — totals y+z ~ 15 and ~ 387
+  (y: 3, 13, 33, 73, 153, 313; the epoch ends with remainder z=79) — and then not again within 10^11
+  steps. The next epoch is presumably exponentially further away, beyond this simulator's reach;
+  an epoch-level arithmetic analysis (the kind done in busycoq individual proofs) would be the next
+  step for this machine.
