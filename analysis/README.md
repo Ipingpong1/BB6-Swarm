@@ -18,6 +18,7 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 | `late_core_groups.json` | Machines that run the same table (up to renaming/mirror) after 2^30. |
 | `snapshots.jsonl` | Run-length / block-compressed tapes at 2^30, 2^32, 2^34, 2^36 (`tape`, head shown as `A>` / `<A`; tapes with > 400 runs per side keep only the 400 runs nearest the head), token counts, shape stability, exponent growth (`tools_s1/snap_features.py`). |
 | `phase_level.jsonl` | F2 machines: phase-level configurations from a 2^32 shape-change trace (`tools_s1/trace.c`, `TRACE_SHAPECHANGE=1`; one event per run of a sweep rule), main shape key, stage totals, plateau ratios and `stage_label` (`clean-xK` / `additive(+c)` = consistent with a real exponential counter; `plateaus:irregular` = growth between stages varies — the F2 label is unverified; `few-stages(n)` = too few stages in 2^32 steps to tell). Used for the F2 sub-clusters `phase-clean` / `phase-irregular`. |
+| `same_table_groups.json` | **Exact** groups of holdouts with identical full transition tables (incl. halting transitions) up to state renaming and L/R mirror — members differ only in the start state (`start_state_in_reference`). 335 machines, 130 groups: the 608 holdouts are 403 distinct tables. No simulation involved. |
 | `kmeans_check.md` | Unsupervised cross-check of the families. |
 | `deep_dives.md` | Machine-specific long runs (e.g. 155226 countdown + refill), and validation on known Cryptids. |
 | `cluster_hypotheses.json` | Hand-written hypothesis texts used by the report (keyed by `growth|side|structure`). |
@@ -41,6 +42,7 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 - **F8 irregular sweepers**: no repeated-block description; substitution/fractal-like or small-counter lists.
 
 ## Quick lookups
+- Machines with the same table as a given one: `clusters.json` -> `machines[m].same_table_group`.
 - All Collatz-like: `grep -P "\tF1-" analysis/machines.tsv`
 - Siblings of a machine: `clusters.json` -> `machines[m].sibling_group`, members in `meta.sibling_groups`.
 - A machine's tape snapshots: `clusters.json` -> `machines[m].features.snapshots` (2^28 detailed sim) and
