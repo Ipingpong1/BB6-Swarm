@@ -285,7 +285,7 @@ def main():
     for m, f in feats.items():
         if m in lr:
             f["long_run"] = lr[m]
-    for fn, key in (("/transition_stats.jsonl", "late_stats"), ("/snapshots.jsonl", "long_snapshots")):
+    for fn, key in (("/transition_stats.jsonl", "late_stats"), ("/snapshots.jsonl", "long_snapshots"), ("/phase_level.jsonl", "phase")):
         try:
             for line in open(adir + fn):
                 r = json.loads(line)
@@ -365,6 +365,13 @@ def main():
             sub = f["dynf"]["coarse_dyn"]
         if f["family"] == "F8-irregular-sweeper" and (f.get("unary_list") or {}).get("genuine"):
             sub = "unary-list"
+        ph = f.get("phase") or {}
+        if f["family"] == "F2-exponential-counter" and ph.get("stage_label"):
+            lab = ph["stage_label"].split(":")[-1]
+            if lab.startswith("irregular"):
+                sub = "phase-irregular"
+            elif lab.startswith("clean-x") or lab.startswith("additive"):
+                sub = "phase-clean"
         if f["family"] == "F3-log-counter":
             bt = f.get("burst_time_ratio")
             if bt and 1.9 <= bt["median"] <= 2.05 and bt["max"] - bt["min"] <= 0.4:
@@ -461,6 +468,9 @@ def main():
         if nhf and nhf["visits_to_halting_state"] <= 50:
             t.append("rare-near-halt(%d visits, %d context%s)" % (nhf["visits_to_halting_state"], nhf["distinct_local_contexts"],
                                                                 "" if nhf["distinct_local_contexts"] == 1 else "s"))
+        ph = f.get("phase")
+        if ph and ph.get("stage_label") and ph["stage_label"] != "few-phases":
+            t.append("phase-level:%s" % ph["stage_label"])
         ls = f.get("late_stats")
         if ls:
             lg = lambda x: round(math.log2(x))
@@ -528,6 +538,7 @@ def main():
                 "near_halt": f.get("near_halt"),
                 "unary_list": f.get("unary_list"),
                 "long_run": f.get("long_run"),
+                "phase_level": ({k: v for k, v in f["phase"].items() if k not in ("machine", "id", "macro_configs", "transfer")} if f.get("phase") else None),
                 "late_stats": ({k: v for k, v in f["late_stats"].items() if k not in ("machine", "id")} if f.get("late_stats") else None),
                 "long_snapshots": ({k: v for k, v in f["long_snapshots"].items() if k not in ("machine", "id")} if f.get("long_snapshots") else None),
                 "block_classes": f.get("block_classes"),
@@ -661,6 +672,17 @@ def main():
     L.append("  - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (%d): %s" % (len(decr), ids(decr)))
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
+    phs = [(m, f) for m, f in feats.items() if f["family"].startswith("F2") and (f.get("phase") or {}).get("stage_label")]
+    if phs:
+        cnt_l = collections.Counter(("irregular" if f["phase"]["stage_label"].split(":")[-1].startswith("irregular") else
+                                     "clean" if f["phase"]["stage_label"].split(":")[-1].startswith(("clean-x", "additive")) else
+                                     f["phase"]["stage_label"].split(":")[-1].split("(")[0]) for m, f in phs)
+        irr = [(m, f) for m, f in phs if f["phase"]["stage_label"].split(":")[-1].startswith("irregular")]
+        cln = [(m, f) for m, f in phs if f["phase"]["stage_label"].split(":")[-1].startswith(("clean-x", "additive"))]
+        L.append("  - **Phase-level check of F2** (shape-change trace to 2^32, `analysis/phase_level.jsonl`; growth of the counters between successive runs of the main sweep rule): %s. "
+                 "Clean (constant integer ratio or increment — consistent with a real exponential counter) (%d): %s. "
+                 "**Irregular** (plateaus + jumps of varying factor; the integer sweep ratio does not make these exponential counters — possibly Collatz-like at the phase level, e.g. 25239, 279) (%d): %s." % (
+                     ", ".join("%s %d" % kv for kv in cnt_l.most_common()), len(cln), ids(cln), len(irr), ids(irr)))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
              and f["near_halt"]["distinct_local_contexts"] == 1]
@@ -785,6 +807,10 @@ def main():
         hk = hyp.get(k) or hyp.get("%s|%s|%s" % (g, side, sub)) or {}
         if sub == "unary-list":
             hk = {"long": "The tape is mostly a list of unary numbers `1^a 0 1^b 0 ...` with small, varying entries (often all odd, or of the form 4k+3 / 2^k-1, e.g. 75625 `3 7 11 15 3 11 7 ...`). Hypothesis: a queue / tag-system-like process or a binary-carry ('ruler') sequence written in unary; each sweep rewrites a few entries near the active end. Worth checking whether the entry sequence follows a simple substitution rule."}
+        if sub == "phase-irregular":
+            hk = {"long": "Sweep-level rule is an integer transfer (the F2 criterion), but at the phase level (configurations at the start of each sweep-rule run, from a 2^32 shape-change trace) the growth of the counters between stages is irregular: plateaus of nearly constant total followed by jumps of varying factor (e.g. 25239: ×1.50, ×3.01, ×1.73, ×1.13, ×1.50; 279: counters shrink by ×3/4 per phase and are refilled ×3). Hypothesis: residue-dependent macro maps (division by 2 or 4 between phases) — possibly Collatz-like despite the integer sweep ratio. Treat the 'exponential counter' label as unverified."}
+        elif sub == "phase-clean":
+            hk = {"long": "Integer sweep-level transfer and clean phase-level growth (constant integer ratio or constant increment between stage totals over the last phases of a 2^32 shape-change trace): consistent with a genuine exponential counter. Good candidates for accelerated rule-based proofs."}
         if sub == "doubling-records":
             hk = {"long": "Record bursts (new cells) arrive at times that double almost exactly, with a constant number of new cells per burst: a clean exponential counter (each increment of a unary end-block or interior counter costs twice the previous). Typical record-time tapes: a long `1^n` block at the growing end that gains 3-5 cells per burst and a nearly frozen short interior (e.g. 14216, 70169, 97431). Should be amenable to an accelerated rule-based proof (the interior changes by a single block per burst)."}
         elif sub == "irregular-record-timing":

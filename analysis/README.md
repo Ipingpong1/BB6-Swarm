@@ -17,6 +17,7 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 | `transition_stats.jsonl` | Exact per-transition use counts at 2^30, 2^32, 2^34, 2^36 and the time of each transition's last use; entries into the halting state (count per snapshot, last entry, growth exponent); transitions unused after 2^30 (`late_unused`); the `late_core` table. |
 | `late_core_groups.json` | Machines that run the same table (up to renaming/mirror) after 2^30. |
 | `snapshots.jsonl` | Run-length / block-compressed tapes at 2^30, 2^32, 2^34, 2^36 (`tape`, head shown as `A>` / `<A`; tapes with > 400 runs per side keep only the 400 runs nearest the head), token counts, shape stability, exponent growth (`tools_s1/snap_features.py`). |
+| `phase_level.jsonl` | F2 machines: phase-level configurations from a 2^32 shape-change trace (`tools_s1/trace.c`, `TRACE_SHAPECHANGE=1`; one event per run of a sweep rule), main shape key, stage totals, plateau ratios and `stage_label` (`clean-xK` / `additive(+c)` = consistent with a real exponential counter; `plateaus:irregular` = growth between stages varies — the F2 label is unverified; `few-stages(n)` = too few stages in 2^32 steps to tell). Used for the F2 sub-clusters `phase-clean` / `phase-irregular`. |
 | `kmeans_check.md` | Unsupervised cross-check of the families. |
 | `deep_dives.md` | Machine-specific long runs (e.g. 155226 countdown + refill), and validation on known Cryptids. |
 | `cluster_hypotheses.json` | Hand-written hypothesis texts used by the report (keyed by `growth|side|structure`). |
@@ -26,7 +27,10 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 - **F1 cryptid-like** (known Cryptids 9785 Antihydra, 24009, 166535 + machines with a non-integer
   transfer ratio at sweep or macro level): skip unless you have a new idea.
 - **F2 exponential counters** (integer transfer ratio >= 2, or 1/q): good targets for accelerated
-  rule-based proofs (e.g. sligocki's `rust/src/validator.rs` rule sets as certificates).
+  rule-based proofs (e.g. sligocki's `rust/src/validator.rs` rule sets as certificates). **Caveat:** the
+  integer ratio is measured at sweep level; check the `phase-clean` / `phase-irregular` sub-cluster first —
+  `phase-irregular` machines (e.g. 25239, 279) grow by varying factors between stages and may be
+  Collatz-like at the phase level.
 - **F3 log counters**: `doubling-records` sub-clusters are clean exponential counters (good targets);
   `irregular-record-timing` ones are messier.
 - **F4 drifting engines**: translated engine + trail; translated-cycler / shift-overflow style ideas.
