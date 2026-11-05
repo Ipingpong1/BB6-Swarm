@@ -132,7 +132,7 @@ def find_lie(machine, k, left, path, par):
     return None
 
 
-def cegar(machine, k, iters=40, side="L", verbose=False, max_states=40):
+def cegar(machine, k, iters=40, side="L", verbose=False, max_states=40, doomed_fallback=False):
     A = 1 << k
     pairs = []
     left = [[0] * A]
@@ -146,6 +146,14 @@ def cegar(machine, k, iters=40, side="L", verbose=False, max_states=40):
         if st != "NO_CERT":
             return None, hist
         path, par = abs_cex.bfs(machine, k, left, maxh=80, limit=1_500_000)
+        if path is None and doomed_fallback:
+            # plain BFS drowns in non-doomed branches: restrict it to abstractly doomed configs (pre*)
+            import prestar
+            pre = prestar.pre_star(machine, k, left)
+            if pre is not None:
+                path, par = prestar.doomed_bfs(machine, k, left, pre, (0, 0, 0, (0,)), limit=4_000_000)
+                if path is None:
+                    par = None
         if path is None:
             hist.append(("no_cex_found",))
             return None, hist

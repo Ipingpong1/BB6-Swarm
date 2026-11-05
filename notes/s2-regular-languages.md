@@ -356,3 +356,12 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   (k=2 on the first 3 machines only exhausted size 1 -- too weak to continue.)
 - Running: C_robust (CEGAR k=1, 150 iterations, 421 machines), C2_drobust (CEGAR k=2 on the 372 doubly
   robust machines), A3 (SAT k=3 (5,5), k=4 (4,4), k=5 (3,3), k=6 (2,2), both sides, 3M budget).
+- C_robust (CEGAR k=1, 150 iterations) on the 421 machines without a halting +-p pump: so far every
+  attempt NONE; most end with the iteration budget exhausted (learned left DFA median 10, max 12
+  states); 114 machine-orientations stopped because the plain BFS found no abstract counterexample
+  within 1.5M configurations -- for 53 of them already with a 1-3 state left DFA, i.e. even with (almost)
+  no left information the abstract path to a halt is long.  Added a fallback to the pre*-restricted
+  ("doomed") BFS: on 1309 (mirror) it finds a 34-step counterexample (stack height <= 7) that plain BFS
+  misses, CEGAR advances one refinement, then the next counterexample exceeds 4M doomed configurations
+  (~30-90 s per step).  Not pursued over all 114 (hours, low prospect); logged as a lead: these
+  machines' halting conditions are hard to reach even with arbitrary left content.

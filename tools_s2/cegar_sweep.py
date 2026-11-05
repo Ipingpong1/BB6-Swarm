@@ -7,13 +7,15 @@ import cegar, pds_complete, check_ctl
 from sweep import load
 
 def work(args):
-    mid, mach, k, iters = args
+    mid, mach, k, iters, fb, only = args
     out = []
     for orient in ("orig", "mirror"):
+        if only and orient not in only:
+            continue
         m = mach if orient == "orig" else pds_complete.mirror(mach)
         t = time.time()
         try:
-            c, hist = cegar.cegar(m, k, iters)
+            c, hist = cegar.cegar(m, k, iters, doomed_fallback=fb)
         except Exception as ex:
             c, hist = None, [("error", repr(ex))]
         rec = {"id": mid, "machine": mach, "k": k, "orient": orient, "iters": iters, "secs": round(time.time() - t, 1),
@@ -33,8 +35,16 @@ def work(args):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("machines"); ap.add_argument("out")
     ap.add_argument("k", type=int); ap.add_argument("iters", type=int); ap.add_argument("--procs", type=int, default=1)
+    ap.add_argument("--doomed-fallback", action="store_true")
+    ap.add_argument("--only", default=None, help="file: lines <machine> <orient> to restrict orientations")
     a = ap.parse_args()
-    jobs = [(mid, m, a.k, a.iters) for mid, m in load(a.machines)]
+    only = {}
+    if a.only:
+        for l in open(a.only):
+            mm, o = l.split()
+            only.setdefault(mm, set()).add(o)
+    jobs = [(mid, m, a.k, a.iters, a.doomed_fallback, only.get(m) if a.only else None)
+            for mid, m in load(a.machines) if not a.only or m in only]
     found = 0; nerr = 0; t0 = time.time()
     with open(a.out + ".attempts.jsonl", "a") as fa, open(a.out + ".found.jsonl", "a") as ff, mp.Pool(a.procs) as pool:
         for i, res in enumerate(pool.imap_unordered(work, jobs)):
