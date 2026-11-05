@@ -3,6 +3,15 @@
 This brief arrived in the same session as s6-new-method; see `notes/s6-new-method.md` for the
 environment problems (missing `tools/tm.py`, holdout file name) and the shared code in `tools_s6/`.
 
+## TL;DR (read this first)
+- Closure checker built first (`tools_s6/check_dfa.py`), adversarially tested: 3000 (halting machine,
+  closed DFA) pairs, 0 accepted. Learner TNG + CEGAR; second learner ASC (block-exponent patterns with
+  linear/mod-12 constraints, `tools_s6/check_asc.py`).
+- Holdouts: patterns learned for 608/608 (TNG) and 217/608 (ASC, bounded shape sets);
+  **closure proven for 0**. Failure reasons per machine in `results_s6_raw/summary_608.tsv`.
+- Soundness: 0 claims in all blind runs on halting machines (weak set and holdout mutants).
+- `results/s7-invariant-learning.jsonl` is empty on purpose.
+
 ## Plan (from the brief)
 1. Build the closure checker FIRST; test it on machines known to halt (it must fail on all of them).
 2. Collect configurations from long simulations; learn a pattern language (regex over tape blocks

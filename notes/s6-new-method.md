@@ -5,6 +5,26 @@ approach (learn a pattern invariant from simulation, then prove closure) is one 
 ideas, this session does both. Code lives in `tools_s6/`; the S7 log is `notes/s7-invariant-learning.md`.
 The same commits are pushed to `swarm/s6-new-method` and `swarm/s7-invariant-learning`.
 
+## TL;DR (read this first)
+- **No holdout resolved.** `results/s6-new-method.jsonl` is empty on purpose.
+- Prototyped idea 1 (TNG, regular patterns over run-length tokens; also the S7 learner) and idea 2+4
+  (ASC: macro-run shapes + linear/mod-12 invariants mined from simulation, proven inductive by Houdini).
+  Coverage: TNG **0/608**; ASC **0/217** bounded-shape machines (the other 391 have no bounded shape
+  set at any block size <= 16). Deep accelerated simulation of all 608: 0 halts.
+- The provers are real: ASC decides 82/100 BB(5) bouncers and 39/60 BB(5) RepWL machines; TNG decides
+  200/200 random non-halting machines and 14/60 RepWL. Every certificate is re-verified by an
+  independent checker (`check_dfa.py`, `check_asc.py`). 0 false claims in ~5,000 soundness attempts on
+  halting machines; checker rejected 90/90 corrupted certificates.
+- Why 0 on holdouts: for 62/217 bounded-shape machines a halting configuration satisfies every
+  constraint mined from the data (so no invariant in this language exists); for most others the
+  learned invariants do not confine the tape to the observed shapes (abstract exploration diverges).
+  Case studies (8002, 70028, 87254, 92948, 25239, 101957) all show doubling/tripling phases whose
+  remainder decides the next phase — Collatz-like signatures, even where s1 labels them otherwise.
+- Environment problems: `tools/tm.py` and `BB6_holdouts_608.txt` missing (see below); running
+  sligocki's code was blocked by the permission policy.
+- Details: summary table further down ("Summary (s6)"), per-machine table `results_s6_raw/summary_608.tsv`,
+  usage `tools_s6/README.md`.
+
 ## Environment problems found (please read, human)
 
 1. `tools/tm.py` does **not exist** in the repo (setup commit `da63a17` only added `.gitkeep` files
