@@ -246,3 +246,19 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - Final prover run on the 80 fixed-shape holdouts (all fixes: history across splits, no concrete acceleration,
   failure catching, constant-block generalization, rule cache; 150 s each): 80/80 FAIL (mostly timeouts / op limits
   inside the digit-recursive phases; 6 'reached halting transition' = Collatz-like halting branches).
+
+### Checker soundness checklist (for reviewers of `tools_s3/ccheck.py`)
+- Every TM step (single or inside a chain) reads a *determined* cell; undefined transitions raise an error (no
+  certificate can pass through a halting transition, including inside a chain's local simulation).
+- Chains: the head must cross one copy of the block word from the facing edge and leave it on the far side in the
+  same state; then w^e -> w'^e holds for all e by induction on e (local simulation only reads that copy).
+- Rules: proved on their own LHS (open sides cannot be read beyond the given cells); induction = base n=0 and step
+  n+1 using the rule itself only with n -> n (other variables arbitrary); applications use explicit substitutions
+  with nonneg-coefficient expressions and exact prefix matching (`strip`) against the current tape.
+- Case splits cover all valuations: mod (x = kx+r), lt (x = r | x+k), ge (x = y+k+z | x = y+j | y = x+z+1, z fresh);
+  splitting the induction variable inside its own step is forbidden.
+- Representation changes (normalize identities, peel/rotation `(cy)^e c = c(yc)^e`, regroup) are string identities;
+  regroup re-verifies the bit string. Randomized differential tests: 0 failures (tests/test_engine_random.py).
+- Non-halting argument: blank start reaches a shape instance; every shape instance reaches a shape instance after
+  >= 1 TM step on every branch; hence infinitely many TM steps, never a halting transition.
+- Note: no holdout certificate was produced, so this checker has only been exercised on dev machines and tests.
