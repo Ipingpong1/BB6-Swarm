@@ -141,3 +141,6 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   of a rule verified for all parameter values.)
 - **127123: certified no halt within the first 1.73326e369 steps** (4 rules, 2,652,952 loops; checker
   25 s): `python3 tools_s4/check_cert.py analysis/s4_certs/127123_nohalt_before_1.7e369.json.gz`.
+- s8-referee's strong macro set (`analysis/soundset_strong_macro.txt` on swarm/s8-referee: halters at
+  6e9..1.3e13 steps): accel.py with 4-7 macro settings x 3 s each: **276 exact HALT matches, 269 did not
+  reach the halt in 3 s, 0 violations** (no NONHALT, never passed the halting step).
