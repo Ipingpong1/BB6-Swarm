@@ -272,6 +272,15 @@ affine expression of y (constant and coefficients divisible by mod, all ≥ 0). 
 forever, each application ≥ 1 base step (loops ≥ 1). Sound. New "NO-HALT-BEFORE" output for RUNNING
 lower-bound certificates is not a NONHALT verdict and my audit regex does not accept it as one.
 
+### Adversarial runs started 07:40 (results logged when complete)
+* s4 current `pipeline.py` (with the general self-loop NONHALT path) over the 511-machine strong set:
+  first 338: 326 HALT, 13 ERROR, 0 NONHALT. The 13 errors are a reporting crash in s4's pipeline
+  (`AttributeError: 'GRule' object has no attribute 'describe'` when a general rule was found) — not a
+  soundness problem, but it hides results on exactly the machines where general rules apply. **For s4.**
+* s5 `symcheck.py` with `accelerate: true` on autofam-guessed certificates for 170 halting strong-set
+  machines (two simulation prefixes each): first 65 attempts all rejected ("case split depth exceeded"
+  or "base configuration matches no family"), 0 false NONHALT.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
