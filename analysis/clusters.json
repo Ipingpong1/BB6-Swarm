@@ -287,7 +287,7 @@
   },
   "C04": {
    "key": "F2-exponential-counter|SQRT|1side|few-counters",
-   "size": 34,
+   "size": 37,
    "flag": null
   },
   "C05": {
@@ -301,18 +301,18 @@
    "flag": null
   },
   "C07": {
-   "key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
+   "key": "F2-exponential-counter|*|*|*",
    "size": 7,
    "flag": null
   },
   "C08": {
-   "key": "F2-exponential-counter|*|*|*",
-   "size": 6,
+   "key": "F2-exponential-counter|CBRT|2side|few-counters",
+   "size": 7,
    "flag": null
   },
   "C09": {
-   "key": "F2-exponential-counter|CBRT|2side|few-counters",
-   "size": 6,
+   "key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
+   "size": 7,
    "flag": null
   },
   "C10": {
@@ -377,16 +377,16 @@
   },
   "C22": {
    "key": "F5-cubic-multicounter|CBRT|2side|few-counters",
-   "size": 22,
+   "size": 21,
    "flag": null
   },
   "C23": {
-   "key": "F5-cubic-multicounter|CBRT|skew|few-counters",
-   "size": 8,
+   "key": "F5-cubic-multicounter|CBRT|*|*",
+   "size": 7,
    "flag": null
   },
   "C24": {
-   "key": "F5-cubic-multicounter|CBRT|*|*",
+   "key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "size": 7,
    "flag": null
   },
@@ -402,7 +402,7 @@
   },
   "C27": {
    "key": "F6-bouncer-like|SQRT|1side|few-counters",
-   "size": 21,
+   "size": 18,
    "flag": null
   },
   "C28": {
@@ -4159,12 +4159,13 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "conservative",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x2.10)"
    ],
    "id": "15252",
-   "cluster": "C27",
-   "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
-   "family": "F6-bouncer-like",
+   "cluster": "C04",
+   "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
+   "family": "F2-exponential-counter",
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -4328,7 +4329,7 @@
      "trace_shapes": 10,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 1.0,
+     "macro_growth": 2.0983,
      "macro_configs_tail": [
       [
        5047024,
@@ -4718,7 +4719,7 @@
      "trace_shapes": 24,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.0029,
+     "macro_growth": 1.0031,
      "macro_configs_tail": [
       [
        20006479,
@@ -6982,7 +6983,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(9/2)",
-    "exponential-macro-growth(x1.51)"
+    "exponential-macro-growth(x4.66)"
    ],
    "id": "22465",
    "cluster": "C01",
@@ -7129,7 +7130,7 @@
      "trace_shapes": 15,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.5085,
+     "macro_growth": 4.6579,
      "macro_configs_tail": [
       [
        4204427,
@@ -9184,7 +9185,7 @@
     "few-counters",
     "collatz-like(3/2)",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.50)"
+    "exponential-macro-growth(x4.52)"
    ],
    "id": "31371",
    "cluster": "C01",
@@ -9333,7 +9334,7 @@
      "trace_shapes": 8,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.501,
+     "macro_growth": 4.5191,
      "macro_configs_tail": [
       [
        5439953,
@@ -10323,7 +10324,8 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(3/2)",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x3.02)"
    ],
    "id": "35366",
    "cluster": "C01",
@@ -10479,7 +10481,7 @@
      "trace_shapes": 16,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 0.205,
+     "macro_growth": 3.015,
      "macro_configs_tail": [
       [
        5230507,
@@ -13375,7 +13377,7 @@
     "counter-like"
    ],
    "id": "48016",
-   "cluster": "C07",
+   "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -13949,13 +13951,13 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "conservative",
-    "exponential-macro-growth(x2.04)",
+    "exponential-macro-growth(x2.08)",
     "unary-list(431 entries, median 5, all \u22611 mod 2)"
    ],
    "id": "49956",
-   "cluster": "C27",
-   "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
-   "family": "F6-bouncer-like",
+   "cluster": "C04",
+   "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
+   "family": "F2-exponential-counter",
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -14890,7 +14892,7 @@
      "trace_shapes": 176,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 2.0378,
+     "macro_growth": 2.0787,
      "macro_configs_tail": [
       [
        4705357,
@@ -19498,6 +19500,7 @@
     "few-counters",
     "multiplicative",
     "resembles:antihydra-like",
+    "exponential-macro-growth(x3.18)",
     "counter-like"
    ],
    "id": "55875",
@@ -19646,7 +19649,7 @@
      "trace_shapes": 16,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 0.7503,
+     "macro_growth": 3.184,
      "macro_configs_tail": [
       [
        4199595,
@@ -22238,7 +22241,7 @@
     "growth-regime-change(alpha 0.40 -> 0.57 over 2^28..2^34)"
    ],
    "id": "63822",
-   "cluster": "C24",
+   "cluster": "C23",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -25842,12 +25845,13 @@
     "two-sided",
     "full-sweep-per-new-cell",
     "few-counters",
-    "conservative"
+    "conservative",
+    "exponential-macro-growth(x2.05)"
    ],
    "id": "70028",
-   "cluster": "C22",
-   "cluster_key": "F5-cubic-multicounter|CBRT|2side|few-counters",
-   "family": "F5-cubic-multicounter",
+   "cluster": "C08",
+   "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
+   "family": "F2-exponential-counter",
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -25980,7 +25984,7 @@
      "trace_shapes": 11,
      "dyn_source": "anchor(transition None)",
      "dyn": "conservative",
-     "macro_growth": 0.6881,
+     "macro_growth": 2.0523,
      "macro_configs_tail": [
       [
        4853864,
@@ -26343,7 +26347,7 @@
     "counter-like"
    ],
    "id": "71372",
-   "cluster": "C07",
+   "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -27921,7 +27925,8 @@
     "skewed-two-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "weak-transfer"
+    "weak-transfer",
+    "exponential-macro-growth(x1.37)"
    ],
    "id": "78424",
    "cluster": "C25",
@@ -28107,7 +28112,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 0.8546,
+     "macro_growth": 1.3686,
      "macro_configs_tail": [
       [
        126892545,
@@ -29489,7 +29494,7 @@
     "few-counters",
     "multiplicative",
     "resembles:countdown-with-refills",
-    "exponential-macro-growth(x1.50)",
+    "exponential-macro-growth(x3.32)",
     "growth-regime-change(alpha 0.56 -> 0.44 over 2^28..2^34)",
     "counter-like"
    ],
@@ -29639,7 +29644,7 @@
      "trace_shapes": 8,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.5021,
+     "macro_growth": 3.3213,
      "macro_configs_tail": [
       [
        4198131,
@@ -32246,7 +32251,7 @@
     "irregular-dyn"
    ],
    "id": "100124",
-   "cluster": "C24",
+   "cluster": "C23",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -37519,7 +37524,8 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "weak-transfer"
+    "weak-transfer",
+    "exponential-macro-growth(x10.73)"
    ],
    "id": "104920",
    "cluster": "C32",
@@ -37696,7 +37702,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 1.0,
+     "macro_growth": 10.7333,
      "macro_configs_tail": [
       [
        9196885,
@@ -39884,10 +39890,11 @@
     "skewed-two-sided",
     "partial-sweeps",
     "few-counters",
-    "weak-transfer"
+    "weak-transfer",
+    "exponential-macro-growth(x1.33)"
    ],
    "id": "118184",
-   "cluster": "C23",
+   "cluster": "C24",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -40056,7 +40063,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 0.3848,
+     "macro_growth": 1.3297,
      "macro_configs_tail": [
       [
        17437384,
@@ -41164,7 +41171,7 @@
      "dyn_source": "fine",
      "coarse_dyn": "w-1:1",
      "dyn": "weak-transfer",
-     "macro_growth": 1.0496,
+     "macro_growth": 1.1587,
      "macro_configs_tail": [
       [
        354679597,
@@ -42026,7 +42033,7 @@
      "trace_shapes": 64,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 1.0432,
+     "macro_growth": 1.0441,
      "macro_configs_tail": [
       [
        6266229,
@@ -44380,7 +44387,7 @@
     "conservative"
    ],
    "id": "131324",
-   "cluster": "C23",
+   "cluster": "C24",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -44629,7 +44636,7 @@
     "few-counters",
     "multiplicative",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.32)",
+    "exponential-macro-growth(x3.94)",
     "counter-like"
    ],
    "id": "132148",
@@ -44784,7 +44791,7 @@
      "trace_shapes": 10,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.3245,
+     "macro_growth": 3.9359,
      "macro_configs_tail": [
       [
        6004838,
@@ -46335,7 +46342,7 @@
     "conservative"
    ],
    "id": "140043",
-   "cluster": "C24",
+   "cluster": "C23",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -47253,7 +47260,8 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(3/2)",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x33.84)"
    ],
    "id": "145825",
    "cluster": "C01",
@@ -47396,7 +47404,7 @@
      "trace_shapes": 16,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 0.75,
+     "macro_growth": 33.8361,
      "macro_configs_tail": [
       [
        4195253,
@@ -48293,7 +48301,7 @@
     "few-counters",
     "collatz-like(3/2)",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.20)"
+    "exponential-macro-growth(x3.11)"
    ],
    "id": "151747",
    "cluster": "C01",
@@ -48449,7 +48457,7 @@
      "trace_shapes": 10,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.2034,
+     "macro_growth": 3.1149,
      "macro_configs_tail": [
       [
        4198937,
@@ -48605,7 +48613,7 @@
     "few-counters",
     "collatz-like(8/5)",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.89)"
+    "exponential-macro-growth(x1.90)"
    ],
    "id": "152765",
    "cluster": "C01",
@@ -48768,7 +48776,7 @@
      "trace_shapes": 55,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.8883,
+     "macro_growth": 1.8978,
      "macro_configs_tail": [
       [
        7238448,
@@ -50392,7 +50400,8 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(3/2)",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x3.02)"
    ],
    "id": "159080",
    "cluster": "C01",
@@ -50548,7 +50557,7 @@
      "trace_shapes": 10,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 0.7226,
+     "macro_growth": 3.0184,
      "macro_configs_tail": [
       [
        8378961,
@@ -61979,7 +61988,8 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "conservative",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x4.74)"
    ],
    "id": "8002",
    "cluster": "C27",
@@ -62137,7 +62147,7 @@
      "trace_shapes": 12,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 0.9181,
+     "macro_growth": 4.7438,
      "macro_configs_tail": [
       [
        4200773,
@@ -63295,7 +63305,7 @@
     "growth-regime-change(alpha 0.41 -> 0.63 over 2^28..2^34)"
    ],
    "id": "10442",
-   "cluster": "C23",
+   "cluster": "C24",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -63950,7 +63960,7 @@
      "trace_shapes": 21,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.005,
+     "macro_growth": 1.0067,
      "macro_configs_tail": [
       [
        27931704,
@@ -64872,7 +64882,8 @@
     "two-sided",
     "full-sweep-per-new-cell",
     "few-counters",
-    "weak-transfer"
+    "weak-transfer",
+    "exponential-macro-growth(x1.31)"
    ],
    "id": "15414",
    "cluster": "C22",
@@ -65029,7 +65040,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 0.9489,
+     "macro_growth": 1.3124,
      "macro_configs_tail": [
       [
        68458703,
@@ -65141,7 +65152,8 @@
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
     "conservative",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x2.53)"
    ],
    "id": "16925",
    "cluster": "C28",
@@ -65316,7 +65328,7 @@
      "trace_shapes": 35,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 0.5793,
+     "macro_growth": 2.5267,
      "macro_configs_tail": [
       [
        5946314,
@@ -67608,7 +67620,7 @@
     "few-counters",
     "collatz-like(3/2)",
     "resembles:probviously-halting-like",
-    "exponential-macro-growth(x1.50)"
+    "exponential-macro-growth(x6.61)"
    ],
    "id": "24009",
    "cluster": "C01",
@@ -67745,7 +67757,7 @@
      "trace_shapes": 6,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.5031,
+     "macro_growth": 6.6119,
      "macro_configs_tail": [
       [
        4199725,
@@ -79014,7 +79026,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 0.989,
+     "macro_growth": 1.1195,
      "macro_configs_tail": [
       [
        63164680,
@@ -80083,7 +80095,7 @@
     "counter-like"
    ],
    "id": "56057",
-   "cluster": "C08",
+   "cluster": "C07",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -81827,7 +81839,7 @@
     "few-counters",
     "divisive",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.50)"
+    "exponential-macro-growth(x4.93)"
    ],
    "id": "65944",
    "cluster": "C04",
@@ -81973,7 +81985,7 @@
      "trace_shapes": 13,
      "dyn_source": "fine",
      "dyn": "divisive",
-     "macro_growth": 1.5034,
+     "macro_growth": 4.9339,
      "macro_configs_tail": [
       [
        4199218,
@@ -82961,7 +82973,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 1.0674,
+     "macro_growth": 1.1587,
      "macro_configs_tail": [
       [
        364244647,
@@ -88971,7 +88983,7 @@
     "weak-transfer"
    ],
    "id": "75094",
-   "cluster": "C23",
+   "cluster": "C24",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -90517,7 +90529,7 @@
     "counter-like"
    ],
    "id": "86275",
-   "cluster": "C07",
+   "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -90853,7 +90865,8 @@
     "partial-sweeps",
     "few-counters",
     "conservative",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x2.52)"
    ],
    "id": "87254",
    "cluster": "C27",
@@ -91012,7 +91025,7 @@
      "trace_shapes": 9,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 0.7767,
+     "macro_growth": 2.5218,
      "macro_configs_tail": [
       [
        4196292,
@@ -92354,7 +92367,7 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "weak-transfer",
-    "exponential-macro-growth(x1.35)"
+    "exponential-macro-growth(x3.45)"
    ],
    "id": "95916",
    "cluster": "C25",
@@ -92521,7 +92534,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 1.351,
+     "macro_growth": 3.4475,
      "macro_configs_tail": [
       [
        21278823,
@@ -92641,10 +92654,11 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "multiplicative",
+    "exponential-macro-growth(x2.70)",
     "counter-like"
    ],
    "id": "97059",
-   "cluster": "C09",
+   "cluster": "C08",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -92803,7 +92817,7 @@
      "trace_shapes": 65,
      "dyn_source": "anchor(transition None)",
      "dyn": "multiplicative",
-     "macro_growth": 0.2151,
+     "macro_growth": 2.7,
      "macro_configs_tail": [
       [
        4863774,
@@ -93898,7 +93912,8 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "weak-transfer"
+    "weak-transfer",
+    "exponential-macro-growth(x1.65)"
    ],
    "id": "100296",
    "cluster": "C32",
@@ -94119,7 +94134,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 1.0,
+     "macro_growth": 1.6538,
      "macro_configs_tail": [
       [
        47590251,
@@ -105550,7 +105565,7 @@
      "trace_shapes": 24,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.0029,
+     "macro_growth": 1.0031,
      "macro_configs_tail": [
       [
        20007110,
@@ -108334,7 +108349,7 @@
     "few-counters",
     "collatz-like(2/3)",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.33)"
+    "exponential-macro-growth(x18.71)"
    ],
    "id": "141950",
    "cluster": "C01",
@@ -108484,7 +108499,7 @@
      "trace_shapes": 9,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.3343,
+     "macro_growth": 18.7114,
      "macro_configs_tail": [
       [
        4195600,
@@ -114180,7 +114195,7 @@
     "weak-transfer"
    ],
    "id": "164326",
-   "cluster": "C23",
+   "cluster": "C24",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -114907,7 +114922,8 @@
     "partial-sweeps",
     "few-counters",
     "conservative",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x2.59)"
    ],
    "id": "167198",
    "cluster": "C27",
@@ -115066,7 +115082,7 @@
      "trace_shapes": 9,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 0.8003,
+     "macro_growth": 2.5931,
      "macro_configs_tail": [
       [
        4198854,
@@ -117552,7 +117568,8 @@
     "one-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "exponential-macro-growth(x2.56)"
    ],
    "id": "173433",
    "cluster": "C02",
@@ -117743,7 +117760,7 @@
      "trace_shapes": 61,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.0,
+     "macro_growth": 2.56,
      "macro_configs_tail": [
       [
        14302509,
@@ -120347,7 +120364,7 @@
     "counter-like"
    ],
    "id": "8084",
-   "cluster": "C09",
+   "cluster": "C08",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -122817,6 +122834,7 @@
     "few-counters",
     "multiplicative",
     "resembles:antihydra-like",
+    "exponential-macro-growth(x4.33)",
     "counter-like"
    ],
    "id": "16113",
@@ -122986,7 +123004,7 @@
      "trace_shapes": 52,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 0.9136,
+     "macro_growth": 4.3333,
      "macro_configs_tail": [
       [
        4545716,
@@ -123914,7 +123932,7 @@
     "many-irregular-exponents",
     "collatz-like(4/3)",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.27)",
+    "exponential-macro-growth(x1.33)",
     "growth-regime-change(alpha 0.47 -> 0.59 over 2^28..2^34)"
    ],
    "id": "21160",
@@ -124106,7 +124124,7 @@
      "trace_shapes": 60,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.271,
+     "macro_growth": 1.3306,
      "macro_configs_tail": [
       [
        7291030,
@@ -127453,7 +127471,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(5/4)",
-    "exponential-macro-growth(x1.33)"
+    "exponential-macro-growth(x1.68)"
    ],
    "id": "32070",
    "cluster": "C01",
@@ -127631,7 +127649,7 @@
      "trace_shapes": 171,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.3289,
+     "macro_growth": 1.6821,
      "macro_configs_tail": [
       [
        16615815,
@@ -127798,7 +127816,7 @@
     "counter-like"
    ],
    "id": "32883",
-   "cluster": "C07",
+   "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -129316,7 +129334,7 @@
      "trace_shapes": 24,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.0029,
+     "macro_growth": 1.0031,
      "macro_configs_tail": [
       [
        20010496,
@@ -130220,7 +130238,7 @@
     "counter-like"
    ],
    "id": "40600",
-   "cluster": "C07",
+   "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -132945,7 +132963,7 @@
     "conservative"
    ],
    "id": "52677",
-   "cluster": "C24",
+   "cluster": "C23",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -135495,7 +135513,7 @@
      "trace_shapes": 24,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.0029,
+     "macro_growth": 1.0031,
      "macro_configs_tail": [
       [
        20010767,
@@ -137211,7 +137229,8 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(5/4)",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x2.07)"
    ],
    "id": "65980",
    "cluster": "C01",
@@ -137401,7 +137420,7 @@
      "trace_shapes": 245,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.0035,
+     "macro_growth": 2.0717,
      "macro_configs_tail": [
       [
        7143087,
@@ -139058,12 +139077,13 @@
     "full-sweep-per-new-cell",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "conservative"
+    "conservative",
+    "exponential-macro-growth(x3.08)"
    ],
    "id": "68273",
-   "cluster": "C23",
-   "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
-   "family": "F5-cubic-multicounter",
+   "cluster": "C07",
+   "cluster_key": "F2-exponential-counter|*|*|*",
+   "family": "F2-exponential-counter",
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -139227,7 +139247,7 @@
      "trace_shapes": 85,
      "dyn_source": "anchor(transition None)",
      "dyn": "conservative",
-     "macro_growth": 1.1219,
+     "macro_growth": 3.0789,
      "macro_configs_tail": [
       [
        4544357,
@@ -141207,7 +141227,7 @@
     "exponential-macro-growth(x1.28)"
    ],
    "id": "72270",
-   "cluster": "C23",
+   "cluster": "C24",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -142193,7 +142213,7 @@
     "divisive"
    ],
    "id": "77933",
-   "cluster": "C09",
+   "cluster": "C08",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -142356,7 +142376,7 @@
      "trace_shapes": 35,
      "dyn_source": "anchor(transition None)",
      "dyn": "divisive",
-     "macro_growth": 0.6486,
+     "macro_growth": 1.04,
      "macro_configs_tail": [
       [
        4748314,
@@ -145068,7 +145088,7 @@
     "many-irregular-exponents",
     "collatz-like(3/2)",
     "resembles:probviously-halting-like",
-    "exponential-macro-growth(x1.51)"
+    "exponential-macro-growth(x6.79)"
    ],
    "id": "92633",
    "cluster": "C02",
@@ -145218,7 +145238,7 @@
      "trace_shapes": 8,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.5062,
+     "macro_growth": 6.7863,
      "macro_configs_tail": [
       [
        4199514,
@@ -146439,7 +146459,8 @@
     "two-sided",
     "full-sweep-per-new-cell",
     "few-counters",
-    "collatz-like(4/5)"
+    "collatz-like(4/5)",
+    "exponential-macro-growth(x1.34)"
    ],
    "id": "97525",
    "cluster": "C03",
@@ -146599,7 +146620,7 @@
      "trace_shapes": 2,
      "dyn_source": "anchor(transition None)",
      "dyn": "collatz-like",
-     "macro_growth": 0.7092,
+     "macro_growth": 1.3388,
      "macro_configs_tail": [
       [
        939898503,
@@ -147386,7 +147407,7 @@
     "weak-transfer"
    ],
    "id": "100684",
-   "cluster": "C23",
+   "cluster": "C24",
    "cluster_key": "F5-cubic-multicounter|CBRT|skew|few-counters",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -147617,11 +147638,11 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
-    "exponential-macro-growth(x1.89)",
+    "exponential-macro-growth(x3.53)",
     "counter-like"
    ],
    "id": "101957",
-   "cluster": "C08",
+   "cluster": "C07",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -147753,7 +147774,7 @@
      "trace_shapes": 15,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.8884,
+     "macro_growth": 3.5307,
      "macro_configs_tail": [
       [
        4216682,
@@ -147842,7 +147863,7 @@
     "counter-like"
    ],
    "id": "103746",
-   "cluster": "C07",
+   "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -148275,7 +148296,7 @@
      "trace_shapes": 49,
      "dyn_source": "anchor(transition None)",
      "dyn": "conservative",
-     "macro_growth": 0.9951,
+     "macro_growth": 1.0094,
      "macro_configs_tail": [
       [
        4215089,
@@ -149218,7 +149239,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 1.0303,
+     "macro_growth": 1.0333,
      "macro_configs_tail": [
       [
        24463511,
@@ -156389,7 +156410,7 @@
      "trace_shapes": 44,
      "dyn_source": "anchor(transition None)",
      "dyn": "conservative",
-     "macro_growth": 1.0053,
+     "macro_growth": 1.0204,
      "macro_configs_tail": [
       [
        4194758,
@@ -160932,7 +160953,8 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "conservative",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x4.37)"
    ],
    "id": "133227",
    "cluster": "C27",
@@ -161100,7 +161122,7 @@
      "trace_shapes": 17,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 0.1646,
+     "macro_growth": 4.3654,
      "macro_configs_tail": [
       [
        4202747,
@@ -162936,7 +162958,8 @@
     "skewed-two-sided",
     "partial-sweeps",
     "many-irregular-exponents",
-    "weak-transfer"
+    "weak-transfer",
+    "exponential-macro-growth(x1.74)"
    ],
    "id": "139325",
    "cluster": "C25",
@@ -163104,7 +163127,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 0.7714,
+     "macro_growth": 1.7417,
      "macro_configs_tail": [
       [
        242468705,
@@ -164129,7 +164152,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 1.0015,
+     "macro_growth": 1.1304,
      "macro_configs_tail": [
       [
        19038277,
@@ -170403,7 +170426,8 @@
     "two-sided",
     "full-sweep-per-new-cell",
     "few-counters",
-    "conservative"
+    "conservative",
+    "exponential-macro-growth(x1.26)"
    ],
    "id": "161169",
    "cluster": "C22",
@@ -170545,7 +170569,7 @@
      "trace_shapes": 8,
      "dyn_source": "anchor(transition None)",
      "dyn": "conservative",
-     "macro_growth": 0.9012,
+     "macro_growth": 1.2632,
      "macro_configs_tail": [
       [
        5795084,
@@ -174571,7 +174595,7 @@
      "trace_shapes": 192,
      "dyn_source": "anchor(transition None)",
      "dyn": "conservative",
-     "macro_growth": 1.0,
+     "macro_growth": 1.0044,
      "macro_configs_tail": [
       [
        5600848,
@@ -181055,7 +181079,8 @@
     "partial-sweeps",
     "few-counters",
     "collatz-like(3/2)",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x7.12)"
    ],
    "id": "13743",
    "cluster": "C01",
@@ -181198,7 +181223,7 @@
      "trace_shapes": 10,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 0.3846,
+     "macro_growth": 7.1229,
      "macro_configs_tail": [
       [
        4195100,
@@ -181340,7 +181365,7 @@
     "counter-like"
    ],
    "id": "15053",
-   "cluster": "C08",
+   "cluster": "C07",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -184088,6 +184113,7 @@
     "few-counters",
     "multiplicative",
     "resembles:antihydra-like",
+    "exponential-macro-growth(x2.90)",
     "counter-like"
    ],
    "id": "26350",
@@ -184253,7 +184279,7 @@
      "trace_shapes": 17,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.024,
+     "macro_growth": 2.9011,
      "macro_configs_tail": [
       [
        5682701,
@@ -185546,7 +185572,7 @@
     "windowed-sweep-rule:1:1"
    ],
    "id": "33448",
-   "cluster": "C24",
+   "cluster": "C23",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -186360,7 +186386,7 @@
     "few-counters",
     "weak-transfer",
     "coarse-sweep-rule:x2",
-    "exponential-macro-growth(x1.27)"
+    "exponential-macro-growth(x1.30)"
    ],
    "id": "35167",
    "cluster": "C22",
@@ -186537,7 +186563,7 @@
      },
      "coarse_dyn": "c-x2",
      "dyn": "weak-transfer",
-     "macro_growth": 1.271,
+     "macro_growth": 1.3005,
      "macro_configs_tail": [
       [
        58388833,
@@ -186804,7 +186830,7 @@
      "trace_shapes": 43,
      "dyn_source": "anchor(transition None)",
      "dyn": "conservative",
-     "macro_growth": 0.7671,
+     "macro_growth": 1.0512,
      "macro_configs_tail": [
       [
        5589281,
@@ -188106,10 +188132,11 @@
     "two-sided",
     "full-sweep-per-new-cell",
     "many-irregular-exponents",
-    "weak-transfer"
+    "weak-transfer",
+    "exponential-macro-growth(x1.81)"
    ],
    "id": "41852",
-   "cluster": "C24",
+   "cluster": "C23",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -188435,7 +188462,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 0.9762,
+     "macro_growth": 1.8125,
      "macro_configs_tail": [
       [
        174194199,
@@ -192720,7 +192747,7 @@
     "counter-like"
    ],
    "id": "65140",
-   "cluster": "C08",
+   "cluster": "C07",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -198093,7 +198120,7 @@
     "counter-like"
    ],
    "id": "71252",
-   "cluster": "C09",
+   "cluster": "C08",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -198252,7 +198279,7 @@
      "trace_shapes": 36,
      "dyn_source": "anchor(transition None)",
      "dyn": "multiplicative",
-     "macro_growth": 0.6508,
+     "macro_growth": 0.931,
      "macro_configs_tail": [
       [
        6590264,
@@ -200625,7 +200652,7 @@
     "windowed-sweep-rule:1:1"
    ],
    "id": "76289",
-   "cluster": "C24",
+   "cluster": "C23",
    "cluster_key": "F5-cubic-multicounter|CBRT|*|*",
    "family": "F5-cubic-multicounter",
    "cryptid_flag": null,
@@ -202925,10 +202952,11 @@
     "two-sided",
     "partial-sweeps",
     "few-counters",
-    "divisive"
+    "divisive",
+    "exponential-macro-growth(x1.67)"
    ],
    "id": "90097",
-   "cluster": "C09",
+   "cluster": "C08",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -203090,7 +203118,7 @@
      "trace_shapes": 27,
      "dyn_source": "anchor(transition None)",
      "dyn": "divisive",
-     "macro_growth": 0.5487,
+     "macro_growth": 1.6707,
      "macro_configs_tail": [
       [
        5474285,
@@ -209232,7 +209260,7 @@
      },
      "coarse_dyn": "w-x4",
      "dyn": "weak-transfer",
-     "macro_growth": 1.0315,
+     "macro_growth": 1.0325,
      "macro_configs_tail": [
       [
        16542664,
@@ -210731,12 +210759,13 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "conservative",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x2.01)"
    ],
    "id": "107208",
-   "cluster": "C27",
-   "cluster_key": "F6-bouncer-like|SQRT|1side|few-counters",
-   "family": "F6-bouncer-like",
+   "cluster": "C04",
+   "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
+   "family": "F2-exponential-counter",
    "cryptid_flag": null,
    "features": {
     "steps": 268435456,
@@ -210868,7 +210897,7 @@
      "trace_shapes": 12,
      "dyn_source": "fine",
      "dyn": "conservative",
-     "macro_growth": 0.8052,
+     "macro_growth": 2.0122,
      "macro_configs_tail": [
       [
        4195396,
@@ -211017,7 +211046,7 @@
     "counter-like"
    ],
    "id": "108865",
-   "cluster": "C08",
+   "cluster": "C07",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -211647,10 +211676,11 @@
     "full-sweep-per-new-cell",
     "few-counters",
     "multiplicative",
+    "exponential-macro-growth(x1.61)",
     "counter-like"
    ],
    "id": "111805",
-   "cluster": "C09",
+   "cluster": "C08",
    "cluster_key": "F2-exponential-counter|CBRT|2side|few-counters",
    "family": "F2-exponential-counter",
    "cryptid_flag": "STUDIED: example machine in sligocki Code/Tape_Pattern_Sim.py with pattern '0^inf 1^a 10^b C> 1^c 0^inf' (cryptid status unknown here)",
@@ -211793,7 +211823,7 @@
      "trace_shapes": 14,
      "dyn_source": "anchor(transition None)",
      "dyn": "multiplicative",
-     "macro_growth": 0.5093,
+     "macro_growth": 1.6089,
      "macro_configs_tail": [
       [
        5047403,
@@ -211929,6 +211959,7 @@
     "few-counters",
     "multiplicative",
     "resembles:antihydra-like",
+    "exponential-macro-growth(x2.12)",
     "counter-like"
    ],
    "id": "113170",
@@ -212091,7 +212122,7 @@
      "trace_shapes": 18,
      "dyn_source": "fine",
      "dyn": "multiplicative",
-     "macro_growth": 1.002,
+     "macro_growth": 2.1243,
      "macro_configs_tail": [
       [
        43843905,
@@ -212850,7 +212881,7 @@
      },
      "coarse_dyn": "c-x2",
      "dyn": "weak-transfer",
-     "macro_growth": 1.0037,
+     "macro_growth": 1.0476,
      "macro_configs_tail": [
       [
        28961090,
@@ -219318,7 +219349,7 @@
      "dyn_source": "fine",
      "coarse_dyn": null,
      "dyn": "weak-transfer",
-     "macro_growth": 1.0438,
+     "macro_growth": 1.1911,
      "macro_configs_tail": [
       [
        393974069,
@@ -219737,7 +219768,8 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(3/2)",
-    "resembles:countdown-with-refills"
+    "resembles:countdown-with-refills",
+    "exponential-macro-growth(x1.55)"
    ],
    "id": "130861",
    "cluster": "C01",
@@ -219882,7 +219914,7 @@
      "trace_shapes": 11,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 0.9982,
+     "macro_growth": 1.5515,
      "macro_configs_tail": [
       [
        6276677,
@@ -220056,7 +220088,7 @@
     "counter-like"
    ],
    "id": "131976",
-   "cluster": "C07",
+   "cluster": "C09",
    "cluster_key": "F2-exponential-counter|SQRT|2side|many-irregular-exponents",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -220743,7 +220775,8 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "collatz-like(3/2)",
-    "resembles:antihydra-like"
+    "resembles:antihydra-like",
+    "exponential-macro-growth(x1.24)"
    ],
    "id": "134427",
    "cluster": "C01",
@@ -220899,7 +220932,7 @@
      "trace_shapes": 13,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.13,
+     "macro_growth": 1.2375,
      "macro_configs_tail": [
       [
        5889507,
@@ -221258,7 +221291,7 @@
      "dyn_source": "fine",
      "coarse_dyn": "w-19/6~",
      "dyn": "weak-transfer",
-     "macro_growth": 1.0091,
+     "macro_growth": 1.1818,
      "macro_configs_tail": [
       [
        18624444,
@@ -227210,7 +227243,7 @@
     "counter-like"
    ],
    "id": "159749",
-   "cluster": "C08",
+   "cluster": "C07",
    "cluster_key": "F2-exponential-counter|*|*|*",
    "family": "F2-exponential-counter",
    "cryptid_flag": null,
@@ -228284,7 +228317,7 @@
      "dyn_source": "fine",
      "coarse_dyn": "w-1:1",
      "dyn": "weak-transfer",
-     "macro_growth": 1.0437,
+     "macro_growth": 1.1899,
      "macro_configs_tail": [
       [
        394811937,
@@ -229601,7 +229634,7 @@
     "few-counters",
     "collatz-like(3/2)",
     "resembles:antihydra-like",
-    "exponential-macro-growth(x1.50)"
+    "exponential-macro-growth(x6.39)"
    ],
    "id": "174634",
    "cluster": "C01",
@@ -229763,7 +229796,7 @@
      "trace_shapes": 8,
      "dyn_source": "fine",
      "dyn": "collatz-like",
-     "macro_growth": 1.5016,
+     "macro_growth": 6.3946,
      "macro_configs_tail": [
       [
        4197446,

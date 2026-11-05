@@ -9,11 +9,11 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 | family | size | description |
 |---|---|---|
 | F1-cryptid-like | 64 | Cryptid-like / Collatz-like |
-| F2-exponential-counter | 108 | Exponential (multiplicative) counters |
+| F2-exponential-counter | 113 | Exponential (multiplicative) counters |
 | F3-log-counter | 89 | Log-growth counters |
 | F4-drifting-engine | 8 | Drifting engines |
-| F5-cubic-multicounter | 47 | Cubic-time multi-counters |
-| F6-bouncer-like | 52 | Bouncer-like |
+| F5-cubic-multicounter | 45 | Cubic-time multi-counters |
+| F6-bouncer-like | 49 | Bouncer-like |
 | F7-list-of-counters | 181 | Lists of counters (sqrt growth) |
 | F8-irregular-sweeper | 59 | Irregular sweepers |
 
@@ -24,12 +24,12 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 | C01 | 47 | `F1-cryptid-like|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
 | C02 | 9 | `F1-cryptid-like|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
 | C03 | 8 | `F1-cryptid-like|*|*|*` | Cryptid-like / Collatz-like |
-| C04 | 34 | `F2-exponential-counter|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
+| C04 | 37 | `F2-exponential-counter|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
 | C05 | 27 | `F2-exponential-counter|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
 | C06 | 8 | `F2-exponential-counter|SQRT|2side|few-counters` | two-sided, 2-4 counters |
-| C07 | 7 | `F2-exponential-counter|SQRT|2side|many-irregular-exponents` | two-sided list of counters |
-| C08 | 6 | `F2-exponential-counter|*|*|*` | Exponential (multiplicative) counters |
-| C09 | 6 | `F2-exponential-counter|CBRT|2side|few-counters` | two-sided, cubic time, several unary counters |
+| C07 | 7 | `F2-exponential-counter|*|*|*` | Exponential (multiplicative) counters |
+| C08 | 7 | `F2-exponential-counter|CBRT|2side|few-counters` | two-sided, cubic time, several unary counters |
+| C09 | 7 | `F2-exponential-counter|SQRT|2side|many-irregular-exponents` | two-sided list of counters |
 | C10 | 6 | `F2-exponential-counter|SQRT|*|*` | Exponential (multiplicative) counters |
 | C11 | 5 | `F2-exponential-counter|SQRT|skew|many-irregular-exponents` | skewed growth, list of counters |
 | C12 | 5 | `F2-exponential-counter|SQRT|skew|one-big-block` | skewed, one big block + repeating small motif |
@@ -42,12 +42,12 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 | C19 | 5 | `F3-log-counter|*|*|*` | Log-growth counters |
 | C20 | 5 | `F4-drifting-engine|LIN|1side|huge-tape` | Drifting engines |
 | C21 | 3 | `F4-drifting-engine|*|*|*` | Drifting engines |
-| C22 | 22 | `F5-cubic-multicounter|CBRT|2side|few-counters` | two-sided, cubic time, several unary counters |
-| C23 | 8 | `F5-cubic-multicounter|CBRT|skew|few-counters` | cubic time, skewed, few unary counters |
-| C24 | 7 | `F5-cubic-multicounter|CBRT|*|*` | Cubic-time multi-counters |
+| C22 | 21 | `F5-cubic-multicounter|CBRT|2side|few-counters` | two-sided, cubic time, several unary counters |
+| C23 | 7 | `F5-cubic-multicounter|CBRT|*|*` | Cubic-time multi-counters |
+| C24 | 7 | `F5-cubic-multicounter|CBRT|skew|few-counters` | cubic time, skewed, few unary counters |
 | C25 | 6 | `F5-cubic-multicounter|CBRT|skew|many-irregular-exponents` | cubic time, list of unary numbers |
 | C26 | 4 | `F5-cubic-multicounter|CBRT|1side|few-counters` | cubic time, one-sided, few counters |
-| C27 | 21 | `F6-bouncer-like|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
+| C27 | 18 | `F6-bouncer-like|SQRT|1side|few-counters` | one-sided, 2-4 long blocks (counter machine) |
 | C28 | 16 | `F6-bouncer-like|SQRT|1side|many-irregular-exponents` | one-sided list/queue of unary-ish counters with unrelated sizes |
 | C29 | 7 | `F6-bouncer-like|SQRT|2side|*` | Bouncer-like |
 | C30 | 4 | `F6-bouncer-like|SQRT|*|*` | Bouncer-like |
@@ -80,7 +80,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 ## Caveats (read before relying on a label)
 
 - All features are measured on a finite window (2^28 or 2^31 steps; traces up to 2^31-2^32). Machines can change regime later: e.g. 155226 runs a deterministic countdown for ~1.4e10 steps and then *refills* it (see `deep_dives.md`).
-- Thresholds (growth bins, 97%/85% one-sidedness, exponent classes, transfer-rule coverage) are hand-chosen. Cross-checks: all three known Cryptids land in the Collatz-like family with their published ratios; sibling machines (tables differing in <= 2 transitions) fall in the same family in 307 of 335 sibling pairs; 52/58 Collatz-like ratios are reproduced when tracing starts 16x later.
+- Thresholds (growth bins, 97%/85% one-sidedness, exponent classes, transfer-rule coverage) are hand-chosen. Cross-checks: all three known Cryptids land in the Collatz-like family with their published ratios; sibling machines (tables differing in <= 2 transitions) fall in the same family in 305 of 335 sibling pairs; 52/58 Collatz-like ratios are reproduced when tracing starts 16x later.
 - 'Collatz-like' = a sweep-level or macro-level transfer with a non-integer ratio. It is a *signature* shared by known Cryptids, not a proof that a machine is a Cryptid; conversely, Cryptids with other mechanisms will not be flagged.
 - Known-Cryptid matching only covers machines named in sligocki/busy-beaver (wiki.bbchallenge.org was unreachable from this session).
 - Behavioural duplicates / identical macro sequences are empirical observations, not equivalence proofs.
@@ -99,7 +99,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
   - of all traced machines, those whose fitted macro map has a side counter that strictly decreases every macro step (fate decided when it runs out; 'probviously halting'-type — but beware: 155226 refills its counter when it runs out, see deep_dives.md) (10): `12189`, `16609`, `20053`, `24009`, `37988`, `59536`, `92633`, `139315`, `147121`, `155226`
 - **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (0): (none)
 - **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (98): `279`, `2090`, `3006`, `4905`, `5088`, `5788`, `8084`, `8754`, `9146`, `10681`, `12600`, `15053`, `16113`, `16609`, `21328`, `25239`, `25899`, `26350`, `26463`, `26895`, `28830`, `29825`, `30875`, `32883`, `33818`, `34042`, `34590`, `37988`, `39511`, `40254`, `40600`, `41677`, `41716`, `42011`, `46435`, `48016`, `54407`, `55861`, `55875`, `56057`, `59536`, `65140`, `67956`, `69875`, `71252`, `71372`, `75404`, `79385`, `80070`, `82614`, `84927`, `86275`, `89542`, `89641`, `91338`, `92948`, `93459`, `95984`, `97059`, `97509`, `99408`, `101957`, `103746`, `107543`, `108865`, `111805`, `113170`, `118323`, `119593`, `121010`, `124060`, `126204`, `131976`, `132148`, `132224`, `134470`, `139315`, `140963`, `147335`, `147837`, `150065`, `152108`, `152969`, `154700`, `154944`, `155226`, `159749`, `160156`, `162010`, `162730`, `165234`, `166700`, `168752`, `175628`, `179721`, `179725`, `180047`, `180438`
-- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (52): `1309`, `4608`, `8002`, `9123`, `14847`, `15252`, `16925`, `18251`, `19219`, `25358`, `34090`, `35717`, `39050`, `44531`, `44742`, `44840`, `49956`, `50372`, `60438`, `65826`, `67879`, `70977`, `72026`, `73584`, `75248`, `82139`, `87254`, `91503`, `92170`, `95029`, `98520`, `104518`, `106698`, `107208`, `110703`, `110862`, `113677`, `127123`, `127566`, `130302`, `133227`, `135376`, `144461`, `157488`, `157503`, `157647`, `165799`, `166286`, `167198`, `174393`, `175040`, `181063`
+- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (49): `1309`, `4608`, `8002`, `9123`, `14847`, `16925`, `18251`, `19219`, `25358`, `34090`, `35717`, `39050`, `44531`, `44742`, `44840`, `50372`, `60438`, `65826`, `67879`, `70977`, `72026`, `73584`, `75248`, `82139`, `87254`, `91503`, `92170`, `95029`, `98520`, `104518`, `106698`, `110703`, `110862`, `113677`, `127123`, `127566`, `130302`, `133227`, `135376`, `144461`, `157488`, `157503`, `157647`, `165799`, `166286`, `167198`, `174393`, `175040`, `181063`
 - **Rare near-halt machines: the state holding the halting transition is entered <= 20 times in 2^29 steps, always in the SAME local tape context** — the whole halting question reduces to 'is that state only ever entered in this context?'; candidates for a halting-context invariant proof (and the big sibling groups S01-S03 are all of this kind; members differ only in the rarely-used state) (42): `9129`, `12989`, `13768`, `18495`, `19849`, `25702`, `25839`, `26817`, `34517`, `45197`, `58579`, `59221`, `59893`, `65180`, `67596`, `67635`, `69987`, `72107`, `79009`, `93836`, `94115`, `95020`, `95740`, `95904`, `97237`, `97302`, `99697`, `114051`, `114464`, `115768`, `121010`, `132708`, `134083`, `136458`, `156951`, `159639`, `160156`, `164766`, `168729`, `170624`, `172498`, `173562`
 - Rare near-halt machines with several entry contexts (27): `2327`, `9169`, `17454`, `21328`, `21561`, `53104`, `58362`, `60779`, `61234`, `64715`, `65140`, `66280`, `67116`, `70169`, `70273`, `82614`, `92948`, `98225`, `103424`, `104936`, `114206`, `114477`, `122751`, `134470`, `139516`, `152797`, `155226`
   - of these, halting state silent for >= 100x its last visit time (last visit at t, no visit up to 2^29 >= 100 t) (12): `9129`, `53104`, `58579`, `67116`, `70169`, `93836`, `98225`, `114206`, `114464`, `114477`, `152797`, `155226`. E.g. 9129 visited its halting state F only at t=40900 and t=612167 and never again up to 2^33 = 8.6e9 steps (same for 13768, 25839, 65180 up to 2^33): after the transient they run as 5-state cores, and the open question is whether the rare transition into F ever fires again.
@@ -147,7 +147,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 - `1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD` (id 97525, C03): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/5, delta [-3, 4, -2]
 - `1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE---` (id 103424, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]
 - `1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD---` (id 104936, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]
-- `1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE` (id 111805, C09): STUDIED: example machine in sligocki Code/Tape_Pattern_Sim.py with pattern '0^inf 1^a 10^b C> 1^c 0^inf' (cryptid status unknown here)
+- `1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE` (id 111805, C08): STUDIED: example machine in sligocki Code/Tape_Pattern_Sim.py with pattern '0^inf 1^a 10^b C> 1^c 0^inf' (cryptid status unknown here)
 - `1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LB---` (id 112769, C02): COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 4, -3, 0, 0, 0, 0]
 - `1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---` (id 116343, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]
 - `1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF` (id 116538, C01): COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 3]
@@ -178,7 +178,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 
 ## Sibling groups (transition tables differ in <= 2 entries)
 
-142 machines are in 42 sibling groups; 307 of 335 sibling edges join machines of the same family (independent consistency check of the behavioural families). Siblings probably share a proof technique.
+142 machines are in 42 sibling groups; 305 of 335 sibling edges join machines of the same family (independent consistency check of the behavioural families). Siblings probably share a proof technique.
 
 | group | size | families | members |
 |---|---|---|---|
@@ -194,7 +194,7 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 | S10 | 3 | F2-exponential-counter ×3 | `54407` `86275` `95984` |
 | S11 | 3 | F2-exponential-counter ×2, F6-bouncer-like ×1 | `84927` `93459` `157647` |
 | S12 | 3 | F7-list-of-counters ×2, F2-exponential-counter ×1 | `51709` `136824` `181043` |
-| S13 | 3 | F5-cubic-multicounter ×3 | `35167` `70028` `113619` |
+| S13 | 3 | F5-cubic-multicounter ×2, F2-exponential-counter ×1 | `35167` `70028` `113619` |
 | S14 | 3 | F7-list-of-counters ×3 | `127983` `139727` `178401` |
 | S15 | 3 | F7-list-of-counters ×1, F8-irregular-sweeper ×1, F1-cryptid-like ×1 | `36364` `50436` `157718` |
 | S16 | 2 | F8-irregular-sweeper ×2 | `24506` `55079` |
@@ -271,7 +271,7 @@ Known Cryptids plus machines whose sweep-level transfer rule has a non-integer r
 
 ## C01 — `F1-cryptid-like|SQRT|1side|few-counters` (47 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.45–0.58). Median tape density (fraction of 1s) 0.72. Record pattern: one-sided-R ×26, one-sided-L ×20, bursty ×1. Dynamics labels: collatz-like ×42, multiplicative ×5. Transfer ratios (exponent units): 3/2 ×21, 4/3 ×8, 3 ×5, 5/3 ×4, 9/2 ×3, 5/4 ×2. Median growth of the largest exponent between macro configurations: 1.334. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter. **CRYPTID-LIKE cluster: 42/47 members Collatz-like at sweep level, contains known Cryptid(s) 9785, 24009, 166535; resemblance by macro-step side counters: antihydra-like ×20, countdown-with-refills ×6, probviously-halting-like ×4.**
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.45–0.58). Median tape density (fraction of 1s) 0.72. Record pattern: one-sided-R ×26, one-sided-L ×20, bursty ×1. Dynamics labels: collatz-like ×42, multiplicative ×5. Transfer ratios (exponent units): 3/2 ×21, 4/3 ×8, 3 ×5, 5/3 ×4, 9/2 ×3, 5/4 ×2. Median growth of the largest exponent between macro configurations: 3.015. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter. **CRYPTID-LIKE cluster: 42/47 members Collatz-like at sweep level, contains known Cryptid(s) 9785, 24009, 166535; resemblance by macro-step side counters: antihydra-like ×20, countdown-with-refills ×6, probviously-halting-like ×4.**
 
 - `1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC` (id 3292; alpha 0.492; width 22400; one-sided-R)
     - recR t=134218590 st=C head=15515 w=15516: `1^15 (011)^580 1^13758 0^3`
@@ -291,7 +291,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 ## C02 — `F1-cryptid-like|SQRT|1side|many-irregular-exponents` (9 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.47 (range 0.46–0.52). Median tape density (fraction of 1s) 0.69. Record pattern: one-sided-L ×5, one-sided-R ×4. Dynamics labels: collatz-like ×9. Transfer ratios (exponent units): 4/3 ×4, 3/2 ×4, 7/5 ×1. Median growth of the largest exponent between macro configurations: 1.334. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like. **CRYPTID-LIKE cluster: 9/9 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like ×2, probviously-halting-like ×1.**
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.47 (range 0.46–0.52). Median tape density (fraction of 1s) 0.69. Record pattern: one-sided-L ×5, one-sided-R ×4. Dynamics labels: collatz-like ×9. Transfer ratios (exponent units): 4/3 ×4, 3/2 ×4, 7/5 ×1. Median growth of the largest exponent between macro configurations: 2.560. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like. **CRYPTID-LIKE cluster: 9/9 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like ×2, probviously-halting-like ×1.**
 
 - `1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC---` (id 21160; alpha 0.467; width 9496; one-sided-R)
     - recR t=148274211 st=A head=7576 w=7577: `001001 0^3 (100)^57 10 1^2 (001)^7 0^3 (100)^99 10 1^2 (001)^1453 0 1^2 (001)^394 0 1^2 (001)^15 0^3 (100)^150 10 1^2 (001)^339 0^2`
@@ -311,7 +311,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 ## C03 — `F1-cryptid-like|*|*|*` (8 machines)
 
-Growth: *; median alpha 0.36 (range 0.11–0.64). Median tape density (fraction of 1s) 0.65. Record pattern: bursty ×5, one-sided-R ×2, alternating-burst ×1. Dynamics labels: collatz-like ×8. Transfer ratios (exponent units): 2/3 ×2, 7/3 ×2, 7/2 ×1, 3/2 ×1, 4/5 ×1, 3/4 ×1. Median growth of the largest exponent between macro configurations: 0.709. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **CRYPTID-LIKE cluster: 8/8 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like ×1.**
+Growth: *; median alpha 0.36 (range 0.11–0.64). Median tape density (fraction of 1s) 0.65. Record pattern: bursty ×5, one-sided-R ×2, alternating-burst ×1. Dynamics labels: collatz-like ×8. Transfer ratios (exponent units): 2/3 ×2, 7/3 ×2, 7/2 ×1, 3/2 ×1, 4/5 ×1, 3/4 ×1. Median growth of the largest exponent between macro configurations: 1.339. Sweep-level dynamics: a dominant transfer rule with a NON-INTEGER ratio p/q (one block loses q units per sweep while another gains p), so each macro step needs residue cases mod q -> Collatz-like. Treat as Cryptid candidates unless the residue structure is trivial. **CRYPTID-LIKE cluster: 8/8 members Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like ×1.**
 
 - `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492; alpha 0.328; width 2930; bursty)
     - recR t=137351812 st=D head=2652 w=2653: `1^485 (01)^1083 10`
@@ -329,13 +329,13 @@ Growth: *; median alpha 0.36 (range 0.11–0.64). Median tape density (fraction 
 
 </details>
 
-# Family F2-exponential-counter — Exponential (multiplicative) counters (108 machines)
+# Family F2-exponential-counter — Exponential (multiplicative) counters (113 machines)
 
 A dominant transfer rule with integer ratio k>=2 (or 1/q, 'divisive'): a block is consumed to produce k times as many units of another (e.g. 28830 `1^2 (01)^n 1^m`, delta (+2,-1)). Counter values grow geometrically between macro steps. These are the classic shape of machines that are provable with an accelerated rule system plus an inductive invariant (sligocki-style rule validation), provided the boundary cases (when the consumed block runs out) are finite in number. **Good proof targets.**
 
-## C04 — `F2-exponential-counter|SQRT|1side|few-counters` (34 machines)
+## C04 — `F2-exponential-counter|SQRT|1side|few-counters` (37 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.44–0.60). Median tape density (fraction of 1s) 0.56. Record pattern: one-sided-L ×18, one-sided-R ×15, bursty ×1. Dynamics labels: multiplicative ×26, divisive ×8. Transfer ratios (exponent units): 3 ×11, 2 ×8, 1/2 ×6, 4 ×4, 5 ×2, 1/3 ×2. Median growth of the largest exponent between macro configurations: 1.325. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.44–0.60). Median tape density (fraction of 1s) 0.56. Record pattern: one-sided-L ×20, one-sided-R ×16, bursty ×1. Dynamics labels: multiplicative ×26, divisive ×8, conservative ×3. Transfer ratios (exponent units): 3 ×11, 2 ×8, 1/2 ×6, 4 ×4, 1 ×3, 5 ×2. Median growth of the largest exponent between macro configurations: 2.901. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
 
 - `1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB` (id 2090; alpha 0.501; width 38850; one-sided-R)
     - recR t=134226472 st=C head=28392 w=28393: `11 0^2 1^2 0^4 1 (0110)^3 01 0^2 (10)^8 01 0^3 1^2 010 1^3 0^2 1^2 (01)^4 0^2 1^8 0^2 10 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^6 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01)^7 00 1^2 0^2 1^2 0100 1^2 0^2 1^2 (01)^8 0^2 1^8 0^2 1^2 (01)^36 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0^2 1^2 (01 ... 2 (01)^229 0^2 1^4 0^2 1^2 0^4 1^2 0100 1^2 0`
@@ -349,7 +349,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 <details><summary>all members</summary>
 
-`2090`, `4905`, `9146`, `16113`, `16554`, `21328`, `25239`, `26350`, `26463`, `28830`, `30875`, `32304`, `34042`, `53125`, `55861`, `65944`, `82614`, `89641`, `92948`, `107543`, `121010`, `124060`, `126128`, `132148`, `132224`, `134470`, `136824`, `152969`, `160156`, `162473`, `175628`, `176107`, `179721`, `180047`
+`2090`, `4905`, `9146`, `15252`, `16113`, `16554`, `21328`, `25239`, `26350`, `26463`, `28830`, `30875`, `32304`, `34042`, `49956`, `53125`, `55861`, `65944`, `82614`, `89641`, `92948`, `107208`, `107543`, `121010`, `124060`, `126128`, `132148`, `132224`, `134470`, `136824`, `152969`, `160156`, `162473`, `175628`, `176107`, `179721`, `180047`
 
 </details>
 
@@ -393,7 +393,47 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C07 — `F2-exponential-counter|SQRT|2side|many-irregular-exponents` (7 machines)
+## C07 — `F2-exponential-counter|*|*|*` (7 machines)
+
+Growth: *; median alpha 0.10 (range 0.07–0.39). Median tape density (fraction of 1s) 0.50. Record pattern: bursty ×4, alternating-burst ×1, one-sided-L ×1, one-sided-R ×1. Dynamics labels: multiplicative ×6, conservative ×1. Transfer ratios (exponent units): 2 ×3, 7 ×2, 5 ×1, 1 ×1. Median growth of the largest exponent between macro configurations: 3.531. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant.
+
+- `1RB1LC_0RC0RB_1LD0LA_1LE---_1LF1RA_1LA1LC` (id 15053; alpha 0.087; width 306; bursty)
+    - recR t=1356705491 st=C head=178 w=179: `1 0^8 (10000)^3 0^15 10000100000 0^4 1 0^9 1 0^4 1 0^55 1^52 0^2`
+    - final t=2147483648 st=B head=122 w=306: `10000100000 0^4 1 0^9 (10000)^3 0^5 1 0^19 (10000)^3 0^5 100001 0^9 1 0^20 10 1^8 010 1^5 0 1^7 (01)^3 1^2 0 1^7 0 1^3 0 1^5 (01)^9 1^2 (01)^4 1^2 0 1^7 (01)^3 110 1^3 (01)^15 1^2 0 1^23 (01)^13 1`
+- `1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB` (id 56057; alpha 0.074; width 254; alternating-burst)
+    - recL t=1449644218 st=C head=0 w=253: `(01)^26 1^10 0 1^13 0111110 1^11 0 1^23 (01)^3 1^4 0 1^11 (01)^3 1^22 (011111)^13 1^7`
+    - final t=2147483648 st=C head=55 w=254: `1^2 0^2 1^10 0^4 1^4 0^10 1^4 0^2 1^8 0^4 110 1^2 0 1^19 010 (111110111111)^3 1^5 (01)^3 1^4 0 1^13 010 1^23 (011111)^3 1^12 0 1^5 0 1^35 0 1^12`
+- `1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RA---` (id 65140; alpha 0.095; width 176; bursty)
+    - recR t=1484865028 st=E head=173 w=174: `1^2 (01)^10 1101010 1^3 (01)^3 1^6 01110 1^3 (01)^4 1^34 010 1^76 0`
+    - final t=2147483648 st=B head=93 w=176: `1^2 (01)^10 1101010 1^3 (01)^3 1^10 (01)^4 1^10 010111011 (10)^3 1^7 (01)^3 1^4 0^11 (100)^3 0^9 1 0^5 1 0^8 (100)^3 0^3 1 0^8 (100)^3 0^3 1`
+
+<details><summary>all members</summary>
+
+`15053`, `56057`, `65140`, `68273`, `101957`, `108865`, `159749`
+
+</details>
+
+## C08 — `F2-exponential-counter|CBRT|2side|few-counters` (7 machines)
+
+Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.34 (range 0.32–0.35). Median tape density (fraction of 1s) 0.73. Record pattern: alternating-burst ×7. Dynamics labels: multiplicative ×4, divisive ×2, conservative ×1. Transfer ratios (exponent units): 2 ×3, 1/2 ×2, 1 ×1, 3 ×1. Median growth of the largest exponent between macro configurations: 1.609. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** Width grows like t^(1/3) with growth on both sides and the tape consists of 3-5 long unary-ish blocks (e.g. 12891 `1^4 0^642 1^1027 0^2 1^306 0 1^888 0 1^2`, 70028 `(10)^278 1^802 (01)^591 1^145 0`). Cubic time means each unit of growth costs ~w^2 steps: typically a counter is moved/copied cell by cell (each transfer of one unit costs a sweep). Hypothesis: multi-counter machine with nested transfer loops (counter a decremented to increment b, then reversed); possibly provable by an explicit rule-based (accelerated) induction, or Collatz-like if the induced map has parity cases.
+
+- `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC` (id 8084; alpha 0.34; width 2572; alternating-burst)
+    - recR t=135090625 st=A head=2041 w=2042: `1^385 (01)^827 1 0^2`
+    - final t=268435456 st=B head=1181 w=2572: `1^1177 0101 0^2 (10)^425 1^539`
+- `1RB1RD_0LC1RA_1RA1LC_0RB1LE_1RF0LD_---0RE` (id 70028; alpha 0.336; width 2686; alternating-burst)
+    - recR t=134633678 st=B head=2118 w=2119: `(10)^382 1^1353 0^2`
+    - final t=268435456 st=E head=1356 w=2686: `(10)^278 1^802 (01)^591 1^145 0`
+- `1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB` (id 71252; alpha 0.331; width 1891; alternating-burst)
+    - recR t=134252434 st=B head=1486 w=1487: `1^254 0 1^1003 0 1^224 0^2 10`
+    - final t=268435456 st=F head=1341 w=1891: `1^512 0 1^827 0 1^2 0 1^478 (011)^23`
+
+<details><summary>all members</summary>
+
+`8084`, `70028`, `71252`, `77933`, `90097`, `97059`, `111805`
+
+</details>
+
+## C09 — `F2-exponential-counter|SQRT|2side|many-irregular-exponents` (7 machines)
 
 Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.51 (range 0.47–0.51). Median tape density (fraction of 1s) 0.50. Record pattern: bursty ×6, alternating-burst ×1. Dynamics labels: multiplicative ×7. Transfer ratios (exponent units): 2 ×7. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** Two-sided growth with many unrelated block exponents; multi-counter / queue-like machines growing at both ends.
 
@@ -413,49 +453,9 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 </details>
 
-## C08 — `F2-exponential-counter|*|*|*` (6 machines)
-
-Growth: *; median alpha 0.10 (range 0.07–0.39). Median tape density (fraction of 1s) 0.50. Record pattern: bursty ×3, alternating-burst ×1, one-sided-L ×1, one-sided-R ×1. Dynamics labels: multiplicative ×6. Transfer ratios (exponent units): 2 ×3, 7 ×2, 5 ×1. Median growth of the largest exponent between macro configurations: 1.888. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant.
-
-- `1RB1LC_0RC0RB_1LD0LA_1LE---_1LF1RA_1LA1LC` (id 15053; alpha 0.087; width 306; bursty)
-    - recR t=1356705491 st=C head=178 w=179: `1 0^8 (10000)^3 0^15 10000100000 0^4 1 0^9 1 0^4 1 0^55 1^52 0^2`
-    - final t=2147483648 st=B head=122 w=306: `10000100000 0^4 1 0^9 (10000)^3 0^5 1 0^19 (10000)^3 0^5 100001 0^9 1 0^20 10 1^8 010 1^5 0 1^7 (01)^3 1^2 0 1^7 0 1^3 0 1^5 (01)^9 1^2 (01)^4 1^2 0 1^7 (01)^3 110 1^3 (01)^15 1^2 0 1^23 (01)^13 1`
-- `1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB` (id 56057; alpha 0.074; width 254; alternating-burst)
-    - recL t=1449644218 st=C head=0 w=253: `(01)^26 1^10 0 1^13 0111110 1^11 0 1^23 (01)^3 1^4 0 1^11 (01)^3 1^22 (011111)^13 1^7`
-    - final t=2147483648 st=C head=55 w=254: `1^2 0^2 1^10 0^4 1^4 0^10 1^4 0^2 1^8 0^4 110 1^2 0 1^19 010 (111110111111)^3 1^5 (01)^3 1^4 0 1^13 010 1^23 (011111)^3 1^12 0 1^5 0 1^35 0 1^12`
-- `1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RA---` (id 65140; alpha 0.095; width 176; bursty)
-    - recR t=1484865028 st=E head=173 w=174: `1^2 (01)^10 1101010 1^3 (01)^3 1^6 01110 1^3 (01)^4 1^34 010 1^76 0`
-    - final t=2147483648 st=B head=93 w=176: `1^2 (01)^10 1101010 1^3 (01)^3 1^10 (01)^4 1^10 010111011 (10)^3 1^7 (01)^3 1^4 0^11 (100)^3 0^9 1 0^5 1 0^8 (100)^3 0^3 1 0^8 (100)^3 0^3 1`
-
-<details><summary>all members</summary>
-
-`15053`, `56057`, `65140`, `101957`, `108865`, `159749`
-
-</details>
-
-## C09 — `F2-exponential-counter|CBRT|2side|few-counters` (6 machines)
-
-Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.34 (range 0.32–0.35). Median tape density (fraction of 1s) 0.83. Record pattern: alternating-burst ×6. Dynamics labels: multiplicative ×4, divisive ×2. Transfer ratios (exponent units): 2 ×3, 1/2 ×2, 3 ×1. Median growth of the largest exponent between macro configurations: 0.649. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant. **Hypothesis:** Width grows like t^(1/3) with growth on both sides and the tape consists of 3-5 long unary-ish blocks (e.g. 12891 `1^4 0^642 1^1027 0^2 1^306 0 1^888 0 1^2`, 70028 `(10)^278 1^802 (01)^591 1^145 0`). Cubic time means each unit of growth costs ~w^2 steps: typically a counter is moved/copied cell by cell (each transfer of one unit costs a sweep). Hypothesis: multi-counter machine with nested transfer loops (counter a decremented to increment b, then reversed); possibly provable by an explicit rule-based (accelerated) induction, or Collatz-like if the induced map has parity cases.
-
-- `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC` (id 8084; alpha 0.34; width 2572; alternating-burst)
-    - recR t=135090625 st=A head=2041 w=2042: `1^385 (01)^827 1 0^2`
-    - final t=268435456 st=B head=1181 w=2572: `1^1177 0101 0^2 (10)^425 1^539`
-- `1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB` (id 71252; alpha 0.331; width 1891; alternating-burst)
-    - recR t=134252434 st=B head=1486 w=1487: `1^254 0 1^1003 0 1^224 0^2 10`
-    - final t=268435456 st=F head=1341 w=1891: `1^512 0 1^827 0 1^2 0 1^478 (011)^23`
-- `1RB0LA_0RC0RF_0RD0RA_1LD0LE_0LA1LE_---1LB` (id 77933; alpha 0.331; width 2465; alternating-burst)
-    - recR t=135146986 st=A head=1980 w=1981: `(10)^803 (01)^186 0^3`
-    - final t=268435456 st=C head=2093 w=2465: `(10)^308 (01)^679 1^118 0^2 1^7 0 1^363`
-
-<details><summary>all members</summary>
-
-`8084`, `71252`, `77933`, `90097`, `97059`, `111805`
-
-</details>
-
 ## C10 — `F2-exponential-counter|SQRT|*|*` (6 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.52). Median tape density (fraction of 1s) 0.50. Record pattern: bursty ×4, one-sided-R ×1, one-sided-L ×1. Dynamics labels: multiplicative ×5, divisive ×1. Transfer ratios (exponent units): 2 ×4, 1/2 ×1, 4 ×1. Median growth of the largest exponent between macro configurations: 1.002. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.52). Median tape density (fraction of 1s) 0.50. Record pattern: bursty ×4, one-sided-R ×1, one-sided-L ×1. Dynamics labels: multiplicative ×5, divisive ×1. Transfer ratios (exponent units): 2 ×4, 1/2 ×1, 4 ×1. Median growth of the largest exponent between macro configurations: 2.124. Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant.
 
 - `1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE---` (id 3006; alpha 0.47; width 39461; bursty)
     - recR t=134222822 st=D head=21547 w=21548: `(101001100)^1894 (10)^14 0 1^2 0^2 (10)^73 0 1^2 0^2 (10)^213 0 1^2 0^2 (10)^1022 0 1^2 0^2 (10)^486 0 1^2 0^2 (10)^430 0`
@@ -701,13 +701,13 @@ Growth: *; median alpha 0.66 (range 0.61–0.76). Median tape density (fraction 
 
 </details>
 
-# Family F5-cubic-multicounter — Cubic-time multi-counters (47 machines)
+# Family F5-cubic-multicounter — Cubic-time multi-counters (45 machines)
 
 Width ~ t^(1/3): every new cell costs ~w^2 steps, i.e. counters are moved cell-by-cell with a full sweep per unit. Tapes are 2-6 long unary blocks. Hypothesis: nested-loop counter machines; dynamics label inside each cluster tells whether the transfers are conservative, multiplicative or Collatz-like.
 
-## C22 — `F5-cubic-multicounter|CBRT|2side|few-counters` (22 machines)
+## C22 — `F5-cubic-multicounter|CBRT|2side|few-counters` (21 machines)
 
-Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.33 (range 0.32–0.35). Median tape density (fraction of 1s) 0.68. Record pattern: alternating-burst ×21, bursty ×1. Dynamics labels: weak-transfer ×13, conservative ×6, irregular-dyn ×3. Transfer ratios (exponent units): 1 ×6. Median growth of the largest exponent between macro configurations: 1.044. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Width grows like t^(1/3) with growth on both sides and the tape consists of 3-5 long unary-ish blocks (e.g. 12891 `1^4 0^642 1^1027 0^2 1^306 0 1^888 0 1^2`, 70028 `(10)^278 1^802 (01)^591 1^145 0`). Cubic time means each unit of growth costs ~w^2 steps: typically a counter is moved/copied cell by cell (each transfer of one unit costs a sweep). Hypothesis: multi-counter machine with nested transfer loops (counter a decremented to increment b, then reversed); possibly provable by an explicit rule-based (accelerated) induction, or Collatz-like if the induced map has parity cases.
+Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.33 (range 0.32–0.35). Median tape density (fraction of 1s) 0.68. Record pattern: alternating-burst ×20, bursty ×1. Dynamics labels: weak-transfer ×13, conservative ×5, irregular-dyn ×3. Transfer ratios (exponent units): 1 ×5. Median growth of the largest exponent between macro configurations: 1.159. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Width grows like t^(1/3) with growth on both sides and the tape consists of 3-5 long unary-ish blocks (e.g. 12891 `1^4 0^642 1^1027 0^2 1^306 0 1^888 0 1^2`, 70028 `(10)^278 1^802 (01)^591 1^145 0`). Cubic time means each unit of growth costs ~w^2 steps: typically a counter is moved/copied cell by cell (each transfer of one unit costs a sweep). Hypothesis: multi-counter machine with nested transfer loops (counter a decremented to increment b, then reversed); possibly provable by an explicit rule-based (accelerated) induction, or Collatz-like if the induced map has parity cases.
 
 - `1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC---` (id 9516; alpha 0.34; width 2325; alternating-burst)
     - recR t=136215042 st=C head=1849 w=1850: `0 1^591 (01)^628 0^2`
@@ -721,33 +721,13 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 
 <details><summary>all members</summary>
 
-`9516`, `12891`, `15414`, `25624`, `35167`, `36498`, `68184`, `69417`, `70028`, `101586`, `105737`, `110453`, `113619`, `124651`, `126530`, `128933`, `137865`, `151878`, `161169`, `166072`, `166820`, `169745`
+`9516`, `12891`, `15414`, `25624`, `35167`, `36498`, `68184`, `69417`, `101586`, `105737`, `110453`, `113619`, `124651`, `126530`, `128933`, `137865`, `151878`, `161169`, `166072`, `166820`, `169745`
 
 </details>
 
-## C23 — `F5-cubic-multicounter|CBRT|skew|few-counters` (8 machines)
+## C23 — `F5-cubic-multicounter|CBRT|*|*` (7 machines)
 
-Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.35 (range 0.33–0.41). Median tape density (fraction of 1s) 0.80. Record pattern: bursty ×4, alternating-burst ×4. Dynamics labels: weak-transfer ×5, conservative ×3. Transfer ratios (exponent units): 1 ×3. Median growth of the largest exponent between macro configurations: 1.122. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** t ~ w^3, a few long unary blocks (e.g. 118184 `1^738 0 1^1278 0 1^383 0^2 1^545 0 1^4`). Hypothesis: nested-loop multi-counter machine; good candidates for accelerated-rule induction.
-
-- `1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD` (id 10442; alpha 0.412; width 12487; bursty)
-    - recR t=156406143 st=F head=12209 w=12210: `(10)^6104 0^2`
-    - final t=268435456 st=F head=1348 w=12487: `(10)^165 1^2 (01)^507 0^2 (10)^1792 1^7555`
-- `1RB1LD_0RC0RF_1LC0LA_0LE1LD_1LA---_0RB0LF` (id 68273; alpha 0.346; width 2995; bursty)
-    - recR t=134864011 st=C head=2389 w=2390: `1^15 0^2 1^788 0^2 1^1581 0^2`
-    - final t=268435456 st=D head=2085 w=2995: `1^4 0^2 1^332 0^2 1^268 0^3 1^1843 0 1^540`
-- `1RB0RF_1LC1RA_0RD0LC_1LB1RE_---0RA_1RC1RA` (id 72270; alpha 0.336; width 2456; alternating-burst)
-    - recR t=134266781 st=F head=1954 w=1955: `(01)^55 0^2 (10)^911 1^5 0 1^3 0101 1^2 0 1^3 0^2`
-    - final t=268435456 st=C head=223 w=2456: `(01)^23 0^2 (10)^88 0 1^2178 0 1^19 0^2 1^16 0^3 1^7 0^4 1`
-
-<details><summary>all members</summary>
-
-`10442`, `68273`, `72270`, `75094`, `100684`, `118184`, `131324`, `164326`
-
-</details>
-
-## C24 — `F5-cubic-multicounter|CBRT|*|*` (7 machines)
-
-Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.38 (range 0.35–0.41). Median tape density (fraction of 1s) 0.61. Record pattern: bursty ×4, alternating-burst ×2, one-sided-L ×1. Dynamics labels: irregular-dyn ×3, weak-transfer ×2, conservative ×2. Transfer ratios (exponent units): 1 ×2. Median growth of the largest exponent between macro configurations: 0.976. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
+Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.38 (range 0.35–0.41). Median tape density (fraction of 1s) 0.61. Record pattern: bursty ×4, alternating-burst ×2, one-sided-L ×1. Dynamics labels: irregular-dyn ×3, weak-transfer ×2, conservative ×2. Transfer ratios (exponent units): 1 ×2. Median growth of the largest exponent between macro configurations: 1.812. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
 
 - `1RB0LB_1RC0LD_0LA1RD_1LC1LE_1LF0RE_1LD---` (id 33448; alpha 0.383; width 5779; alternating-burst)
     - recR t=134892940 st=E head=4432 w=4433: `1^6 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1100 1^2 0^2 1^5 0011 0 ... 2 1^2 0^5 1100 1^2 0^2 1^5 0011 0^2 1^2 0^5 1`
@@ -765,9 +745,29 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 
 </details>
 
+## C24 — `F5-cubic-multicounter|CBRT|skew|few-counters` (7 machines)
+
+Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.34 (range 0.33–0.41). Median tape density (fraction of 1s) 0.61. Record pattern: alternating-burst ×4, bursty ×3. Dynamics labels: weak-transfer ×5, conservative ×2. Transfer ratios (exponent units): 1 ×2. Median growth of the largest exponent between macro configurations: 1.330. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** t ~ w^3, a few long unary blocks (e.g. 118184 `1^738 0 1^1278 0 1^383 0^2 1^545 0 1^4`). Hypothesis: nested-loop multi-counter machine; good candidates for accelerated-rule induction.
+
+- `1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD` (id 10442; alpha 0.412; width 12487; bursty)
+    - recR t=156406143 st=F head=12209 w=12210: `(10)^6104 0^2`
+    - final t=268435456 st=F head=1348 w=12487: `(10)^165 1^2 (01)^507 0^2 (10)^1792 1^7555`
+- `1RB0RF_1LC1RA_0RD0LC_1LB1RE_---0RA_1RC1RA` (id 72270; alpha 0.336; width 2456; alternating-burst)
+    - recR t=134266781 st=F head=1954 w=1955: `(01)^55 0^2 (10)^911 1^5 0 1^3 0101 1^2 0 1^3 0^2`
+    - final t=268435456 st=C head=223 w=2456: `(01)^23 0^2 (10)^88 0 1^2178 0 1^19 0^2 1^16 0^3 1^7 0^4 1`
+- `1RB1RF_1RC0RA_1LD1RE_1LE0LE_0RA0LD_0RB---` (id 75094; alpha 0.328; width 2925; alternating-burst)
+    - recR t=134379845 st=E head=2310 w=2311: `(01)^60 0^2 (10)^1067 1^3 (01)^6 1^2 (01)^7 11010 1^3 (01)^7 10`
+    - final t=268435456 st=A head=2420 w=2925: `(01)^1144 0^2 (10)^65 (01)^210 0^3 (10)^19 0^2 1 (010)^3 0^2 (10)^4 01001 0^3 (10)^3 0 1^2 01 0^2 1`
+
+<details><summary>all members</summary>
+
+`10442`, `72270`, `75094`, `100684`, `118184`, `131324`, `164326`
+
+</details>
+
 ## C25 — `F5-cubic-multicounter|CBRT|skew|many-irregular-exponents` (6 machines)
 
-Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.34 (range 0.34–0.36). Median tape density (fraction of 1s) 0.99. Record pattern: bursty ×5, alternating-burst ×1. Dynamics labels: weak-transfer ×4, conservative ×2. Transfer ratios (exponent units): 1 ×2. Median growth of the largest exponent between macro configurations: 1.126. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** t ~ w^3, the tape is a list of unary numbers separated by single 0s with unrelated values (e.g. 25221 `1^502 0 1^942 0 1^1046 0^2 1^437 0 1^96 ...`, 95916 `1^882 0^2 1^1203 0^2 1^377 ...`). Hypothesis: a machine manipulating a list/queue of unary counters with quadratic cost per transfer; candidates for Collatz-like or tag-system-like behaviour.
+Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.34 (range 0.34–0.36). Median tape density (fraction of 1s) 0.99. Record pattern: bursty ×5, alternating-burst ×1. Dynamics labels: weak-transfer ×4, conservative ×2. Transfer ratios (exponent units): 1 ×2. Median growth of the largest exponent between macro configurations: 1.742. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** t ~ w^3, the tape is a list of unary numbers separated by single 0s with unrelated values (e.g. 25221 `1^502 0 1^942 0 1^1046 0^2 1^437 0 1^96 ...`, 95916 `1^882 0^2 1^1203 0^2 1^377 ...`). Hypothesis: a machine manipulating a list/queue of unary counters with quadratic cost per transfer; candidates for Collatz-like or tag-system-like behaviour.
 
 - `1RB0RB_1RC0LE_1LD1LA_---0LC_1RF1LE_1RA0RA` (id 25221; alpha 0.358; width 3498; bursty)
     - recR t=134667395 st=A head=2784 w=2785: `1^2 0 1^426 0 1^1108 0 1^682 0 1^190 0 1^8 (011)^121 0`
@@ -787,7 +787,7 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 
 ## C26 — `F5-cubic-multicounter|CBRT|1side|few-counters` (4 machines)
 
-Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.34 (range 0.33–0.35). Median tape density (fraction of 1s) 0.72. Record pattern: one-sided-R ×2, bursty ×1, one-sided-L ×1. Dynamics labels: weak-transfer ×3, conservative ×1. Transfer ratios (exponent units): 1 ×1. Median growth of the largest exponent between macro configurations: 1.082. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** t ~ w^3, one-sided, 2-4 long blocks. Hypothesis as for the other cubic few-counter clusters.
+Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth); median alpha 0.34 (range 0.33–0.35). Median tape density (fraction of 1s) 0.72. Record pattern: one-sided-R ×2, bursty ×1, one-sided-L ×1. Dynamics labels: weak-transfer ×3, conservative ×1. Transfer ratios (exponent units): 1 ×1. Median growth of the largest exponent between macro configurations: 1.090. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** t ~ w^3, one-sided, 2-4 long blocks. Hypothesis as for the other cubic few-counter clusters.
 
 - `1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE` (id 21883; alpha 0.325; width 1922; one-sided-R)
     - recR t=134352967 st=B head=1488 w=1489: `0 1^66 (01)^710 0^2`
@@ -805,13 +805,13 @@ Growth: tape width grows like t^(1/3) (cubic time: ~w^2 work per unit of growth)
 
 </details>
 
-# Family F6-bouncer-like — Bouncer-like (52 machines)
+# Family F6-bouncer-like — Bouncer-like (49 machines)
 
 Additive sweep dynamics (exponents grow by constants per sweep, nothing shrinks), equal big exponents, or 1:1 conservative transfers. These look like bouncers/shifters whose period or number of segments exceeds what standard bouncer deciders try. **Good targets for bouncer deciders with longer macro blocks / multi-segment support.**
 
-## C27 — `F6-bouncer-like|SQRT|1side|few-counters` (21 machines)
+## C27 — `F6-bouncer-like|SQRT|1side|few-counters` (18 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.44–0.54). Median tape density (fraction of 1s) 0.65. Record pattern: one-sided-R ×11, one-sided-L ×9, bursty ×1. Dynamics labels: conservative ×21. Transfer ratios (exponent units): 1 ×21. Median growth of the largest exponent between macro configurations: 0.805. Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.44–0.54). Median tape density (fraction of 1s) 0.64. Record pattern: one-sided-R ×10, one-sided-L ×7, bursty ×1. Dynamics labels: conservative ×18. Transfer ratios (exponent units): 1 ×18. Median growth of the largest exponent between macro configurations: 4.365. Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted. **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
 
 - `1RB1LD_1LC0RF_0RD0LB_1LB0LE_1LA---_0RA0RF` (id 1309; alpha 0.493; width 21790; one-sided-R)
     - recR t=134220960 st=F head=15435 w=15436: `10010001 0^2 1^2 001 0^3 1 0^2 1^2 001 0^5 1 0^4 (100)^4 0^3 1^2 0010000001 0^2 10000001 0^2 1 0^8 1001 0^5 1 0^8 1 (010)^4 1001 (0000010)^2188 0`
@@ -819,19 +819,19 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 - `1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB` (id 8002; alpha 0.487; width 15414; bursty)
     - recR t=154184066 st=D head=11685 w=11686: `1^717 (01)^5483 0^3`
     - final t=268435456 st=F head=5614 w=15414: `1^1467 (01)^2074 0^2 (10)^4898 1`
-- `1RB0LF_1LC0LD_1RD1LB_---1RE_0RA1RE_1LA0LE` (id 15252; alpha 0.493; width 17243; one-sided-L)
-    - recR t=140301316 st=A head=14260 w=14261: `1^5655 (01)^4302 0^2`
-    - final t=268435456 st=B head=12554 w=17243: `1^10764 (01)^895 (10)^1491 1^1707`
+- `1RB0RE_1LC0LE_---1LD_1LE1LB_1RA0LF_0RD1LA` (id 39050; alpha 0.538; width 23969; one-sided-L)
+    - recR t=46647919 st=E head=9206 w=9207: `1^12 011110 (1111101)^413 1^7 0 1^6 (011111)^1039 10 1^6 0 1^15 0 1^6 0 1^16 0^2`
+    - final t=268435456 st=F head=341 w=23969: `1^12 0 (1111101)^47 0^2 (1111110)^1116 0^2 1^15768 01 1^4 011111000 1^5 0^3 1^5 0 1^6 0^3 1^5`
 
 <details><summary>all members</summary>
 
-`1309`, `8002`, `15252`, `39050`, `44742`, `49956`, `50372`, `70977`, `75248`, `87254`, `92170`, `95029`, `107208`, `127123`, `130302`, `133227`, `135376`, `157503`, `166286`, `167198`, `181063`
+`1309`, `8002`, `39050`, `44742`, `50372`, `70977`, `75248`, `87254`, `92170`, `95029`, `127123`, `130302`, `133227`, `135376`, `157503`, `166286`, `167198`, `181063`
 
 </details>
 
 ## C28 — `F6-bouncer-like|SQRT|1side|many-irregular-exponents` (16 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.51 (range 0.48–0.55). Median tape density (fraction of 1s) 0.71. Record pattern: one-sided-L ×8, one-sided-R ×8. Dynamics labels: conservative ×16. Transfer ratios (exponent units): 1 ×16. Median growth of the largest exponent between macro configurations: 1.002. Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted. **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.51 (range 0.48–0.55). Median tape density (fraction of 1s) 0.71. Record pattern: one-sided-L ×8, one-sided-R ×8. Dynamics labels: conservative ×16. Transfer ratios (exponent units): 1 ×16. Median growth of the largest exponent between macro configurations: 1.004. Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted. **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like.
 
 - `1RB1LF_1LC1RB_1LF1LD_1LE0RD_1LB---_1LA0LA` (id 9123; alpha 0.511; width 31274; one-sided-L)
     - recR t=48737227 st=D head=10928 w=10929: `1^7 (011111)^1309 1^8 0^5 1^11 0^7 111110 1^7 0 1^13 0^7 1^11 0^3 11111110 1^7 0 1^13 0^7 1^11 01 1^4 0 1^5 0^7 1^11 01 1^4 0 1^5 0^7 1^11 0^7 1^11 0 1^5 0^7 1^11 0^7 1^11 01 1^4 0 1^5 0^7 1^11 01 1^4 0 1^5 0^3 1^7 0^5 1^11 (011111)^305 1^14 0^7 1^11 01 1^4 0 1^5 0^3 1^7 0 1^13 (011111)^73 1^14 01 1^4 0 1^5 0^3 1^7 0^5 1^5 0 1^13 0^3 1^13 0 1^5 0^3 1^7 0^5 1^5 0 1^13 0^3 1^7 0^5 1^11 0^3 1^7 0^5 1`
@@ -871,7 +871,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 ## C30 — `F6-bouncer-like|SQRT|*|*` (4 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.48–0.51). Median tape density (fraction of 1s) 0.48. Record pattern: bursty ×3, one-sided-L ×1. Dynamics labels: conservative ×3, irregular-dyn ×1. Transfer ratios (exponent units): 1 ×3. Median growth of the largest exponent between macro configurations: 0.995. Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.48–0.51). Median tape density (fraction of 1s) 0.48. Record pattern: bursty ×3, one-sided-L ×1. Dynamics labels: conservative ×3, irregular-dyn ×1. Transfer ratios (exponent units): 1 ×3. Median growth of the largest exponent between macro configurations: 1.009. Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted.
 
 - `1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF` (id 72026; alpha 0.488; width 30577; bursty)
     - recR t=134469609 st=C head=21670 w=21671: `(10)^5 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^21 0^2 (10)^12 (01)^12 0^2 (10)^12 (01)^12 00 (10)^3 ([(01)^12 0^2 (10)^12])^4 (01)^21 0^2 (10)^12 (01)^12 00 (10)^3 (01)^ ... 01)^12 00 (10)^3 (01)^12 0^2 (10)^12 (01)^12 `
@@ -915,7 +915,7 @@ One sweep per new cell (t ~ w^2) and the tape is a growing list of blocks with u
 
 ## C32 — `F7-list-of-counters|SQRT|1side|many-irregular-exponents` (30 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.57). Median tape density (fraction of 1s) 0.67. Record pattern: one-sided-R ×15, one-sided-L ×13, bursty ×2. Dynamics labels: irregular-dyn ×26, weak-transfer ×4. Median growth of the largest exponent between macro configurations: 1.000. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.57). Median tape density (fraction of 1s) 0.67. Record pattern: one-sided-R ×15, one-sided-L ×13, bursty ×2. Dynamics labels: irregular-dyn ×26, weak-transfer ×4. Median growth of the largest exponent between macro configurations: 1.654. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** The tape grows on one side only, one cell per sweep (t ~ w^2), and the final tape is a sequence of >4 periodic blocks (usually (10)^n/(01)^n or (0001)^n etc.) whose exponents are unrelated (e.g. 8754: (01)^4096 ... (01)^258 (01)^259 ...; 16609: `0 1^58 0 1^358 0 1^806 ...`). Hypothesis: the machine maintains a growing list of counters, repeatedly sweeping across the list and transferring/merging counter values (queue-/tag-system-like or multi-digit counter in a mixed unary base). Bouncer deciders fail because the number of blocks grows and the exponents are not in arithmetic progression. Sub-structure needs exponent-dynamics analysis (see notes); some may be Collatz-like.
 
 - `1RB0RC_1RC1RA_1LD0RA_0LE1RA_---1LF_1RB0LF` (id 21851; alpha 0.504; width 36575; one-sided-L)
     - recR t=213306846 st=C head=32613 w=32614: `1^6 0 1^4 0^2 1111110 1^8 0 1^14 (01111111111)^2873 0 1^8 (011)^4 1^2 0 1^10 (011)^175 1^2 0 1^6 (011)^81 1^2 0 1^6 (011)^27 1^2 0 1^6 (011)^15 0^2 1^6 0 1^2 0^2`
@@ -955,7 +955,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 ## C34 — `F7-list-of-counters|SQRT|1side|few-counters` (22 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.44–0.60). Median tape density (fraction of 1s) 0.77. Record pattern: one-sided-R ×13, one-sided-L ×8, bursty ×1. Dynamics labels: irregular-dyn ×15, weak-transfer ×7. Median growth of the largest exponent between macro configurations: 1.002. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.49 (range 0.44–0.60). Median tape density (fraction of 1s) 0.77. Record pattern: one-sided-R ×13, one-sided-L ×8, bursty ×1. Dynamics labels: irregular-dyn ×15, weak-transfer ×7. Median growth of the largest exponent between macro configurations: 1.130. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level). **Hypothesis:** One-sided growth with t ~ w^2 and a final tape consisting of 2-4 long blocks with unrelated exponents (e.g. Antihydra 9785 `1^14 0 1^6719 0 1^16066 0`, 3292 `1^3 (011)^1466 1^3222 0^2 (101)^4925`, 15252 `1^10764 (01)^895 (10)^1491 1^1707`). Hypothesis: a small number of counters updated by sweeps that move units from one block to another; what kind of counter machine it is is decided by the transfer ratio (see the family and dynamics label): non-integer => Collatz-like (all three known Cryptids are of this shape), integer >= 2 => exponential counter, 1:1 => shifter.
 
 - `1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD` (id 19442; alpha 0.519; width 30050; one-sided-L)
     - recR t=34708551 st=C head=8891 w=8892: `(010001)^1471 (01)^4 (000101)^5 (01)^3 0^3 (10)^9 0`
@@ -975,7 +975,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 ## C35 — `F7-list-of-counters|SQRT|1side|*` (16 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.56). Median tape density (fraction of 1s) 0.67. Record pattern: one-sided-L ×7, one-sided-R ×7, bursty ×2. Dynamics labels: irregular-dyn ×11, weak-transfer ×5. Median growth of the largest exponent between macro configurations: 1.032. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.50 (range 0.43–0.56). Median tape density (fraction of 1s) 0.67. Record pattern: one-sided-L ×7, one-sided-R ×7, bursty ×2. Dynamics labels: irregular-dyn ×11, weak-transfer ×5. Median growth of the largest exponent between macro configurations: 1.182. Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).
 
 - `1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB` (id 3389; alpha 0.503; width 15538; one-sided-L)
     - recR t=257972371 st=E head=15062 w=15063: `(0110011011)^1212 (011)^3 (1101101100)^99 (110)^7 (0110110110)^48 110 1^4 (0110110011)^96 (011)^6 (0011011011)^45 0110 1^2 0^2`
@@ -1075,7 +1075,7 @@ Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep pe
 
 ## C40 — `F7-list-of-counters|SQRT|1side|c-x2` (7 machines)
 
-Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.52 (range 0.49–0.55). Median tape density (fraction of 1s) 0.50. Record pattern: one-sided-L ×4, one-sided-R ×3. Dynamics labels: weak-transfer ×7. Median growth of the largest exponent between macro configurations: 1.004. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: integer transfer x2 (exponential-counter-like). 
+Growth: tape width grows like t^0.5 (quadratic time per width, i.e. one sweep per unit of growth); median alpha 0.52 (range 0.49–0.55). Median tape density (fraction of 1s) 0.50. Record pattern: one-sided-L ×4, one-sided-R ×3. Dynamics labels: weak-transfer ×7. Median growth of the largest exponent between macro configurations: 1.048. Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour). **Hypothesis:** Sub-cluster split by the coarse sweep rule: coarse rule: integer transfer x2 (exponential-counter-like). 
 
 - `1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE` (id 21494; alpha 0.518; width 22745; one-sided-L)
     - recR t=22303903 st=C head=6357 w=6358: `(10)^3008 (01)^7 0^2 (10)^12 1^2 (01)^25 (10)^9 1^2 0 (10)^3 (01)^9 0^2 (10)^11 0 (10)^5 (01)^34 1 (01)^3 (10)^5 11011 (01)^3 (10)^7 110 1^2 (01)^5 101101010 1^2 (01)^5 1 (01)^3 (10)^8 0`

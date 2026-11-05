@@ -227,3 +227,7 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Near-halt visits re-traced to 2^31 for the 69 machines with <= 20 visits: 23 have extra visits in
   (2^29, 2^31], only 3 gain new entry contexts (122751, 152797, 9169 — all already multi-context).
   All 42 single-context machines remain single-context. (`analysis/near_halt_2e31.jsonl`)
+- Macro growth now uses the fastest-growing coordinate (not the largest one): 1:1-transfer machines
+  whose macro configurations double (15252: 79 -> 173 -> 363 -> 745 -> 1511 -> 3045; 49956) moved from
+  F6 bouncer-like to F2 exponential counters (rule: conservative/additive sweep rule but macro growth
+  within 0.1 of an integer >= 2).

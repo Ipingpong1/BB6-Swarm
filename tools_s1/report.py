@@ -47,7 +47,8 @@ def family_of(f):
     g = f.get("gbin")
     if (f.get("cryptid_flag") or "").startswith("KNOWN") or dyn == "collatz-like" or f["dynf"].get("macro_collatz"):
         return "F1-cryptid-like"
-    if dyn in ("multiplicative", "divisive"):
+    mg = f["dynf"].get("macro_growth") or 0
+    if dyn in ("multiplicative", "divisive") or (dyn in ("conservative", "additive") and mg >= 1.9 and abs(mg - round(mg)) <= 0.1):
         return "F2-exponential-counter"
     if g in ("LOG", "LOGB", "SUBLOG", "SLOWPOW"):
         return "F3-log-counter"
@@ -151,20 +152,21 @@ def dyn_features(r):
     out["dyn"] = dyn
     mc = r.get("macro_configs") or []
     if len(mc) >= 3:
-        ratios, drifts = [], []
+        drifts = []
+        n0 = len(mc[0][1])
+        per = [[] for _ in range(n0)]
         for (t0, a), (t1, b) in zip(mc, mc[1:]):
-            if len(a) == len(b) and a:
-                i = max(range(len(a)), key=lambda k: a[k])
-                if a[i] > 0:
-                    ratios.append(b[i] / a[i])
+            if len(a) == len(b) == n0 and a:
+                for i in range(n0):
+                    if a[i] >= 8:
+                        per[i].append(b[i] / a[i])
                 drifts.append([y - x for x, y in zip(a, b)])
-        if ratios:
-            ratios.sort()
-            out["macro_growth"] = round(ratios[len(ratios) // 2], 4)
+        meds = [sorted(p_)[len(p_) // 2] for p_ in per if len(p_) >= 2]
+        if meds:
+            out["macro_growth"] = round(max(meds), 4)   # fastest-growing coordinate
         out["macro_configs_tail"] = mc[-5:]
         if drifts:
-            n = len(drifts[0])
-            out["macro_drift_mean"] = [round(sum(d[k] for d in drifts if len(d) == n) / len(drifts), 2) for k in range(n)]
+            out["macro_drift_mean"] = [round(sum(d[k] for d in drifts) / len(drifts), 2) for k in range(n0)]
     out["run_lengths"] = r.get("run_lengths")
     return out
 
