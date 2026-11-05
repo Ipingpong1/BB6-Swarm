@@ -1,0 +1,6 @@
+tools_s1/__pycache__/
+tools_s1/sim
+tools_s1/sim2
+tools_s1/sim3
+tools_s1/trace
+*.o
