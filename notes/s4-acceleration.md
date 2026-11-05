@@ -144,3 +144,7 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
 - s8-referee's strong macro set (`analysis/soundset_strong_macro.txt` on swarm/s8-referee: halters at
   6e9..1.3e13 steps): accel.py with 4-7 macro settings x 3 s each: **276 exact HALT matches, 269 did not
   reach the halt in 3 s, 0 violations** (no NONHALT, never passed the halting step).
+- s8-referee independently ran `tools_s4/pipeline.py` on their strong soundness set: 388 HALT (all step
+  counts equal to their exact counts), 32 RUNNING, 0 NONHALT; and reviewed every revision of
+  check_cert.py (diff rules, general rules, general self-loop NONHALT, NO-HALT-BEFORE) as sound
+  (see notes/s8-referee.md on swarm/s8-referee).
