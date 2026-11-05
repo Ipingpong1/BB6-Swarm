@@ -79,7 +79,7 @@ def estr(e): return repr(e)
 class Prover:
     def __init__(self, machine, verbose=False):
         self.machine = machine; self.ck = Checker(machine); self.rules = []; self.nrule = 0
-        self.verbose = verbose; self.shapes = []; self.budget = 200
+        self.verbose = verbose; self.shapes = []; self.budget = 200; self.rcache = {}
     def log(self, *a):
         if self.verbose: print(*a, file=sys.stderr)
     def add_rule(self, r):
@@ -188,6 +188,15 @@ class Prover:
                 return Expr(const, t)
             lhs1 = with_exps(n, [X(i, m[i]) for i in range(len(deltas))])
             rhs1 = with_exps(n, [X(i, m[i] + deltas[i]) for i in range(len(deltas))])
+            ckey = (repr(lhs1), tuple(deltas))
+            if ckey in self.rcache:
+                name2c = self.rcache[ckey]
+                saved = c.copy()
+                try:
+                    return self.apply_star(c, n, exps, deltas, m, vs, name2c, stop, maxops, depth, nsteps, ctx)
+                except Fail as e:
+                    c.L, c.R, c.q, c.d = saved.L, saved.R, saved.q, saved.d
+                    return None
             # prove R1 by simulation (fresh prover state for the inner run)
             name1 = 'R%d' % self.nrule
             inner_stop = EqStop(self.ck, rhs1); p1 = None
@@ -219,6 +228,7 @@ class Prover:
             except CheckError as e:
                 self.log('rule check failed: %s' % e); self.nrule -= 2; continue
             self.add_rule(r1); self.add_rule(r2)
+            self.rcache[ckey] = name2
             saved = c.copy()
             try:
                 return self.apply_star(c, n, exps, deltas, m, vs, name2, stop, maxops, depth, nsteps, ctx)
