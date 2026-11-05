@@ -373,3 +373,9 @@ changed (s3's `recheck_nohalt.py` is a census helper; s3's "NOHALT" labels are t
 s3 itself found one such label wrong: 106698 halts in its family at N=22 after 9.6e6 steps). s4's 155226
 lower-bound certificate replayed: 2/2 rules verified, NO-HALT-BEFORE 1.90259e79981 steps (6,008,771 loops).
 s6 ASC on the strong set: 298/420 UNKNOWN. Strong set: 560 direct + 326 macrosim-verified.
+
+### 2026-11-05 09:01 UTC
+No claims anywhere; protected files unchanged; no checker changes. Holdout cutoff pass at 1e8: no holdout
+has a transition first used between 1e7 and 1e8 steps (so the holdout-derived halters top out at ~5e4
+steps; the 1e6–1e8 band comes from evolved mutants and catalogue cutoffs). s6 ASC on the strong set:
+337/420 UNKNOWN. Strong set: 569 direct + 326 macrosim-verified.
