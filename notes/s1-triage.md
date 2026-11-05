@@ -150,3 +150,17 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   families: ARI 0.59 with dynamics features (partly circular), **ARI 0.20 with static tape-structure
   features only**. Static features separate F3 (log counters) and F8 (irregular) well, but cannot tell
   F1/F2/F6/F7 apart: Collatz-likeness is invisible in snapshots and only shows up in the sweep dynamics.
+
+### 06:00–06:10 — near-halt events (visits to the halting state)
+- For every machine: the state holding the `---` transition, and how often it is entered *with the
+  non-halting symbol* (u20 vs u28 transition counts). Within 2^28 steps: 335 machines > 1e6 visits,
+  170 in 1e3..1e6, 52 in 11..1000, **51 machines <= 10 visits**.
+- Traced every visit (anchor = that transition, from step 0, up to 2^29 steps) for the 103 machines
+  with <= 1000 visits (`tools_s1/near_halt.py` -> `analysis/near_halt.jsonl`).
+- Big finding: the sibling groups S01-S03 (43 machines, all F7) enter their halting state F only 2-5
+  times in 2^29 steps, at irregular times (e.g. 9129: t=40900, 612167; 65180: 39735, 6.9e6, 2.29e8,
+  3.56e8, 4.08e8), and **always in one fixed local context** (e.g. `0100[0]0100`). Members differ
+  only in F0, the rarely used transition. So each group is "one 5-state core + rare excursions to F";
+  halting <=> some visit to F reads a 1. The core has a stable windowed ratio ≈8/3 (non-integer).
+  Proof target: show that the core only ever performs C1->F (or the analogous transition) inside that
+  context. Possibly Cryptid-like (irregular visit times) — needs a human look.

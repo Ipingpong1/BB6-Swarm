@@ -276,6 +276,19 @@ def main():
             fits[r["machine"]] = r
     except FileNotFoundError:
         pass
+    nh = {}
+    try:
+        for line in open(adir + "/near_halt.jsonl"):
+            r = json.loads(line)
+            nh[r["machine"]] = r
+    except FileNotFoundError:
+        pass
+    for m, f in feats.items():
+        if m in nh:
+            r = nh[m]
+            f["near_halt"] = {"visits_to_halting_state": r["n_visits"], "within_steps": r["sim_steps"],
+                              "first_visit_times": r["first_times"], "last_visit_times": r["last_times"],
+                              "distinct_local_contexts": r["n_contexts"], "top_contexts": r["top_contexts"][:3]}
     try:
         rob = json.load(open(adir + "/collatz_robustness.json"))
     except FileNotFoundError:
@@ -395,6 +408,10 @@ def main():
             t.append("power-of-two-exponents(nested-binary/fractal?)")
         if (f.get("n_nested_groups") or 0) >= 3:
             t.append("nested-repetition")
+        nhf = f.get("near_halt")
+        if nhf and nhf["visits_to_halting_state"] <= 50:
+            t.append("rare-near-halt(%d visits, %d context%s)" % (nhf["visits_to_halting_state"], nhf["distinct_local_contexts"],
+                                                                "" if nhf["distinct_local_contexts"] == 1 else "s"))
         if g in ("LOG", "LOGB") or dyn == "multiplicative":
             t.append("counter-like")
         return t
@@ -446,6 +463,7 @@ def main():
                 "dynamics": f.get("dynf"),
                 "pow2_frac": f.get("pow2_frac"),
                 "burst_time_ratio": f.get("burst_time_ratio"),
+                "near_halt": f.get("near_halt"),
                 "block_classes": f.get("block_classes"),
                 "dominant_block_class": f.get("dominant_block_class"),
                 "max_phases": f.get("max_phases"),
@@ -528,6 +546,12 @@ def main():
     L.append("- **Exact macro maps with non-decreasing side counters — best candidates for accelerated inductive (rule-based) non-halting proofs** (%d): %s" % (len(provable), ids(provable)))
     L.append("- **Multiplicative transfer (integer ratio >= 2; exponential counters) — candidates for rule-based proofs / counter deciders** (%d): %s" % (len(mult), ids(mult)))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
+    rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
+             and f["near_halt"]["distinct_local_contexts"] == 1]
+    rare2 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
+             and f["near_halt"]["distinct_local_contexts"] > 1]
+    L.append("- **Rare near-halt machines: the state holding the halting transition is entered <= 20 times in 2^29 steps, always in the SAME local tape context** — the whole halting question reduces to 'is that state only ever entered in this context?'; candidates for a halting-context invariant proof (and the big sibling groups S01-S03 are all of this kind; members differ only in the rarely-used state) (%d): %s" % (len(rare1), ids(rare1)))
+    L.append("- Rare near-halt machines with several entry contexts (%d): %s" % (len(rare2), ids(rare2)))
     L.append("- **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).")
     nfit = sum(1 for f in feats.values() if f["dynf"].get("macro_fit"))
     exact = [(m, f) for m, f in feats.items() if (f["dynf"].get("macro_fit") or {}).get("exact_frac", 0) >= 0.99]

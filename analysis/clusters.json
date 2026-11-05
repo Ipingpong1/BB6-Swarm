@@ -655,6 +655,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": null,
     "dominant_block_class": null,
     "max_phases": null,
@@ -670,6 +671,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(16 visits, 11 contexts)",
     "counter-like"
    ],
    "id": "2327",
@@ -798,6 +800,47 @@
       2,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 16,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      145,
+      338,
+      838,
+      843,
+      848,
+      1890,
+      4299,
+      8601,
+      8726,
+      106359,
+      276464,
+      526322
+     ],
+     "last_visit_times": [
+      276464,
+      526322,
+      1102946,
+      20682797,
+      62482999,
+      136905561
+     ],
+     "distinct_local_contexts": 11,
+     "top_contexts": [
+      [
+       "1010[1]0100 A",
+       3
+      ],
+      [
+       "0010[1]0100 A",
+       2
+      ],
+      [
+       "0101[1]0100 A",
+       2
+      ]
      ]
     },
     "block_classes": [
@@ -996,6 +1039,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -1140,6 +1184,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -1323,6 +1368,47 @@
     },
     "pow2_frac": 0.114,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 38631743,
+     "first_visit_times": [
+      2,
+      13,
+      38,
+      124,
+      139,
+      176,
+      271,
+      420,
+      607,
+      850,
+      1049,
+      1334
+     ],
+     "last_visit_times": [
+      37637616,
+      37801469,
+      37802152,
+      37803481,
+      37804316,
+      38631743
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "0111[1]1 C",
+       297
+      ],
+      [
+       "0011[1]1 C",
+       2
+      ],
+      [
+       "[1]1 C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -1438,6 +1524,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": null,
     "dominant_block_class": null,
     "max_phases": null,
@@ -1698,6 +1785,7 @@
     },
     "pow2_frac": 0.222,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -1723,7 +1811,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:16/3~"
+    "windowed-sweep-rule:16/3~",
+    "rare-near-halt(2 visits, 1 context)"
    ],
    "id": "9129",
    "cluster": "C41",
@@ -1853,6 +1942,25 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 2,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      612167
+     ],
+     "last_visit_times": [
+      40900,
+      612167
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0100[0]0100 C",
+       2
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -2058,6 +2166,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -2621,6 +2730,7 @@
     },
     "pow2_frac": 0.306,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -3056,6 +3166,7 @@
     },
     "pow2_frac": 0.212,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -3325,6 +3436,7 @@
       1046
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -3350,7 +3462,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "13768",
    "cluster": "C33",
@@ -3478,6 +3591,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      18721953,
+      18863923
+     ],
+     "last_visit_times": [
+      49250,
+      18721953,
+      18863923
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0100 C",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -3785,6 +3919,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -4508,6 +4643,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -4677,6 +4813,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -4697,7 +4834,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "18495",
    "cluster": "C33",
@@ -4826,6 +4964,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      35644300,
+      126921720
+     ],
+     "last_visit_times": [
+      49250,
+      35644300,
+      126921720
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0100[0]0100 D",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -5031,6 +5190,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -5768,6 +5928,7 @@
     },
     "pow2_frac": 0.183,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -5932,6 +6093,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01111111111",
@@ -6153,6 +6315,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -6319,6 +6482,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -6548,6 +6712,7 @@
       115
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -6739,6 +6904,7 @@
       1376
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -6764,7 +6930,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "25839",
    "cluster": "C33",
@@ -6890,6 +7057,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      842459,
+      6437978
+     ],
+     "last_visit_times": [
+      40900,
+      842459,
+      6437978
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]1001 D",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -7089,6 +7277,47 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 90,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      9,
+      67,
+      100,
+      116,
+      169,
+      332,
+      348,
+      378,
+      569,
+      1076,
+      1251,
+      1267
+     ],
+     "last_visit_times": [
+      81329595,
+      86768662,
+      86768678,
+      233387432,
+      255057581,
+      255057597
+     ],
+     "distinct_local_contexts": 5,
+     "top_contexts": [
+      [
+       "1101[1]0010 D",
+       56
+      ],
+      [
+       "101[1]0001 D",
+       27
+      ],
+      [
+       "101[1]0010 D",
+       5
+      ]
+     ]
+    },
     "block_classes": [
      [
       "001",
@@ -7249,6 +7478,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -7474,6 +7704,7 @@
       1
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -7737,6 +7968,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -7979,6 +8211,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -8171,6 +8404,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -8379,6 +8613,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01111",
@@ -8742,6 +8977,7 @@
     },
     "pow2_frac": 0.08,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -9011,6 +9247,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -9247,6 +9484,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001011",
@@ -9413,6 +9651,47 @@
       2,
       2,
       2
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 115,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      43,
+      116,
+      130,
+      170,
+      241,
+      485,
+      593,
+      701,
+      737,
+      1904,
+      2544,
+      2558
+     ],
+     "last_visit_times": [
+      31889069,
+      31889105,
+      31889123,
+      31889165,
+      31889323,
+      523146336
+     ],
+     "distinct_local_contexts": 8,
+     "top_contexts": [
+      [
+       "1000[0]1100 A",
+       65
+      ],
+      [
+       "1000[0]1011 A",
+       18
+      ],
+      [
+       "1000[0]0011 A",
+       12
+      ]
      ]
     },
     "block_classes": [
@@ -9674,6 +9953,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -10052,6 +10332,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -10273,6 +10554,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -10509,6 +10791,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101",
@@ -10668,6 +10951,47 @@
       3,
       3,
       2
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 74,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      139,
+      291,
+      803,
+      2243,
+      3368,
+      4611,
+      5757,
+      7281,
+      8785,
+      9043,
+      9066,
+      9089
+     ],
+     "last_visit_times": [
+      99074970,
+      99076045,
+      99076068,
+      99076971,
+      148133991,
+      180825717
+     ],
+     "distinct_local_contexts": 5,
+     "top_contexts": [
+      [
+       "1010[0]0001 E",
+       42
+      ],
+      [
+       "0010[0]0001 E",
+       17
+      ],
+      [
+       "0100[0]0001 E",
+       10
+      ]
      ]
     },
     "block_classes": [
@@ -11182,6 +11506,7 @@
     },
     "pow2_frac": 0.079,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -11330,6 +11655,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -11543,6 +11869,47 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 169849879,
+     "first_visit_times": [
+      2055,
+      2060,
+      14961,
+      17088,
+      17093,
+      17098,
+      108557,
+      108562,
+      108567,
+      1796136,
+      1796141,
+      1796146
+     ],
+     "last_visit_times": [
+      169280820,
+      169394567,
+      169508360,
+      169622155,
+      169735998,
+      169849879
+     ],
+     "distinct_local_contexts": 6,
+     "top_contexts": [
+      [
+       "1001[0]0001 A",
+       222
+      ],
+      [
+       "1101[1]0001 A",
+       65
+      ],
+      [
+       "1001[1]0001 A",
+       6
+      ]
+     ]
+    },
     "block_classes": [
      [
       "011",
@@ -11789,6 +12156,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -13864,6 +14232,7 @@
     },
     "pow2_frac": 0.4,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -15749,6 +16118,7 @@
     },
     "pow2_frac": 0.186,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -15891,6 +16261,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -15916,6 +16287,7 @@
     "rare-full-sweeps",
     "one-big-block",
     "irregular-dyn",
+    "rare-near-halt(6 visits, 3 contexts)",
     "counter-like"
    ],
    "id": "53104",
@@ -16034,6 +16406,41 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 6,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      9,
+      120,
+      1386,
+      1451,
+      4072067,
+      4072132
+     ],
+     "last_visit_times": [
+      9,
+      120,
+      1386,
+      1451,
+      4072067,
+      4072132
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1100[0] B",
+       3
+      ],
+      [
+       "1100[0]0000 B",
+       2
+      ],
+      [
+       "1100[0]1001 B",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -16794,6 +17201,7 @@
     },
     "pow2_frac": 0.894,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -17075,6 +17483,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -17314,6 +17723,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -17339,7 +17749,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(4/3)"
+    "collatz-like(4/3)",
+    "rare-near-halt(12 visits, 2 contexts)"
    ],
    "id": "58362",
    "cluster": "C01",
@@ -17484,6 +17895,43 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 12,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      93,
+      525,
+      3129,
+      3240,
+      19713,
+      132738,
+      923552,
+      925599,
+      6524140,
+      46493455,
+      330478109,
+      330517020
+     ],
+     "last_visit_times": [
+      923552,
+      925599,
+      6524140,
+      46493455,
+      330478109,
+      330517020
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "1111[0] E",
+       9
+      ],
+      [
+       "1111[1]0101 E",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -17509,7 +17957,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "59221",
    "cluster": "C33",
@@ -17638,6 +18087,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      18721951,
+      18863919
+     ],
+     "last_visit_times": [
+      49250,
+      18721951,
+      18863919
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0001 A",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -17787,6 +18257,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -19540,6 +20011,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -19733,6 +20205,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -19753,7 +20226,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(5 visits, 1 context)"
    ],
    "id": "65180",
    "cluster": "C36",
@@ -19882,6 +20356,31 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 5,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      6895082,
+      228725383,
+      355845593,
+      408344718
+     ],
+     "last_visit_times": [
+      39735,
+      6895082,
+      228725383,
+      355845593,
+      408344718
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]1010 C",
+       5
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -20159,6 +20658,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011011",
@@ -20317,6 +20817,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101111",
@@ -21763,6 +22264,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -21798,7 +22300,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(6 visits, 1 context)"
    ],
    "id": "67596",
    "cluster": "C33",
@@ -21928,6 +22431,33 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 6,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      172820,
+      1303233,
+      8119629,
+      40053615,
+      43330989
+     ],
+     "last_visit_times": [
+      49250,
+      172820,
+      1303233,
+      8119629,
+      40053615,
+      43330989
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]1001 B",
+       6
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -22309,6 +22839,7 @@
     },
     "pow2_frac": 0.021,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -22526,6 +23057,7 @@
       608
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -22710,6 +23242,7 @@
     },
     "pow2_frac": 0.217,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -22952,6 +23485,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -23169,6 +23703,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -23530,6 +24065,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -23555,7 +24091,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "72107",
    "cluster": "C36",
@@ -23690,6 +24227,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      5839644,
+      166846792
+     ],
+     "last_visit_times": [
+      39735,
+      5839644,
+      166846792
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1000[1]1010 E",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -23842,6 +24400,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -24060,6 +24619,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -24085,7 +24645,8 @@
     "partial-sweeps",
     "irregular",
     "irregular-dyn",
-    "power-of-two-exponents(nested-binary/fractal?)"
+    "power-of-two-exponents(nested-binary/fractal?)",
+    "rare-near-halt(37 visits, 2 contexts)"
    ],
    "id": "75625",
    "cluster": "C49",
@@ -24239,6 +24800,43 @@
     },
     "pow2_frac": 0.708,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 37,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      2,
+      29,
+      88,
+      112,
+      219,
+      243,
+      655,
+      761,
+      994,
+      1018,
+      3205,
+      7484
+     ],
+     "last_visit_times": [
+      54716544,
+      170112487,
+      520932767,
+      521018287,
+      521189352,
+      521189376
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "1110[0] C",
+       36
+      ],
+      [
+       "10[0] C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -24429,6 +25027,7 @@
     },
     "pow2_frac": 0.53,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -24749,6 +25348,7 @@
       1230
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -25028,6 +25628,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -25203,6 +25804,7 @@
     },
     "pow2_frac": 0.42,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "000001",
@@ -25392,6 +25994,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001110011111",
@@ -25568,6 +26171,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -25752,6 +26356,7 @@
     },
     "pow2_frac": 0.388,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -26017,6 +26622,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -26404,6 +27010,7 @@
       102
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -26650,6 +27257,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111111",
@@ -27061,6 +27669,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -27255,6 +27864,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -27280,7 +27890,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:16/3~"
+    "windowed-sweep-rule:16/3~",
+    "rare-near-halt(2 visits, 1 context)"
    ],
    "id": "95904",
    "cluster": "C41",
@@ -27411,6 +28022,25 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 2,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      390893439
+     ],
+     "last_visit_times": [
+      49250,
+      390893439
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0111[0]0100 E",
+       2
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -27654,6 +28284,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -27802,6 +28433,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -27833,6 +28465,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(15 visits, 4 contexts)",
     "counter-like"
    ],
    "id": "98225",
@@ -27951,6 +28584,47 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 15,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      71,
+      806,
+      22523,
+      22526,
+      22529,
+      22532,
+      2898505,
+      2898585,
+      2898588,
+      2898591,
+      2898594,
+      2898597
+     ],
+     "last_visit_times": [
+      2898591,
+      2898594,
+      2898597,
+      2898600,
+      2898603,
+      2898606
+     ],
+     "distinct_local_contexts": 4,
+     "top_contexts": [
+      [
+       "1111[0]1001 E",
+       8
+      ],
+      [
+       "1111[0] E",
+       4
+      ],
+      [
+       "1111[0]1 E",
+       2
+      ]
      ]
     },
     "block_classes": [
@@ -28104,6 +28778,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -28282,6 +28957,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00111",
@@ -28438,6 +29114,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101111011",
@@ -29690,6 +30367,7 @@
       384
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -33177,6 +33855,7 @@
     },
     "pow2_frac": 0.474,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001111111",
@@ -33432,6 +34111,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -33597,6 +34277,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101101111",
@@ -33786,6 +34467,7 @@
     },
     "pow2_frac": 0.208,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101010101",
@@ -33971,6 +34653,7 @@
     },
     "pow2_frac": 0.044,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -34150,6 +34833,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00110101",
@@ -34320,6 +35004,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -34577,6 +35262,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -34602,6 +35288,7 @@
     "rare-full-sweeps",
     "one-big-block",
     "irregular-dyn",
+    "rare-near-halt(6 visits, 3 contexts)",
     "counter-like"
    ],
    "id": "114206",
@@ -34722,6 +35409,41 @@
       3
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 6,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      9,
+      120,
+      1386,
+      1451,
+      4072067,
+      4072132
+     ],
+     "last_visit_times": [
+      9,
+      120,
+      1386,
+      1451,
+      4072067,
+      4072132
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1101[0] C",
+       3
+      ],
+      [
+       "1101[0]0000 C",
+       2
+      ],
+      [
+       "1101[0]1001 C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -34757,7 +35479,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "115768",
    "cluster": "C33",
@@ -34888,6 +35611,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      5841211,
+      166848681
+     ],
+     "last_visit_times": [
+      40900,
+      5841211,
+      166848681
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0111[0]0100 E",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -35092,6 +35836,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -35380,6 +36125,7 @@
       1224
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -35553,6 +36299,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0010101",
@@ -35871,6 +36618,7 @@
     },
     "pow2_frac": 0.145,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -36020,6 +36768,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -36336,6 +37085,7 @@
       1444
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -36366,6 +37116,7 @@
     "partial-sweeps",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(24 visits, 4 contexts)",
     "counter-like"
    ],
    "id": "125234",
@@ -36511,6 +37262,47 @@
       2,
       2,
       2
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 24,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      10,
+      24,
+      53,
+      93,
+      139,
+      186,
+      470,
+      806,
+      1011,
+      2185,
+      4891,
+      6238
+     ],
+     "last_visit_times": [
+      370888,
+      6393244,
+      11846225,
+      35021153,
+      196976871,
+      321692682
+     ],
+     "distinct_local_contexts": 4,
+     "top_contexts": [
+      [
+       "1101[1]11 C",
+       8
+      ],
+      [
+       "1111[1]11 C",
+       8
+      ],
+      [
+       "0101[1]11 C",
+       7
+      ]
      ]
     },
     "block_classes": [
@@ -36717,6 +37509,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -37013,6 +37806,7 @@
       1350
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -38686,6 +39480,7 @@
     },
     "pow2_frac": 0.429,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -38852,6 +39647,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -39009,6 +39805,47 @@
       2,
       2,
       2
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 58,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      38,
+      197,
+      285,
+      325,
+      1740,
+      2500,
+      2876,
+      3060,
+      3144,
+      3188,
+      18345,
+      26017
+     ],
+     "last_visit_times": [
+      15617027,
+      15617399,
+      15617579,
+      15617663,
+      15617699,
+      518727558
+     ],
+     "distinct_local_contexts": 7,
+     "top_contexts": [
+      [
+       "0011[0]0001 C",
+       47
+      ],
+      [
+       "0101[0]0001 C",
+       3
+      ],
+      [
+       "0001[0]0001 C",
+       2
+      ]
      ]
     },
     "block_classes": [
@@ -39241,6 +40078,7 @@
       401
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -39496,6 +40334,7 @@
       2024
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -39521,7 +40360,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(4 visits, 1 context)"
    ],
    "id": "132708",
    "cluster": "C36",
@@ -39651,6 +40491,29 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      38549907,
+      101921967,
+      210849252
+     ],
+     "last_visit_times": [
+      39735,
+      38549907,
+      101921967,
+      210849252
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]0110 D",
+       4
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -39914,6 +40777,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -39939,6 +40803,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(20 visits, 2 contexts)",
     "counter-like"
    ],
    "id": "134470",
@@ -40103,6 +40968,43 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 20,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      2,
+      41,
+      200,
+      547,
+      1626,
+      4155,
+      9774,
+      22799,
+      51896,
+      117593,
+      264840,
+      598031
+     ],
+     "last_visit_times": [
+      6827067,
+      15390396,
+      34672277,
+      78078076,
+      175749253,
+      395485246
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "0101[1]1 C",
+       19
+      ],
+      [
+       "[1]1 C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -40133,7 +41035,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(4 visits, 1 context)"
    ],
    "id": "136458",
    "cluster": "C33",
@@ -40263,6 +41166,29 @@
     },
     "pow2_frac": 0.286,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      483351,
+      301943643,
+      303718702
+     ],
+     "last_visit_times": [
+      40900,
+      483351,
+      301943643,
+      303718702
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0110[0]0100 E",
+       4
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -40437,6 +41363,7 @@
     },
     "pow2_frac": 0.062,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -40463,6 +41390,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(10 visits, 8 contexts)",
     "counter-like"
    ],
    "id": "139516",
@@ -40586,6 +41514,45 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 10,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      1,
+      40,
+      3494,
+      3535,
+      8264,
+      17752,
+      132154,
+      590832,
+      2425730,
+      153303848
+     ],
+     "last_visit_times": [
+      8264,
+      17752,
+      132154,
+      590832,
+      2425730,
+      153303848
+     ],
+     "distinct_local_contexts": 8,
+     "top_contexts": [
+      [
+       "0011[1]0010 B",
+       2
+      ],
+      [
+       "0011[0]1011 B",
+       2
+      ],
+      [
+       "1[0] B",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -40796,6 +41763,7 @@
       79
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -41001,6 +41969,7 @@
     },
     "pow2_frac": 0.182,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -41152,6 +42121,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -41331,6 +42301,7 @@
     },
     "pow2_frac": 0.116,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -41581,6 +42552,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -41786,6 +42758,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -41937,6 +42910,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -42205,6 +43179,7 @@
       1342
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -42480,6 +43455,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -42727,6 +43703,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -42872,6 +43849,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -42902,6 +43880,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(15 visits, 6 contexts)",
     "counter-like"
    ],
    "id": "155226",
@@ -43076,6 +44055,47 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 15,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      8,
+      10,
+      431,
+      433,
+      435,
+      437,
+      439,
+      441,
+      443,
+      445,
+      447,
+      449
+     ],
+     "last_visit_times": [
+      445,
+      447,
+      449,
+      451,
+      453,
+      455
+     ],
+     "distinct_local_contexts": 6,
+     "top_contexts": [
+      [
+       "1111[0]1010 E",
+       9
+      ],
+      [
+       "1111[1] E",
+       2
+      ],
+      [
+       "11[0]11 E",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -43740,6 +44760,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -43974,6 +44995,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -44265,6 +45287,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -44285,6 +45308,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(20 visits, 1 context)",
     "counter-like"
    ],
    "id": "160156",
@@ -44438,6 +45462,39 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 20,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      28,
+      145,
+      416,
+      1101,
+      2614,
+      6037,
+      13386,
+      30235,
+      69568,
+      157391,
+      356094,
+      799993
+     ],
+     "last_visit_times": [
+      9178350,
+      20654451,
+      46463288,
+      104533181,
+      235162504,
+      529078477
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[1]1 A",
+       20
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -44656,6 +45713,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -44880,6 +45938,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -44991,6 +46050,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": null,
     "dominant_block_class": null,
     "max_phases": null,
@@ -45191,6 +46251,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -48819,6 +49880,7 @@
     },
     "pow2_frac": 0.492,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -49063,6 +50125,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -49093,7 +50156,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(5 visits, 1 context)"
    ],
    "id": "170624",
    "cluster": "C36",
@@ -49228,6 +50292,31 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 5,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      84611,
+      7423097,
+      61170139,
+      83341006
+     ],
+     "last_visit_times": [
+      39735,
+      84611,
+      7423097,
+      61170139,
+      83341006
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1000[0]1010 A",
+       5
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -49412,6 +50501,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -49595,6 +50685,47 @@
     },
     "pow2_frac": 0.116,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 53413958,
+     "first_visit_times": [
+      3,
+      16,
+      67,
+      116,
+      253,
+      362,
+      540,
+      555,
+      592,
+      771,
+      1070,
+      1349
+     ],
+     "last_visit_times": [
+      52748909,
+      53408850,
+      53409649,
+      53411126,
+      53411957,
+      53413958
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "0111[1]1 D",
+       297
+      ],
+      [
+       "0011[1]1 D",
+       2
+      ],
+      [
+       "1[1]1 D",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -49831,6 +50962,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011111",
@@ -50047,6 +51179,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -50078,6 +51211,7 @@
     "zigzag-head(rev>0.3/step)",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(23 visits, 3 contexts)",
     "counter-like"
    ],
    "id": "179725",
@@ -50253,6 +51387,47 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 23,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      5989,
+      5994,
+      5999,
+      37387,
+      37392,
+      37397,
+      37402,
+      185505,
+      192571,
+      192576,
+      192581,
+      953516
+     ],
+     "last_visit_times": [
+      28246238,
+      28246243,
+      28246248,
+      135460709,
+      135460714,
+      135460719
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1000[0]1001 D",
+       8
+      ],
+      [
+       "1000[1]1001 D",
+       8
+      ],
+      [
+       "1000[0]1011 D",
+       7
+      ]
+     ]
+    },
     "block_classes": [
      [
       "011",
@@ -50472,6 +51647,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -51819,6 +52995,7 @@
     },
     "pow2_frac": 0.239,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -52042,6 +53219,7 @@
     },
     "pow2_frac": 0.2,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -52281,6 +53459,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0000001",
@@ -52452,6 +53631,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -53749,6 +54929,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011111111",
@@ -54255,6 +55436,7 @@
     },
     "pow2_frac": 0.081,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -54488,6 +55670,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -54744,6 +55927,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -55479,6 +56663,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -55678,6 +56863,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -55886,6 +57072,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -56060,6 +57247,7 @@
     },
     "pow2_frac": 0.116,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -56714,6 +57902,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001101",
@@ -56744,7 +57933,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "12989",
    "cluster": "C36",
@@ -56872,6 +58062,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      841214,
+      6436653
+     ],
+     "last_visit_times": [
+      39735,
+      841214,
+      6436653
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1001[0]1010 A",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -57016,6 +58227,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -57264,6 +58476,7 @@
       1341
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -57544,6 +58757,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -58138,6 +59352,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -58373,6 +59588,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -58559,6 +59775,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -59001,6 +60218,7 @@
     },
     "pow2_frac": 0.5,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -59275,6 +60493,7 @@
       1382
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -59464,6 +60683,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -59711,6 +60931,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -59895,6 +61116,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -59915,7 +61137,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "25702",
    "cluster": "C36",
@@ -60046,6 +61269,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      1019160,
+      7941550
+     ],
+     "last_visit_times": [
+      39735,
+      1019160,
+      7941550
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]0010 C",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -60284,6 +61528,7 @@
     },
     "pow2_frac": 0.083,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -60309,7 +61554,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "26817",
    "cluster": "C36",
@@ -60440,6 +61686,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      610716,
+      33152112
+     ],
+     "last_visit_times": [
+      39735,
+      610716,
+      33152112
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1000[0]1010 B",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -63672,6 +64939,7 @@
     },
     "pow2_frac": 0.5,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001111111",
@@ -63879,6 +65147,7 @@
     },
     "pow2_frac": 0.1,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -64026,6 +65295,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -64209,6 +65479,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101110111",
@@ -64399,6 +65670,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -64618,6 +65890,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -64769,6 +66042,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -65004,6 +66278,7 @@
     },
     "pow2_frac": 0.2,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -65345,6 +66620,7 @@
     },
     "pow2_frac": 0.188,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011111",
@@ -65935,6 +67211,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -66162,6 +67439,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -66311,6 +67589,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -66605,6 +67884,7 @@
     },
     "pow2_frac": 0.942,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -68381,6 +69661,7 @@
     },
     "pow2_frac": 0.328,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -68541,6 +69822,7 @@
     },
     "pow2_frac": 0.222,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -68714,6 +69996,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -69112,6 +70395,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -69252,6 +70536,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -69414,6 +70699,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00110101",
@@ -69604,6 +70890,7 @@
     },
     "pow2_frac": 0.75,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -69886,6 +71173,7 @@
       1944
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -70060,6 +71348,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101110111",
@@ -70284,6 +71573,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -70446,6 +71736,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -70631,6 +71922,7 @@
     },
     "pow2_frac": 0.607,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -70871,6 +72163,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -70896,7 +72189,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(2 visits, 1 context)"
    ],
    "id": "58579",
    "cluster": "C36",
@@ -71024,6 +72318,25 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 2,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      610822
+     ],
+     "last_visit_times": [
+      39735,
+      610822
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]1010 A",
+       2
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -71379,6 +72692,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -71530,6 +72844,7 @@
     },
     "pow2_frac": 0.111,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -71556,6 +72871,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(8 visits, 6 contexts)",
     "counter-like"
    ],
    "id": "60779",
@@ -71681,6 +72997,43 @@
       2,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 8,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      145,
+      585,
+      1052,
+      5065,
+      33126,
+      67828,
+      114533,
+      247867492
+     ],
+     "last_visit_times": [
+      1052,
+      5065,
+      33126,
+      67828,
+      114533,
+      247867492
+     ],
+     "distinct_local_contexts": 6,
+     "top_contexts": [
+      [
+       "0010[1]1100 A",
+       2
+      ],
+      [
+       "1010[1]1100 A",
+       2
+      ],
+      [
+       "[1]1100 A",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -71863,6 +73216,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -72051,6 +73405,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -72294,6 +73649,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -72541,6 +73897,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -72679,6 +74036,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -72704,7 +74062,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(4 visits, 1 context)"
    ],
    "id": "67635",
    "cluster": "C36",
@@ -72838,6 +74197,29 @@
     },
     "pow2_frac": 0.286,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      482024,
+      301941914,
+      303716971
+     ],
+     "last_visit_times": [
+      39735,
+      482024,
+      301941914,
+      303716971
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]1110 D",
+       4
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -73133,6 +74515,7 @@
       1318
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -73299,6 +74682,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -74808,6 +76192,7 @@
     },
     "pow2_frac": 0.222,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -74844,6 +76229,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(4 visits, 3 contexts)",
     "counter-like"
    ],
    "id": "70169",
@@ -74955,6 +76341,37 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      71,
+      719,
+      143617,
+      143792
+     ],
+     "last_visit_times": [
+      71,
+      719,
+      143617,
+      143792
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1101[0] C",
+       2
+      ],
+      [
+       "1101[0]1000 C",
+       1
+      ],
+      [
+       "1101[0]0000 C",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -75185,6 +76602,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -75368,6 +76786,7 @@
     },
     "pow2_frac": 0.977,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -75398,6 +76817,7 @@
     "partial-sweeps",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(49 visits, 13 contexts)",
     "counter-like"
    ],
    "id": "72232",
@@ -75524,6 +76944,47 @@
       7,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 49,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      5,
+      40,
+      51,
+      242,
+      254,
+      509,
+      513,
+      654,
+      658,
+      770,
+      2200,
+      2204
+     ],
+     "last_visit_times": [
+      27117381,
+      27117385,
+      27117473,
+      27118032,
+      448880522,
+      448880534
+     ],
+     "distinct_local_contexts": 13,
+     "top_contexts": [
+      [
+       "1110[1]1101 A",
+       18
+      ],
+      [
+       "0111[1]1101 A",
+       9
+      ],
+      [
+       "1110[1]1100 A",
+       6
+      ]
      ]
     },
     "block_classes": [
@@ -78623,6 +80084,7 @@
       504
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -78842,6 +80304,7 @@
       1076
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -79016,6 +80479,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -79172,6 +80636,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -79354,6 +80819,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -79528,6 +80994,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -79692,6 +81159,47 @@
       5,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 142,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      1,
+      94,
+      466,
+      880,
+      6796,
+      22117,
+      37741,
+      44102,
+      44117,
+      71050,
+      71073,
+      71110
+     ],
+     "last_visit_times": [
+      359041670,
+      359041685,
+      359041700,
+      359041711,
+      359044475,
+      359046708
+     ],
+     "distinct_local_contexts": 12,
+     "top_contexts": [
+      [
+       "0101[1]0100 B",
+       51
+      ],
+      [
+       "0101[1]0101 B",
+       32
+      ],
+      [
+       "0101[0]1001 B",
+       17
+      ]
      ]
     },
     "block_classes": [
@@ -79865,6 +81373,7 @@
     },
     "pow2_frac": 0.125,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -80156,6 +81665,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -80409,6 +81919,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -80626,6 +82137,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -80909,6 +82421,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -81088,6 +82601,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -81113,7 +82627,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(2 visits, 1 context)"
    ],
    "id": "93836",
    "cluster": "C36",
@@ -81241,6 +82756,25 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 2,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      610842
+     ],
+     "last_visit_times": [
+      39735,
+      610842
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]0010 E",
+       2
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -81391,6 +82925,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -81676,6 +83211,7 @@
       412
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -81940,6 +83476,7 @@
       1254
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -82182,6 +83719,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101",
@@ -82435,6 +83973,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -82761,6 +84300,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -83219,6 +84759,7 @@
     },
     "pow2_frac": 0.071,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -83507,6 +85048,7 @@
       1304
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -83527,7 +85069,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(4/3)"
+    "collatz-like(4/3)",
+    "rare-near-halt(10 visits, 2 contexts)"
    ],
    "id": "103424",
    "cluster": "C01",
@@ -83678,6 +85221,41 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 10,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      37,
+      227,
+      1431,
+      9563,
+      66754,
+      468795,
+      3315300,
+      23492738,
+      23503105,
+      166999737
+     ],
+     "last_visit_times": [
+      66754,
+      468795,
+      3315300,
+      23492738,
+      23503105,
+      166999737
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "[0]1111 E",
+       9
+      ],
+      [
+       "1010[1]1111 E",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -83829,6 +85407,7 @@
     },
     "pow2_frac": 0.111,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -83864,7 +85443,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(4/3)"
+    "collatz-like(4/3)",
+    "rare-near-halt(13 visits, 2 contexts)"
    ],
    "id": "104936",
    "cluster": "C01",
@@ -84003,6 +85583,43 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 13,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      16,
+      117,
+      702,
+      4060,
+      4187,
+      26408,
+      184312,
+      185223,
+      1309167,
+      9274171,
+      9280682,
+      65841735
+     ],
+     "last_visit_times": [
+      185223,
+      1309167,
+      9274171,
+      9280682,
+      65841735,
+      468136719
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "1111[0] D",
+       10
+      ],
+      [
+       "1111[1]0101 D",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -84591,6 +86208,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -84793,6 +86411,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -85009,6 +86628,43 @@
       1573
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 144626322,
+     "first_visit_times": [
+      107,
+      176,
+      691,
+      1233,
+      2079,
+      2544,
+      3530,
+      6757,
+      7648,
+      8725,
+      8770,
+      12122
+     ],
+     "last_visit_times": [
+      132320009,
+      133043378,
+      139922012,
+      140521607,
+      143166124,
+      144626322
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "1010[1]1111 B",
+       299
+      ],
+      [
+       "1010[1]1 B",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -85187,6 +86843,39 @@
     },
     "pow2_frac": 0.125,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 67730062,
+     "first_visit_times": [
+      4,
+      22,
+      79,
+      121,
+      204,
+      246,
+      435,
+      503,
+      695,
+      958,
+      1016,
+      1281
+     ],
+     "last_visit_times": [
+      67724155,
+      67728124,
+      67728166,
+      67728745,
+      67728787,
+      67730062
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1111[0] E",
+       300
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -85372,6 +87061,7 @@
     },
     "pow2_frac": 0.455,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001101",
@@ -85608,6 +87298,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -85823,6 +87514,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -86029,6 +87721,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -86176,6 +87869,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -86439,6 +88133,7 @@
     },
     "pow2_frac": 0.115,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -86459,6 +88154,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(19 visits, 1 context)",
     "counter-like"
    ],
    "id": "121010",
@@ -86646,6 +88342,39 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 19,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      28,
+      179,
+      596,
+      1535,
+      3814,
+      8739,
+      20676,
+      47319,
+      108080,
+      244259,
+      552484,
+      1244701
+     ],
+     "last_visit_times": [
+      6302347,
+      14191390,
+      31955511,
+      71914530,
+      161853305,
+      364157566
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[1]1 C",
+       19
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0",
@@ -86677,6 +88406,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(11 visits, 7 contexts)",
     "counter-like"
    ],
    "id": "122751",
@@ -86800,6 +88530,46 @@
       2,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 11,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      150,
+      284,
+      18778,
+      76078,
+      152486,
+      1069599,
+      2904566,
+      2904611,
+      9021074,
+      114227472,
+      297999451
+     ],
+     "last_visit_times": [
+      1069599,
+      2904566,
+      2904611,
+      9021074,
+      114227472,
+      297999451
+     ],
+     "distinct_local_contexts": 7,
+     "top_contexts": [
+      [
+       "0011[1]1010 A",
+       3
+      ],
+      [
+       "0011[1]0101 A",
+       3
+      ],
+      [
+       "0011[1]0100 A",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -87993,6 +89763,7 @@
     },
     "pow2_frac": 0.292,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -88155,6 +89926,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -88308,6 +90080,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101111011",
@@ -88498,6 +90271,7 @@
     },
     "pow2_frac": 0.521,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -88708,6 +90482,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -88873,6 +90648,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -89051,6 +90827,7 @@
     },
     "pow2_frac": 0.038,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -89497,6 +91274,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -89676,6 +91454,7 @@
     },
     "pow2_frac": 0.033,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -89884,6 +91663,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -90063,6 +91843,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -92078,6 +93859,7 @@
     },
     "pow2_frac": 0.387,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001111111",
@@ -92434,6 +94216,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -92697,6 +94480,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -93430,6 +95214,7 @@
     },
     "pow2_frac": 0.071,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -95304,6 +97089,7 @@
     },
     "pow2_frac": 0.101,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -95340,6 +97126,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(23 visits, 7 contexts)",
     "counter-like"
    ],
    "id": "140108",
@@ -95472,6 +97259,47 @@
       3,
       4,
       4
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 23,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      1,
+      162,
+      430,
+      975,
+      1055,
+      1058,
+      7049,
+      719402,
+      719935,
+      721343,
+      721346,
+      721349
+     ],
+     "last_visit_times": [
+      12253107,
+      12253110,
+      12253113,
+      12253116,
+      12253119,
+      12962688
+     ],
+     "distinct_local_contexts": 7,
+     "top_contexts": [
+      [
+       "1111[0]1001 B",
+       7
+      ],
+      [
+       "1111[0] B",
+       6
+      ],
+      [
+       "1111[0]0001 B",
+       3
+      ]
      ]
     },
     "block_classes": [
@@ -95740,6 +97568,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -95888,6 +97717,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101111011",
@@ -96054,6 +97884,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -96213,6 +98044,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -96487,6 +98319,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -96653,6 +98486,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -96804,6 +98638,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0101101111",
@@ -97050,6 +98885,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -97076,6 +98912,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(5 visits, 3 contexts)",
     "counter-like"
    ],
    "id": "152797",
@@ -97197,6 +99034,39 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 5,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      71,
+      322,
+      21561,
+      21593,
+      21705
+     ],
+     "last_visit_times": [
+      71,
+      322,
+      21561,
+      21593,
+      21705
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1111[0] C",
+       2
+      ],
+      [
+       "1111[0]0001 C",
+       2
+      ],
+      [
+       "1111[0]1001 C",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -97383,6 +99253,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -97548,6 +99419,47 @@
       2
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 116,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      66,
+      106,
+      265,
+      377,
+      477,
+      513,
+      2042,
+      2850,
+      3250,
+      3264,
+      3448,
+      3536
+     ],
+     "last_visit_times": [
+      199025833,
+      199025849,
+      199025989,
+      199026003,
+      199026103,
+      199026139
+     ],
+     "distinct_local_contexts": 6,
+     "top_contexts": [
+      [
+       "0011[0]0001 B",
+       76
+      ],
+      [
+       "1101[0]0001 B",
+       14
+      ],
+      [
+       "1100[0]0001 B",
+       13
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0",
@@ -97578,7 +99490,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(7 visits, 1 context)"
    ],
    "id": "156951",
    "cluster": "C36",
@@ -97712,6 +99625,34 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 7,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      84625,
+      185615,
+      5487412,
+      58560696,
+      58881554,
+      88991022
+     ],
+     "last_visit_times": [
+      84625,
+      185615,
+      5487412,
+      58560696,
+      58881554,
+      88991022
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]1010 B",
+       7
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -98015,6 +99956,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -98170,6 +100112,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -100045,6 +101988,7 @@
     },
     "pow2_frac": 0.369,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -100578,6 +102522,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -100783,6 +102728,7 @@
       1016
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -101025,6 +102971,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -101216,6 +103163,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -101469,6 +103417,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -103536,6 +105485,7 @@
     },
     "pow2_frac": 0.222,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001010101",
@@ -103724,6 +105674,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -103998,6 +105949,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -104182,6 +106134,7 @@
     },
     "pow2_frac": 0.488,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -104300,6 +106253,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": null,
     "dominant_block_class": null,
     "max_phases": null,
@@ -104479,6 +106433,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111111111",
@@ -104704,6 +106659,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -104820,6 +106776,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": null,
     "dominant_block_class": null,
     "max_phases": null,
@@ -104989,6 +106946,47 @@
     },
     "pow2_frac": 0.543,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 91,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      83,
+      227,
+      439,
+      883,
+      1591,
+      2979,
+      5087,
+      8535,
+      10834,
+      11531,
+      11894,
+      13690
+     ],
+     "last_visit_times": [
+      81494807,
+      118197559,
+      167308003,
+      236705335,
+      348267911,
+      514266455
+     ],
+     "distinct_local_contexts": 10,
+     "top_contexts": [
+      [
+       "1000[1]11 B",
+       48
+      ],
+      [
+       "1000[1]1110 B",
+       8
+      ],
+      [
+       "1000[1]0111 B",
+       7
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -105192,6 +107190,7 @@
     },
     "pow2_frac": 0.118,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -105371,6 +107370,7 @@
     },
     "pow2_frac": 0.375,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -105536,6 +107536,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -105743,6 +107744,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -105947,6 +107949,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -106219,6 +108222,7 @@
       1121
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -106379,6 +108383,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -106415,6 +108420,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(15 visits, 8 contexts)",
     "counter-like"
    ],
    "id": "9169",
@@ -106538,6 +108544,47 @@
       3,
       3,
       5
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 15,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      145,
+      512,
+      1370,
+      9988,
+      21071,
+      98522,
+      98618,
+      167317,
+      597291,
+      597312,
+      1393032,
+      1393093
+     ],
+     "last_visit_times": [
+      597312,
+      1393032,
+      1393093,
+      2000179,
+      13430958,
+      289978408
+     ],
+     "distinct_local_contexts": 8,
+     "top_contexts": [
+      [
+       "1010[1]0100 C",
+       5
+      ],
+      [
+       "0101[0]0100 C",
+       3
+      ],
+      [
+       "0010[1]0100 C",
+       2
+      ]
      ]
     },
     "block_classes": [
@@ -106719,6 +108766,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -106954,6 +109002,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -107198,6 +109247,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00111101",
@@ -107362,6 +109412,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011011",
@@ -108108,6 +110159,7 @@
     },
     "pow2_frac": 0.111,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -108384,6 +110436,47 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 156,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      27,
+      60,
+      76,
+      129,
+      200,
+      216,
+      366,
+      523,
+      539,
+      653,
+      1141,
+      1157
+     ],
+     "last_visit_times": [
+      147611210,
+      147611226,
+      226251875,
+      330509792,
+      330509808,
+      387196868
+     ],
+     "distinct_local_contexts": 5,
+     "top_contexts": [
+      [
+       "1101[1]0010 A",
+       96
+      ],
+      [
+       "101[1]0001 A",
+       47
+      ],
+      [
+       "101[1]0010 A",
+       11
+      ]
+     ]
+    },
     "block_classes": [
      [
       "011",
@@ -108409,7 +110502,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "few-counters",
-    "collatz-like(4/3)"
+    "collatz-like(4/3)",
+    "rare-near-halt(13 visits, 3 contexts)"
    ],
    "id": "17454",
    "cluster": "C01",
@@ -108565,6 +110659,47 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 13,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      1,
+      96,
+      109,
+      404,
+      2764,
+      19219,
+      131457,
+      132224,
+      931256,
+      6590084,
+      6595571,
+      46740300
+     ],
+     "last_visit_times": [
+      132224,
+      931256,
+      6590084,
+      6595571,
+      46740300,
+      332166745
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1111[0] B",
+       9
+      ],
+      [
+       "1111[1]0101 B",
+       3
+      ],
+      [
+       "1[0] B",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -108709,6 +110844,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -108927,6 +111063,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -109351,6 +111488,7 @@
       1
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -109376,7 +111514,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(4 visits, 2 contexts)"
    ],
    "id": "21561",
    "cluster": "C33",
@@ -109507,6 +111646,33 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      1,
+      49253,
+      5644086,
+      338646218
+     ],
+     "last_visit_times": [
+      1,
+      49253,
+      5644086,
+      338646218
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "0111[0]0100 B",
+       3
+      ],
+      [
+       "1[0] B",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -109667,6 +111833,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -109856,6 +112023,7 @@
     },
     "pow2_frac": 0.588,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -110046,6 +112214,7 @@
     },
     "pow2_frac": 0.548,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -110272,6 +112441,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "000101",
@@ -110456,6 +112626,7 @@
     },
     "pow2_frac": 0.095,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -110614,6 +112785,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -110851,6 +113023,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -111022,6 +113195,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -111667,6 +113841,7 @@
       631
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -111881,6 +114056,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -112166,6 +114342,7 @@
       6100
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -112409,6 +114586,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -112788,6 +114966,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -112959,6 +115138,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "000100110011",
@@ -113122,6 +115302,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001110011111",
@@ -113289,6 +115470,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -114017,6 +116199,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -114257,6 +116440,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -114500,6 +116684,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -114755,6 +116940,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -115202,6 +117388,7 @@
     },
     "pow2_frac": 0.269,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -115432,6 +117619,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -115462,7 +117650,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "45197",
    "cluster": "C33",
@@ -115592,6 +117781,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      18690485,
+      81278704
+     ],
+     "last_visit_times": [
+      49250,
+      18690485,
+      81278704
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0100[0]0100 A",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -115793,6 +118003,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -115978,6 +118189,7 @@
     },
     "pow2_frac": 0.512,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -116138,6 +118350,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -116364,6 +118577,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -116505,6 +118719,47 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 75,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      6,
+      70,
+      82,
+      181,
+      185,
+      320,
+      420,
+      424,
+      428,
+      432,
+      11458,
+      11462
+     ],
+     "last_visit_times": [
+      381957765,
+      381957769,
+      381957773,
+      381957777,
+      381957781,
+      381957785
+     ],
+     "distinct_local_contexts": 14,
+     "top_contexts": [
+      [
+       "1110[1]1101 B",
+       43
+      ],
+      [
+       "1000[1]1101 B",
+       4
+      ],
+      [
+       "0111[1]1101 B",
+       4
+      ]
      ]
     },
     "block_classes": [
@@ -116723,6 +118978,7 @@
       130
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -116929,6 +119185,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -117320,6 +119577,7 @@
     },
     "pow2_frac": 0.385,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -117479,6 +119737,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -118416,6 +120675,7 @@
     },
     "pow2_frac": 0.474,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -118593,6 +120853,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -119326,6 +121587,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -119701,6 +121963,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -119737,6 +122000,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(19 visits, 9 contexts)",
     "counter-like"
    ],
    "id": "61234",
@@ -119867,6 +122131,47 @@
       3
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 19,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      139,
+      1007,
+      3174,
+      7566,
+      20749,
+      53344,
+      92433,
+      92848,
+      170720,
+      171394,
+      340762,
+      340794
+     ],
+     "last_visit_times": [
+      631343,
+      631368,
+      52754455,
+      52754607,
+      115364375,
+      240683837
+     ],
+     "distinct_local_contexts": 9,
+     "top_contexts": [
+      [
+       "0100[1]0100 E",
+       4
+      ],
+      [
+       "1010[1]0100 E",
+       4
+      ],
+      [
+       "0101[1]0100 E",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -119893,6 +122198,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(13 visits, 9 contexts)",
     "counter-like"
    ],
    "id": "64715",
@@ -120018,6 +122324,47 @@
       2,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 13,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      145,
+      279,
+      1065,
+      3343,
+      3384,
+      8113,
+      17609,
+      3700588,
+      9320711,
+      9320767,
+      20382459,
+      43295235
+     ],
+     "last_visit_times": [
+      3700588,
+      9320711,
+      9320767,
+      20382459,
+      43295235,
+      79160467
+     ],
+     "distinct_local_contexts": 9,
+     "top_contexts": [
+      [
+       "1010[1]1100 E",
+       3
+      ],
+      [
+       "0101[0]1100 E",
+       2
+      ],
+      [
+       "0101[1]1100 E",
+       2
+      ]
      ]
     },
     "block_classes": [
@@ -120208,6 +122555,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -120561,6 +122909,7 @@
       3681
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -120597,6 +122946,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(18 visits, 9 contexts)",
     "counter-like"
    ],
    "id": "66280",
@@ -120718,6 +123068,47 @@
       3
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 18,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      139,
+      1009,
+      3178,
+      7572,
+      20757,
+      53354,
+      92445,
+      92862,
+      170726,
+      321064,
+      321098,
+      587241
+     ],
+     "last_visit_times": [
+      587268,
+      20189243,
+      20189301,
+      58840981,
+      58841145,
+      173166341
+     ],
+     "distinct_local_contexts": 9,
+     "top_contexts": [
+      [
+       "0100[1]0100 B",
+       5
+      ],
+      [
+       "1010[1]0100 B",
+       4
+      ],
+      [
+       "0010[1]0100 B",
+       2
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -120739,6 +123130,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(4 visits, 3 contexts)",
     "counter-like"
    ],
    "id": "67116",
@@ -120857,6 +123249,37 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      71,
+      2268,
+      2336,
+      2822070
+     ],
+     "last_visit_times": [
+      71,
+      2268,
+      2336,
+      2822070
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1111[0]0000 C",
+       2
+      ],
+      [
+       "1011[0]0 C",
+       1
+      ],
+      [
+       "1111[0]0 C",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -121788,6 +124211,7 @@
     },
     "pow2_frac": 0.224,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -122061,6 +124485,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -122875,6 +125300,7 @@
     },
     "pow2_frac": 0.282,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -123140,6 +125566,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -123170,7 +125597,8 @@
     "partial-sweeps",
     "zigzag-head(rev>0.3/step)",
     "irregular",
-    "irregular-dyn"
+    "irregular-dyn",
+    "rare-near-halt(17 visits, 4 contexts)"
    ],
    "id": "70273",
    "cluster": "C19",
@@ -123290,6 +125718,47 @@
       6,
       6,
       6
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 17,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      24568,
+      31730,
+      60390,
+      175066,
+      480234,
+      481118,
+      488277,
+      488702,
+      492274,
+      506598,
+      563930,
+      793330
+     ],
+     "last_visit_times": [
+      793330,
+      1710822,
+      5380826,
+      20060878,
+      78781134,
+      313662146
+     ],
+     "distinct_local_contexts": 4,
+     "top_contexts": [
+      [
+       "[0]0111 B",
+       13
+      ],
+      [
+       "0100[0]0111 B",
+       2
+      ],
+      [
+       "0000[0]0111 B",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -123460,6 +125929,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00000000101",
@@ -123634,6 +126104,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011111",
@@ -123936,6 +126407,7 @@
       1290
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -124107,6 +126579,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -124332,6 +126805,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0000001",
@@ -124525,6 +126999,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -124794,6 +127269,43 @@
       1282
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 272802006,
+     "first_visit_times": [
+      44,
+      80,
+      531,
+      1340,
+      3015,
+      5042,
+      5732,
+      6293,
+      7562,
+      11278,
+      25569,
+      28284
+     ],
+     "last_visit_times": [
+      259927654,
+      267237814,
+      268384231,
+      271511526,
+      271638615,
+      272802006
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "1001[0]1111 B",
+       299
+      ],
+      [
+       "1001[0]11 B",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -124819,7 +127331,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(4 visits, 1 context)"
    ],
    "id": "79009",
    "cluster": "C33",
@@ -124949,6 +127462,29 @@
     },
     "pow2_frac": 0.286,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      483349,
+      301943639,
+      303718696
+     ],
+     "last_visit_times": [
+      40900,
+      483349,
+      301943639,
+      303718696
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0111[0]0100 B",
+       4
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -125626,6 +128162,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -125789,6 +128326,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -126190,6 +128728,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -126405,6 +128944,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -126575,6 +129115,7 @@
     },
     "pow2_frac": 0.154,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011111",
@@ -126750,6 +129291,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011111",
@@ -126973,6 +129515,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -127290,6 +129833,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -127310,7 +129854,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "94115",
    "cluster": "C33",
@@ -127438,6 +129983,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      34570394,
+      125838894
+     ],
+     "last_visit_times": [
+      40900,
+      34570394,
+      125838894
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0100[0]0100 A",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -127463,7 +130029,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "95740",
    "cluster": "C33",
@@ -127593,6 +130160,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      612041,
+      33153677
+     ],
+     "last_visit_times": [
+      40900,
+      612041,
+      33153677
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0001 E",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -127975,6 +130563,7 @@
     },
     "pow2_frac": 0.148,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -128000,7 +130589,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:16/3~"
+    "windowed-sweep-rule:16/3~",
+    "rare-near-halt(2 visits, 1 context)"
    ],
    "id": "97237",
    "cluster": "C41",
@@ -128131,6 +130721,25 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 2,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      390893441
+     ],
+     "last_visit_times": [
+      49250,
+      390893441
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0110[0]0100 C",
+       2
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -128497,6 +131106,7 @@
       1385
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -128763,6 +131373,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -128943,6 +131554,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001110011111",
@@ -129161,6 +131773,7 @@
       1131
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -129353,6 +131966,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -129581,6 +132195,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -130046,6 +132661,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101011",
@@ -131316,6 +133932,7 @@
       649
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -131513,6 +134130,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -131793,6 +134411,7 @@
       1
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -132171,6 +134790,7 @@
     },
     "pow2_frac": 0.176,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -132322,6 +134942,47 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 75,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      7,
+      71,
+      83,
+      182,
+      186,
+      321,
+      421,
+      425,
+      429,
+      433,
+      11459,
+      11463
+     ],
+     "last_visit_times": [
+      381957766,
+      381957770,
+      381957774,
+      381957778,
+      381957782,
+      381957786
+     ],
+     "distinct_local_contexts": 9,
+     "top_contexts": [
+      [
+       "0111[0]1110 D",
+       43
+      ],
+      [
+       "1100[0]1110 D",
+       7
+      ],
+      [
+       "1011[1]1110 D",
+       6
+      ]
      ]
     },
     "block_classes": [
@@ -132603,6 +135264,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -132762,6 +135424,47 @@
       2
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 232,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      7,
+      17,
+      34,
+      90,
+      93,
+      96,
+      146,
+      149,
+      152,
+      155,
+      158,
+      190
+     ],
+     "last_visit_times": [
+      25500184,
+      25500266,
+      25500512,
+      25500536,
+      25500680,
+      25500758
+     ],
+     "distinct_local_contexts": 24,
+     "top_contexts": [
+      [
+       "1010[0]1100 A",
+       86
+      ],
+      [
+       "0010[1]1011 A",
+       46
+      ],
+      [
+       "1010[0]0011 A",
+       28
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -132797,7 +135500,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:16/3~"
+    "windowed-sweep-rule:16/3~",
+    "rare-near-halt(2 visits, 1 context)"
    ],
    "id": "114464",
    "cluster": "C41",
@@ -132926,6 +135630,25 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 2,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      612153
+     ],
+     "last_visit_times": [
+      40900,
+      612153
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[1]0001 A",
+       2
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -133094,6 +135817,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -133283,6 +136007,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -133476,6 +136201,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -133656,6 +136382,7 @@
     },
     "pow2_frac": 0.533,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -135791,6 +138518,7 @@
     },
     "pow2_frac": 0.553,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -136209,6 +138937,7 @@
     },
     "pow2_frac": 0.718,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -136393,6 +139122,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -136560,6 +139290,7 @@
       4096
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -136783,6 +139514,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -137082,6 +139814,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101",
@@ -137249,6 +139982,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -140618,6 +143352,7 @@
     },
     "pow2_frac": 0.426,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001111111",
@@ -140790,6 +143525,7 @@
       1
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01111",
@@ -141034,6 +143770,47 @@
       2
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 144,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      4,
+      16,
+      19,
+      29,
+      46,
+      103,
+      110,
+      160,
+      213,
+      216,
+      219,
+      337
+     ],
+     "last_visit_times": [
+      11969797,
+      229365024,
+      229365048,
+      449374022,
+      449374029,
+      449374056
+     ],
+     "distinct_local_contexts": 23,
+     "top_contexts": [
+      [
+       "0011[0]0101 E",
+       66
+      ],
+      [
+       "1100[0]0101 E",
+       19
+      ],
+      [
+       "1011[0]0101 E",
+       16
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -141191,6 +143968,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -141476,6 +144254,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -141506,7 +144285,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "134083",
    "cluster": "C33",
@@ -141632,6 +144412,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      5644097,
+      338646243
+     ],
+     "last_visit_times": [
+      49250,
+      5644097,
+      338646243
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0110[0]0100 E",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -141821,6 +144622,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -143010,6 +145812,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -143289,6 +146092,7 @@
       1126
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -143465,6 +146269,7 @@
     },
     "pow2_frac": 0.555,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -143829,6 +146634,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -144214,6 +147020,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -144394,6 +147201,39 @@
     },
     "pow2_frac": 0.566,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 51,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      8,
+      49,
+      73,
+      163,
+      282,
+      306,
+      794,
+      1027,
+      1051,
+      3667,
+      3893,
+      4368
+     ],
+     "last_visit_times": [
+      170661529,
+      170661553,
+      522867991,
+      522953977,
+      523125972,
+      523125996
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "[0]0111 A",
+       51
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -144637,6 +147477,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -146215,6 +149056,7 @@
     },
     "pow2_frac": 0.571,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -146448,6 +149290,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -146618,6 +149461,7 @@
     },
     "pow2_frac": 0.154,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011111",
@@ -146821,6 +149665,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -147072,6 +149917,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -147292,6 +150138,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -147969,6 +150816,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -148154,6 +151002,7 @@
     },
     "pow2_frac": 0.571,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -148304,6 +151153,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -149048,6 +151898,7 @@
     },
     "pow2_frac": 0.231,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -149083,7 +151934,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(4 visits, 1 context)"
    ],
    "id": "159639",
    "cluster": "C36",
@@ -149217,6 +152069,29 @@
     },
     "pow2_frac": 0.286,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      482026,
+      301941918,
+      303716977
+     ],
+     "last_visit_times": [
+      39735,
+      482026,
+      301941918,
+      303716977
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]0110 B",
+       4
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -149467,6 +152342,7 @@
       590
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -149624,6 +152500,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -150845,6 +153722,7 @@
     },
     "pow2_frac": 0.119,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -151407,6 +154285,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "000001",
@@ -152120,6 +154999,7 @@
     },
     "pow2_frac": 0.64,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -152260,6 +155140,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -152492,6 +155373,7 @@
       1750
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -152522,7 +155404,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(5 visits, 1 context)"
    ],
    "id": "172498",
    "cluster": "C33",
@@ -152652,6 +155535,31 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 5,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      217985,
+      5427052,
+      6101524,
+      39210922
+     ],
+     "last_visit_times": [
+      49250,
+      217985,
+      5427052,
+      6101524,
+      39210922
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0100 D",
+       5
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -152677,7 +155585,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(5 visits, 1 context)"
    ],
    "id": "173562",
    "cluster": "C33",
@@ -152807,6 +155716,31 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 5,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      85776,
+      7424582,
+      61171704,
+      83342651
+     ],
+     "last_visit_times": [
+      40900,
+      85776,
+      7424582,
+      61171704,
+      83342651
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0001 D",
+       5
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -153398,6 +156332,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -153561,6 +156496,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -155435,6 +158371,7 @@
     },
     "pow2_frac": 0.101,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -155619,6 +158556,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -155763,6 +158701,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -155944,6 +158883,7 @@
     },
     "pow2_frac": 0.176,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111111",
@@ -156366,6 +159306,7 @@
     },
     "pow2_frac": 0.059,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -156637,6 +159578,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -156794,6 +159736,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -157092,6 +160035,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -157128,7 +160072,8 @@
     "irregular",
     "irregular-dyn",
     "power-of-two-exponents(nested-binary/fractal?)",
-    "nested-repetition"
+    "nested-repetition",
+    "rare-near-halt(45 visits, 1 context)"
    ],
    "id": "7085",
    "cluster": "C49",
@@ -157282,6 +160227,39 @@
     },
     "pow2_frac": 0.601,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 45,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      6,
+      22,
+      79,
+      103,
+      211,
+      350,
+      374,
+      870,
+      990,
+      1253,
+      1277,
+      3752
+     ],
+     "last_visit_times": [
+      128409422,
+      128495079,
+      128495103,
+      417756727,
+      417910032,
+      417910056
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "[0]0111 F",
+       45
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -157471,6 +160449,7 @@
     },
     "pow2_frac": 0.531,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -157957,6 +160936,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -158218,6 +161198,7 @@
       911
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -158404,6 +161385,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -158553,6 +161535,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -158707,6 +161690,7 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -158958,6 +161942,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -159155,6 +162140,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -159330,6 +162316,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -159500,6 +162487,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -159662,6 +162650,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010110110111",
@@ -159697,7 +162686,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "19849",
    "cluster": "C33",
@@ -159828,6 +162818,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      3777100,
+      308077502
+     ],
+     "last_visit_times": [
+      49250,
+      3777100,
+      308077502
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0001 C",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -159858,6 +162869,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(20 visits, 2 contexts)",
     "counter-like"
    ],
    "id": "21328",
@@ -160022,6 +163034,43 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 20,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      1,
+      18,
+      127,
+      470,
+      1301,
+      3030,
+      7371,
+      16948,
+      38515,
+      86040,
+      193771,
+      440984
+     ],
+     "last_visit_times": [
+      5089417,
+      11454794,
+      25776911,
+      57987826,
+      130483241,
+      293597990
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "1[1]1010 B",
+       19
+      ],
+      [
+       "1[0] B",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0",
@@ -160190,6 +163239,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -160352,6 +163402,47 @@
       2,
       2,
       2
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 200,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      9,
+      25,
+      28,
+      45,
+      48,
+      51,
+      54,
+      81,
+      84,
+      87,
+      90,
+      93
+     ],
+     "last_visit_times": [
+      3785920,
+      3786038,
+      3786116,
+      3786156,
+      126402729,
+      126402753
+     ],
+     "distinct_local_contexts": 25,
+     "top_contexts": [
+      [
+       "1010[0]1100 B",
+       78
+      ],
+      [
+       "1010[0]0011 B",
+       45
+      ],
+      [
+       "1010[0]1101 B",
+       17
+      ]
      ]
     },
     "block_classes": [
@@ -160519,6 +163610,7 @@
     },
     "pow2_frac": 0.214,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111111111",
@@ -160678,6 +163770,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -160880,6 +163973,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -161088,6 +164182,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -161380,6 +164475,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -161541,6 +164637,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -161726,6 +164823,7 @@
     },
     "pow2_frac": 0.237,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -161879,6 +164977,47 @@
       2,
       2,
       2
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 97,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      43,
+      156,
+      220,
+      234,
+      425,
+      561,
+      685,
+      699,
+      735,
+      1936,
+      2768,
+      3552
+     ],
+     "last_visit_times": [
+      96221226,
+      96221622,
+      96221802,
+      96221886,
+      96221922,
+      96222302
+     ],
+     "distinct_local_contexts": 8,
+     "top_contexts": [
+      [
+       "1000[0]1100 B",
+       66
+      ],
+      [
+       "1000[0]0011 B",
+       8
+      ],
+      [
+       "1000[0]1011 B",
+       8
+      ]
      ]
     },
     "block_classes": [
@@ -162070,6 +165209,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -162245,6 +165385,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -162456,6 +165597,7 @@
       3816
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -162491,7 +165633,8 @@
     "rare-full-sweeps",
     "zigzag-head(rev>0.3/step)",
     "many-irregular-exponents",
-    "collatz-like(3/2)"
+    "collatz-like(3/2)",
+    "rare-near-halt(20 visits, 1 context)"
    ],
    "id": "34517",
    "cluster": "C02",
@@ -162931,6 +166074,39 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 20,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      15,
+      464,
+      1862,
+      54282,
+      83193,
+      93974,
+      130768,
+      150731,
+      156185,
+      157739,
+      160967,
+      170409
+     ],
+     "last_visit_times": [
+      226878438,
+      232170312,
+      261997712,
+      275937958,
+      294388370,
+      304376808
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1[1]0111 D",
+       20
+      ]
+     ]
+    },
     "block_classes": [
      [
       "011111",
@@ -163198,6 +166374,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -163468,6 +166645,7 @@
       1101
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -163869,6 +167047,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -164002,6 +167181,47 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 53,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      20,
+      32,
+      66,
+      142,
+      146,
+      150,
+      279,
+      283,
+      442,
+      1424,
+      1436,
+      2783
+     ],
+     "last_visit_times": [
+      108280988,
+      108280992,
+      108280996,
+      108281000,
+      108281004,
+      108281008
+     ],
+     "distinct_local_contexts": 8,
+     "top_contexts": [
+      [
+       "0111[0]1110 B",
+       28
+      ],
+      [
+       "1100[0]1110 B",
+       6
+      ],
+      [
+       "1111[0]1110 B",
+       6
+      ]
      ]
     },
     "block_classes": [
@@ -164234,6 +167454,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -164458,6 +167679,7 @@
       276
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -164963,6 +168185,47 @@
       1813
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 13535606,
+     "first_visit_times": [
+      2,
+      30,
+      85,
+      192,
+      511,
+      616,
+      999,
+      1234,
+      1869,
+      3576,
+      3735,
+      4408
+     ],
+     "last_visit_times": [
+      12988911,
+      13104510,
+      13229055,
+      13327644,
+      13434353,
+      13535606
+     ],
+     "distinct_local_contexts": 7,
+     "top_contexts": [
+      [
+       "1111[1]0011 C",
+       293
+      ],
+      [
+       "1111[1]11 C",
+       2
+      ],
+      [
+       "11[0] C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -165137,6 +168400,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -165423,6 +168687,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -165622,6 +168887,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -165818,6 +169084,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -166006,6 +169273,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -166155,6 +169423,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -166311,6 +169580,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -166499,6 +169769,7 @@
     },
     "pow2_frac": 0.071,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -166682,6 +169953,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -166858,6 +170130,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -167043,6 +170316,7 @@
     },
     "pow2_frac": 0.535,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -167261,6 +170535,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011",
@@ -167481,6 +170756,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -167512,7 +170788,8 @@
     "irregular",
     "irregular-dyn",
     "power-of-two-exponents(nested-binary/fractal?)",
-    "nested-repetition"
+    "nested-repetition",
+    "rare-near-halt(39 visits, 1 context)"
    ],
    "id": "58953",
    "cluster": "C49",
@@ -167666,6 +170943,39 @@
     },
     "pow2_frac": 0.673,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 39,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      4,
+      22,
+      79,
+      103,
+      391,
+      473,
+      660,
+      684,
+      1527,
+      3501,
+      3721,
+      4651
+     ],
+     "last_visit_times": [
+      60701133,
+      60730293,
+      60788638,
+      60788662,
+      186270349,
+      186270373
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1110[0] E",
+       39
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -167701,7 +171011,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(7 visits, 1 context)"
    ],
    "id": "59893",
    "cluster": "C36",
@@ -167835,6 +171146,34 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 7,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      84623,
+      185611,
+      5487406,
+      58560688,
+      58881544,
+      88991010
+     ],
+     "last_visit_times": [
+      84623,
+      185611,
+      5487406,
+      58560688,
+      58881544,
+      88991010
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "1000[0]1010 E",
+       7
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -167990,6 +171329,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -168179,6 +171519,7 @@
     },
     "pow2_frac": 0.2,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010101011011",
@@ -168215,6 +171556,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "multiplicative",
+    "rare-near-halt(19 visits, 7 contexts)",
     "counter-like"
    ],
    "id": "65140",
@@ -168374,6 +171716,47 @@
       3
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 19,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      71,
+      500,
+      842,
+      1533,
+      1994,
+      2069,
+      2240,
+      2242,
+      2469712,
+      2480969,
+      2526015,
+      2886456
+     ],
+     "last_visit_times": [
+      8238330,
+      8238496,
+      8239190,
+      8244815,
+      8289912,
+      8289914
+     ],
+     "distinct_local_contexts": 7,
+     "top_contexts": [
+      [
+       "1111[0] A",
+       6
+      ],
+      [
+       "1111[0]1001 A",
+       5
+      ],
+      [
+       "1111[0]1000 A",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0",
@@ -168528,6 +171911,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01010111",
@@ -168696,6 +172080,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -169950,6 +173335,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011111111",
@@ -171914,6 +175300,7 @@
     },
     "pow2_frac": 0.441,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -172240,6 +175627,7 @@
     },
     "pow2_frac": 0.062,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -172542,6 +175930,7 @@
       1159
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -172778,6 +176167,7 @@
       1727
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -172808,7 +176198,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(7 visits, 1 context)"
    ],
    "id": "69987",
    "cluster": "C33",
@@ -172939,6 +176330,34 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 7,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      85790,
+      186780,
+      5488817,
+      58562181,
+      58883039,
+      88992587
+     ],
+     "last_visit_times": [
+      85790,
+      186780,
+      5488817,
+      58562181,
+      58883039,
+      88992587
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0100 E",
+       7
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -173108,6 +176527,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -173386,6 +176806,7 @@
       1166
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -173565,6 +176986,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -175006,6 +178428,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -175152,6 +178575,7 @@
     },
     "pow2_frac": 0.333,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -175418,6 +178842,7 @@
     },
     "pow2_frac": 0.011,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -175619,6 +179044,7 @@
       3809
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -175803,6 +179229,43 @@
     },
     "pow2_frac": 0.143,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 68762084,
+     "first_visit_times": [
+      2,
+      16,
+      70,
+      116,
+      195,
+      323,
+      435,
+      683,
+      747,
+      887,
+      1235,
+      1566
+     ],
+     "last_visit_times": [
+      53444134,
+      53444176,
+      53446057,
+      53446099,
+      68762042,
+      68762084
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "1111[0] C",
+       299
+      ],
+      [
+       "11[0] C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "01",
@@ -176113,6 +179576,7 @@
     },
     "pow2_frac": 0.125,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -176143,6 +179607,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(20 visits, 2 contexts)",
     "counter-like"
    ],
    "id": "82614",
@@ -176307,6 +179772,43 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 20,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      1,
+      28,
+      163,
+      478,
+      1501,
+      3946,
+      9441,
+      22278,
+      51095,
+      116372,
+      262991,
+      595238
+     ],
+     "last_visit_times": [
+      6817554,
+      15376103,
+      34650812,
+      78045851,
+      175700888,
+      395412673
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "0111[0] B",
+       19
+      ],
+      [
+       "1[0] B",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0",
@@ -176474,6 +179976,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -176628,6 +180131,7 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -177083,6 +180587,7 @@
     },
     "pow2_frac": 0.069,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -177272,6 +180777,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101",
@@ -177556,6 +181062,7 @@
       486
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -179006,6 +182513,7 @@
     },
     "pow2_frac": 0.247,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -179041,6 +182549,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(20 visits, 2 contexts)",
     "counter-like"
    ],
    "id": "92948",
@@ -179228,6 +182737,43 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 20,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      2,
+      33,
+      138,
+      519,
+      1406,
+      3605,
+      8414,
+      20171,
+      46546,
+      106903,
+      242478,
+      549795
+     ],
+     "last_visit_times": [
+      6293202,
+      14177657,
+      31934894,
+      71883589,
+      161806876,
+      364087909
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "0111[0] C",
+       19
+      ],
+      [
+       "11[0] C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -179258,7 +182804,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(4 visits, 1 context)"
    ],
    "id": "95020",
    "cluster": "C33",
@@ -179388,6 +182935,29 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      38551392,
+      101923612,
+      210851137
+     ],
+     "last_visit_times": [
+      40900,
+      38551392,
+      101923612,
+      210851137
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0110[0]0100 B",
+       4
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -181399,6 +184969,7 @@
     },
     "pow2_frac": 0.656,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -181615,6 +185186,7 @@
     },
     "pow2_frac": 0.25,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00110101",
@@ -181640,7 +185212,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(5 visits, 1 context)"
    ],
    "id": "97302",
    "cluster": "C33",
@@ -181765,6 +185338,31 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 5,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      6896647,
+      228727108,
+      355847318,
+      408346603
+     ],
+     "last_visit_times": [
+      40900,
+      6896647,
+      228727108,
+      355847318,
+      408346603
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0100 A",
+       5
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -181911,6 +185509,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -182089,6 +185688,7 @@
     },
     "pow2_frac": 0.476,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01011111",
@@ -182124,7 +185724,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "99697",
    "cluster": "C33",
@@ -182255,6 +185856,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      3808590,
+      308402142
+     ],
+     "last_visit_times": [
+      49250,
+      3808590,
+      308402142
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[0]0001 B",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -182465,6 +186087,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -183662,6 +187285,7 @@
       631
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "001",
@@ -183838,6 +187462,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -184096,6 +187721,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -184408,6 +188034,7 @@
       939
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -184660,6 +188287,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -184986,6 +188614,7 @@
     },
     "pow2_frac": 0.038,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -185211,6 +188840,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -185468,6 +189098,7 @@
       1231
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -185737,6 +189368,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -185762,7 +189394,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "coarse-sweep-rule:x4"
+    "coarse-sweep-rule:x4",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "114051",
    "cluster": "C36",
@@ -185897,6 +189530,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      39735,
+      5839646,
+      166846796
+     ],
+     "last_visit_times": [
+      39735,
+      5839646,
+      166846796
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0010[0]1110 B",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -185923,6 +189577,7 @@
     "zigzag-head(rev>0.3/step)",
     "irregular",
     "irregular-dyn",
+    "rare-near-halt(4 visits, 3 contexts)",
     "counter-like"
    ],
    "id": "114477",
@@ -186029,6 +189684,37 @@
       3,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 4,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      71,
+      717,
+      143613,
+      143786
+     ],
+     "last_visit_times": [
+      71,
+      717,
+      143613,
+      143786
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1100[0] B",
+       2
+      ],
+      [
+       "1100[0]1000 B",
+       1
+      ],
+      [
+       "1100[0]0000 B",
+       1
+      ]
      ]
     },
     "block_classes": [
@@ -186356,6 +190042,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -188137,6 +191824,7 @@
     },
     "pow2_frac": 0.231,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -188172,6 +191860,7 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
+    "rare-near-halt(21 visits, 2 contexts)",
     "counter-like"
    ],
    "id": "119593",
@@ -188363,6 +192052,43 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 21,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      2,
+      23,
+      96,
+      279,
+      662,
+      1653,
+      4012,
+      9053,
+      21170,
+      48081,
+      109246,
+      246029
+     ],
+     "last_visit_times": [
+      6311481,
+      14205112,
+      31976117,
+      71945460,
+      161899723,
+      364227212
+     ],
+     "distinct_local_contexts": 2,
+     "top_contexts": [
+      [
+       "0101[1]1 C",
+       20
+      ],
+      [
+       "[1]1 C",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0",
@@ -189116,6 +192842,7 @@
     },
     "pow2_frac": 0.029,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -189273,6 +193000,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0001",
@@ -190817,6 +194545,7 @@
     },
     "pow2_frac": 0.056,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101010101",
@@ -191036,6 +194765,7 @@
       3
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -191588,6 +195318,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -191898,6 +195629,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -192077,6 +195809,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00101",
@@ -192383,6 +196116,7 @@
       1290
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -192571,6 +196305,7 @@
     },
     "pow2_frac": 0.22,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -192856,6 +196591,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -193089,6 +196825,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -193215,6 +196952,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -193378,6 +197116,47 @@
       2,
       3,
       3
+     ]
+    },
+    "near_halt": {
+     "visits_to_halting_state": 55,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      89,
+      259,
+      454,
+      651,
+      1030,
+      2281,
+      2506,
+      4937,
+      7084,
+      8817,
+      9280,
+      18969
+     ],
+     "last_visit_times": [
+      120944029,
+      120944190,
+      304613857,
+      304614528,
+      304614660,
+      304614804
+     ],
+     "distinct_local_contexts": 9,
+     "top_contexts": [
+      [
+       "0101[1]1101 A",
+       19
+      ],
+      [
+       "1101[1]1101 A",
+       12
+      ],
+      [
+       "0101[1]1100 A",
+       7
+      ]
      ]
     },
     "block_classes": [
@@ -193663,6 +197442,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -193980,6 +197760,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "010111",
@@ -194242,6 +198023,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -194431,6 +198213,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -194621,6 +198404,7 @@
     },
     "pow2_frac": 0.514,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -194842,6 +198626,7 @@
     },
     "pow2_frac": 0.091,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -195017,6 +198802,7 @@
     },
     "pow2_frac": 0.577,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -195237,6 +199023,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -195399,6 +199186,7 @@
     },
     "pow2_frac": null,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -195589,6 +199377,7 @@
       39
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "00111",
@@ -195777,6 +199566,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -195995,6 +199785,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "0111",
@@ -196170,6 +199961,7 @@
     },
     "pow2_frac": 0.75,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "00011101",
@@ -196359,6 +200151,7 @@
     },
     "pow2_frac": 1.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -196523,6 +200316,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -196791,6 +200585,7 @@
     },
     "pow2_frac": 0.118,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -198542,6 +202337,7 @@
     },
     "pow2_frac": 0.161,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -198787,6 +202583,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011111",
@@ -199022,6 +202819,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -199216,6 +203014,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -199426,6 +203225,7 @@
       4
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -199583,6 +203383,7 @@
       5
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -199613,7 +203414,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(7 visits, 1 context)"
    ],
    "id": "164766",
    "cluster": "C33",
@@ -199744,6 +203546,34 @@
     },
     "pow2_frac": 0.167,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 7,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      40900,
+      85790,
+      186780,
+      5488817,
+      58562181,
+      58883039,
+      88992587
+     ],
+     "last_visit_times": [
+      85790,
+      186780,
+      5488817,
+      58562181,
+      58883039,
+      88992587
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[1]1001 D",
+       7
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -200053,6 +203883,7 @@
       1295
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0011",
@@ -200264,6 +204095,47 @@
       1537
      ]
     },
+    "near_halt": {
+     "visits_to_halting_state": 300,
+     "within_steps": 92389974,
+     "first_visit_times": [
+      70,
+      232,
+      349,
+      492,
+      507,
+      2633,
+      3779,
+      4382,
+      5095,
+      6078,
+      6119,
+      6761
+     ],
+     "last_visit_times": [
+      89953746,
+      89954867,
+      90345965,
+      90346604,
+      91282212,
+      92389974
+     ],
+     "distinct_local_contexts": 3,
+     "top_contexts": [
+      [
+       "1111[1]0101 D",
+       297
+      ],
+      [
+       "111[1]0101 D",
+       2
+      ],
+      [
+       "1[1]0101 D",
+       1
+      ]
+     ]
+    },
     "block_classes": [
      [
       "1",
@@ -200289,7 +204161,8 @@
     "partial-sweeps",
     "many-irregular-exponents",
     "irregular-dyn",
-    "windowed-sweep-rule:8/3~"
+    "windowed-sweep-rule:8/3~",
+    "rare-near-halt(3 visits, 1 context)"
    ],
    "id": "168729",
    "cluster": "C33",
@@ -200419,6 +204292,27 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": {
+     "visits_to_halting_state": 3,
+     "within_steps": 536870912,
+     "first_visit_times": [
+      49250,
+      18690471,
+      81278676
+     ],
+     "last_visit_times": [
+      49250,
+      18690471,
+      81278676
+     ],
+     "distinct_local_contexts": 1,
+     "top_contexts": [
+      [
+       "0101[1]0001 D",
+       3
+      ]
+     ]
+    },
     "block_classes": [
      [
       "0001",
@@ -200646,6 +204540,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "1",
@@ -200819,6 +204714,7 @@
     },
     "pow2_frac": 0.473,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -200993,6 +204889,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "0",
@@ -201264,6 +205161,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -201456,6 +205354,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -201655,6 +205554,7 @@
     },
     "pow2_frac": 0.0,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "011",
@@ -201859,6 +205759,7 @@
       2
      ]
     },
+    "near_halt": null,
     "block_classes": [
      [
       "01",
@@ -202568,6 +206469,7 @@
     },
     "pow2_frac": 0.2,
     "burst_time_ratio": null,
+    "near_halt": null,
     "block_classes": [
      [
       "000100101",
