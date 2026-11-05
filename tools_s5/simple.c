@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 static unsigned char*tape; 
-int main(int argc,char**argv){
+int main(int argc,char**argv){ setvbuf(stdout,NULL,_IOLBF,0);
   const char*m=argv[1]; long long steps=atoll(argv[2]); int K=atoi(argv[3]); char side=argc>4?argv[4][0]:'B';
   int W[6][2],D[6][2],N[6][2]; int ns=(strlen(m)+1)/7;
   for(int s=0;s<ns;s++)for(int r=0;r<2;r++){const char*p=m+s*7+r*3;

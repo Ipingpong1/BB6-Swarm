@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-int main(int argc,char**argv){
+int main(int argc,char**argv){ setvbuf(stdout,NULL,_IOLBF,0);
   const char*m=argv[1]; long long steps=atoll(argv[2]); long long every=atoll(argv[3]);
   char side=argc>4?argv[4][0]:'B';
   int W[6][2],D[6][2],N[6][2]; int ns=(strlen(m)+1)/7;

@@ -55,6 +55,12 @@ class CheckError(Exception):
         m = super().__str__()
         return m if len(m) < 600 else m[:300] + ' ... ' + m[-250:]
 
+class Unmatched(CheckError):
+    """edge mode: an edge configuration was reached that matches no family"""
+    def __init__(self, cfg, bounds, src):
+        super().__init__('edge configuration %r (bounds %r) reached from family %s matches no family' % (cfg, bounds, src))
+        self.cfg, self.bounds, self.src = cfg, bounds, src
+
 class NeedSplit(Exception):
     def __init__(self, expr):
         self.expr = expr
@@ -522,8 +528,8 @@ class Lemma:
     def __init__(self, name, d):
         self.name = name
         self.bounds = {v: int(b) for v, b in d.get('vars', {}).items()}
-        self.lhs = parse_config(d['lhs'])
-        self.rhs = parse_config(d['rhs'])
+        self.lhs = parse_config(d['lhs']).canon(self.bounds)
+        self.rhs = parse_config(d['rhs']).canon(self.bounds)
         self.induction = d.get('induction')  # variable name or None
         self.uses = d.get('uses', [])
         self.proven = False
@@ -668,7 +674,8 @@ def check(cert):
         print('lemma %-12s PROVEN%s' % (name, ' (by induction on %s)' % lemmas[name].induction if lemmas[name].induction else ''))
     fams = {}
     for name, d in cert['families'].items():
-        fams[name] = (parse_config(d['config']), {v: int(b) for v, b in d.get('vars', {}).items()}, d.get('uses', []))
+        fb = {v: int(b) for v, b in d.get('vars', {}).items()}
+        fams[name] = (parse_config(d['config']).canon(fb), fb, d.get('uses', []))
         cfg = fams[name][0]
         if not (cfg.Lc and cfg.Rc): raise CheckError('family %s must be a full tape ($ ... $)' % name)
     # base case
@@ -683,11 +690,16 @@ def check(cert):
     for name, (pat, pb, uses) in fams.items():
         for u in uses:
             if not lemmas[u].proven: raise CheckError('family %s uses unproven lemma %s' % (name, u))
+        edge_mode = cert.get('goal_mode', 'any') == 'edge'
         def goal_fn(cfg, bnds, pos, extra):
             if not pos: return None
+            at_edge = (cfg.head == '>' and not cfg.R and cfg.Rc) or (cfg.head == '<' and not cfg.L and cfg.Lc)
+            if edge_mode and not at_edge: return None
             for n2, (p2, b2, _) in fams.items():
                 m = match_config(p2, b2, cfg, bnds)
                 if m: return (n2, m[0])
+            if edge_mode:
+                raise Unmatched(cfg.copy(), dict(bnds), name)
             return None
         def lem_list(bn, ex, uses=uses):
             return [(lemmas[u], None) for u in uses]
