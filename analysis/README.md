@@ -11,6 +11,9 @@ Regenerate with the pipeline in `tools_s1/README.md`.
 | `dynamics.md` | Every machine with a dominant sweep-level transfer rule (Collatz-like / multiplicative / divisive / conservative): rule, shape, fitted macro map, side-counter drift, reading. |
 | `macro_fits.jsonl` | Raw per-machine macro-step map fits (`tools_s1/macro_fit.py`). |
 | `collatz_robustness.json` | Transfer ratio for every F1 machine measured with tracing started at 2^22 and at 2^26. |
+| `near_halt.jsonl` | For the 103 machines that enter their halting state <= 1000 times in 2^28 steps: every visit (time, local tape context) up to 2^29 steps. |
+| `core_groups.json` | Groups of machines that agree on all frequently used transitions (differ only in rarely used ones). |
+| `kmeans_check.md` | Unsupervised cross-check of the families. |
 | `deep_dives.md` | Machine-specific long runs (e.g. 155226 countdown + refill), and validation on known Cryptids. |
 | `cluster_hypotheses.json` | Hand-written hypothesis texts used by the report (keyed by `growth|side|structure`). |
 

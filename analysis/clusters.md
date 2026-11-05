@@ -218,6 +218,33 @@ Cluster key = `family | growth | side | structure` (`*` = merged because the sub
 | S41 | 2 | F3-log-counter ×2 | `27281` `149024` |
 | S42 | 2 | F2-exponential-counter ×2 | `33818` `162010` |
 
+## Core-equivalent groups
+
+Machines that agree on every transition used more than 1000 times in 2^28 steps (rarely used transitions masked): their long-run behaviour is driven by the same core table; members differ only in rarely used transitions (typically the halting state's other transition). 20 groups, 84 machines. A proof for the core plus a check of the rare excursions would settle a whole group.
+
+| size | families | members |
+|---|---|---|
+| 14 | F7-list-of-counters ×14 | `65180` `72107` `132708` `170624` `12989` `25702` `26817` `58579` `67635` `93836` `156951` `159639` `59893` `114051` |
+| 13 | F7-list-of-counters ×13 | `9129` `25839` `115768` `136458` `79009` `94115` `95740` `114464` `173562` `69987` `95020` `97302` `164766` |
+| 12 | F7-list-of-counters ×12 | `13768` `18495` `59221` `67596` `95904` `45197` `97237` `134083` `172498` `19849` `99697` `168729` |
+| 6 | F3-log-counter ×5, F2-exponential-counter ×1 | `98225` `70169` `152797` `67116` `65140` `114477` |
+| 4 | F3-log-counter ×4 | `2327` `60779` `9169` `64715` |
+| 3 | F3-log-counter ×3 | `23933` `85227` `128126` |
+| 3 | F3-log-counter ×3 | `43701` `61234` `66280` |
+| 3 | F6-bouncer-like ×2, F7-list-of-counters ×1 | `44840` `37843` `14847` |
+| 3 | F2-exponential-counter ×3 | `54407` `86275` `95984` |
+| 3 | F2-exponential-counter ×2, F6-bouncer-like ×1 | `93459` `157647` `84927` |
+| 2 | F3-log-counter ×2 | `37401` `113824` |
+| 2 | F3-log-counter ×2 | `53104` `114206` |
+| 2 | F7-list-of-counters ×2 | `73071` `50378` |
+| 2 | F5-cubic-multicounter ×2 | `113619` `35167` |
+| 2 | F5-cubic-multicounter ×2 | `140043` `52677` |
+| 2 | F2-exponential-counter ×2 | `160156` `121010` |
+| 2 | F3-log-counter ×2 | `149024` `27281` |
+| 2 | F3-log-counter ×2 | `51101` `111363` |
+| 2 | F2-exponential-counter ×1, F3-log-counter ×1 | `150065` `163183` |
+| 2 | F3-log-counter ×2 | `22262` `29824` |
+
 ## Behavioural duplicate groups
 
 Machines with identical width trajectory and identical final tape statistics (likely the same behaviour on the reachable part of the table; one proof may cover the group):

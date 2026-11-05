@@ -577,6 +577,22 @@ def main():
             L.append("| S%02d | %d | %s | %s |" % (i + 1, len(g), ", ".join("%s ×%d" % kv for kv in fams.most_common()),
                                                " ".join("`%s`" % feats[m]["id"] for m in sorted(g, key=lambda m: idx.get(m, 0)))))
         L.append("")
+    try:
+        cg = json.load(open(adir + "/core_groups.json"))
+    except FileNotFoundError:
+        cg = None
+    if cg:
+        id2m = {f["id"]: m for m, f in feats.items()}
+        L.append("## Core-equivalent groups\n")
+        L.append("Machines that agree on every transition used more than 1000 times in 2^28 steps (rarely used transitions masked): "
+                 "their long-run behaviour is driven by the same core table; members differ only in rarely used transitions "
+                 "(typically the halting state's other transition). %d groups, %d machines. A proof for the core plus a check of the "
+                 "rare excursions would settle a whole group.\n" % (len(cg["groups"]), sum(len(g) for g in cg["groups"])))
+        L.append("| size | families | members |\n|---|---|---|")
+        for g in cg["groups"]:
+            fams = collections.Counter(feats[id2m[i]]["family"] for i in g if i in id2m)
+            L.append("| %d | %s | %s |" % (len(g), ", ".join("%s ×%d" % kv for kv in fams.most_common()), " ".join("`%s`" % i for i in g)))
+        L.append("")
     if dup_groups:
         L.append("## Behavioural duplicate groups\n")
         L.append("Machines with identical width trajectory and identical final tape statistics (likely the same "
