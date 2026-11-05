@@ -9,20 +9,20 @@ def digits(n):
 
 def work(args):
     mid, tmstr, k, off, tl, certdir = args
-    t0 = time.time()
+    t0 = time.process_time()
     try:
         tm = accel.parse_tm(tmstr)
         sim = accel.sim_from_direct(tm, k, off, 20000)
         series = []
         chunk = 10.0
-        while time.time() - t0 < tl and sim.status == 'RUNNING':
-            sim.run(time_limit=min(chunk, tl - (time.time() - t0)))
+        while time.process_time() - t0 < tl and sim.status == 'RUNNING':
+            sim.run(time_limit=min(chunk, tl - (time.process_time() - t0)))
             blocks = sim.left[1:] + sim.right[1:]
             small = [b[1] for b in blocks if b[1] < 1000]
-            series.append((round(time.time() - t0), sim.loops, digits(sim.steps), len(blocks), len(small), sum(small)))
+            series.append((round(time.process_time() - t0), sim.loops, digits(sim.steps), len(blocks), len(small), sum(small)))
         out = dict(id=mid, tm=tmstr, k=k, off=off, status=sim.status, steps_digits=digits(sim.steps),
                    loops=sim.loops, rules=len(sim.rule_list), maxlevel=max([r.level for r in sim.rule_list], default=0),
-                   series=series, tape=sim.tape_str(40)[:1500], time=round(time.time() - t0))
+                   series=series, tape=sim.tape_str(40)[:1500], time=round(time.process_time() - t0))
         out['top_rules'] = [r.describe(sim.mac)[:600] + ' uses %d' % r.uses for r in sorted(sim.rule_list, key=lambda r: -r.uses)[:10]]
         out['grules'] = [r.describe(sim.mac)[:800] + ' uses %d' % r.uses for r in sim.rule_list if getattr(r, 'general', False)]
         if sim.status != 'RUNNING':

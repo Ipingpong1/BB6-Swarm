@@ -454,6 +454,7 @@ class Sim:
         self.gfails = {}
         self.general = True
         self.gen_time = 0.0
+        self.run_elapsed = 0.0
         self._modfail = None
         self.rule_list = []
         self.past = {}
@@ -837,7 +838,8 @@ class Sim:
 
     # ---- main loop
     def run(self, max_loops=10**12, time_limit=10.0, max_steps=None):
-        t0 = time.time()
+        t0 = time.process_time()
+        run_base = self.run_elapsed   # CPU time used by earlier run() calls
         check = 0
         hl = []; hr = []
         hbase = self.loops
@@ -896,15 +898,15 @@ class Sim:
                         pc[0] = loops; pc[2] = cl; pc[3] = cr; pc[4] = dv
                         if self.general and rule is None and g is None and dv is not None and old is not None and old != dv and len(old) == len(dv):
                             gk = (r, key, delta)
-                            if self.gfails.get(gk, 0) < 2 and self.gen_time < 0.15 * (time.time() - t0) + 0.3:
+                            if self.gfails.get(gk, 0) < 2 and self.gen_time < 0.15 * (run_base + time.process_time() - t0) + 0.3:
                                 i0 = t0l - hbase
                                 if i0 >= 0:
                                     dl = nl - min(hl[i0:]) + 1
                                     dr = nr - min(hr[i0:]) + 1
                                     if not ((dl > r and nl > r) or (dr > r and nr > r)):
-                                        tg = time.time()
+                                        tg = time.process_time()
                                         g = self.prove_general(r, key, delta)
-                                        self.gen_time += time.time() - tg
+                                        self.gen_time += time.process_time() - tg
                                         check += 500
                                         if g is not None:
                                             past.clear()
@@ -947,13 +949,14 @@ class Sim:
             check += 1
             if check >= 2000:
                 check = 0
-                if time.time() - t0 > time_limit: break
+                if time.process_time() - t0 > time_limit: break
                 if self.loops > max_loops: break
                 if max_steps is not None and self.steps > max_steps: break
                 if len(past) > 200000 or len(hl) > 400000:
                     past.clear()
                     hl = []; hr = []
                     hbase = self.loops
+        self.run_elapsed += time.process_time() - t0
         return self.status
 
     # ---- proving
