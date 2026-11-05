@@ -234,3 +234,6 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   on all residue classes at a small modulus; the best (82614, 92948, 101586, 105737) resolve all but ~2 classes by
   mod 16, the remaining classes need deeper binary digits. So no NOHALT machine is a finite-case-analysis target;
   all need digit induction.
+- Census caveat found: 106698 was labelled NOHALT (5e6-step cap), but in its family `<C (010)^N 0 1` odd N -> N+3
+  exactly while even N run long and **N=22 HALTS after 9.6e6 steps** -> HALTSET (Collatz-like). Re-checking all NOHALT
+  machines' top family with a 1e8-step cap (N<=40), `tools_s3/recheck_nohalt.py`.
