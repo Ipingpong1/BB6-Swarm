@@ -92,3 +92,8 @@ invariant learned from linear/regular templates contains halting configurations.
 Collatz-like even when s1 labels them otherwise: 87254 and 70028 (labelled bouncer-like /
 conservative) have witnesses; 8002 has none and is judged Collatz-like only from its phase structure
 (c -> 3c+2 phases with a remainder), which is weaker evidence.
+
+### TNG pass 2 (larger settings, partial; stopped to give CPU to the ASC big-budget rerun)
+25 of the 200 F3/F6/F8 machines, settings (K,n,M) in (6,2,1), (3,4,1), (4,2,4), (3,3,6), (6,3,1),
+(4,3,12), (4,4,1), (8,3,1): **0 closed**. Every setting ends "halting word in learned language",
+except 10 attempts where the DFA exceeded 60000 states ("dfa too big", all with M=6/12).
