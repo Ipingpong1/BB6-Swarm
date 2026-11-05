@@ -98,3 +98,10 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
 - NONHALT path: small random 4-state machines where the prover reports INF_RULE: 8/8 certificates
   verified by check_cert.py (translated cyclers / growing counters with all diffs >= 0).
 - Checker tamper tests: 3/3 rejected.
+
+### Pass 1 over all 608 holdouts (code as of ~06:28; race block sizes 1.5 s each, 10 s main run)
+- **0 HALT, 0 NONHALT (INF) out of 608.** Summary: `analysis/s4_pass1_summary.jsonl`.
+- Steps reached (decimal digits): <=9: 349, 10-11: 120, 12-30: 46, 31-100: 10, 101-1000: 31, >1000: 52.
+  So ~57% of the holdouts are NOT accelerated at all by this method (irregular tapes, nothing for the
+  local-window prover to generalise); for them direct simulation is just as good.
+- 139 machines reaching >= 1e12 steps were re-run deeper with the current code (see deep runs below).
