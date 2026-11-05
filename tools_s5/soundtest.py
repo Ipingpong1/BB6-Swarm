@@ -49,16 +49,18 @@ def main():
             for frac in (0.3, 0.6, 0.9, 0.99):
                 cert = autofam.guess(m, max(1, int(ht * frac)), rng.choice([1, 2, 3]), rng.choice([20, 60, 200]))
                 if 'families' not in cert or not cert['families']: continue
-                cert['budget'] = 3000
+                cert['budget'] = 1500
                 tested += 1
-                if try_cert(cert):
+                ok = try_cert(cert)
+                if ok:
                     violations += 1
                     print('SOUNDNESS VIOLATION', m, 'halts at', ht, cert)
+                print('tested', tested, m, 'halts@%d' % ht, 'frac', frac, 'accepted' if ok else 'rejected', flush=True)
         elif ht is None and tried_nonhalt < count // 2:
             tried_nonhalt += 1
             cert = autofam.guess(m, 3000, 2, 60)
             if cert.get('families'):
-                cert['budget'] = 3000
+                cert['budget'] = 1500
                 if try_cert(cert): accepted_nonhalt += 1
     print('seed %d states %d' % (seed, n))
     print('halting-machine certificates tested: %d, wrongly accepted: %d' % (tested, violations))

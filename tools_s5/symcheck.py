@@ -426,8 +426,8 @@ def try_chain(cfg, ctx):
 # ----------------------------------------------------------------------------- matching
 def match_side(pat, cur, sigma, ctx_bounds, rev):
     """Match pattern side `pat` (ordered from the head outward) against current side `cur`
-    (same order).  Pattern exponents are of the form v+c (single variable, coefficient 1) or
-    constant (concrete).  Yields (sigma, rest_of_cur) for each way of matching.  `cur` items may
+    (same order).  Pattern exponents are affine in the pattern variables (solved left to right,
+    at most one new unknown per token, exact division) or constant (concrete).  Yields (sigma, rest_of_cur) for each way of matching.  `cur` items may
     be split (peeled) when the pattern needs concrete symbols and the current exponent is
     provably >= 1."""
     if not pat:
@@ -447,32 +447,59 @@ def match_side(pat, cur, sigma, ctx_bounds, rev):
             newcur = [(ch, Lin(1)) for ch in word_from_head] + [(cw, ce - 1)] + cur[1:]
             yield from match_side(pat, newcur, sigma, ctx_bounds, rev)
         return
-    # symbolic pattern token (pw, pe): pe = v + c
-    if len(pe.k) != 1 or list(pe.k.values())[0] != 1:
-        raise CheckError('pattern exponent %r must be var+const' % pe)
-    v = list(pe.k)[0]
-    c = pe.c
+    # symbolic pattern token (pw, pe), pe affine in pattern variables.  After substituting the
+    # already-solved variables at most one unknown may remain; it is solved exactly (division
+    # must be exact as an affine expression), otherwise this token cannot be matched.
+    unknown = [x for x in pe.vars() if x not in sigma]
+    if len(unknown) > 1:
+        return
     w_dir = pw[::-1] if rev else pw
     # enumerate consumption prefixes: list of (count Lin, rest)
     options = []
     count = Lin(0)
     rest = list(cur)
     options.append((count, list(rest)))
+    target = pe.subst(sigma) if not unknown else None
     while True:
         if rest and not is_concrete(rest[0]) and rest[0][0] == pw:
+            # partial consumption: if the required count is already known and this token provably
+            # holds at least the remaining amount, split it:  (w)^e = (w)^need (w)^(e-need)
+            if target is not None:
+                need = target - count
+                if ge(need, 0, ctx_bounds) and ge(rest[0][1] - need, 0, ctx_bounds) and not (rest[0][1] - need).is_const():
+                    options.append((target, [(pw, rest[0][1] - need)] + rest[1:]))
             count = count + rest[0][1]; rest = rest[1:]
             options.append((count, list(rest)))
             continue
         L = len(pw)
-        if len(rest) >= L and all(is_concrete(x) for x in rest[:L]) and ''.join(x[0] for x in rest[:L]) == w_dir:
-            count = count + 1; rest = rest[L:]
+        # assemble one copy of the word from the head side; a symbolic token met on the way is
+        # peeled (w)^e = w (w)^(e-1) when e >= 1 is provable (sound identity rewrite)
+        tmp = list(rest); got = ''
+        while len(got) < L and tmp:
+            if is_concrete(tmp[0]):
+                got += tmp[0][0]; tmp = tmp[1:]
+            elif ge(tmp[0][1], 1, ctx_bounds) and len(got) > 0:
+                cw, ce = tmp[0]
+                tmp = [(ch, Lin(1)) for ch in (cw[::-1] if rev else cw)] + [(cw, ce - 1)] + tmp[1:]
+            else:
+                break
+        if got == w_dir:
+            count = count + 1; rest = tmp
             options.append((count, list(rest)))
             continue
         break
     for count, rest in reversed(options):
-        val = count - c
-        if v in sigma:
-            if sigma[v] != val: continue
+        if not unknown:
+            if pe.subst(sigma) != count: continue
+            yield from match_side(pat[1:], rest, sigma, ctx_bounds, rev)
+            continue
+        v = unknown[0]
+        a = pe.k[v]
+        known = Lin(pe.c, {x: y for x, y in pe.k.items() if x != v}).subst(sigma)
+        num = count - known
+        if a <= 0 or num.c % a or any(y % a for y in num.k.values()):
+            continue
+        val = Lin(num.c // a, {x: y // a for x, y in num.k.items()})
         s2 = dict(sigma); s2[v] = val
         yield from match_side(pat[1:], rest, s2, ctx_bounds, rev)
 def reorient(cfg, head, bounds):
@@ -552,15 +579,170 @@ def try_lemmas(cfg, ctx):
             if not ge(limit - 1 - sigma[iv], 0, ctx.bounds):
                 continue
         rhs = lem.rhs.copy().subst(sigma)
+        newL, newR = restL + rhs.L, rhs.R + restR
+        before = cfg.copy().canon(ctx.bounds)
+        after = Config(newL, cfg.Lc, rhs.state, rhs.head, newR, cfg.Rc).canon(ctx.bounds)
+        if after == before:
+            continue      # a zero-step instance (e.g. an induction base) would loop forever
         log('    apply lemma %s with %s' % (lem.name, {k: repr(v) for k, v in sigma.items()}))
-        cfg.L = restL + rhs.L
-        cfg.R = rhs.R + restR
-        cfg.state, cfg.head = rhs.state, rhs.head
+        cfg.L, cfg.R, cfg.state, cfg.head = after.L, after.R, after.state, after.head
         if lem.positive: ctx.positive = True
         return True
     return False
 
+# ----------------------------------------------------------------------------- acceleration
+# Optional (certificate option "accelerate": true).  During symbolic execution, if the current
+# configuration has the same *shape* as an earlier one in the same branch and every exponent
+# coordinate changed by an integer constant d_i, the checker
+#   (1) builds P(y): the current configuration with each changed coordinate replaced by a fresh
+#       variable y_i (bound b_i = provable minimum of the current value, and b_i >= -d_i if d_i < 0;
+#       all other variables keep the current branch bounds),
+#   (2) PROVES the rule  P(y) ==> P(y + d)  (>= 1 step) for all such y by the same symbolic
+#       execution (case splits allowed; every branch must reach exactly P(y+d)),
+#   (3) if some d_i < 0: applies the rule t times in one go, t = min_i (floor((z_i - b_i)/|d_i|)+1)
+#       over decreasing coordinates (z = current values, b = rule bounds), which is valid by
+#       induction on the number of applications (before each application all decreasing
+#       coordinates are still >= b_i, increasing ones only grew).  The floor is computed exactly:
+#       if the residue of z_i - b_i mod |d_i| is not determined, the checker case-splits a
+#       variable v into v = q u + r (r = 0..q-1), which covers all values of v.  The minimum must
+#       be provable (otherwise no acceleration).
+#       if no d_i < 0: the rule applies forever, i.e. the machine provably never halts from here;
+#       the branch is closed with result 'INFINITE'.
+ACCEL = {'on': False, 'depth': 0, 'maxdepth': 2, 'fresh': 0, 'rule_splits': 6, 'rule_budget': 1500}
+
+class NeedResidue(Exception):
+    def __init__(self, var, q):
+        self.var, self.q = var, q
+
+def compress_word(s, maxblk=4):
+    out = []; i = 0
+    while i < len(s):
+        best = (1, 1, s[i])
+        for L in range(1, maxblk + 1):
+            blk = s[i:i+L]
+            if len(blk) < L: break
+            c = 1
+            while s[i + c*L: i + (c+1)*L] == blk: c += 1
+            if c >= 2 and c * L > best[0]: best = (c * L, c, blk)
+        cov, c, blk = best
+        out.append((blk, c)); i += cov
+    return out
+
+def side_tokens(items, maxblk=4):
+    """side items -> list of (word, int | Lin): concrete runs re-blocked greedily"""
+    out = []; buf = ''
+    for w, e in items:
+        if is_concrete((w, e)):
+            buf += w
+        else:
+            if buf: out.extend(compress_word(buf, maxblk)); buf = ''
+            out.append((w, e))
+    if buf: out.extend(compress_word(buf, maxblk))
+    return out
+
+def shape_of(cfg):
+    tL = side_tokens(cfg.L); tR = side_tokens(cfg.R)
+    isc = lambda e: (not isinstance(e, int)) or e >= 2
+    key = (cfg.state, cfg.head, cfg.Lc, cfg.Rc,
+           tuple((w, 'E' if isc(e) else e) for w, e in tL), tuple((w, 'E' if isc(e) else e) for w, e in tR))
+    exps = [(e if not isinstance(e, int) else Lin(e)) for w, e in tL + tR if isc(e)]
+    return key, tL, tR, exps
+
+def build_from_tokens(cfg, tL, tR, newexp):
+    """newexp: list (same order as shape_of exps) of Lin; returns Config"""
+    it = iter(newexp)
+    isc = lambda e: (not isinstance(e, int)) or e >= 2
+    def side(toks):
+        out = []
+        for w, e in toks:
+            if isc(e): out.append((w, next(it)))
+            else:
+                for _ in range(e):
+                    for ch in w: out.append((ch, Lin(1)))
+        return out
+    L = side(tL); R = side(tR)
+    return Config(L, cfg.Lc, cfg.state, cfg.head, R, cfg.Rc)
+
+def floor_div(e, q, bounds):
+    """exact floor(e/q) for e provably >= 0, or raise NeedResidue"""
+    if q == 1: return e
+    bad = [v for v, x in e.k.items() if x % q]
+    if bad:
+        raise NeedResidue(sorted(bad)[0], q)
+    r = e.c % q
+    return Lin((e.c - r) // q, {v: x // q for v, x in e.k.items()})
+
+def try_accelerate(cfg, bnds, seen, failed, ctx, lemmas_fn, budget, ex=None):
+    """returns ('ACCEL', newcfg) | ('INFINITE', None) | None ; may raise NeedResidue"""
+    key, tL, tR, exps = shape_of(cfg)
+    if key in failed: return None
+    prev = seen.get(key)
+    seen[key] = exps
+    if prev is None or len(prev) != len(exps): return None
+    d = [e - p for e, p in zip(exps, prev)]
+    if not all(x.is_const() for x in d): return None
+    d = [x.c for x in d]
+    if not any(d): return None
+    if ACCEL['depth'] >= ACCEL['maxdepth']: return None
+    # (1) rule pattern
+    ys = []
+    rb = dict(bnds)
+    pat = []
+    for i, (e, di) in enumerate(zip(exps, d)):
+        if di == 0:
+            pat.append(e); ys.append(None)
+        else:
+            ACCEL['fresh'] += 1
+            y = '_y%d' % ACCEL['fresh']
+            # rule bound: the provable minimum of the current value (so the rule applies here),
+            # but at least |d_i| for decreasing coordinates
+            m = e.c + sum(x * bnds[v] for v, x in e.k.items()) if all(x >= 0 for x in e.k.values()) else None
+            if m is None: return None
+            ys.append(y); rb[y] = max(m, -di if di < 0 else 0)
+            pat.append(Lin.var(y))
+    P = build_from_tokens(cfg, tL, tR, pat).canon(rb)
+    Pd = build_from_tokens(cfg, tL, tR, [p + di for p, di in zip(pat, d)]).canon(rb)
+    # (2) prove the rule
+    def goal_fn(c, bn, pos, ex):
+        g = ex.goal.copy().canon(bn)
+        return c == g and ('pos' if pos else 'zero')
+    ACCEL['depth'] += 1
+    try:
+        res = run_symbolic_extra(ctx.T, P, rb, goal_fn, lemmas_fn, min(budget, ACCEL['rule_budget']), Extra(Pd, ex.limit if ex is not None else None), ACCEL['rule_splits'])
+        ok = all(g == 'pos' for _, g in res)
+    except CheckError:
+        ok = False
+    finally:
+        ACCEL['depth'] -= 1
+    if not ok:
+        failed.add(key); return None
+    log('    rule proven: %r  ==>  %r' % (P, Pd))
+    dec = [i for i, di in enumerate(d) if di < 0]
+    if not dec:
+        return ('INFINITE', None)
+    # (3) number of applications
+    ts = []
+    for i in dec:
+        q = -d[i]; b = rb[ys[i]]
+        z = exps[i] - b
+        if not ge(z, 0, bnds):
+            failed.add(key); return None
+        ts.append(floor_div(z, q, bnds) + 1)
+    tmin = None
+    for t in ts:
+        if all(ge(u - t, 0, bnds) for u in ts):
+            tmin = t; break
+    if tmin is None:
+        failed.add(key); return None
+    newexp = [e + tmin.scale(di) for e, di in zip(exps, d)]
+    nc = build_from_tokens(cfg, tL, tR, newexp).canon(bnds)
+    log('    accelerated x(%r): %r' % (tmin, nc))
+    return ('ACCEL', nc)
+
 # ----------------------------------------------------------------------------- driver
+def subst_seen(seen, s):
+    return {k: [e.subst(s) for e in v] for k, v in seen.items()}
+
 def subst_extra(extra, s):
     if extra is None: return None
     return extra.subst(s)
@@ -579,7 +761,8 @@ def prove_lemma(T, lem, all_lemmas, budget):
         if not u.proven: raise CheckError('lemma %s uses unproven lemma %s' % (lem.name, u.name))
     def goal_fn(cfg, bnds, pos, extra):
         g = extra.goal.copy().canon(bnds)
-        return cfg == g and ('pos' if pos else 'zero')
+        c = cfg if cfg.head == g.head else reorient(cfg, g.head, bnds)   # same configuration, other notation
+        return c is not None and c == g and ('pos' if pos else 'zero')
     cases = []
     if lem.induction is None:
         cases.append(('direct', dict(lem.bounds), lem.lhs.copy(), Extra(lem.rhs.copy(), None), False))
@@ -605,12 +788,13 @@ def prove_lemma(T, lem, all_lemmas, budget):
     lem.positive = allpos
     return True
 
-def run_symbolic_extra(T, start, bounds, goal_fn, lemmas_fn, budget, extra):
+def run_symbolic_extra(T, start, bounds, goal_fn, lemmas_fn, budget, extra, max_splits=16):
     # wrapper so that `extra` (goal / induction limit) is threaded through case splits
     results = []
-    stack = [(start.copy().canon(bounds), dict(bounds), [], False, extra)]
+    stack = [(start.copy().canon(bounds), dict(bounds), [], False, extra, {})]
+    failed = set()
     while stack:
-        cfg, bnds, hist, pos, ex = stack.pop()
+        cfg, bnds, hist, pos, ex, seen = stack.pop()
         ctx = Ctx(T, lemmas_fn(bnds, ex), bnds, budget)
         ctx.positive = pos
         steps = 0
@@ -623,24 +807,47 @@ def run_symbolic_extra(T, start, bounds, goal_fn, lemmas_fn, budget, extra):
             try:
                 # try_lemmas / try_chain only modify cfg when they succeed; single_step may first
                 # split a provably non-empty token (a sound rewrite) before raising NeedSplit.
+                if ACCEL['on']:
+                    cfg.canon(bnds)
+                    a = try_accelerate(cfg, bnds, seen, failed, ctx, lemmas_fn, budget, ex)
+                    if a is not None:
+                        if a[0] == 'INFINITE':
+                            results.append((hist, 'INFINITE')); break
+                        cfg = a[1]; ctx.positive = True; seen = {}
+                        steps += 1
+                        continue
                 if not (try_lemmas(cfg, ctx) or try_chain(cfg, ctx)):
                     single_step(cfg, ctx)
                 cfg.canon_local(bnds)
                 steps += 1
                 log('  [%d] %r' % (steps, cfg))
+            except NeedResidue as nr:
+                v, q = nr.var, nr.q
+                if len(hist) > max_splits: raise CheckError('case split depth exceeded at %r' % cfg)
+                lb = bnds[v]
+                for r in range(q):
+                    ACCEL['fresh'] += 1
+                    u = '%s_%d' % (v.split('_')[0], ACCEL['fresh'])
+                    s_ = {v: Lin(r, {u: q})}
+                    b1 = {k: x for k, x in bnds.items() if k != v}
+                    b1[u] = max(0, -((r - lb) // q))   # smallest u with q*u + r >= lb
+                    stack.append((cfg.copy().subst(s_).canon(b1), b1, hist + ['%s=%d*%s+%d' % (v, q, u, r)],
+                                  ctx.positive, ex.subst(s_) if ex is not None else None, subst_seen(seen, s_)))
+                log('  residue split %s mod %d at %r' % (v, q, cfg))
+                break
             except NeedSplit as nsp:
                 e = nsp.expr
                 vs = sorted(v for v in e.vars() if e.k[v] > 0)
                 if not vs: raise CheckError('cannot split on %r at %r' % (e, cfg))
                 v = vs[0]
-                if len(hist) > 16: raise CheckError('case split depth exceeded at %r' % cfg)
+                if len(hist) > max_splits: raise CheckError('case split depth exceeded at %r' % cfg)
                 lb = bnds[v]
                 s = {v: Lin(lb)}
                 b1 = {k: x for k, x in bnds.items() if k != v}
                 stack.append((cfg.copy().subst(s).canon(b1), b1, hist + ['%s=%d' % (v, lb)], ctx.positive,
-                              ex.subst(s) if ex is not None else None))
+                              ex.subst(s) if ex is not None else None, subst_seen(seen, s)))
                 b2 = dict(bnds); b2[v] = lb + 1
-                stack.append((cfg.copy().canon(b2), b2, hist + ['%s>=%d' % (v, lb + 1)], ctx.positive, ex))
+                stack.append((cfg.copy().canon(b2), b2, hist + ['%s>=%d' % (v, lb + 1)], ctx.positive, ex, dict(seen)))
                 log('  split on %s (lb %d) at %r' % (v, lb, cfg))
                 break
     return results
@@ -664,6 +871,7 @@ def direct(T, steps):
 
 # ----------------------------------------------------------------------------- main
 def check(cert):
+    ACCEL['on'] = bool(cert.get('accelerate', False))
     T = parse_machine(cert['machine'])
     budget = int(cert.get('budget', 200000))
     lemmas = {}
@@ -672,6 +880,9 @@ def check(cert):
     for name in cert.get('lemma_order', list(lemmas)):
         prove_lemma(T, lemmas[name], lemmas, budget)
         print('lemma %-12s PROVEN%s' % (name, ' (by induction on %s)' % lemmas[name].induction if lemmas[name].induction else ''))
+    if 'families' not in cert:
+        print('RESULT: all %d lemma(s) proven (no family claim in this certificate)' % len(lemmas))
+        return True
     fams = {}
     for name, d in cert['families'].items():
         fb = {v: int(b) for v, b in d.get('vars', {}).items()}
@@ -704,7 +915,11 @@ def check(cert):
         def lem_list(bn, ex, uses=uses):
             return [(lemmas[u], None) for u in uses]
         res = run_symbolic_extra(T, pat.copy(), dict(pb), goal_fn, lem_list, budget, None)
-        for hist, (n2, sig) in res:
+        for hist, g in res:
+            if g == 'INFINITE':
+                print('family %s [%s] -> runs forever (proven repeating rule with non-negative deltas)' % (name, ','.join(hist) or 'all'))
+                continue
+            n2, sig = g
             print('family %s [%s] -> %s %s' % (name, ','.join(hist) or 'all', n2, {k: repr(v) for k, v in sig.items()}))
     print('RESULT: NONHALT certificate verified for', cert['machine'])
     return True

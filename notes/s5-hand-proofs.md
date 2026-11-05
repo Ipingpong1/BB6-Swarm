@@ -45,3 +45,46 @@ All of these turned out to have **Collatz-like / data-dependent phase maps** at 
   engine itself is chaotic early on - not followed up yet.
 - 31371: (1)^a 0 (1)^b E> -> (a+3, b-2); on overflow a halving cascade (1)^{n/2} 0 (1)^{..}
   driven by the binary expansion: Antihydra-like.
+
+### 3. Automatic attempt: CEGAR edge-family closure (tools_s5/cegar.py) — 0/608
+Families = configurations with the head at the edge of the visited region (`L S> 0^inf` /
+`0^inf <S R`), seeded from the last 40 edge events of a 20k-step simulation; symcheck (goal_mode
+edge, no lemmas, budget 4000) runs each family to its next edge configuration; unmatched results
+are generalised (each symbolic exponent → fresh variable, lower bound = provable minimum) and merged
+into same-shape families; repeat (max 60 iterations / 40 families). Only a final symcheck.check()
+success counts (re-checked from the serialised certificate).
+- Sanity: verifies 1LB1RA_1RA1LB and 1RB0LA_1LA1RB; reports HALT for the BB(4) champion; FAILS on
+  the BB(5) champion (as it must).
+- **Coverage on the 608 holdouts: 0 verified.** Failure breakdown: case-split depth exceeded 264,
+  too many families 210, step budget exhausted 94 (exponential counters: inner loops need
+  induction lemmas), iteration limit 30, base mismatch 8, timeout 1, and 1 where the generalised
+  family provably reaches the halting transition (1RB1RD_1LC---_1RF0LD_0RE1LC_1RA1RF_1RE0LF;
+  generalisation lost a needed relation, not evidence of halting).
+  Reading: no holdout is a lemma-free multi-phase "edge bouncer". Expected, because such machines
+  are what bouncer-type deciders catch.
+
+### 4. symcheck extensions (all re-tested on the regression certs after each change)
+- Pattern exponents may be affine in several pattern variables (solved left to right, exact
+  division, at most one unknown per token). Partial consumption of a symbolic token when the
+  needed count is known and provably available. Assembling a word copy may peel a provably
+  non-empty symbolic token (identity `(w)^e = w (w)^{e-1}`).
+- Lemma goals are compared after re-orienting the head notation (`L x <S R` == `L S> x R`). Before
+  this, a proven-reachable goal written in the other notation was missed (incompleteness, not
+  unsoundness).
+- Zero-step lemma instances (e.g. an induction base j=0) are not applied, since they looped forever.
+- EXPERIMENTAL, off unless the certificate sets `"accelerate": true`: on-the-fly rule acceleration.
+  It detects a repeated shape with constant exponent deltas, proves `P(y) ⇒ P(y+d)` for all y by
+  symbolic execution, then applies it t times (t computed exactly with residue splits, minimum
+  must be provable). It finds and proves real inner-loop rules on 127123, but top-level search
+  is still too slow. Not used by any result here.
+- `tools_s5/lemmatest.py`: independent concrete cross-check of lemmas (random admissible values,
+  random context on open window sides, closed windows compared up to translation).
+  While building it I briefly suspected a soundness bug (a symbolic intermediate configuration
+  "not reached" concretely); it was my search's absolute-position assumption. With
+  translation-aware comparison all lemma instances agree.
+
+### 5. Deep dive: 127123 (notes/s5-proofs/127123.md)
+Proven for all n>=1, k>=0 (symcheck + concrete cross-check):
+`$ C> (01)^n (1)^{2n+k+2} $ ⇒ $ C> (01)^{2n+2} (1)^k $` (two lemmas, one by induction).
+This is the exponential-counter phase rule. The overflow/reset map (m < 2n+2) is not decoded, so
+**no NONHALT claim**.
