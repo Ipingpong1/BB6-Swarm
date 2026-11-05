@@ -4,7 +4,7 @@
   "simulator": "tools_s1/sim.c",
   "analysis": "tools_s1/analyze.py + tools_s1/report.py",
   "n_machines": 608,
-  "n_clusters": 60,
+  "n_clusters": 59,
   "behavioural_duplicate_groups": [
    [
     "1RB0LB_0RC0LD_1LD1RE_0LA0RF_0RD1RB_0RC---",
@@ -467,7 +467,7 @@
   },
   "C40": {
    "key": "F7-list-of-counters|SQRT|1side|*",
-   "size": 16,
+   "size": 17,
    "flag": null
   },
   "C41": {
@@ -481,68 +481,68 @@
    "flag": "POSSIBLY CRYPTID-LIKE cluster: 12/12 members have a stable non-integer windowed transfer ratio (approximate measurement)."
   },
   "C43": {
+   "key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "size": 11,
+   "flag": null
+  },
+  "C44": {
+   "key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "size": 11,
+   "flag": null
+  },
+  "C45": {
    "key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "size": 10,
    "flag": null
   },
-  "C44": {
+  "C46": {
    "key": "F7-list-of-counters|SQRT|1side|w-x2",
    "size": 8,
    "flag": null
   },
-  "C45": {
+  "C47": {
    "key": "F7-list-of-counters|SQRT|1side|c-x2",
    "size": 7,
    "flag": null
   },
-  "C46": {
+  "C48": {
    "key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "size": 7,
    "flag": "POSSIBLY CRYPTID-LIKE cluster: 7/7 members have a stable non-integer windowed transfer ratio (approximate measurement)."
   },
-  "C47": {
+  "C49": {
    "key": "F7-list-of-counters|SQRT|2side|*",
    "size": 7,
    "flag": null
   },
-  "C48": {
+  "C50": {
    "key": "F7-list-of-counters|SQRT|2side|few-counters",
    "size": 6,
    "flag": null
   },
-  "C49": {
+  "C51": {
+   "key": "F7-list-of-counters|SQRT|skew|*",
+   "size": 6,
+   "flag": null
+  },
+  "C52": {
    "key": "F7-list-of-counters|SQRT|skew|few-counters",
    "size": 6,
    "flag": null
   },
-  "C50": {
+  "C53": {
    "key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "size": 5,
    "flag": null
   },
-  "C51": {
+  "C54": {
    "key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "size": 4,
    "flag": null
   },
-  "C52": {
-   "key": "F7-list-of-counters|*|*|*",
-   "size": 3,
-   "flag": null
-  },
-  "C53": {
+  "C55": {
    "key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "size": 14,
-   "flag": null
-  },
-  "C54": {
-   "key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "size": 12,
-   "flag": null
-  },
-  "C55": {
-   "key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "size": 11,
    "flag": null
   },
   "C56": {
@@ -556,18 +556,13 @@
    "flag": null
   },
   "C58": {
-   "key": "F8-irregular-sweeper|SQRT|skew|*",
+   "key": "F8-irregular-sweeper|SQRT|*|*",
    "size": 4,
    "flag": null
   },
   "C59": {
    "key": "F8-irregular-sweeper|SQRT|skew|irregular",
    "size": 4,
-   "flag": null
-  },
-  "C60": {
-   "key": "F8-irregular-sweeper|*|*|*",
-   "size": 3,
    "flag": null
   }
  },
@@ -1113,7 +1108,8 @@
       "ratio": "9/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -1672,7 +1668,7 @@
     "halting-state-sparse(B: 780 entries in 2^30..2^36, exponent 0.20)"
    ],
    "id": "5380",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -1696,7 +1692,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -2658,7 +2655,7 @@
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
    ],
    "id": "9129",
-   "cluster": "C46",
+   "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -2691,7 +2688,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -3271,7 +3269,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "10690",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -3313,7 +3311,8 @@
       "ratio": null,
       "late_l1": 0.0024
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -4011,8 +4010,8 @@
     "family-differs-from-matched-sibling(110703:F6)"
    ],
    "id": "11596",
-   "cluster": "C52",
-   "cluster_key": "F7-list-of-counters|*|*|*",
+   "cluster": "C51",
+   "cluster_key": "F7-list-of-counters|SQRT|skew|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
@@ -4035,7 +4034,8 @@
       "ratio": "1",
       "late_l1": 0.0003
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -4992,7 +4992,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -5749,7 +5750,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -6641,7 +6643,7 @@
     "halting-state-sparse(D: 1436608 entries in 2^30..2^36, exponent 0.30)"
    ],
    "id": "18046",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -6674,7 +6676,8 @@
       "ratio": null,
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -6985,7 +6988,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -7570,7 +7574,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "21414",
-   "cluster": "C47",
+   "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -8463,7 +8467,8 @@
       "ratio": null,
       "late_l1": 0.0003
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -8780,7 +8785,8 @@
       "ratio": "9/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -10046,7 +10052,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -10349,7 +10356,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -10740,7 +10748,8 @@
       "ratio": null,
       "late_l1": 0.0001
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -11356,7 +11365,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -12749,7 +12759,8 @@
      "2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -13598,7 +13609,8 @@
       "ratio": "1/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -13995,7 +14007,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -14668,7 +14681,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -15525,7 +15539,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -16210,7 +16225,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -16847,7 +16863,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -17537,7 +17554,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -17900,7 +17918,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -20110,7 +20129,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "50436",
-   "cluster": "C50",
+   "cluster": "C53",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -20152,7 +20171,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -22723,7 +22743,8 @@
      "2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -24336,7 +24357,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -24657,7 +24679,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -25220,7 +25243,7 @@
     "family-differs-from-matched-sibling(154700:F2)"
    ],
    "id": "60575",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -25244,7 +25267,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -27461,7 +27485,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -28147,7 +28172,7 @@
     "family-differs-from-matched-sibling(175040:F6)"
    ],
    "id": "66058",
-   "cluster": "C51",
+   "cluster": "C54",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -28171,7 +28196,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -28491,7 +28517,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -30096,7 +30123,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -30421,7 +30449,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -31281,7 +31310,8 @@
       "ratio": null,
       "late_l1": 0.0019
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -31942,7 +31972,8 @@
      "3/2",
      "9/8"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -32273,7 +32304,8 @@
       "ratio": "2",
       "late_l1": 0.0051
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -33066,7 +33098,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -33672,9 +33705,9 @@
     "halting-state-sparse(B: 11 entries in 2^30..2^36, exponent 0.06)"
    ],
    "id": "75625",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T005",
@@ -33693,7 +33726,7 @@
      {
       "id": "7085",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -33701,7 +33734,7 @@
      {
       "id": "58953",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -33709,12 +33742,13 @@
      {
       "id": "144803",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -34058,12 +34092,13 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(963 entries, median 3)",
     "same-table-as(24506,54866; T032)",
-    "phase-unknown(few-stages(1))"
+    "phase-unknown(few-stages(1))",
+    "family-differs-from-matched-sibling(54866:F8)"
    ],
    "id": "76942",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T032",
@@ -34081,7 +34116,7 @@
      {
       "id": "24506",
       "group": "T032",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -34094,7 +34129,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -34414,7 +34450,8 @@
      "3/2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -35555,7 +35592,7 @@
     "family-differs-from-matched-sibling(63327:F7)"
    ],
    "id": "83242",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -35597,7 +35634,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -36151,7 +36189,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "87199",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -36848,7 +36886,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -37382,7 +37421,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -37761,7 +37801,8 @@
      "2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -38311,7 +38352,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -38619,7 +38661,7 @@
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
    ],
    "id": "95904",
-   "cluster": "C46",
+   "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -38652,7 +38694,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -39528,7 +39571,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -40389,7 +40433,7 @@
     "phase-irregular(plateaus:irregular(ratios 0.69..1.33), rule-1/4)"
    ],
    "id": "101395",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -40422,7 +40466,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -42077,13 +42122,12 @@
     "weak-transfer",
     "unary-list(3111 entries, median 2)",
     "same-table-as(28031,167030; T033)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(28031:F7)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "103931",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T033",
@@ -42109,12 +42153,13 @@
      {
       "id": "167030",
       "group": "T033",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "weak-transfer",
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -45745,7 +45790,8 @@
       "ratio": "7/5",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -46120,7 +46166,7 @@
     "phase-irregular(plateaus:irregular(ratios 0.92..1.43), additive-rules)"
    ],
    "id": "105740",
-   "cluster": "C47",
+   "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -46153,7 +46199,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -46448,7 +46495,7 @@
     "family-differs-from-matched-sibling(124153:F8)"
    ],
    "id": "107251",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -46472,7 +46519,8 @@
       "ratio": "1/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -47077,7 +47125,7 @@
     "phase-unknown(few-stages(3), rule-11/3)"
    ],
    "id": "111009",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -47657,7 +47705,8 @@
      "24/47",
      "24/47"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -48340,7 +48389,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -49343,7 +49393,7 @@
     "phase-unknown(few-stages(1), rule-11/4)"
    ],
    "id": "120990",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -49690,7 +49740,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 2147483648,
@@ -50374,7 +50425,8 @@
      "7/6",
      "5/4"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -51182,7 +51234,8 @@
       "ratio": "9/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -51912,7 +51965,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -54048,7 +54102,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -54369,7 +54424,8 @@
      "2",
      "1"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -54723,7 +54779,8 @@
       "ratio": "4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -55129,7 +55186,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -55423,7 +55481,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -55817,7 +55876,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -56192,7 +56252,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -56470,7 +56531,7 @@
     "phase-irregular(plateaus:irregular(ratios 1.08..1.27))"
    ],
    "id": "138104",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -56799,7 +56860,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -58017,7 +58079,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "144929",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -59037,7 +59099,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -60459,7 +60522,8 @@
       "ratio": null,
       "late_l1": 0.0006
      }
-    ]
+    ],
+    "sibling_majority_family": "F4-drifting-engine"
    },
    "features": {
     "steps": 268435456,
@@ -61075,7 +61139,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "156554",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -61117,7 +61181,8 @@
       "ratio": "5/4",
       "late_l1": 0.0027
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -62690,7 +62755,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -63033,7 +63099,8 @@
       "ratio": "1/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -63409,7 +63476,8 @@
       "ratio": "1/4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -64280,13 +64348,12 @@
     "weak-transfer",
     "unary-list(6817 entries, median 2)",
     "same-table-as(28031,103931; T033)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(28031:F7)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "167030",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T033",
@@ -64312,12 +64379,13 @@
      {
       "id": "103931",
       "group": "T033",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "weak-transfer",
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -68103,7 +68171,8 @@
       "ratio": "4",
       "late_l1": 0.0031
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -68499,7 +68568,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -68777,7 +68847,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "173393",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -69085,7 +69155,7 @@
     "halting-state-sparse(C: 595 entries in 2^30..2^36, exponent 0.17)"
    ],
    "id": "173888",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -69109,7 +69179,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -69480,7 +69551,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -72781,7 +72853,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -73407,7 +73480,8 @@
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -74848,7 +74922,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -75503,7 +75578,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -75901,7 +75977,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -77133,7 +77210,8 @@
       "ratio": "2",
       "late_l1": 0.0041
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -77479,7 +77557,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -77793,7 +77872,7 @@
     "phase-unknown(few-stages(3), additive-rules)"
    ],
    "id": "10753",
-   "cluster": "C47",
+   "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -78106,7 +78185,8 @@
      "5/2",
      "3"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -78929,7 +79009,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -79462,7 +79543,8 @@
      "35/33",
      "125/123"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -80252,7 +80334,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -80968,7 +81051,8 @@
       "ratio": "1",
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -81372,7 +81456,8 @@
       "ratio": "4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -81663,7 +81748,7 @@
     "phase-irregular(plateaus:irregular(ratios 1.17..2.13), additive-rules)"
    ],
    "id": "21494",
-   "cluster": "C45",
+   "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -81687,7 +81772,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -82642,7 +82728,8 @@
       "ratio": "9",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -83629,7 +83716,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -84305,7 +84393,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -84570,11 +84659,10 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(2440 entries, median 2)",
     "same-table-as(103931,167030; T033)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(103931:F8,167030:F8)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "28031",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -84594,7 +84682,7 @@
      {
       "id": "103931",
       "group": "T033",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "weak-transfer",
       "ratio": "3/2",
       "late_l1": 0.0
@@ -84602,12 +84690,13 @@
      {
       "id": "167030",
       "group": "T033",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "weak-transfer",
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -87967,7 +88056,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "29537",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -87991,7 +88080,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -88336,7 +88426,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -89252,7 +89343,8 @@
       "ratio": "2",
       "late_l1": 0.0019
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -89591,7 +89683,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -90233,7 +90326,7 @@
     "phase-unknown(few-stages(2))"
    ],
    "id": "36703",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -90257,7 +90350,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -90723,7 +90817,7 @@
     "phase-unknown(few-stages(2), additive-rules)"
    ],
    "id": "37843",
-   "cluster": "C45",
+   "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -91445,7 +91539,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -92081,7 +92176,8 @@
      "4/3",
      "4/3"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -92529,7 +92625,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -94455,7 +94552,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -94779,7 +94877,8 @@
       "ratio": "4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -95591,7 +95690,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -95836,7 +95936,7 @@
     "family-differs-from-matched-sibling(96519:F8,104518:F6)"
    ],
    "id": "48815",
-   "cluster": "C51",
+   "cluster": "C54",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -95869,7 +95969,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -96162,13 +96263,12 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(3476 entries, median 5)",
     "same-table-as(121862,126123,139893,155803; T002)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(126123:F7,155803:F7)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "50114",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T002",
@@ -96188,7 +96288,7 @@
      {
       "id": "121862",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -96204,7 +96304,7 @@
      {
       "id": "139893",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -96217,7 +96317,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -97562,7 +97663,7 @@
     "phase-unknown(few-stages(4), additive-rules)"
    ],
    "id": "54516",
-   "cluster": "C46",
+   "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -97586,7 +97687,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -97849,10 +97951,11 @@
     "irregular-dyn",
     "power-of-two-exponents(nested-binary/fractal?)",
     "same-table-as(48565,139962; T040)",
-    "phase-unknown(few-stages(1))"
+    "phase-unknown(few-stages(1))",
+    "family-differs-from-matched-sibling(139962:F7)"
    ],
    "id": "55079",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -97880,12 +97983,13 @@
      {
       "id": "139962",
       "group": "T040",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -98828,7 +98932,7 @@
     "phase-irregular(plateaus:irregular(ratios 1.08..1.31), additive-rules)"
    ],
    "id": "59397",
-   "cluster": "C45",
+   "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -99303,7 +99407,7 @@
     "phase-unknown(few-stages(2))"
    ],
    "id": "60424",
-   "cluster": "C47",
+   "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -100501,7 +100605,8 @@
       "ratio": "1/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -101203,7 +101308,7 @@
     "phase-clean(additive(+84), additive-rules)"
    ],
    "id": "66813",
-   "cluster": "C51",
+   "cluster": "C54",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -101500,7 +101605,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -101793,7 +101899,8 @@
      "7/6",
      "5/4"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -102231,7 +102338,7 @@
     "phase-unknown(few-stages(3), additive-rules)"
    ],
    "id": "69016",
-   "cluster": "C46",
+   "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -102264,7 +102371,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -102512,9 +102620,9 @@
     "phase-clean(additive(+12), additive-rules)"
    ],
    "id": "69753",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C40",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -105094,7 +105202,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -105411,7 +105520,8 @@
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -108669,7 +108779,8 @@
       "ratio": "730/729",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -108989,7 +109100,7 @@
    ],
    "id": "75665",
    "cluster": "C58",
-   "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
+   "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
    "same_table_group": null,
@@ -109628,7 +109739,8 @@
       "ratio": "5/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -109887,9 +109999,9 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "81504",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T113",
@@ -109906,12 +110018,13 @@
      {
       "id": "92364",
       "group": "T113",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -110808,7 +110921,8 @@
      "2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -111254,7 +111368,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -112362,9 +112477,9 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "92364",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T113",
@@ -112381,12 +112496,13 @@
      {
       "id": "81504",
       "group": "T113",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -112716,7 +112832,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -113250,7 +113367,8 @@
      "14/11",
      "10/7"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -114039,7 +114157,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -114450,7 +114569,8 @@
       "ratio": "3/4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -114830,7 +114950,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -115295,7 +115416,8 @@
      "5",
      "inf"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -116296,7 +116418,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -116616,7 +116739,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -116942,7 +117066,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -117265,7 +117390,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -118658,7 +118784,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "111043",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -118682,7 +118808,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -119043,7 +119170,8 @@
       "ratio": null,
       "late_l1": 0.0019
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -119736,7 +119864,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -120117,7 +120246,8 @@
       "ratio": "7",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -120474,7 +120604,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -121133,7 +121264,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -121522,7 +121654,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -121851,7 +121984,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -123193,7 +123327,8 @@
       "ratio": "11",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -123451,7 +123586,7 @@
     "family-differs-from-matched-sibling(144461:F6)"
    ],
    "id": "125689",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -123475,7 +123610,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -123758,8 +123894,7 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(1826 entries, median 5)",
     "same-table-as(50114,121862,139893,155803; T002)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(50114:F8,121862:F8,139893:F8)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "126123",
    "cluster": "C39",
@@ -123784,7 +123919,7 @@
      {
       "id": "50114",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -123792,7 +123927,7 @@
      {
       "id": "121862",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -123800,7 +123935,7 @@
      {
       "id": "139893",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -123813,7 +123948,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -124691,7 +124827,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "129771",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -124715,7 +124851,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -125613,7 +125750,8 @@
       "ratio": null,
       "late_l1": 0.0078
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -125926,7 +126064,8 @@
       "ratio": "2",
       "late_l1": 0.0019
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -126235,7 +126374,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "132972",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -126581,7 +126720,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -128710,10 +128850,11 @@
     "irregular",
     "weak-transfer",
     "same-table-as(42815,54596; T038)",
-    "phase-unknown(few-stages(2), additive-rules)"
+    "phase-unknown(few-stages(2), additive-rules)",
+    "family-differs-from-matched-sibling(54596:F7)"
    ],
    "id": "135173",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -128741,12 +128882,13 @@
      {
       "id": "54596",
       "group": "T038",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "weak-transfer",
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -129662,7 +129804,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -130553,7 +130696,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "139727",
-   "cluster": "C50",
+   "cluster": "C53",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -130586,7 +130729,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -132614,7 +132758,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -132941,7 +133086,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -133317,7 +133463,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -133625,7 +133772,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -133871,7 +134019,7 @@
     "phase-irregular(plateaus:irregular(ratios 1.10..1.59), additive-rules)"
    ],
    "id": "147101",
-   "cluster": "C47",
+   "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -134194,7 +134342,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -134841,7 +134990,7 @@
     "phase-irregular(plateaus:irregular(ratios 0.91..1.21))"
    ],
    "id": "149962",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -134874,7 +135023,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -135792,7 +135942,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "154458",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -136147,7 +136297,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -136489,7 +136640,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -136800,7 +136952,8 @@
      "1",
      "2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -137490,7 +137643,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "160345",
-   "cluster": "C50",
+   "cluster": "C53",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -137523,7 +137676,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -139560,7 +139714,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -140240,7 +140395,8 @@
       "ratio": "24/19",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -141208,7 +141364,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -143799,7 +143956,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -144489,9 +144647,9 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "174142",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -145033,7 +145191,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -145879,9 +146038,9 @@
     "halting-state-sparse(F: 10 entries in 2^30..2^36, exponent 0.03)"
    ],
    "id": "696",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -146233,7 +146392,7 @@
     "phase-unknown(few-stages(2), additive-rules)"
    ],
    "id": "1965",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -146533,7 +146692,7 @@
     "phase-unknown(few-phases)"
    ],
    "id": "2968",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -148202,7 +148361,8 @@
       "ratio": "4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -149077,7 +149237,8 @@
       "ratio": "1/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -149442,7 +149603,8 @@
       "ratio": "4",
       "late_l1": 0.0017
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -149809,8 +149971,8 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "13552",
-   "cluster": "C52",
-   "cluster_key": "F7-list-of-counters|*|*|*",
+   "cluster": "C51",
+   "cluster_key": "F7-list-of-counters|SQRT|skew|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
@@ -150137,7 +150299,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -150994,7 +151157,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -151489,7 +151653,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -151831,7 +151996,8 @@
       "ratio": null,
       "late_l1": 0.0017
      }
-    ]
+    ],
+    "sibling_majority_family": "F4-drifting-engine"
    },
    "features": {
     "steps": 2147483648,
@@ -152123,7 +152289,8 @@
       "ratio": "9",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -153065,7 +153232,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -153596,7 +153764,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "23160",
-   "cluster": "C51",
+   "cluster": "C54",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-1:1",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -153917,12 +154085,13 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(2150 entries, median 3)",
     "same-table-as(54866,76942; T032)",
-    "phase-unknown(few-stages(1))"
+    "phase-unknown(few-stages(1))",
+    "family-differs-from-matched-sibling(54866:F8)"
    ],
    "id": "24506",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T032",
@@ -153948,12 +154117,13 @@
      {
       "id": "76942",
       "group": "T032",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -154626,7 +154796,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "25733",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -154650,7 +154820,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -155279,7 +155450,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -155929,7 +156101,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -157490,7 +157663,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -158660,8 +158834,8 @@
     "family-differs-from-matched-sibling(63327:F7)"
    ],
    "id": "36364",
-   "cluster": "C60",
-   "cluster_key": "F8-irregular-sweeper|*|*|*",
+   "cluster": "C58",
+   "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
    "same_table_group": {
@@ -158702,7 +158876,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -159269,7 +159444,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -160193,7 +160369,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -160605,7 +160782,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -161325,10 +161503,11 @@
     "irregular",
     "weak-transfer",
     "same-table-as(54596,135173; T038)",
-    "phase-unknown(few-stages(1))"
+    "phase-unknown(few-stages(1))",
+    "family-differs-from-matched-sibling(54596:F7)"
    ],
    "id": "42815",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -161348,7 +161527,7 @@
      {
       "id": "54596",
       "group": "T038",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "weak-transfer",
       "ratio": "1",
       "late_l1": 0.0
@@ -161361,7 +161540,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -161952,7 +162132,8 @@
       "ratio": "1",
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -162342,7 +162523,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -162944,10 +163126,11 @@
     "irregular-dyn",
     "power-of-two-exponents(nested-binary/fractal?)",
     "same-table-as(55079,139962; T040)",
-    "phase-unknown(few-stages(1))"
+    "phase-unknown(few-stages(1))",
+    "family-differs-from-matched-sibling(139962:F7)"
    ],
    "id": "48565",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -162975,12 +163158,13 @@
      {
       "id": "139962",
       "group": "T040",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0001
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -163330,7 +163514,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -163643,7 +163828,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -163996,7 +164182,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -164909,12 +165096,13 @@
     "weak-transfer",
     "unary-list(1908 entries, median 3)",
     "same-table-as(42815,135173; T038)",
-    "phase-irregular(plateaus:irregular(ratios 0.98..1.08), additive-rules)"
+    "phase-irregular(plateaus:irregular(ratios 0.98..1.08), additive-rules)",
+    "family-differs-from-matched-sibling(42815:F8,135173:F8)"
    ],
    "id": "54596",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T038",
@@ -164945,7 +165133,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -165767,7 +165956,8 @@
       "ratio": "2/3",
       "late_l1": 0.0004
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -166870,7 +167060,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 2147483648,
@@ -167209,7 +167400,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -168121,7 +168313,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -169247,7 +169440,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -169537,7 +169731,8 @@
      "5/4",
      "9/8"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -170587,7 +170782,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "67840",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -170629,7 +170824,8 @@
       "ratio": null,
       "late_l1": 0.0039
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -173707,7 +173903,8 @@
       "ratio": null,
       "late_l1": 0.0003
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -174018,7 +174215,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -174344,7 +174542,8 @@
       "ratio": "129/128",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -175043,7 +175242,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -175394,7 +175594,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -176127,7 +176328,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -177238,7 +177440,8 @@
       "ratio": null,
       "late_l1": 0.0078
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -177535,7 +177738,8 @@
      "2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -178372,7 +178576,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -178703,7 +178908,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -179795,7 +180001,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -180107,7 +180314,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -180409,7 +180617,8 @@
      "2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -180901,7 +181110,7 @@
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
    ],
    "id": "97237",
-   "cluster": "C46",
+   "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -180934,7 +181143,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -181222,7 +181432,8 @@
      "4/5",
      "inf"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -181717,7 +181928,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -182096,8 +182308,8 @@
     "family-differs-from-matched-sibling(63327:F7)"
    ],
    "id": "99431",
-   "cluster": "C60",
-   "cluster_key": "F8-irregular-sweeper|*|*|*",
+   "cluster": "C58",
+   "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
    "same_table_group": {
@@ -182138,7 +182350,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -182468,7 +182681,8 @@
       "ratio": "730/729",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -183134,7 +183348,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -183506,7 +183721,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -184127,7 +184343,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -185524,9 +185741,9 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "106785",
-   "cluster": "C58",
-   "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C51",
+   "cluster_key": "F7-list-of-counters|SQRT|skew|*",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -185867,7 +186084,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -186276,7 +186494,8 @@
       "ratio": "2",
       "late_l1": 0.0003
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -186798,7 +187017,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -187111,7 +187331,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -187528,7 +187749,8 @@
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -187841,7 +188063,7 @@
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
    ],
    "id": "114464",
-   "cluster": "C46",
+   "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -187865,7 +188087,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -188183,7 +188406,8 @@
       "ratio": "5/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -188771,7 +188995,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -189048,13 +189273,12 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(2790 entries, median 5)",
     "same-table-as(50114,126123,139893,155803; T002)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(126123:F7,155803:F7)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "121862",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T002",
@@ -189074,7 +189298,7 @@
      {
       "id": "50114",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -189090,7 +189314,7 @@
      {
       "id": "139893",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -189103,7 +189327,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -189456,7 +189681,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -192585,7 +192811,8 @@
       "ratio": null,
       "late_l1": 0.0006
      }
-    ]
+    ],
+    "sibling_majority_family": "F4-drifting-engine"
    },
    "features": {
     "steps": 2147483648,
@@ -192891,7 +193118,8 @@
       "ratio": "1/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -193694,7 +193922,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 2147483648,
@@ -193962,7 +194191,7 @@
     "family-differs-from-matched-sibling(73584:F6)"
    ],
    "id": "129887",
-   "cluster": "C48",
+   "cluster": "C50",
    "cluster_key": "F7-list-of-counters|SQRT|2side|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -193986,7 +194215,8 @@
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -197798,7 +198028,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -198905,7 +199136,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -199491,9 +199723,9 @@
     "phase-irregular(plateaus:irregular(ratios 0.92..1.07), additive-rules)"
    ],
    "id": "137602",
-   "cluster": "C58",
-   "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C51",
+   "cluster_key": "F7-list-of-counters|SQRT|skew|*",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -201211,13 +201443,12 @@
     "nested-repetition",
     "unary-list(2704 entries, median 5, all \u22611 mod 2)",
     "same-table-as(50114,121862,126123,155803; T002)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(126123:F7,155803:F7)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "139893",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T002",
@@ -201237,7 +201468,7 @@
      {
       "id": "50114",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -201245,7 +201476,7 @@
      {
       "id": "121862",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -201266,7 +201497,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -201588,7 +201820,8 @@
      "2",
      "3/2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -202087,7 +202320,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -202562,9 +202796,9 @@
     "halting-state-sparse(F: 13 entries in 2^30..2^36, exponent 0.06)"
    ],
    "id": "144803",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T005",
@@ -202583,7 +202817,7 @@
      {
       "id": "7085",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -202591,7 +202825,7 @@
      {
       "id": "58953",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -202599,12 +202833,13 @@
      {
       "id": "75625",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -202969,7 +203204,8 @@
       "ratio": "7/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 2147483648,
@@ -203332,7 +203568,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -205876,7 +206113,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -206540,7 +206778,8 @@
       "ratio": "4",
       "late_l1": 0.0031
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -206939,7 +207178,8 @@
       "ratio": "4/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -207309,7 +207549,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -208119,8 +208360,7 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(2350 entries, median 5)",
     "same-table-as(50114,121862,126123,139893; T002)",
-    "phase-unknown(few-stages(1))",
-    "family-differs-from-matched-sibling(50114:F8,121862:F8,139893:F8)"
+    "phase-unknown(few-stages(1))"
    ],
    "id": "155803",
    "cluster": "C39",
@@ -208145,7 +208385,7 @@
      {
       "id": "50114",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -208153,7 +208393,7 @@
      {
       "id": "121862",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -208169,12 +208409,13 @@
      {
       "id": "139893",
       "group": "T002",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -208793,7 +209034,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -209682,7 +209924,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -210629,7 +210872,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -212702,7 +212946,8 @@
       "ratio": "2",
       "late_l1": 0.0051
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -213533,7 +213778,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -213797,7 +214043,8 @@
       "ratio": "13/12",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -214199,7 +214446,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -214519,7 +214767,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -214845,7 +215094,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -215821,7 +216071,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "178401",
-   "cluster": "C50",
+   "cluster": "C53",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -217829,7 +218079,7 @@
     "phase-unknown(few-stages(3), additive-rules)"
    ],
    "id": "180268",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -217862,7 +218112,8 @@
       "ratio": null,
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -218426,9 +218677,9 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "726",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -218759,7 +219010,8 @@
       "ratio": "5",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -219322,7 +219574,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -220388,9 +220641,9 @@
     "halting-state-sparse(E: 14 entries in 2^30..2^36, exponent 0.07)"
    ],
    "id": "7085",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T005",
@@ -220409,7 +220662,7 @@
      {
       "id": "58953",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -220417,7 +220670,7 @@
      {
       "id": "75625",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -220425,12 +220678,13 @@
      {
       "id": "144803",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -220771,9 +221025,9 @@
     "phase-clean(additive(+1), additive-rules)"
    ],
    "id": "8646",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -221108,7 +221362,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -222104,7 +222359,8 @@
       "ratio": "2",
       "late_l1": 0.0041
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -222671,7 +222927,8 @@
       "ratio": null,
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -224198,7 +224455,7 @@
     "phase-unknown(few-stages(4), rule-4/3)"
    ],
    "id": "18397",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -224222,7 +224479,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -224543,7 +224801,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -224861,7 +225120,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -225507,7 +225767,8 @@
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -226133,7 +226394,8 @@
       "ratio": null,
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -227087,7 +227349,8 @@
       "ratio": "4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -227748,7 +228011,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "28668",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -228089,7 +228352,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -228399,9 +228663,9 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "31128",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -229016,7 +229280,8 @@
       "ratio": null,
       "late_l1": 0.0003
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -230709,7 +230974,7 @@
     "multi-rule-sweeps(ratios 2,2,4/3)"
    ],
    "id": "37222",
-   "cluster": "C45",
+   "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -230728,7 +230993,8 @@
      "2",
      "4/3"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -231244,7 +231510,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -231553,7 +231820,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -232912,7 +233180,8 @@
       "ratio": null,
       "late_l1": 0.0001
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -233612,8 +233881,8 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "45336",
-   "cluster": "C60",
-   "cluster_key": "F8-irregular-sweeper|*|*|*",
+   "cluster": "C58",
+   "cluster_key": "F8-irregular-sweeper|SQRT|*|*",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
    "same_table_group": null,
@@ -233975,7 +234244,8 @@
       "ratio": "5/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -234819,7 +235089,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -235099,7 +235370,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "51276",
-   "cluster": "C47",
+   "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -235984,10 +236255,11 @@
     "irregular-dyn",
     "power-of-two-exponents(nested-binary/fractal?)",
     "same-table-as(24506,76942; T032)",
-    "phase-unknown(few-stages(1))"
+    "phase-unknown(few-stages(1))",
+    "family-differs-from-matched-sibling(24506:F7,76942:F7)"
    ],
    "id": "54866",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -236007,7 +236279,7 @@
      {
       "id": "24506",
       "group": "T032",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -236015,12 +236287,13 @@
      {
       "id": "76942",
       "group": "T032",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -237004,9 +237277,9 @@
     "halting-state-sparse(D: 14 entries in 2^30..2^36, exponent 0.07)"
    ],
    "id": "58953",
-   "cluster": "C54",
-   "cluster_key": "F8-irregular-sweeper|SQRT|1side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C43",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T005",
@@ -237025,7 +237298,7 @@
      {
       "id": "7085",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -237033,7 +237306,7 @@
      {
       "id": "75625",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
@@ -237041,12 +237314,13 @@
      {
       "id": "144803",
       "group": "T005",
-      "family": "F8-irregular-sweeper",
+      "family": "F7-list-of-counters",
       "dyn": "irregular-dyn",
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -237414,7 +237688,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -237948,7 +238223,7 @@
     "family-differs-from-matched-sibling(36364:F8,83242:F8,99431:F8)"
    ],
    "id": "63327",
-   "cluster": "C47",
+   "cluster": "C49",
    "cluster_key": "F7-list-of-counters|SQRT|2side|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -237990,7 +238265,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -238917,8 +239193,8 @@
     "phase-unknown(few-stages(2), additive-rules)"
    ],
    "id": "65987",
-   "cluster": "C52",
-   "cluster_key": "F7-list-of-counters|*|*|*",
+   "cluster": "C51",
+   "cluster_key": "F7-list-of-counters|SQRT|skew|*",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
@@ -239187,7 +239463,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "66567",
-   "cluster": "C45",
+   "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -239211,7 +239487,8 @@
       "ratio": "3/2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -240600,7 +240877,7 @@
     "phase-clean(additive(+10), additive-rules)"
    ],
    "id": "67137",
-   "cluster": "C50",
+   "cluster": "C53",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-2/3?",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -240633,7 +240910,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -242754,7 +243032,8 @@
       "ratio": "3/4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -243224,7 +243503,8 @@
       "ratio": "9/8",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -243652,7 +243932,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -244056,7 +244337,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -244384,7 +244666,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -245395,7 +245678,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -246988,7 +247272,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -247284,7 +247569,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -247675,7 +247961,8 @@
       "ratio": null,
       "late_l1": 0.0003
      }
-    ]
+    ],
+    "sibling_majority_family": "F5-cubic-multicounter"
    },
    "features": {
     "steps": 268435456,
@@ -248004,7 +248291,7 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "78071",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -248028,7 +248315,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -248384,7 +248672,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -248846,7 +249135,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -249483,7 +249773,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -249765,7 +250056,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "87181",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -249789,7 +250080,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -250387,7 +250679,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -251079,7 +251372,7 @@
     "multi-rule-sweeps(ratios 5/4,2,3/2)"
    ],
    "id": "92022",
-   "cluster": "C49",
+   "cluster": "C52",
    "cluster_key": "F7-list-of-counters|SQRT|skew|few-counters",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -251125,7 +251418,8 @@
       "ratio": null,
       "late_l1": 0.0027
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -252730,7 +253024,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -253135,7 +253430,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -253459,7 +253755,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -255628,7 +255925,8 @@
       "ratio": "1",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -256003,7 +256301,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -256540,9 +256839,9 @@
     "phase-unknown(few-phases)"
    ],
    "id": "98995",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -256891,7 +257190,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -257201,7 +257501,8 @@
       "ratio": "1/4",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -257549,7 +257850,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -258868,7 +259170,7 @@
     "phase-irregular(plateaus:irregular(ratios 1.05..1.64), additive-rules)"
    ],
    "id": "103901",
-   "cluster": "C44",
+   "cluster": "C46",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -258901,7 +259203,8 @@
       "ratio": null,
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 2147483648,
@@ -259210,7 +259513,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -260847,7 +261151,8 @@
       "ratio": "1",
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -261997,7 +262302,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -262547,7 +262853,7 @@
     "multi-rule-sweeps(ratios 2,2,13/7)"
    ],
    "id": "116372",
-   "cluster": "C45",
+   "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -262559,7 +262865,8 @@
      "2",
      "13/7"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -263040,7 +263347,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -264977,7 +265285,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -265327,7 +265636,7 @@
     "multi-rule-sweeps(ratios 4/3,2,2)"
    ],
    "id": "122192",
-   "cluster": "C45",
+   "cluster": "C47",
    "cluster_key": "F7-list-of-counters|SQRT|1side|c-x2",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -265347,7 +265656,8 @@
      "2",
      "2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -266205,7 +266515,7 @@
     "phase-unknown(few-stages(3), additive-rules)"
    ],
    "id": "123261",
-   "cluster": "C46",
+   "cluster": "C48",
    "cluster_key": "F7-list-of-counters|SQRT|1side|w-16/3~",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -266238,7 +266548,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -266528,7 +266839,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -268551,7 +268863,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -269245,7 +269558,8 @@
       "ratio": "3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -269668,7 +269982,7 @@
     "phase-unknown(few-stages(2), additive-rules)"
    ],
    "id": "127908",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,
@@ -269693,7 +270007,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -270438,7 +270753,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "129932",
-   "cluster": "C43",
+   "cluster": "C45",
    "cluster_key": "F7-list-of-counters|SQRT|skew|many-irregular-exponents",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
@@ -270462,7 +270777,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -271190,7 +271506,8 @@
       "ratio": "2",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -271552,7 +271869,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -273330,7 +273648,8 @@
       "ratio": "8/7",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F3-log-counter"
    },
    "features": {
     "steps": 2147483648,
@@ -273633,12 +273952,13 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "unary-list(1247 entries, median 3)",
     "same-table-as(48565,55079; T040)",
-    "phase-unknown(few-stages(1))"
+    "phase-unknown(few-stages(1))",
+    "family-differs-from-matched-sibling(48565:F8,55079:F8)"
    ],
    "id": "139962",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
     "group": "T040",
@@ -273669,7 +273989,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F8-irregular-sweeper"
    },
    "features": {
     "steps": 268435456,
@@ -274956,7 +275277,8 @@
       "ratio": "5/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 268435456,
@@ -275824,7 +276146,8 @@
       "ratio": "8/7",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -276138,9 +276461,9 @@
     "phase-unknown(few-stages(1), additive-rules)"
    ],
    "id": "151599",
-   "cluster": "C58",
-   "cluster_key": "F8-irregular-sweeper|SQRT|skew|*",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C51",
+   "cluster_key": "F7-list-of-counters|SQRT|skew|*",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -276447,9 +276770,9 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "152404",
-   "cluster": "C55",
-   "cluster_key": "F8-irregular-sweeper|SQRT|2side|unary-list",
-   "family": "F8-irregular-sweeper",
+   "cluster": "C44",
+   "cluster_key": "F7-list-of-counters|SQRT|2side|unary-list",
+   "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": null,
    "cryptid_flag": null,
@@ -277063,7 +277386,8 @@
       "ratio": "5",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F2-exponential-counter"
    },
    "features": {
     "steps": 268435456,
@@ -277481,7 +277805,8 @@
       "ratio": "2/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -279379,7 +279704,8 @@
       "ratio": "1",
       "late_l1": 0.0002
      }
-    ]
+    ],
+    "sibling_majority_family": "F6-bouncer-like"
    },
    "features": {
     "steps": 268435456,
@@ -279765,7 +280091,8 @@
       "ratio": "7/3",
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F1-cryptid-like"
    },
    "features": {
     "steps": 2147483648,
@@ -280431,7 +280758,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 2147483648,
@@ -281344,7 +281672,8 @@
      "2",
      "2"
     ],
-    "matched_same_table_siblings": null
+    "matched_same_table_siblings": null,
+    "sibling_majority_family": null
    },
    "features": {
     "steps": 268435456,
@@ -282149,7 +282478,8 @@
       "ratio": null,
       "late_l1": 0.0
      }
-    ]
+    ],
+    "sibling_majority_family": "F7-list-of-counters"
    },
    "features": {
     "steps": 268435456,
@@ -282731,7 +283061,7 @@
     "phase-unknown(few-stages(1))"
    ],
    "id": "172963",
-   "cluster": "C53",
+   "cluster": "C55",
    "cluster_key": "F8-irregular-sweeper|SQRT|2side|irregular",
    "family": "F8-irregular-sweeper",
    "family_before_phase_check": null,

@@ -3,7 +3,7 @@
 ## TL;DR for other sessions (updated 12:45)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
-- 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
+- 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7).
 - Known Cryptids on the list: 9785 Antihydra, 24009 (mxdys), 166535 (racheline). The automatic
   sweep-level transfer-ratio detector recovers all three (3/2, 3/2, 4/3) and flags ~60 more machines
   as Collatz-like (non-integer ratio), split by resemblance (antihydra-like / countdown-with-refills /
@@ -396,4 +396,13 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - No family moves: neither check tells which label is right. Reported as tags (`multi-rule-sweeps`,
   `family-differs-from-matched-sibling`), `clusters.json` -> `label_checks`, and a new section
   "Label reliability checks" in clusters.md. 54 machines carry the sibling-conflict tag.
+- F7/F8 boundary (12:50): the structural descriptor `sub` is stable over the 2^30..2^36 snapshots for
+  110 of 124 checkable F7 machines (F8 snapshots are mostly elided), so F7/F8 sibling conflicts are
+  threshold effects rather than time effects. T002's five siblings are all genuine unary lists with
+  literal_frac 0.205..0.373 around the 0.25 cut. Rule change: genuine unary lists -> F7 (26 moved F8 -> F7).
+  Matched-sibling agreement only rises 228 -> 230 of 266, because the unary criterion is itself
+  threshold-noisy (T032/T038/T040 now conflict). Conclusion: F7 vs F8 is a continuum with these
+  features. Added `label_checks.sibling_majority_family` (strict majority among matched siblings;
+  differs from the own family for 9 machines, e.g. 122390 F1 -> F6, 56722 F8 -> F1). Offered as an
+  alternative label, no moves.
 

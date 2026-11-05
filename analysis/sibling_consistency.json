@@ -4,14 +4,14 @@
   "match_threshold_l1": 0.01,
   "pairs_total": 298,
   "matched_pairs": 266,
-  "matched_same_family": 228,
-  "matched_diff_family": 38,
+  "matched_same_family": 230,
+  "matched_diff_family": 36,
   "unmatched_same_family": 15,
   "unmatched_diff_family": 17,
   "matched_same_dyn": 233,
   "matched_diff_dyn": 33,
   "matched_family_confusions": {
-   "F7/F8": 13,
+   "F7/F8": 11,
    "F2/F7": 5,
    "F6/F7": 5,
    "F2/F6": 2,
@@ -268,8 +268,8 @@
    "members": [
     {
      "id": "50114",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -290,8 +290,8 @@
     },
     {
      "id": "121862",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -334,8 +334,8 @@
     },
     {
      "id": "139893",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -391,7 +391,7 @@
      "b": "126123",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     },
     {
@@ -407,7 +407,7 @@
      "b": "155803",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     },
     {
@@ -415,7 +415,7 @@
      "b": "126123",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     },
     {
@@ -431,7 +431,7 @@
      "b": "155803",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     },
     {
@@ -439,7 +439,7 @@
      "b": "139893",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     },
     {
@@ -455,7 +455,7 @@
      "b": "155803",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     }
    ]
@@ -754,8 +754,8 @@
    "members": [
     {
      "id": "7085",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -776,8 +776,8 @@
     },
     {
      "id": "58953",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -798,8 +798,8 @@
     },
     {
      "id": "75625",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -820,8 +820,8 @@
     },
     {
      "id": "144803",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -1043,7 +1043,7 @@
     {
      "id": "10690",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -1065,7 +1065,7 @@
     {
      "id": "67840",
      "family": "F7-list-of-counters",
-     "cluster": "C49",
+     "cluster": "C52",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -1087,7 +1087,7 @@
     {
      "id": "92022",
      "family": "F7-list-of-counters",
-     "cluster": "C49",
+     "cluster": "C52",
      "dyn": "weak-transfer",
      "ratio": "5/4",
      "start_state_in_reference": "E",
@@ -1109,7 +1109,7 @@
     {
      "id": "156554",
      "family": "F7-list-of-counters",
-     "cluster": "C49",
+     "cluster": "C52",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -1763,7 +1763,7 @@
     {
      "id": "36364",
      "family": "F8-irregular-sweeper",
-     "cluster": "C60",
+     "cluster": "C58",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -1785,7 +1785,7 @@
     {
      "id": "63327",
      "family": "F7-list-of-counters",
-     "cluster": "C47",
+     "cluster": "C49",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -1807,7 +1807,7 @@
     {
      "id": "83242",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -1829,7 +1829,7 @@
     {
      "id": "99431",
      "family": "F8-irregular-sweeper",
-     "cluster": "C60",
+     "cluster": "C58",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -2051,7 +2051,7 @@
     {
      "id": "50436",
      "family": "F7-list-of-counters",
-     "cluster": "C50",
+     "cluster": "C53",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "D",
@@ -2239,7 +2239,7 @@
     {
      "id": "122192",
      "family": "F7-list-of-counters",
-     "cluster": "C45",
+     "cluster": "C47",
      "dyn": "weak-transfer",
      "ratio": "4/3",
      "start_state_in_reference": "B",
@@ -2489,7 +2489,7 @@
     {
      "id": "9129",
      "family": "F7-list-of-counters",
-     "cluster": "C46",
+     "cluster": "C48",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -2979,7 +2979,7 @@
     {
      "id": "18046",
      "family": "F7-list-of-counters",
-     "cluster": "C44",
+     "cluster": "C46",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -3001,7 +3001,7 @@
     {
      "id": "103901",
      "family": "F7-list-of-counters",
-     "cluster": "C44",
+     "cluster": "C46",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -3023,7 +3023,7 @@
     {
      "id": "180268",
      "family": "F7-list-of-counters",
-     "cluster": "C44",
+     "cluster": "C46",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -3860,8 +3860,8 @@
    "members": [
     {
      "id": "24506",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C55",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -3883,7 +3883,7 @@
     {
      "id": "54866",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -3904,8 +3904,8 @@
     },
     {
      "id": "76942",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C55",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -3931,7 +3931,7 @@
      "b": "54866",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": true,
+     "same_family": false,
      "same_dyn": true
     },
     {
@@ -3947,7 +3947,7 @@
      "b": "76942",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": true,
+     "same_family": false,
      "same_dyn": true
     }
    ]
@@ -3959,7 +3959,7 @@
     {
      "id": "28031",
      "family": "F7-list-of-counters",
-     "cluster": "C48",
+     "cluster": "C50",
      "dyn": "weak-transfer",
      "ratio": "3/2",
      "start_state_in_reference": "B",
@@ -3980,8 +3980,8 @@
     },
     {
      "id": "103931",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C55",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
      "dyn": "weak-transfer",
      "ratio": "3/2",
      "start_state_in_reference": "C",
@@ -4002,8 +4002,8 @@
     },
     {
      "id": "167030",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C55",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
      "dyn": "weak-transfer",
      "ratio": "3/2",
      "start_state_in_reference": "E",
@@ -4029,7 +4029,7 @@
      "b": "103931",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     },
     {
@@ -4037,7 +4037,7 @@
      "b": "167030",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": false,
+     "same_family": true,
      "same_dyn": true
     },
     {
@@ -4155,7 +4155,7 @@
     {
      "id": "37843",
      "family": "F7-list-of-counters",
-     "cluster": "C45",
+     "cluster": "C47",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "B",
@@ -4373,7 +4373,7 @@
     {
      "id": "160345",
      "family": "F7-list-of-counters",
-     "cluster": "C50",
+     "cluster": "C53",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "C",
@@ -4449,7 +4449,7 @@
     {
      "id": "42815",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "weak-transfer",
      "ratio": "1",
      "start_state_in_reference": "F",
@@ -4470,8 +4470,8 @@
     },
     {
      "id": "54596",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C55",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
      "dyn": "weak-transfer",
      "ratio": "1",
      "start_state_in_reference": "C",
@@ -4493,7 +4493,7 @@
     {
      "id": "135173",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "weak-transfer",
      "ratio": "1",
      "start_state_in_reference": "B",
@@ -4519,7 +4519,7 @@
      "b": "54596",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": true,
+     "same_family": false,
      "same_dyn": true
     },
     {
@@ -4535,7 +4535,7 @@
      "b": "135173",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": true,
+     "same_family": false,
      "same_dyn": true
     }
    ]
@@ -4645,7 +4645,7 @@
     {
      "id": "48565",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -4667,7 +4667,7 @@
     {
      "id": "55079",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -4688,8 +4688,8 @@
     },
     {
      "id": "139962",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C55",
+     "family": "F7-list-of-counters",
+     "cluster": "C44",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -4723,7 +4723,7 @@
      "b": "139962",
      "late_l1": 0.0001,
      "matched": true,
-     "same_family": true,
+     "same_family": false,
      "same_dyn": true
     },
     {
@@ -4731,7 +4731,7 @@
      "b": "139962",
      "late_l1": 0.0,
      "matched": true,
-     "same_family": true,
+     "same_family": false,
      "same_dyn": true
     }
    ]
@@ -4743,7 +4743,7 @@
     {
      "id": "48815",
      "family": "F7-list-of-counters",
-     "cluster": "C51",
+     "cluster": "C54",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -5037,7 +5037,7 @@
     {
      "id": "59397",
      "family": "F7-list-of-counters",
-     "cluster": "C45",
+     "cluster": "C47",
      "dyn": "weak-transfer",
      "ratio": "3",
      "start_state_in_reference": "E",
@@ -5473,7 +5473,7 @@
     {
      "id": "139727",
      "family": "F7-list-of-counters",
-     "cluster": "C50",
+     "cluster": "C53",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "C",
@@ -5527,7 +5527,7 @@
     {
      "id": "67137",
      "family": "F7-list-of-counters",
-     "cluster": "C50",
+     "cluster": "C53",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "E",
@@ -5669,7 +5669,7 @@
     {
      "id": "95904",
      "family": "F7-list-of-counters",
-     "cluster": "C46",
+     "cluster": "C48",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -5919,7 +5919,7 @@
     {
      "id": "69016",
      "family": "F7-list-of-counters",
-     "cluster": "C46",
+     "cluster": "C48",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -5963,7 +5963,7 @@
     {
      "id": "123261",
      "family": "F7-list-of-counters",
-     "cluster": "C46",
+     "cluster": "C48",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -6137,7 +6137,7 @@
     {
      "id": "127908",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -6159,7 +6159,7 @@
     {
      "id": "132972",
      "family": "F8-irregular-sweeper",
-     "cluster": "C53",
+     "cluster": "C55",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -6311,7 +6311,7 @@
     {
      "id": "97237",
      "family": "F7-list-of-counters",
-     "cluster": "C46",
+     "cluster": "C48",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -6507,7 +6507,7 @@
     {
      "id": "101395",
      "family": "F7-list-of-counters",
-     "cluster": "C48",
+     "cluster": "C50",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -6529,7 +6529,7 @@
     {
      "id": "105740",
      "family": "F7-list-of-counters",
-     "cluster": "C47",
+     "cluster": "C49",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -6551,7 +6551,7 @@
     {
      "id": "149962",
      "family": "F7-list-of-counters",
-     "cluster": "C48",
+     "cluster": "C50",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -6747,7 +6747,7 @@
     {
      "id": "66567",
      "family": "F7-list-of-counters",
-     "cluster": "C45",
+     "cluster": "C47",
      "dyn": "weak-transfer",
      "ratio": "3/2",
      "start_state_in_reference": "B",
@@ -6785,7 +6785,7 @@
     {
      "id": "5380",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -6807,7 +6807,7 @@
     {
      "id": "173888",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -7085,7 +7085,7 @@
     {
      "id": "11596",
      "family": "F7-list-of-counters",
-     "cluster": "C52",
+     "cluster": "C51",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "D",
@@ -7265,7 +7265,7 @@
     {
      "id": "18397",
      "family": "F7-list-of-counters",
-     "cluster": "C49",
+     "cluster": "C52",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -7385,7 +7385,7 @@
     {
      "id": "21494",
      "family": "F7-list-of-counters",
-     "cluster": "C45",
+     "cluster": "C47",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "E",
@@ -7565,7 +7565,7 @@
     {
      "id": "25733",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -7587,7 +7587,7 @@
     {
      "id": "129932",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "C",
@@ -7745,7 +7745,7 @@
     {
      "id": "29537",
      "family": "F7-list-of-counters",
-     "cluster": "C44",
+     "cluster": "C46",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "E",
@@ -7767,7 +7767,7 @@
     {
      "id": "129771",
      "family": "F7-list-of-counters",
-     "cluster": "C44",
+     "cluster": "C46",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -8067,7 +8067,7 @@
     {
      "id": "37222",
      "family": "F7-list-of-counters",
-     "cluster": "C45",
+     "cluster": "C47",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "F",
@@ -8165,7 +8165,7 @@
     {
      "id": "36703",
      "family": "F7-list-of-counters",
-     "cluster": "C44",
+     "cluster": "C46",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "D",
@@ -8187,7 +8187,7 @@
     {
      "id": "87181",
      "family": "F7-list-of-counters",
-     "cluster": "C44",
+     "cluster": "C46",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "E",
@@ -8945,7 +8945,7 @@
     {
      "id": "54516",
      "family": "F7-list-of-counters",
-     "cluster": "C46",
+     "cluster": "C48",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -9065,7 +9065,7 @@
     {
      "id": "60575",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "weak-transfer",
      "ratio": "2",
      "start_state_in_reference": "B",
@@ -9125,7 +9125,7 @@
     {
      "id": "66058",
      "family": "F7-list-of-counters",
-     "cluster": "C51",
+     "cluster": "C54",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -9567,7 +9567,7 @@
     {
      "id": "129887",
      "family": "F7-list-of-counters",
-     "cluster": "C48",
+     "cluster": "C50",
      "dyn": "weak-transfer",
      "ratio": "3/2",
      "start_state_in_reference": "B",
@@ -9665,7 +9665,7 @@
     {
      "id": "78071",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",
@@ -9687,7 +9687,7 @@
     {
      "id": "111043",
      "family": "F7-list-of-counters",
-     "cluster": "C43",
+     "cluster": "C45",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -9784,8 +9784,8 @@
    "members": [
     {
      "id": "81504",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -9806,8 +9806,8 @@
     },
     {
      "id": "92364",
-     "family": "F8-irregular-sweeper",
-     "cluster": "C54",
+     "family": "F7-list-of-counters",
+     "cluster": "C43",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -10265,7 +10265,7 @@
     {
      "id": "107251",
      "family": "F7-list-of-counters",
-     "cluster": "C48",
+     "cluster": "C50",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "D",
@@ -10505,7 +10505,7 @@
     {
      "id": "114464",
      "family": "F7-list-of-counters",
-     "cluster": "C46",
+     "cluster": "C48",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "B",
@@ -10685,7 +10685,7 @@
     {
      "id": "125689",
      "family": "F7-list-of-counters",
-     "cluster": "C48",
+     "cluster": "C50",
      "dyn": "irregular-dyn",
      "ratio": null,
      "start_state_in_reference": "F",

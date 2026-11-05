@@ -62,6 +62,10 @@ def family_of(f):
         return "F6-bouncer-like"
     if f.get("sub") in ("many-irregular-exponents", "few-counters"):
         return "F7-list-of-counters"
+    # a genuine unary list (1^a 0 1^b 0 ...) is a list of counters whatever its literal fraction; before 12:50 these
+    # fell to F8 when literal_frac > 0.25, which split same-table siblings (T002: literal_frac 0.205..0.373)
+    if (f.get("unary_list") or {}).get("genuine"):
+        return "F7-list-of-counters"
     return "F8-irregular-sweeper"
 
 def exp_regularity(exps):
@@ -380,7 +384,7 @@ def main():
         sub = f["sub"]
         if f["family"] in ("F7-list-of-counters", "F8-irregular-sweeper") and f["dynf"].get("coarse_dyn"):
             sub = f["dynf"]["coarse_dyn"]
-        if f["family"] == "F8-irregular-sweeper" and (f.get("unary_list") or {}).get("genuine"):
+        if f["family"] == "F7-list-of-counters" and f["sub"] not in ("many-irregular-exponents", "few-counters") and not f["dynf"].get("coarse_dyn"):
             sub = "unary-list"
         ph = f.get("phase") or {}
         if f["family"] == "F2-exponential-counter" and ph.get("phase_class") in ("phase-irregular", "phase-clean"):
@@ -569,6 +573,15 @@ def main():
         if sc:
             t.append("family-differs-from-matched-sibling(%s)" % ",".join("%s:%s" % (x["id"], x["family"][:2]) for x in sc))
         return t
+    def consensus_of(f):
+        """Strict-majority family among the machine and its matched same-table siblings (None if no strict majority
+        or no matched sibling). Offered as an alternative label; families are NOT changed by it."""
+        ms = f.get("matched_siblings") or []
+        if not ms:
+            return None
+        c = collections.Counter([f["family"]] + [x["family"] for x in ms])
+        top, n = c.most_common(1)[0]
+        return top if n * 2 > len(ms) + 1 else None
     sgroups, sedges = sibling_groups(list(feats))
     sib_of = {}
     for i, g in enumerate(sgroups):
@@ -586,7 +599,8 @@ def main():
             "family_before_phase_check": f["family0"] if f.get("family0") != f["family"] else None,
             "same_table_group": f.get("same_table"),
             "cryptid_flag": f.get("cryptid_flag"),
-            "label_checks": ({"multi_rule_sweep_ratios": f.get("multi_rule"), "matched_same_table_siblings": f.get("matched_siblings")}
+            "label_checks": ({"multi_rule_sweep_ratios": f.get("multi_rule"), "matched_same_table_siblings": f.get("matched_siblings"),
+                              "sibling_majority_family": consensus_of(f)}
                              if f.get("multi_rule") or f.get("matched_siblings") else None),
             "features": {
                 "steps": f["steps"],
@@ -759,6 +773,10 @@ def main():
                          ". In T051 all three members use the same two sweep steps, (-2,+2) and (-4,+2,+1); the label follows whichever dominates the traced window, so `122390`'s F1 (×3/4) and its siblings' F6 (×1) are both partial descriptions.")
             dis = [(m, f) for m, f in feats.items() if any(x["family"][:2] != f["family"][:2] for x in f.get("matched_siblings", []))]
             L.append("- Machines whose family differs from at least one matched sibling (tag `family-differs-from-matched-sibling`) (%d): %s" % (len(dis), idl(dis)))
+            alt = [(m, f) for m, f in feats.items() if consensus_of(f) and consensus_of(f) != f["family"]]
+            L.append("- Strict-majority family among matched siblings differs from the machine's own family (`clusters.json` -> `label_checks.sibling_majority_family`; offered as an alternative label, families not changed) (%d): %s" % (
+                len(alt), ", ".join("`%s` %s→%s" % (f["id"], f["family"][:2], consensus_of(f)[:2]) for m, f in sorted(alt, key=lambda x: idx.get(x[0], 0))) or "(none)"))
+            L.append("- Rule change made from this check (12:50): machines with a genuine unary list (`1^a 0 1^b 0 ...`, analyze.py criterion) now go to F7 instead of falling through to F8 when literal_frac > 0.25 (26 moved F8→F7; T002's five siblings had literal_frac 0.205..0.373 and were split 2/3). Net effect on matched-sibling family agreement is small (+2 pairs), because the unary-list criterion has its own threshold noise (T032, T038, T040). With single-snapshot structure features F7 and F8 are not cleanly separable.")
         mr = [(m, f) for m, f in feats.items() if f.get("multi_rule")]
         if mr:
             nrule = sum(1 for f in feats.values() if f["dynf"].get("top_deltas"))
