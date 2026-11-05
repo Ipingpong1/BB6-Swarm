@@ -292,7 +292,7 @@ def main():
         if m in lr:
             f["long_run"] = lr[m]
     for fn, key in (("/transition_stats.jsonl", "late_stats"), ("/snapshots.jsonl", "long_snapshots"), ("/phase_level.jsonl", "phase"),
-                    ("/rare_contexts_2e36.jsonl", "rare_ctx")):
+                    ("/rare_contexts_2e36.jsonl", "rare_ctx"), ("/phase_macro.jsonl", "phase_macro")):
         try:
             for line in open(adir + fn):
                 r = json.loads(line)
@@ -888,6 +888,25 @@ def main():
                      len(phs), ", ".join("%s %d" % kv for kv in sorted(famc.items())), len(byc["phase-collatz"]), ", ".join("`%s` (x%s%s)" % (f["id"], f["phase"]["phase_ratio"], "" if f["family"].startswith("F1") else "; NOT moved: coarse shape key, %s" % f["family"][:2]) for m, f in sorted(byc["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
                      len(byc["phase-clean"]), ids(byc["phase-clean"]), len(byc["phase-irregular"]), ids(byc["phase-irregular"]), len(byc["phase-unknown"]),
                      len(resid), ", ".join("`%s` (%s)" % (f["id"], f["phase"].get("rule_label")) for m, f in resid) or "(none)"))
+    pmac = [(m, f) for m, f in feats.items() if f.get("phase_macro")]
+    if pmac:
+        tab = collections.Counter(((f.get("family0") or f["family"])[:2], f["phase_macro"]["phase_class"]) for m, f in pmac)
+        fams = sorted({k[0] for k in tab})
+        cls = ("phase-collatz", "phase-clean", "phase-irregular", "phase-unknown")
+        mcoll = sorted([(m, f) for m, f in pmac if f["phase_macro"]["phase_class"] == "phase-collatz"], key=lambda x: idx.get(x[0], 0))
+        def mc_txt(m, f):
+            ph = f.get("phase") or {}
+            used = ph.get("source", "").startswith("macrosim") and ph.get("phase_class") == "phase-collatz"
+            return "`%s` (x%s; %s%s)" % (f["id"], f["phase_macro"].get("phase_ratio"), (f.get("family0") or f["family"])[:2],
+                                         ("; re-run at its natural block size, exact stage map `%s` -> used, now %s" % (ph["stage_map"], f["family"][:2])) if used and ph.get("stage_map")
+                                         else ("; " + ph["note"]) if ph.get("note") else "; not used")
+        L.append("  - **Macro-sim phase events for the %d machines with no direct-trace stage verdict** (`analysis/phase_macro.jsonl`; `tools_s1/macro_phase_batch.sh`, MACROSIM_PHASE to 2^36, block size chosen per machine by the macro simulator from 1-12): "
+                 "by pre-check family — %s. "
+                 "These verdicts are **supplementary and NOT used for families or sub-clusters**: the totals are quantised to the block size, which can break 'additive' detection (spurious irregular) and the coordinate rules; all %d macro 'clean' verdicts are additive totals (consistent with t ~ w^2 sweepers, not evidence of a clean counter). "
+                 "Non-integer stage ratio (%d): %s." % (
+                     len(pmac), "; ".join("%s: %s" % (fam, " / ".join("%d %s" % (tab[(fam, c)], c[6:]) for c in cls if tab[(fam, c)])) for fam in fams),
+                     sum(1 for m, f in pmac if f["phase_macro"]["phase_class"] == "phase-clean"),
+                     len(mcoll), "; ".join(mc_txt(m, f) for m, f in mcoll) or "(none)"))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
              and f["near_halt"]["distinct_local_contexts"] == 1]

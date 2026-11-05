@@ -497,3 +497,23 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Merged the 3 results into `analysis/phase_level.jsonl` with a `source` field. F1 confirmed at phase level:
   13 of 64 original members. No family moves.
 
+
+### 14:32–16:12 — macro-sim phase events for the 382 remaining phase-unknown machines
+- `tools_s1/macro_phase_batch.sh`, 4 jobs, to 2^36, ~85 min, no errors. Verdicts: 283 still unknown, 58
+  irregular, 39 clean (ALL of them 'additive' totals, i.e. a constant number of cells per sweep: what any
+  t ~ w^2 sweeper does, not evidence of a clean counter), 2 with a non-integer stage ratio.
+- Decision: these are block-quantised (k up to 12) and the calibration showed they lose integer rules, so
+  they go to a separate supplementary file `analysis/phase_macro.jsonl` and are NOT used for families or
+  F2 sub-clusters. (A quantised 'irregular' can be a clean counter with broken additive detection.)
+- The two non-integer ratios, re-checked at the machine's natural block size (new `MACROSIM_K` override):
+  - 175628 (was F2 C08): at k=2 its counters are exact block counts (10^x / 11^y). 21 recorded stages to
+    2^48 (30 s; macro vs direct `check` OK at 1.4e10 steps): x' = (3x + c)/2, c in {1, 7, -5} for odd x,
+    c in {4, -2} for even x; which c also depends on a small auxiliary block list next to the counter
+    (its counters drift slowly: 01^23 -> 01^21 -> 01^20 -> 01^18, 10^26 -> ... -> 10^16). Parity-driven 3/2 map
+    = Collatz-like signature (the sweep rule itself is the clean 2 cells -> 3 cells transfer; the parity of
+    x decides what happens to the leftover block). `analysis/stage_maps/175628_k2.tsv`. Merged into
+    `phase_level.jsonl` with `source` / `stage_map` / `note` -> family_of moves it F2 -> F1 (C02). Not in our
+    known-Cryptid list; it may well be known elsewhere (no novelty claim). Not proved anything.
+  - 18397 (F7 C52; x4/3 on the plateaus of its 011111011111^n block): k=12 is its natural block (20 runs at
+    2^32 vs 10975 at k=6). Long run in progress; not used yet.
+- Also deleted ~9.5 GB of redundant scratch traces (split copies of all_trace.jsonl); scratch is 4.6 GB.

@@ -350,6 +350,7 @@ int main(int argc, char **argv) {
         if (S.status) break;
       }
       K = bestk;
+      if (getenv("MACROSIM_K")) K = atoi(getenv("MACROSIM_K"));   // force the block size (e.g. 1 for cell-exact phase totals)
       reset_cache();
       Sim S; sim_init(&S);
       if (snapf) {

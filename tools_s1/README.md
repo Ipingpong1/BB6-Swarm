@@ -52,3 +52,10 @@ Nothing here proves anything; it is triage only. No HALT/NONHALT claims are made
   (irregular); but exponents are quantised to k-cell blocks, so integer coordinate rules with odd offsets are lost
   (15252: clean -> irregular), and residue-dependent boundary blocks can flood the shape filter (166535: 16534 events).
   Use it for stage RATIOS (Collatz-like detection), not for clean-counter rule detection. Build: `gcc -O2 -o tools_s1/macrosim5 tools_s1/macrosim.c`.
+  `MACROSIM_K=<k>` forces the block size (instead of the auto choice); with the machine's natural block (e.g. k=2 for 175628,
+  whose counters are 10^x / 11^y) the exponents are exact block counts. `MACROSIM_PHASE_MAXMB` caps the event output (default 64 MB).
+- `macro_phase_batch.sh <id-machine list> <log2 steps> <out.jsonl> <tmpdir>` — per machine: macrosim phase events -> `phase_configs.py`
+  summary line, raw events deleted (keeps disk use small). Used for `analysis/phase_macro.jsonl`.
+- `stage_map.py <events.jsonl> <block> [p/q]` — per-stage values x of the largest token with that block (a stage starts when the
+  largest token switches to this block), x mod q and the offset of the next stage from (p/q) x; for checking WHAT a non-integer
+  stage ratio depends on (`analysis/stage_maps/`). Observation over a finite window, not a proof.

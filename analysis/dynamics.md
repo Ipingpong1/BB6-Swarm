@@ -451,7 +451,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0` (side -1, state D)
 - `1RB---_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF` (id 168752, C14) ratio **4**, delta [0, 0, 0, 0, 3, 0, -1, 0, 1] on blocks of length [1, 8, 1, 1, 1, 1, 8, 1, 8]; 
     - shape `101^2 1^n 0010111^2 10010111^n 11110010^2 1^1 0^1 1^n 00101111^3 1^n 0^2 1^1 0^1 1^n 00101^2 1^n 00101111^n 1^3 0^2 1^1 0^1 1^n 00101111^n 0^2 1^1 0^1 1^3 0^2 1` (side 1, state C)
-- `1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA` (id 175628, C08) ratio **3**, delta [6, 0, -2, 0, 0, 0] on blocks of length [1, 1, 2, 1, 2, 2]; 
+- `1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA` (id 175628, C02) ratio **3**, delta [6, 0, -2, 0, 0, 0] on blocks of length [1, 1, 2, 1, 2, 2]; COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant 
     - shape `0^1 1^n 0^1 1^n 01^n 1^n 01^n 1^3 01^n 1^3 0^1 1^1` (side -1, state B)
 - `1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA` (id 179721, C02) ratio **3**, delta [0, 0, -4, 12] on blocks of length [1, 3, 3, 1]; COLLATZ-LIKE (phase level): sweep ratio 3 (cells 1) but stage totals grow by a constant ≈3
     - shape `1^n 0^1 1^3 011^n 101^n 1^n 0^1 1^3 0^1` (side 1, state D)

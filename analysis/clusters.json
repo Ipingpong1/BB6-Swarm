@@ -277,8 +277,8 @@
   },
   "C02": {
    "key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
-   "size": 11,
-   "flag": "CRYPTID-LIKE cluster (11 members): 11 at phase level (stage totals x3/2); resemblance by macro-step side counters: antihydra-like \u00d73."
+   "size": 12,
+   "flag": "CRYPTID-LIKE cluster (12 members): 12 at phase level (stage totals x3/2); resemblance by macro-step side counters: antihydra-like \u00d73."
   },
   "C03": {
    "key": "F1-cryptid-like|SQRT|1side|many-irregular-exponents",
@@ -307,7 +307,7 @@
   },
   "C08": {
    "key": "F2-exponential-counter|SQRT|1side|few-counters",
-   "size": 10,
+   "size": 9,
    "flag": null
   },
   "C09": {
@@ -287094,17 +287094,17 @@
     "partial-sweeps",
     "few-counters",
     "multiplicative",
-    "phase-unknown(few-stages(3), additive-rules)",
+    "phase-collatz(plateaus:clean-ratio-1.501)",
     "transient-transitions(D0 unused in 2^30..2^36)",
     "counter-like"
    ],
    "id": "175628",
-   "cluster": "C08",
-   "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
-   "family": "F2-exponential-counter",
-   "family_before_phase_check": null,
+   "cluster": "C02",
+   "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x3/2",
+   "family": "F1-cryptid-like",
+   "family_before_phase_check": "F2-exponential-counter",
    "same_table_group": null,
-   "cryptid_flag": null,
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant \u22483/2 per stage (plateaus:clean-ratio-1.501)",
    "label_checks": null,
    "features": {
     "steps": 268435456,
@@ -287315,21 +287315,28 @@
      "alpha_late": 0.438
     },
     "phase_level": {
-     "phase_class": "phase-unknown",
-     "phase_ratio": null,
-     "stage_label": "few-stages(3)",
-     "stage_spread": 0.498,
-     "rule_label": "additive-rules",
+     "phase_class": "phase-collatz",
+     "phase_ratio": "3/2",
+     "stage_label": "plateaus:clean-ratio-1.501",
+     "stage_spread": 0.0024,
+     "rule_label": "no-simple-rule",
      "plateau_ratios": [
-      1.4939,
-      1.4957
+      1.4887,
+      1.5109,
+      1.5036,
+      3.3818,
+      1.5008,
+      1.5006,
+      1.5003,
+      1.5002,
+      1.5001
      ],
      "main_key": {
       "type": "coarse",
       "side": -1,
       "state": "*",
-      "shape": "01^n 1^n 01^n 01^n",
-      "n": 6
+      "shape": "111111111111^n",
+      "n": 20
      }
     },
     "late_stats": {
