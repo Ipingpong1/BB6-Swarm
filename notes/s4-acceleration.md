@@ -84,3 +84,17 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   HALT with exact step counts in <= 130k loops.
 - Tamper tests: (1) a rule's diff changed, (2) a GRule end expression changed, (3) a log entry
   shifted by one loop -> all three REJECTED by check_cert.py.
+
+### Soundness tests (tools/tm.py absent -> own sets; current code)
+- Weak set (like tm.py soundset): 3000 random 6-state machines with one '---', 988 halt within 1e5
+  steps (all within 23 steps); first 400 x 4 macro settings: **1600/1600 exact HALT matches, 0 violations**
+  (`analysis/s4_soundness/rand6_halt400.txt`, `tools_s4/soundtest2.py`).
+- Stronger set: all single-transition mutants (6255) of 60 known long-running 5/6-state halters
+  (sligocki Machines/), direct C simulation (`tools_s4/directsim.c`) to 1e7 steps -> 25 machines halting
+  after 1e3..2.1e6 steps (`analysis/s4_soundness/mutant_halters.txt`). Each run with 4-7 macro
+  settings, 3 s: **121 exact HALT matches (steps and ones), 16 did not reach the halt, 0 violations**
+  (no INF claim, never passed the halting step).
+- Known record halters: BB5, e1730, e21132, e36534 machines -> exact published values, checker agrees.
+- NONHALT path: small random 4-state machines where the prover reports INF_RULE: 8/8 certificates
+  verified by check_cert.py (translated cyclers / growing counters with all diffs >= 0).
+- Checker tamper tests: 3/3 rejected.

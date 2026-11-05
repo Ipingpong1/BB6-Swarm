@@ -517,6 +517,10 @@ def run_main(cert, rules, M, max_loops):
     log = cert.get('log')
     byname = {r['name']: r for r in rules}
     logmap = None
+    infq = {}
+    for r in rules:
+        if not r.get('general') and not any(dd < 0 for dd in r['diffs'].values()):
+            infq.setdefault((r['q'], r['d']), []).append(r)
     if log is not None:
         logmap = {}
         for li, nm in log:
@@ -527,7 +531,8 @@ def run_main(cert, rules, M, max_loops):
         loops += 1
         applied = False
         if logmap is not None:
-            cand = [logmap[loops - 1]] if (loops - 1) in logmap else []
+            # logged application, else only rules with no decreasing count (NONHALT witnesses)
+            cand = [logmap[loops - 1]] if (loops - 1) in logmap else infq.get((q, d), [])
         else:
             cand = byqd.get((q, d), ())
         for r in cand:
@@ -557,7 +562,7 @@ def run_main(cert, rules, M, max_loops):
                 break
             env = match_concrete(r, left, right)
             if env is None:
-                if logmap is not None:
+                if logmap is not None and (loops - 1) in logmap:
                     return ('REJECT: logged rule %s does not match at loop %d' % (r['name'], loops - 1), steps, None, loops)
                 continue
             dec = [(v, -dd) for v, dd in r['diffs'].items() if dd < 0]
