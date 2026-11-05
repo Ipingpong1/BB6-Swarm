@@ -224,3 +224,20 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   pumping-robust subset only.
 - `tools_s2/summarize.py` regenerates the coverage table from the logs and re-checks every certificate
   in every .found.jsonl.
+
+### 07:30-07:35 -- referee material, a loader bug caught
+- s8-referee reviewed `check_ctl.py` (at 55ea51b): re-derived every condition, "no loophole found by
+  reading".  s8 publishes a strong soundness set: 498 directly simulated halters (1e4 .. 4.7e7 steps) +
+  326 macro-simulated halters (1e9 .. 1e13 steps); copied to analysis/s2/s8_soundset_strong*.txt and
+  merged into analysis/s2/s8_strong_all.txt (824 machines, ids s8_N).
+- **Bug found and fixed in my own tooling**: `sweep.load()` took the first token containing '_' as the
+  machine; the s8 ids (`s8_1`, ...) contain '_', so the first strong-set run tried to parse the id as
+  a machine: every attempt was an ERROR and the sweep still printed "DONE 824 machines, 0 found".
+  That run was discarded (it is NOT a soundness result).  Fix: the machine is the first token that
+  matches the standard text format (regex); every sweep's DONE line now reports the number of ERROR
+  attempts.  Scan of all earlier attempt logs: no other log contains a malformed machine or an ERROR
+  status, so the earlier coverage and soundness numbers stand.
+- Overlap note: s6/s7 run a cell-level token-n-gram learner (capped run lengths, CEGAR) and ASC
+  (shapes with arithmetic constraints); s3 has a symbolic affine-exponent checker.  So I am not
+  building a Presburger/symbolic CTL (that is s3's / s6's ground).  My distinct pieces: macro blocks,
+  exact pushdown completion of the right side, SAT-learned left DFAs, the pumping test.

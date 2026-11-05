@@ -4,12 +4,13 @@ sweep.py -- run the macro-CTL SAT search over a machine list for a list of varia
 
     python3 sweep.py MACHINES_FILE OUT_PREFIX VARIANTS [--procs 4] [--budget 100000] [--skip FILE]
 
-MACHINES_FILE: lines "<id> <machine> ..." or "<machine> ..." (first token containing '_' is the machine)
+MACHINES_FILE: lines "<id> <machine> ..." or "<machine> ..." (machine = first token in standard text format)
 VARIANTS: comma list of k:n:m[:side], e.g. "2:3:3,3:2:2:R"
 Writes OUT_PREFIX.attempts.jsonl (every attempt) and OUT_PREFIX.found.jsonl (verified certificates).
 A machine is skipped for later variants once one variant certifies it.
 """
 import argparse
+import re
 import json
 import multiprocessing as mp
 import os
@@ -21,15 +22,22 @@ import find_ctl_sat
 import check_ctl
 
 
+MACHINE_RE = re.compile(r"^([01-][LR-][A-Z-]){2}(_([01-][LR-][A-Z-]){2})+$")
+
+
 def load(path):
+    """lines "<id> <machine> ..." or "<machine> ...": the machine is the first token that matches the
+    standard text format (ids may contain '_', so do not guess by '_')."""
     out = []
     for line in open(path):
         toks = line.split()
-        if not toks:
+        if not toks or toks[0].startswith("#"):
             continue
-        mid = toks[0] if "_" not in toks[0] else None
-        mach = [t for t in toks if "_" in t][0]
-        out.append((mid or mach, mach))
+        ms = [i for i, t in enumerate(toks) if MACHINE_RE.match(t)]
+        if not ms:
+            raise ValueError("no machine on line: %r" % line)
+        i = ms[0]
+        out.append((toks[0] if i > 0 else toks[i], toks[i]))
     return out
 
 
@@ -78,13 +86,14 @@ def main():
                 pass
     ms = [x for x in ms if x[1] not in skip]
     jobs = [(mid, mach, variants, a.budget) for mid, mach in ms]
-    found = 0
+    found = 0; nerr = 0
     t0 = time.time()
     with open(a.out + ".attempts.jsonl", "a") as fa, open(a.out + ".found.jsonl", "a") as ff, \
             mp.Pool(a.procs) as pool:
         for i, res in enumerate(pool.imap_unordered(work, jobs)):
             for rec, cert in res:
                 fa.write(json.dumps(rec) + "\n")
+                nerr += str(rec.get("status", "")).startswith("ERROR") or "error" in str(rec.get("end", ""))
                 if cert is not None:
                     ff.write(json.dumps(cert) + "\n")
                     found += 1
@@ -92,7 +101,7 @@ def main():
             ff.flush()
             if (i + 1) % 25 == 0:
                 print("%d/%d machines, %d found, %.0fs" % (i + 1, len(jobs), found, time.time() - t0), flush=True)
-    print("DONE %d machines, %d found, %.0fs" % (len(jobs), found, time.time() - t0))
+    print("DONE %d machines, %d found, %d ERROR attempts, %.0fs" % (len(jobs), found, nerr, time.time() - t0))
 
 
 if __name__ == "__main__":

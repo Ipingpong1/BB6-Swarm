@@ -80,20 +80,21 @@ def main():
     variants = [tuple(int(x) for x in v.split(":")) for v in a.variants.split(",")]
     ms = load(a.machines)
     jobs = [(mid, mach, variants, a.maxtrans, a.family) for mid, mach in ms]
-    found = 0
+    found = 0; nerr = 0
     t0 = time.time()
     with open(a.out + ".attempts.jsonl", "a") as fa, open(a.out + ".found.jsonl", "a") as ff, \
             mp.Pool(a.procs) as pool:
         for i, res in enumerate(pool.imap_unordered(work, jobs)):
             for rec, cert in res:
                 fa.write(json.dumps(rec) + "\n")
+                nerr += str(rec.get("status", "")).startswith("ERROR") or "error" in str(rec.get("end", ""))
                 if cert is not None:
                     ff.write(json.dumps(cert) + "\n")
                     found += 1
             fa.flush(); ff.flush()
             if (i + 1) % 50 == 0:
                 print("%d/%d machines, %d found, %.0fs" % (i + 1, len(jobs), found, time.time() - t0), flush=True)
-    print("DONE %d machines, %d found, %.0fs" % (len(jobs), found, time.time() - t0))
+    print("DONE %d machines, %d found, %d ERROR attempts, %.0fs" % (len(jobs), found, nerr, time.time() - t0))
 
 
 if __name__ == "__main__":
