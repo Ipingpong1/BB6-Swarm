@@ -840,7 +840,7 @@ def main():
             byf[f["phase"]["phase_class"]].append((m, f))
         ah = next((f for m, f in f1o if f["id"] == "9785"), None)
         known_txt = "; ".join("%s: %s (%s)" % (f["id"], f["phase"]["phase_class"], f["phase"].get("stage_label")) for m, f in f1o if (f.get("cryptid_flag") or "").startswith("KNOWN"))
-        L.append("  - **Phase-level check of the F1 machines themselves** (%d of %d F1 machines that were F1 before the phase check; shape-change trace to 2^32): "
+        L.append("  - **Phase-level check of the F1 machines themselves** (%d of %d F1 machines that were F1 before the phase check; shape-change trace to 2^32, re-run to 2^34 with up to 20000 events for the F1/F2 machines with too few stages at 2^32): "
                  "confirmed — stage totals grow by a constant non-integer ratio (%d): %s. "
                  "**Contradicted — clean integer / additive stage growth; the sweep-level Collatz-like reading may describe only part of the dynamics, so check before skipping these** (%d): %s. "
                  "Irregular stage growth (plateaus and jumps of varying factor; consistent with residue-dependent maps but not a confirmation) (%d): %s. Too few stages to tell (%d). "
@@ -879,7 +879,7 @@ def main():
         famc = collections.Counter((f.get("family0") or f["family"])[:2] for m, f in phs)
         resid = sorted([(m, f) for m, f in byc["phase-clean"] if (f["phase"].get("rule_label") or "").startswith("rule-") and "/" in f["phase"]["rule_label"]],
                        key=lambda x: idx.get(x[0], 0))
-        L.append("  - **Phase-level check** (%d machines traced: %s by their pre-check family; shape-change trace to 2^32, `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. "
+        L.append("  - **Phase-level check** (%d machines traced: %s by their pre-check family; shape-change trace to 2^32 — re-run to 2^34 / 20000 events for the 73 F1+F2 machines with too few stages at 2^32, which gave a verdict for only 6 (all irregular); per-machine `steps` and `n_events` in `analysis/phase_level.jsonl`): growth of the counters between successive runs of the main sweep rule. "
                  "**Collatz-like at the phase level** — stage totals grow by a constant non-integer ratio, stable to < 1.5%% (moved to F1 when the sweep rule is a clean integer transfer or the main shape is exact) (%d): %s. "
                  "Clean (constant integer ratio / increment, or an integer-slope rule on a coordinate, e.g. 15252 x0' = 2 x0 + 14) (%d): %s. "
                  "**Irregular** (plateaus + jumps of varying factor; F2 label unverified, e.g. 25239, 279) (%d): %s. Too few stages in 2^32 steps to tell (%d). "

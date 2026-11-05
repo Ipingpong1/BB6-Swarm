@@ -468,3 +468,14 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Lesson: every "clean" phase claim had passed my own spot checks (15252) but not a check on a case
   where it mattered. The 149506 counter-example came from reading the macro configs, not the summary label.
 
+### 13:38–14:20 — longer phase traces for F1/F2 "too few stages" (low yield, logged)
+- 73 machines (F1 19, F2 54) were phase-unknown at 2^32; 21 of them had hit the 5000-event cap before
+  2^32. Re-ran to 2^34 with up to 20000 events (4 jobs, 38 min).
+- Only 6 got a verdict, all phase-irregular (F1: 20053, 149506; F2: 28830, 79385, 166700, 168752); 67
+  are still too-few-stages. Some runs hit the 20000-event cap early (149506 at 2^30): their shape keys
+  change every sweep. Stages of exponential counters / Collatz-like maps come at exponentially
+  growing times, so 4x more steps adds only ~1-2 stages. Not worth extending further by brute force; a
+  better stage detector (macro-sim based, 2^36+) would be needed. Integrated into
+  `analysis/phase_level.jsonl` (per-machine `steps` / `n_events` record the window). No family moves;
+  4 F2 machines moved into the `phase-irregular` sub-clusters.
+
