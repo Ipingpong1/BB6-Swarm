@@ -42,7 +42,7 @@
   x4/3 over 29 stages to 2^46) and 147335 / 55861 (x4/3, 21 stages to 2^40; caveat: that counter is 17% of
   an otherwise irregular tape; the two have practically identical stage values although their tables
   differ). All four moved F2 -> F1. 8 more F1 originals get x3/2 support.
-- **x5/4 group in F7 (21:45), new cluster C41 `F7|SQRT|1side|phase-x5/4` (16 machines):** the period-3 run at
+- **x5/4 group in F7 (21:45), new cluster C41 `F7|SQRT|1side|phase-x5/4` (17 machines):** the period-3 run at
   the left tape end (content alternating 011 / 001 classes) grows x5/4 per stage, 28-31 stages to 2^40 for 7
   representatives (42170, 66704, 127983, 139727, 155900, 164391, 181655; last ratios within 0.5% of 1.25), stage
   times x(5/4)^2. 5 more share their stage values with a representative (72859 = 66704, 178401 = 139727;
@@ -697,3 +697,6 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   stage and removed before labelling (marked '[1 split stage removed]'; two or more drops are left alone, so
   drain/refill machines are not smoothed). Calibration unchanged (7/7 known x3/2, 18397, 0/14 false); 123029 ->
   collatz-ratio-5/4[1 split stage removed]. Re-scan of all kept events running; stage_scan.jsonl is still v3.
+- 23:00: v4 re-scan installed (`analysis/stage_scan.jsonl`): the split-stage removal changes one verdict class
+  to collatz (123029, x5/4), three F3 log counters irregular -> additive(+1), the rest only gain the marker.
+  123029 merged (note records the removed split) -> x5/4 cluster now 17 machines.

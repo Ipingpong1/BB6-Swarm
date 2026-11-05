@@ -2095,7 +2095,7 @@
     {
      "id": "123029",
      "family": "F7-list-of-counters",
-     "cluster": "C40",
+     "cluster": "C41",
      "dyn": "weak-transfer",
      "ratio": "2/3",
      "start_state_in_reference": "B",

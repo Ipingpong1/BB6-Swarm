@@ -467,13 +467,13 @@
   },
   "C40": {
    "key": "F7-list-of-counters|SQRT|1side|*",
-   "size": 19,
+   "size": 18,
    "flag": null
   },
   "C41": {
    "key": "F7-list-of-counters|SQRT|1side|phase-x5/4",
-   "size": 16,
-   "flag": "POSSIBLY CRYPTID-LIKE cluster: 11/16 members have a stable non-integer windowed transfer ratio (approximate measurement)."
+   "size": 17,
+   "flag": "POSSIBLY CRYPTID-LIKE cluster: 12/17 members have a stable non-integer windowed transfer ratio (approximate measurement)."
   },
   "C42": {
    "key": "F7-list-of-counters|SQRT|1side|c-x4",
@@ -1498,7 +1498,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.90..1.20)",
+     "label": "additive(+1)[1 split stage removed]",
      "main_block": "1",
      "k": 10,
      "n_stages": 11,
@@ -2407,7 +2407,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.19..3.05)",
+     "label": "irregular(ratios 0.20..3.29)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 11,
@@ -2842,7 +2842,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.02..3.59)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 9,
@@ -6922,7 +6922,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..2.09)",
+     "label": "irregular(ratios 1.05..2.09)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 13,
@@ -10440,7 +10440,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.34)",
+     "label": "irregular(ratios 1.03..3.34)[1 split stage removed]",
      "main_block": "000100010001",
      "k": 12,
      "n_stages": 8,
@@ -11804,7 +11804,7 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.93..3.00)",
+     "label": "irregular(ratios 1.03..3.00)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 15,
@@ -16896,7 +16896,7 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 0.59..2.56)",
+     "label": "irregular(ratios 0.88..2.56)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 18,
@@ -18650,7 +18650,7 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.03..2.03)",
+     "label": "irregular(ratios 0.06..2.02)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 16,
@@ -23223,7 +23223,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.83..1.33)",
+     "label": "additive(+1)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 7,
@@ -28429,7 +28429,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.98..3.24)",
+     "label": "irregular(ratios 1.25..3.24)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -28728,7 +28728,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.47..1.67)",
+     "label": "irregular(ratios 0.66..1.67)[1 split stage removed]",
      "main_block": "101101101101",
      "k": 12,
      "n_stages": 22,
@@ -31975,7 +31975,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.83..3.05)",
+     "label": "irregular(ratios 1.01..2.53)[1 split stage removed]",
      "main_block": "101010101010",
      "k": 12,
      "n_stages": 15,
@@ -33896,7 +33896,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.94..3.34)",
+     "label": "irregular(ratios 1.04..3.34)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -38172,7 +38172,7 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..1.70)",
+     "label": "irregular(ratios 1.04..1.86)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 43,
@@ -40008,7 +40008,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.40)",
+     "label": "irregular(ratios 1.13..3.40)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 9,
@@ -48311,7 +48311,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.90..2.14)",
+     "label": "irregular(ratios 1.05..2.14)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 197,
@@ -48620,7 +48620,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.00..3227.33)",
+     "label": "irregular(ratios 0.00..3227.33)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 64,
@@ -49610,7 +49610,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.83..1.33)",
+     "label": "additive(+1)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 7,
@@ -49952,7 +49952,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.94..3.34)",
+     "label": "irregular(ratios 1.04..3.34)[1 split stage removed]",
      "main_block": "001000100010",
      "k": 12,
      "n_stages": 9,
@@ -71138,7 +71138,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.75..1.33)",
+     "label": "irregular(ratios 0.75..1.33)[1 split stage removed]",
      "main_block": "000011100111",
      "k": 12,
      "n_stages": 1327,
@@ -77354,7 +77354,7 @@
     ],
     "sibling_majority_family": "F6-bouncer-like",
     "stage_scan": {
-     "label": "irregular(ratios 0.59..2.56)",
+     "label": "irregular(ratios 0.88..2.56)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 18,
@@ -81546,7 +81546,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.33)",
+     "label": "irregular(ratios 1.03..3.33)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 8,
@@ -84063,7 +84063,7 @@
     ],
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.56..1.40)",
+     "label": "irregular(ratios 0.78..1.29)[1 split stage removed]",
      "main_block": "1",
      "k": 10,
      "n_stages": 9,
@@ -86416,7 +86416,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.00..3.33)",
+     "label": "irregular(ratios 1.42..3.33)[1 split stage removed]",
      "main_block": "001000100010",
      "k": 12,
      "n_stages": 7,
@@ -86711,7 +86711,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.98..3.09)",
+     "label": "irregular(ratios 1.46..3.09)[1 split stage removed]",
      "main_block": "011",
      "k": 12,
      "n_stages": 8,
@@ -87420,7 +87420,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.67..2.00)",
+     "label": "irregular(ratios 0.67..2.00)[1 split stage removed]",
      "main_block": "011011011111",
      "k": 12,
      "n_stages": 14,
@@ -92475,7 +92475,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.00..1.92)",
+     "label": "irregular(ratios 1.05..2.00)[1 split stage removed]",
      "main_block": "011011011011",
      "k": 12,
      "n_stages": 12,
@@ -93161,7 +93161,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.90..2.50)",
+     "label": "irregular(ratios 1.00..2.50)[1 split stage removed]",
      "main_block": "011111111101",
      "k": 12,
      "n_stages": 11,
@@ -93651,7 +93651,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.92..2.03)",
+     "label": "irregular(ratios 1.02..2.06)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 27,
@@ -97767,7 +97767,7 @@
     ],
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.57..1.25)",
+     "label": "irregular(ratios 0.71..1.25)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 9,
@@ -99270,7 +99270,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.17)",
+     "label": "irregular(ratios 0.86..1.17)[1 split stage removed]",
      "main_block": "010101011111",
      "k": 12,
      "n_stages": 759,
@@ -100680,7 +100680,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.94..3.34)",
+     "label": "irregular(ratios 1.04..3.34)[1 split stage removed]",
      "main_block": "001000100010",
      "k": 12,
      "n_stages": 9,
@@ -101679,7 +101679,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.01..3.59)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -105556,7 +105556,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.90..3.67)",
+     "label": "irregular(ratios 1.06..3.29)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 8,
@@ -105820,7 +105820,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.06..1.95)",
+     "label": "irregular(ratios 1.06..1.95)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 20,
@@ -108800,7 +108800,7 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.80..1.50)",
+     "label": "irregular(ratios 1.00..1.50)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 9,
@@ -114017,7 +114017,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..4.52)",
+     "label": "irregular(ratios 1.02..4.52)[1 split stage removed]",
      "main_block": "001001001001",
      "k": 12,
      "n_stages": 7,
@@ -114308,7 +114308,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.08..2.51)",
+     "label": "irregular(ratios 0.83..2.51)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 14,
@@ -116290,7 +116290,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.01..3.59)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -118950,7 +118950,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.78..1.48)",
+     "label": "irregular(ratios 0.91..1.80)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 34,
@@ -122058,7 +122058,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.84..1.22)",
+     "label": "irregular(ratios 1.00..1.02)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 88,
@@ -127392,7 +127392,7 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.67..1.50)",
+     "label": "irregular(ratios 0.67..1.50)[1 split stage removed]",
      "main_block": "011",
      "k": 12,
      "n_stages": 171,
@@ -127737,7 +127737,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.33)",
+     "label": "irregular(ratios 0.86..1.33)[1 split stage removed]",
      "main_block": "010111111111",
      "k": 12,
      "n_stages": 596,
@@ -137816,7 +137816,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.90..3.67)",
+     "label": "irregular(ratios 1.06..3.29)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 8,
@@ -138404,7 +138404,7 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.93..3.00)",
+     "label": "irregular(ratios 1.03..3.00)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 16,
@@ -140821,7 +140821,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.24..3.59)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 9,
@@ -141141,7 +141141,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.99..2.07)",
+     "label": "irregular(ratios 1.32..2.09)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 12,
@@ -141564,7 +141564,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..3.83)",
+     "label": "irregular(ratios 1.00..3.83)[1 split stage removed]",
      "main_block": "001001001001",
      "k": 12,
      "n_stages": 9,
@@ -149028,7 +149028,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.17)",
+     "label": "irregular(ratios 0.86..1.17)[1 split stage removed]",
      "main_block": "010101011111",
      "k": 12,
      "n_stages": 1321,
@@ -150514,7 +150514,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.83..1.20)",
+     "label": "irregular(ratios 0.83..1.20)[1 split stage removed]",
      "main_block": "011011011111",
      "k": 12,
      "n_stages": 1247,
@@ -154950,7 +154950,7 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.63..2.01)",
+     "label": "irregular(ratios 0.71..2.01)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 23,
@@ -157356,7 +157356,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 1.00..1.33)",
+     "label": "irregular(ratios 1.00..1.33)[1 split stage removed]",
      "main_block": "001",
      "k": 12,
      "n_stages": 50,
@@ -157990,7 +157990,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.90..3.67)",
+     "label": "irregular(ratios 1.06..3.29)[1 split stage removed]",
      "main_block": "000100010001",
      "k": 12,
      "n_stages": 8,
@@ -158926,7 +158926,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.17)",
+     "label": "irregular(ratios 0.86..1.17)[1 split stage removed]",
      "main_block": "011101111111",
      "k": 12,
      "n_stages": 1608,
@@ -160977,7 +160977,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.98..1.12)",
+     "label": "irregular(ratios 1.00..1.12)[1 split stage removed]",
      "main_block": "101101101101",
      "k": 12,
      "n_stages": 40,
@@ -166144,7 +166144,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.43..3.00)",
+     "label": "irregular(ratios 1.03..3.00)[1 split stage removed]",
      "main_block": "011",
      "k": 12,
      "n_stages": 15,
@@ -167564,7 +167564,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.84..3.67)",
+     "label": "irregular(ratios 1.06..3.33)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -168225,7 +168225,7 @@
     ],
     "sibling_majority_family": "F8-irregular-sweeper",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.00)",
+     "label": "irregular(ratios 0.86..1.00)[1 split stage removed]",
      "main_block": "011101111111",
      "k": 12,
      "n_stages": 1624,
@@ -176219,7 +176219,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.77..1.51)",
+     "label": "irregular(ratios 0.89..1.51)[1 split stage removed]",
      "main_block": "011111",
      "k": 12,
      "n_stages": 12,
@@ -183329,7 +183329,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.34..2.50)",
+     "label": "irregular(ratios 0.68..2.51)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 28,
@@ -186860,7 +186860,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.40)",
+     "label": "irregular(ratios 1.13..3.40)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 9,
@@ -187684,7 +187684,7 @@
     ],
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.57..1.25)",
+     "label": "irregular(ratios 0.71..1.20)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 8,
@@ -194031,7 +194031,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.02..3.59)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 9,
@@ -195677,11 +195677,11 @@
     "power-of-two-exponents(nested-binary/fractal?)",
     "nested-repetition",
     "same-table-as(50436,117546,123915; T014)",
-    "phase-unknown(few-stages(1), additive-rules)"
+    "phase-collatz(stage-scan:collatz-ratio-5/4)"
    ],
    "id": "123029",
-   "cluster": "C40",
-   "cluster_key": "F7-list-of-counters|SQRT|1side|*",
+   "cluster": "C41",
+   "cluster_key": "F7-list-of-counters|SQRT|1side|phase-x5/4",
    "family": "F7-list-of-counters",
    "family_before_phase_check": null,
    "same_table_group": {
@@ -195694,7 +195694,7 @@
      "123915"
     ]
    },
-   "cryptid_flag": null,
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 2/3 (cells 2) but stage totals grow by a constant \u22485/4 per stage (stage-scan:collatz-ratio-5/4)",
    "label_checks": {
     "multi_rule_sweep_ratios": null,
     "matched_same_table_siblings": [
@@ -195725,7 +195725,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 1.25..18.66)",
+     "label": "collatz-ratio-5/4[1 split stage removed]",
      "main_block": "011",
      "k": 12,
      "n_stages": 30,
@@ -197884,18 +197884,39 @@
      "alpha_late": 0.483
     },
     "phase_level": {
-     "phase_class": "phase-unknown",
-     "phase_ratio": null,
-     "stage_label": "few-stages(1)",
-     "stage_spread": 0.0001,
-     "rule_label": "additive-rules",
-     "plateau_ratios": [],
+     "phase_class": "phase-collatz",
+     "phase_ratio": "5/4",
+     "stage_label": "stage-scan:collatz-ratio-5/4",
+     "stage_spread": 13.9257,
+     "rule_label": null,
+     "plateau_ratios": [
+      18.4412,
+      0.0734,
+      17.0435,
+      1.2538,
+      1.2564,
+      1.2526,
+      1.2573,
+      1.2478,
+      1.2357,
+      1.2558,
+      1.2517,
+      0.0668,
+      18.6571,
+      1.2517,
+      1.2477,
+      1.2523,
+      1.2521,
+      1.2487,
+      1.2504,
+      1.2498
+     ],
      "main_key": {
-      "type": "coarse",
-      "side": 1,
+      "type": "largest-run",
+      "side": null,
       "state": "*",
-      "shape": "01^n 01^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 1^n 01^n 1^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^n 1^n 01^",
-      "n": 533
+      "shape": "011^n",
+      "n": 30
      }
     },
     "late_stats": {
@@ -198001,7 +198022,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.19..3.06)",
+     "label": "irregular(ratios 0.20..3.22)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 11,
@@ -200054,7 +200075,7 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.50..1.50)",
+     "label": "irregular(ratios 0.67..1.50)[1 split stage removed]",
      "main_block": "110111011101",
      "k": 12,
      "n_stages": 9,
@@ -200371,7 +200392,7 @@
     ],
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.83..1.25)",
+     "label": "irregular(ratios 0.83..1.25)[1 split stage removed]",
      "main_block": "011",
      "k": 12,
      "n_stages": 16,
@@ -203880,7 +203901,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.50..1.50)",
+     "label": "irregular(ratios 0.67..1.50)[1 split stage removed]",
      "main_block": "110111011101",
      "k": 12,
      "n_stages": 9,
@@ -205392,7 +205413,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.90..3.67)",
+     "label": "irregular(ratios 1.06..3.29)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 8,
@@ -206006,7 +206027,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "bounded(stage values 20..21)",
+     "label": "bounded(stage values 21..21)[1 split stage removed]",
      "main_block": "011",
      "k": 12,
      "n_stages": 234,
@@ -207794,7 +207815,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.83..1.33)",
+     "label": "irregular(ratios 1.00..1.33)[1 split stage removed]",
      "main_block": "010101011111",
      "k": 12,
      "n_stages": 647,
@@ -208124,7 +208145,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.59..2.15)",
+     "label": "irregular(ratios 0.99..2.15)[1 split stage removed]",
      "main_block": "011",
      "k": 12,
      "n_stages": 26,
@@ -209156,7 +209177,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.88..1.14)",
+     "label": "irregular(ratios 0.88..1.14)[1 split stage removed]",
      "main_block": "010111111111",
      "k": 12,
      "n_stages": 466,
@@ -212805,7 +212826,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.70..1.14)",
+     "label": "irregular(ratios 0.80..1.14)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 10,
@@ -215461,7 +215482,7 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "irregular(ratios 0.13..1.29)",
+     "label": "irregular(ratios 1.06..1.54)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 18,
@@ -217055,7 +217076,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.82..1.14)",
+     "label": "irregular(ratios 0.91..1.17)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 10,
@@ -219480,7 +219501,7 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.73..2.14)",
+     "label": "irregular(ratios 1.07..2.14)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 17,
@@ -221019,7 +221040,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.98..3.34)",
+     "label": "irregular(ratios 1.36..3.34)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 8,
@@ -226247,7 +226268,7 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 1.00..2.01)",
+     "label": "irregular(ratios 0.50..2.01)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 28,
@@ -230403,7 +230424,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.50..1.20)",
+     "label": "irregular(ratios 0.60..1.17)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 12,
@@ -245227,7 +245248,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.24..3.59)[1 split stage removed]",
      "main_block": "100010001000",
      "k": 12,
      "n_stages": 9,
@@ -246823,7 +246844,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.93..1.13)",
+     "label": "irregular(ratios 1.06..1.13)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 69,
@@ -252026,7 +252047,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.24..3.59)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -252362,7 +252383,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.94..3.34)",
+     "label": "irregular(ratios 1.04..3.34)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -255329,7 +255350,7 @@
     ],
     "sibling_majority_family": "F2-exponential-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.25..2.00)",
+     "label": "irregular(ratios 0.50..2.00)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 47,
@@ -264221,7 +264242,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.98..3.18)",
+     "label": "irregular(ratios 1.25..3.18)[1 split stage removed]",
      "main_block": "001000100010",
      "k": 12,
      "n_stages": 8,
@@ -267493,7 +267514,7 @@
     ],
     "sibling_majority_family": "F3-log-counter",
     "stage_scan": {
-     "label": "irregular(ratios 0.62..1.40)",
+     "label": "irregular(ratios 0.88..1.25)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 7,
@@ -270370,7 +270391,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.94..3.34)",
+     "label": "irregular(ratios 1.04..3.34)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -274727,7 +274748,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.94..3.34)",
+     "label": "irregular(ratios 1.04..3.34)[1 split stage removed]",
      "main_block": "001000100010",
      "k": 12,
      "n_stages": 9,
@@ -277087,7 +277108,7 @@
     ],
     "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": {
-     "label": "irregular(ratios 0.41..1.27)",
+     "label": "irregular(ratios 1.07..1.86)[1 split stage removed]",
      "main_block": "001",
      "k": 12,
      "n_stages": 19,
@@ -278581,7 +278602,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.85..2.05)",
+     "label": "irregular(ratios 0.91..2.05)[1 split stage removed]",
      "main_block": "0111",
      "k": 12,
      "n_stages": 33,
@@ -280793,7 +280814,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.94..1.50)",
+     "label": "irregular(ratios 1.00..1.50)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 40,
@@ -282419,7 +282440,7 @@
     ],
     "sibling_majority_family": "F8-irregular-sweeper",
     "stage_scan": {
-     "label": "irregular(ratios 0.86..1.17)",
+     "label": "irregular(ratios 0.86..1.17)[1 split stage removed]",
      "main_block": "011101111111",
      "k": 12,
      "n_stages": 1512,
@@ -283401,7 +283422,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.97..1.57)",
+     "label": "irregular(ratios 1.13..1.52)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 16,
@@ -285391,7 +285412,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.80..1.25)",
+     "label": "irregular(ratios 0.80..1.25)[1 split stage removed]",
      "main_block": "101010101010",
      "k": 12,
      "n_stages": 88,
@@ -289132,7 +289153,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.67..1.17)",
+     "label": "irregular(ratios 0.78..1.14)[1 split stage removed]",
      "main_block": "1",
      "k": 12,
      "n_stages": 10,
@@ -290116,7 +290137,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.92..3.59)",
+     "label": "irregular(ratios 1.24..3.59)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
@@ -290863,7 +290884,7 @@
     "matched_same_table_siblings": null,
     "sibling_majority_family": null,
     "stage_scan": {
-     "label": "irregular(ratios 0.96..1.07)",
+     "label": "irregular(ratios 1.01..1.07)[1 split stage removed]",
      "main_block": "01",
      "k": 12,
      "n_stages": 59,
@@ -291255,7 +291276,7 @@
     ],
     "sibling_majority_family": "F7-list-of-counters",
     "stage_scan": {
-     "label": "irregular(ratios 0.84..3.67)",
+     "label": "irregular(ratios 1.06..3.33)[1 split stage removed]",
      "main_block": "010001000100",
      "k": 12,
      "n_stages": 9,
