@@ -156,3 +156,13 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   Deep runs restarted for the remaining machines (+ re-run of 4 machines whose deep result was not
   better than pass 1: 74998, 13743, 159080, 35366). Soundness re-checked on the mutant set after the
   change: 121 exact HALT / 16 short / 0 violations; BB5 certificate round trip exact.
+- Resource note: deep runs use a 100 s wall-clock budget per machine; during the first 60 machines
+  the CPU was shared with other jobs (~25-60% CPU each), so their reach is somewhat lower than
+  nominal. `nice` is not honoured in this VM; I pause the cmacro batch with SIGSTOP while deep runs run.
+
+### Lead: 74998 `1RB0LC_0LC0RF_1RD1LC_0RA1LE_---0LD_1LF1LA` — frozen block + x3/2 iteration
+- Pass 1 picked k=1 and stalled at 1e892 (a `(01)^n` region appears later). With k=2/off=0:
+  6.3e28125 steps in 90 s. Tape `... 11^x 01^(1.436e445) 0^inf`: the `01^(1.436e445)` block, created in
+  an earlier phase, is never touched again; the dynamics is a x3/2 transfer (rules x-2/y+3) on the
+  `11^x` block next to it. Collatz-like; the question is what happens if the head ever enters the frozen
+  block (it never did up to 6e28125 steps).
