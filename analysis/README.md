@@ -1,0 +1,35 @@
+# analysis/ — s1-triage outputs (how to use them)
+
+Behavioural triage of all 608 machines in `holdout.txt`. Heuristic, empirical, **no proofs/claims**.
+Regenerate with the pipeline in `tools_s1/README.md`.
+
+| file | what it is |
+|---|---|
+| `clusters.md` | Human-readable report: families, cluster table, **triage recommendations**, caveats, Cryptid flags, sibling groups, behavioural duplicates, then one paragraph per cluster with examples and a hypothesis. Start here. |
+| `clusters.json` | Machine-readable: `machines[<machine>]` -> `id`, `cluster`, `family`, `tags`, `cryptid_flag`, `sibling_group`, `features` (growth exponent, side, sweep stats, macro-compressed snapshots, block classes, dynamics incl. transfer rule / macro fit). `meta` has duplicate and sibling groups; `clusters` has keys, sizes and flags. |
+| `machines.tsv` | One line per machine: id, machine, family, cluster, growth bin, alpha, width, steps, side, structure, dynamics label, transfer ratio, coarse/windowed label, sibling group, dominant block class, flag. Easy to grep/sort. |
+| `dynamics.md` | Every machine with a dominant sweep-level transfer rule (Collatz-like / multiplicative / divisive / conservative): rule, shape, fitted macro map, side-counter drift, reading. |
+| `macro_fits.jsonl` | Raw per-machine macro-step map fits (`tools_s1/macro_fit.py`). |
+| `collatz_robustness.json` | Transfer ratio for every F1 machine measured with tracing started at 2^22 and at 2^26. |
+| `deep_dives.md` | Machine-specific long runs (e.g. 155226 countdown + refill), and validation on known Cryptids. |
+| `cluster_hypotheses.json` | Hand-written hypothesis texts used by the report (keyed by `growth|side|structure`). |
+
+## Families (coarse) — what to do with them
+
+- **F1 cryptid-like** (known Cryptids 9785 Antihydra, 24009, 166535 + machines with a non-integer
+  transfer ratio at sweep or macro level): skip unless you have a new idea.
+- **F2 exponential counters** (integer transfer ratio >= 2, or 1/q): good targets for accelerated
+  rule-based proofs (e.g. sligocki's `rust/src/validator.rs` rule sets as certificates).
+- **F3 log counters**: `doubling-records` sub-clusters are clean exponential counters (good targets);
+  `irregular-record-timing` ones are messier.
+- **F4 drifting engines**: translated engine + trail; translated-cycler / shift-overflow style ideas.
+- **F5 cubic multi-counters**: unary blocks moved cell-by-cell; check the dynamics label per machine.
+- **F6 bouncer-like**: 1:1 or additive sweep rules; bouncer deciders with longer blocks / more segments.
+- **F7 lists of counters**: largest, least understood. Sub-clusters by windowed ratio: `w-8/3~`, `w-4/3~`
+  (possibly Cryptid-like), `w-x2`/`c-x4` (exponential counters). Big sibling groups S01–S03.
+- **F8 irregular sweepers**: no repeated-block description; substitution/fractal-like or small-counter lists.
+
+## Quick lookups
+- All Collatz-like: `grep -P "\tF1-" analysis/machines.tsv`
+- Siblings of a machine: `clusters.json` -> `machines[m].sibling_group`, members in `meta.sibling_groups`.
+- A machine's tape snapshots: `clusters.json` -> `machines[m].features.snapshots`.
