@@ -22,6 +22,18 @@ def negate(con):
     co, c = con
     return (tuple((v, -a) for v, a in co), -c - 1)
 
+def _dominate(S):
+    best = {}
+    for co, c in S:
+        b = best.get(co)
+        if b is None or c < b: best[co] = c
+    # contradiction between opposite constraints a.x + c1 >= 0, -a.x + c2 >= 0 with c1 + c2 < 0
+    for co, c in best.items():
+        neg = tuple((v, -a) for v, a in co)
+        if neg in best and c + best[neg] < 0:
+            return None
+    return {(co, c) for co, c in best.items()}
+
 def infeasible(cons, cap=4000):
     """True only if the conjunction has no integer solution (proof); False = not proven."""
     S = set()
@@ -32,6 +44,9 @@ def infeasible(cons, cap=4000):
             continue
         S.add(con)
     while S:
+        S = _dominate(S)
+        if S is None: return True
+        if not S: return False
         # trivial contradiction check: pairs a.x + c1 >= 0 and -a.x + c2 >= 0 with c1 + c2 < 0
         occ = {}
         for co, c in S:

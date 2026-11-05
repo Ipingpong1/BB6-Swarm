@@ -106,3 +106,21 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
   (candidate `R0 <= 1` at an observed node is pruned because unobserved shapes reached through weak
   invariants feed it), and a halting shape becomes reachable. Diagnosis: not expressible with linear
   templates; looks Collatz-like despite the F6 label.
+- **ASC (ideas 2+4) implemented** — `tools_s6/asc.py`, checker `tools_s6/check_asc.py` (independent:
+  own macro stepper, symbolic tape, Fourier–Motzkin). Nodes = macro-run shapes; edges = one symbolic
+  macro step (chain step when a block is passed in the same state/direction, else pop one block with
+  the case split count=1 / count>=2); per-node invariants = conjunction of linear constraints over the
+  run counts + allowed residues mod 12 per count. Candidates mined from a concrete run-length macro
+  simulation (bounds, x - a*y bounds for a in {1,2,3}, affine hull); unobserved shapes get the source
+  node's constraints carried through the edge; Houdini prunes to the strongest inductive subset
+  (residue sets grow monotonically). NONHALT iff no feasible halting branch remains.
+  Bugs found and fixed on the way (none unsound; all made the prover *fail* more): FM blow-up hitting
+  the cap returned "not proven" and tripped an internal assertion; constant-shifted junk constraints
+  from propagation flooded the hypothesis selection; fixed with dominance pruning (only implied
+  constraints removed).
+- **ASC positive control** (100 random BB(5) machines decided by the bbchallenge bouncers decider,
+  `tests_s6/bb5_bouncers100.txt`): first 11 on an earlier build: 8 decided; current build running.
+  Every NONHALT is re-verified by `check_asc.py` before being counted.
+- **Deep accelerated simulation** `tools_s6/deep_sim.py` (k-block macro machine, run-length tape,
+  chain steps only). Validated: BB(5) champion halts at exactly 47,176,870 steps with k=1 and k=3.
+  Running on s1's ten "strictly decreasing side counter" machines (possible late halters).
