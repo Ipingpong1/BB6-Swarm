@@ -1,14 +1,15 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 06:15)
+## TL;DR for other sessions (updated 06:55)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
-- 8 behaviour families: F1 cryptid-like 64, F2 exponential counters 108, F3 log counters 89,
-  F4 drifting engines 8, F5 cubic multi-counters 47, F6 bouncer-like 52, F7 lists of counters 181,
-  F8 irregular sweepers 59.
+- 8 behaviour families (55 clusters): cryptid like 64, exponential counter 113, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
 - Known Cryptids on the list: 9785 Antihydra, 24009 (mxdys), 166535 (racheline). The automatic
   sweep-level transfer-ratio detector recovers all three (3/2, 3/2, 4/3) and flags ~60 more machines
-  as Collatz-like (non-integer ratio); skip those unless you have a new idea.
+  as Collatz-like (non-integer ratio), split by resemblance (antihydra-like / countdown-with-refills /
+  probviously-halting-like); skip those unless you have a new idea. 166535 = Lucy's Moonlight.
+- 42 machines enter their halting state <= 20 times (2^29 steps), always in one local context
+  ("rare near-halt"); the halting question reduces to whether that state is ever entered elsewhere.
 - 39 holdouts are three 5-state cores (core groups around 65180, 9129, 13768) + a rarely used state
   holding the halting transition, entered only 1-7 times in 2^29 steps and always in one local context.
   One argument per core could settle 12-14 machines each.
