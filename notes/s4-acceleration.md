@@ -68,3 +68,19 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
 - Validation certificates (known record machines, not holdouts) in `analysis/s4_validation_certs/`:
   `python3 tools_s4/check_cert.py analysis/s4_validation_certs/e36534.json`.
 - Step sums now evaluated with integer polynomials (precomputed per rule): Antihydra 1e25145 in 20 s.
+
+### 07:00–07:10 — fixes found while validating; certificate = rules + application log
+- Regression found on 12189 (a GRule that resets a block to a constant pre-empted a cheaper diff rule
+  and was applied 3e6 times): fixed by (a) logging configurations at rule-application loops too (so
+  rule-only cycles can be generalised), (b) GRules usable as sub-rules inside proofs, (c) retrying a
+  diff proof with a block fixed when that block ends at its start constant, (d) geometric re-proof
+  tightening of meta-rule minimums, (e) deduplicating GRules / skipping GRule proofs where a rule
+  already applies. 12189: 1e232 steps in 20 s (old code 1e155); 279: 1e457 in 15 s.
+- Checker efficiency issue (NOT a soundness issue): with greedy application the checker sampled
+  the e1730 trajectory at different phases than the prover and missed the phase where a bouncer rule
+  fires (verified: on all 137 common step counts the two configurations were identical). Fix: the
+  certificate now includes the prover's application log [loop index, rule]; the checker replays it
+  exactly and REJECTS if a logged rule does not match. Re-verified: BB5, e1730, e21132, e36534 all
+  HALT with exact step counts in <= 130k loops.
+- Tamper tests: (1) a rule's diff changed, (2) a GRule end expression changed, (3) a log entry
+  shifted by one loop -> all three REJECTED by check_cert.py.
