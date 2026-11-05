@@ -325,14 +325,14 @@ def fixed_cons(shape):
     return [mk({v: 1}, -1) for v in var_names(shape)]
 
 # ---------------- Houdini ----------------
-def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False, ignore_halt=False, use_res=True, removal_log=None):
+def prove(m, k, max_macro=100000, max_nodes=3000, time_limit=120, verbose=False, ignore_halt=False, use_res=True, removal_log=None, node_factor=3):
     t0 = time.time()
     ns, T = parse(m)
     M = Macro(T, k)
     obs, status = concrete_run(T, k, max_macro=max_macro)
     if status == 'halt' and not ignore_halt: return {'result': 'HALTS_IN_SIM'}
     if status == 'too many shapes': return {'result': 'FAIL', 'reason': 'too many shapes observed', 'nodes': len(obs)}
-    max_nodes = min(max_nodes, max(200, 3 * len(obs)))
+    max_nodes = min(max_nodes, max(200, node_factor * len(obs)))
     init = (0, 'R', (), ())
     inv = {}            # shape -> set of constraints
     res = {}

@@ -55,7 +55,7 @@ shapes (lists of counters / binary counters / irregular), so no finite pattern s
 - TNG: **608/608 processed, 0 closed** (pass 1 complete); failure reason for every
   (machine, parameter) pair: "halting word in learned language" (the least TNG-closed language
   containing the data contains a halting configuration) or CEGAR budget.
-- ASC: running on the 217 bounded-shape machines; so far 0 closed.
+- ASC: **217/217 bounded-shape machines processed, 0 closed**; 391 have no bounded pattern.
 - Diagnostic (`tools_s6/witness.py`): for 87254 and 70028 there are configurations with an *observed*
   shape whose counts satisfy every constraint mined from the data (bounds, differences, ratios,
   affine hull, residues mod 12) and which halt (after 2919 and 85218 steps). So no invariant in the

@@ -20,7 +20,7 @@ def load(pattern):
     return d
 tng = load('tng_holdouts_part*.jsonl')
 asc = load('asc_holdouts_part*.jsonl')
-wit = load('witness_bounded.jsonl')
+wit = load('witness_bounded*.jsonl')
 shapes = {}
 for l in open(os.path.join(R, 'shape_counts.txt')):
     p = l.split(' ', 2)
