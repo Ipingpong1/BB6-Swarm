@@ -339,3 +339,11 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   (e.g. 9129 `010100[0]010001` C). Times match the macrosim last-use counters exactly. So the
   "single entry context" observation survives to 2^36, while "the halting state goes silent" does not.
   Table in `analysis/deep_dives.md`.
+- **Merge check for same-table groups (negative result, 11:30)**: `tools_s1/merge.c` simulates every
+  member as the group's reference table from its own start state and compares configurations (state,
+  non-blank content, head offset) whenever the head is one cell outside the non-blank span; hash matches
+  are verified exactly. Self-test merges at the first event. Result: **none of the 205 member pairs
+  reaches a common configuration within 2^26 steps** (`MERGE` would have been an exact reduction "b halts
+  iff a halts"). Near-merges exist: 37988 and 139315 (T008) at 2^32 are identical except one frozen
+  block at the far end (`(10)^44` vs `(10)^24`), so they are equivalent iff that region is never
+  revisited — not checked, would need a proof. Logged and moved on.

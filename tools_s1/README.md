@@ -27,6 +27,9 @@ Other tools (each file has a usage line in its header):
   In `auto` mode, `MACROSIM_STATS=1` appends exact per-transition use counts and last-use times, and
   `MACROSIM_SNAP=<file>` writes a JSON tape snapshot at every even power of two from 2^`MACROSIM_SNAP_FROM`
   (both validated against direct simulation on 48 snapshots of 12 machines).
+- `same_table.py`: exact same-table groups (identical tables up to renaming/mirror, different start state).
+  `merge.c`: checks whether members of such a group reach a common configuration (exact; none did by 2^26).
+- `phase_configs.py`: phase-level configurations / stage labels from `TRACE_SHAPECHANGE=1` traces.
 - `long_growth.py`, `late_stats.py`, `snap_features.py`: turn macrosim output into `analysis/long_runs.json`,
   `transition_stats.jsonl` + `late_core_groups.json`, `snapshots.jsonl`.
 
