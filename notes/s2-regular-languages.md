@@ -615,3 +615,12 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   for machine-sides with N >= 4, for every start <= the first vertex step.)
 - Soundness run: s8 strong set (923 halters), NMAX = 3: 0 certificates.
 - Exactly 5 states (160,675 DFAs per orientation) is running on all 608.
+
+### 17:20 -- 31128 and 82729 pushed further; pumping-membership test stopped
+- 500 configurations, T1 = 1e5, r = 1: **31128 L 55 / R 54, 82729 L 44 / R 45** (4/4 VALID; three of
+  the four clique searches hit the node limit).  Growth with sample size for 31128 (L): 28 (200
+  configs, T1 3e4) -> 49 (300, 6e4) -> 55 (500, 1e5).
+- test_pump_membership.py (the pumping argument against valid ctl-macro-v1 certificates): stopped
+  after 66 of 153 certificates (it spent 2.5 h inside certificate 66 without output; a slow Python
+  simulation, not a failure): **31,320 pumped configurations tested, 0 failures**
+  (analysis/s2/lb/test_pump_membership_partial.txt).
