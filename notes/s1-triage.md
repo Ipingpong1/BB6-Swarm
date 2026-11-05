@@ -607,3 +607,15 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   buffer). No new non-integer stage ratio anywhere. 57 entries of `analysis/stage_scan.jsonl` whose re-run
   went >= 1.5x further were replaced (field `batch`). Not worth extending: the remaining F2 machines need a
   better accelerator, not more wall-clock.
+
+### 20:22 — near-constant stage ratios that the strict label misses (no simulation; from stage_scan.jsonl)
+- Listed non-F1, non-phase-collatz machines whose last 5 stage ratios agree to 2%:
+  - 89641 (F2 C08): 5 stages, 488 -> 1223 -> 3059 -> 7650 -> 19126, ratios 2.506, 2.501, 2.501, 2.500 (x5/2, non-integer),
+    counter = 99.7% of the tape. Too few stages for the label; stage times x6.25 (t ~ w^2), so more stages need
+    ~2^44 at its poor compression (k=12: macro steps ~ steps/24). Running k=2 (exact counts) to 2^37 to see
+    the offsets of the 4 transitions.
+  - C42 group 66704 / 72859 (identical stage values) and 164391 / 123915 (identical, one stage shifted): x~1.25
+    per stage over the last 6-7 stages (1.240, 1.256, 1.258, 1.249), stage times x1.56 = 1.25^2; but the counter
+    is small (~2000 blocks), 9-17% of the tape and follows a switch of the largest run. Running 66704 and
+    164391 to 2^40 (k=12).
+  - clean x2 (integer): 15252, 49956 (F2), 147121 (F5), 70977 (F6).
