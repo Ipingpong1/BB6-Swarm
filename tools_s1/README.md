@@ -51,7 +51,7 @@ Nothing here proves anything; it is triage only. No HALT/NONHALT claims are made
   Calibration at 2^32 against direct traces: same class and ratio for 9785, 24009, 21328, 65944 (x3/2) and 25239
   (irregular); but exponents are quantised to k-cell blocks, so integer coordinate rules with odd offsets are lost
   (15252: clean -> irregular), and residue-dependent boundary blocks can flood the shape filter (166535: 16534 events).
-  Use it for stage RATIOS (Collatz-like detection), not for clean-counter rule detection. Build: `gcc -O2 -o tools_s1/macrosim5 tools_s1/macrosim.c`.
+  Use it for stage RATIOS (Collatz-like detection), not for clean-counter rule detection. Build: `gcc -O2 -o tools_s1/macrosim5 tools_s1/macrosim.c` (the batch scripts `macro_stage_batch.sh` use the same source built as `tools_s1/macrosim6`).
   `MACROSIM_K=<k>` forces the block size (instead of the auto choice); with the machine's natural block (e.g. k=2 for 175628,
   whose counters are 10^x / 11^y) the exponents are exact block counts. `MACROSIM_PHASE_MAXMB` caps the event output (default 64 MB).
 - `macro_phase_batch.sh <id-machine list> <log2 steps> <out.jsonl> <tmpdir>` — per machine: macrosim phase events -> `phase_configs.py`

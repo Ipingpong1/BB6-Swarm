@@ -1142,7 +1142,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -1766,7 +1767,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -2776,7 +2778,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -3423,7 +3426,8 @@
       "late_l1": 0.0024
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -4146,7 +4150,8 @@
       "late_l1": 0.0003
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -5104,7 +5109,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -5862,7 +5868,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -6788,7 +6795,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -7100,7 +7108,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -8600,7 +8609,8 @@
       "late_l1": 0.0003
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -8919,7 +8929,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -10223,7 +10234,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -10527,7 +10539,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -10920,7 +10933,8 @@
       "late_l1": 0.0001
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -11555,7 +11569,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -12974,7 +12989,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -13851,7 +13867,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -14250,7 +14267,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -14965,7 +14983,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -15823,7 +15842,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -16526,7 +16546,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -17164,7 +17185,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -17857,7 +17879,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -18248,7 +18271,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -20501,7 +20525,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -23092,7 +23117,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -24752,7 +24778,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -25091,7 +25118,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -25679,7 +25707,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -27897,7 +27926,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -28608,7 +28638,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -28929,7 +28960,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -30535,7 +30567,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -30861,7 +30894,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -31741,7 +31775,8 @@
       "late_l1": 0.0019
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -32404,7 +32439,8 @@
      "9/8"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -32767,7 +32803,8 @@
       "late_l1": 0.0051
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -33561,7 +33598,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -34236,7 +34274,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -34618,7 +34657,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -34939,7 +34979,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -36123,7 +36164,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -37415,7 +37457,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -37950,7 +37993,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -38330,7 +38374,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -38881,7 +38926,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -39223,7 +39269,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -40139,7 +40186,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -41053,7 +41101,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -42745,7 +42794,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -46377,7 +46427,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -46786,7 +46837,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -47106,7 +47158,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -48309,7 +48362,8 @@
      "24/47"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -49012,7 +49066,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -50388,7 +50443,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -51102,7 +51158,8 @@
      "5/4"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -51930,7 +51987,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -52681,7 +52739,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -54819,7 +54878,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -55158,7 +55218,8 @@
      "1"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -55513,7 +55574,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -55920,7 +55982,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -56216,7 +56279,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -56625,7 +56689,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -57001,7 +57066,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -57610,7 +57676,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -59891,7 +59958,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -61363,7 +61431,8 @@
       "late_l1": 0.0006
      }
     ],
-    "sibling_majority_family": "F4-drifting-engine"
+    "sibling_majority_family": "F4-drifting-engine",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -62044,7 +62113,8 @@
       "late_l1": 0.0027
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -63645,7 +63715,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -63989,7 +64060,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -64366,7 +64438,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -65289,7 +65362,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -69076,7 +69150,8 @@
       "late_l1": 0.0031
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -69476,7 +69551,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -70087,7 +70163,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -70459,7 +70536,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -73763,7 +73841,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -74408,7 +74487,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -75850,7 +75930,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -76506,7 +76587,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -76905,7 +76987,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -78153,7 +78236,8 @@
       "late_l1": 0.0041
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -78501,7 +78585,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -79130,7 +79215,8 @@
      "3"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -79976,7 +80062,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -80529,7 +80616,8 @@
      "125/123"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -81320,7 +81408,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -82037,7 +82126,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -82443,7 +82533,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -82773,7 +82864,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -83729,7 +83821,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -84742,7 +84835,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -85419,7 +85513,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -85721,7 +85816,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -89106,7 +89202,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -89452,7 +89549,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -90369,7 +90467,8 @@
       "late_l1": 0.0019
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -90709,7 +90808,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -91376,7 +91476,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -92565,7 +92666,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -93202,7 +93304,8 @@
      "4/3"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -93651,7 +93754,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -95578,7 +95682,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -95904,7 +96009,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -96734,7 +96840,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -97027,7 +97134,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -97375,7 +97483,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -98745,7 +98854,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -99046,7 +99156,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -101693,7 +101804,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -102720,7 +102832,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -103014,7 +103127,8 @@
      "5/4"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -103486,7 +103600,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -106337,7 +106452,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -106672,7 +106788,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -109931,7 +110048,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -110892,7 +111010,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -111192,7 +111311,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -112108,7 +112228,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -112555,7 +112676,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -113710,7 +113832,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -114041,7 +114164,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -114594,7 +114718,8 @@
      "10/7"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -115384,7 +115509,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -115796,7 +115922,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -116177,7 +116304,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -116643,7 +116771,8 @@
      "inf"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -117646,7 +117775,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -117985,7 +118115,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -118313,7 +118444,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -118653,7 +118785,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -120071,7 +120204,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -120433,7 +120567,8 @@
       "late_l1": 0.0019
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -121127,7 +121262,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -121509,7 +121645,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -121867,7 +122004,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -122527,7 +122665,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -122918,7 +123057,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -123265,7 +123405,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -124609,7 +124750,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -124908,7 +125050,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -125246,7 +125389,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -126166,7 +126310,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -127065,7 +127210,8 @@
       "late_l1": 0.0078
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -127379,7 +127525,8 @@
       "late_l1": 0.0019
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -128035,7 +128182,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -130202,7 +130350,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -131119,7 +131268,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -132044,7 +132194,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -134074,7 +134225,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -134419,7 +134571,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -134820,7 +134973,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -135129,7 +135283,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -135699,7 +135854,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -136397,7 +136553,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -137689,7 +137846,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -138051,7 +138209,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -138363,7 +138522,8 @@
      "2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -139087,7 +139247,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -141125,7 +141286,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -141806,7 +141968,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -142815,7 +142978,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -145407,7 +145571,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -146682,7 +146847,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -149889,7 +150055,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -150794,7 +150961,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -151160,7 +151328,8 @@
       "late_l1": 0.0017
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -151856,7 +152025,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -152714,7 +152884,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -153211,7 +153382,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -153572,7 +153744,8 @@
       "late_l1": 0.0017
      }
     ],
-    "sibling_majority_family": "F4-drifting-engine"
+    "sibling_majority_family": "F4-drifting-engine",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -153879,7 +154052,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -154850,7 +155024,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -155757,7 +155932,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -156455,7 +156631,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -157085,7 +157262,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -157753,7 +157931,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -159339,7 +159518,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -160552,7 +160732,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -161138,7 +161319,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -162063,7 +162245,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -162476,7 +162659,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -163234,7 +163418,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -163826,7 +164011,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -164217,7 +164403,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -164859,7 +165046,8 @@
       "late_l1": 0.0001
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -165210,7 +165398,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -165524,7 +165713,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -165879,7 +166069,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -166868,7 +167059,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -167708,7 +167900,8 @@
       "late_l1": 0.0004
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -168812,7 +169005,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -169152,7 +169346,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -170065,7 +170260,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -171227,7 +171423,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -171543,7 +171740,8 @@
      "9/8"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -172699,7 +172897,8 @@
       "late_l1": 0.0039
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -175795,7 +175994,8 @@
       "late_l1": 0.0003
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -176107,7 +176307,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -176434,7 +176635,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -177153,7 +177355,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -177506,7 +177709,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -178266,7 +178470,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -179378,7 +179583,8 @@
       "late_l1": 0.0078
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -179676,7 +179882,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -180543,7 +180750,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -180875,7 +181083,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -181990,7 +182199,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -182303,7 +182513,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -182606,7 +182817,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -183132,7 +183344,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -183422,7 +183635,8 @@
      "inf"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -183942,7 +184156,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -184380,7 +184595,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -184711,7 +184927,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -185378,7 +185595,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -185751,7 +185969,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -186373,7 +186592,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -188115,7 +188335,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -188539,7 +188760,8 @@
       "late_l1": 0.0003
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -189063,7 +189285,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -189394,7 +189617,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -189834,7 +190058,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -190190,7 +190415,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -190510,7 +190736,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -191135,7 +191362,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -191491,7 +191719,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -191845,7 +192074,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -194990,7 +195220,8 @@
       "late_l1": 0.0006
      }
     ],
-    "sibling_majority_family": "F4-drifting-engine"
+    "sibling_majority_family": "F4-drifting-engine",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -195315,7 +195546,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -196120,7 +196352,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -196430,7 +196663,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -200262,7 +200496,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -201404,7 +201639,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -203765,7 +204001,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -204088,7 +204325,8 @@
      "3/2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -204588,7 +204826,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -205106,7 +205345,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -205473,7 +205713,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -205853,7 +206094,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -208398,7 +208640,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -209063,7 +209306,8 @@
       "late_l1": 0.0031
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -209463,7 +209707,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -209834,7 +210079,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -210699,7 +210945,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -211320,7 +211567,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -212224,7 +212472,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -213190,7 +213439,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -215264,7 +215514,8 @@
       "late_l1": 0.0051
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -216100,7 +216351,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -216379,7 +216631,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -216782,7 +217035,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -217103,7 +217357,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -217430,7 +217685,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -220448,7 +220704,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -221346,7 +221603,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -221910,7 +222168,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -223037,7 +223296,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -223716,7 +223976,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -224713,7 +224974,8 @@
       "late_l1": 0.0041
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -225298,7 +225560,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -226897,7 +227160,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -227229,7 +227493,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -227548,7 +227813,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -228213,7 +228479,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -228854,7 +229121,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -229829,7 +230097,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -230848,7 +231117,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -231812,7 +232082,8 @@
       "late_l1": 0.0003
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -233545,7 +233816,8 @@
      "4/3"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -234063,7 +234335,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -234388,7 +234661,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -235766,7 +236040,8 @@
       "late_l1": 0.0001
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -236845,7 +237120,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -237746,7 +238022,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -238966,7 +239243,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -240016,7 +240294,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -240385,7 +240664,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -240979,7 +241259,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -242219,7 +242500,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -243642,7 +243924,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -245764,7 +246047,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -246235,7 +246519,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -246664,7 +246949,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -247069,7 +247355,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -247398,7 +247685,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -248410,7 +248698,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -250004,7 +250293,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -250301,7 +250591,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -250693,7 +250984,8 @@
       "late_l1": 0.0003
      }
     ],
-    "sibling_majority_family": "F5-cubic-multicounter"
+    "sibling_majority_family": "F5-cubic-multicounter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -251047,7 +251339,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -251404,7 +251697,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -251870,7 +252164,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -252526,7 +252821,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -252833,7 +253129,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -253432,7 +253729,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -254172,7 +254470,8 @@
       "late_l1": 0.0027
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -255778,7 +256077,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -256184,7 +256484,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -256509,7 +256810,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -258679,7 +258981,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -259055,7 +259358,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -259944,7 +260248,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -260255,7 +260560,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -260606,7 +260912,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -261959,7 +262266,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -262270,7 +262578,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -263926,7 +264235,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -265077,7 +265387,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -265659,7 +265970,8 @@
      "13/7"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -266141,7 +266453,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -268080,7 +268393,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -268474,7 +268788,8 @@
      "2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -269366,7 +269681,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -269657,7 +269973,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -271701,7 +272018,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -272410,7 +272728,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -272857,7 +273176,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -273627,7 +273947,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -274377,7 +274698,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -274740,7 +275062,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -276561,7 +276884,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F3-log-counter"
+    "sibling_majority_family": "F3-log-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -276918,7 +277242,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F8-irregular-sweeper"
+    "sibling_majority_family": "F8-irregular-sweeper",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -278230,7 +278555,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -279152,7 +279478,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -280411,7 +280738,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter"
+    "sibling_majority_family": "F2-exponential-counter",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -280830,7 +281158,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -282729,7 +283058,8 @@
       "late_l1": 0.0002
      }
     ],
-    "sibling_majority_family": "F6-bouncer-like"
+    "sibling_majority_family": "F6-bouncer-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -283117,7 +283447,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F1-cryptid-like"
+    "sibling_majority_family": "F1-cryptid-like",
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -283800,7 +284131,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 2147483648,
@@ -284731,7 +285063,8 @@
      "2"
     ],
     "matched_same_table_siblings": null,
-    "sibling_majority_family": null
+    "sibling_majority_family": null,
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,
@@ -285537,7 +285870,8 @@
       "late_l1": 0.0
      }
     ],
-    "sibling_majority_family": "F7-list-of-counters"
+    "sibling_majority_family": "F7-list-of-counters",
+    "stage_scan": null
    },
    "features": {
     "steps": 268435456,

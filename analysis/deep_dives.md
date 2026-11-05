@@ -103,3 +103,28 @@ original trace window. A shape-change trace (`TRACE_SHAPECHANGE=1`, one event pe
 - Reading: phase-level dynamics with non-integer factors (3/4, 3/2) and plateaus — the structure seen in
   Collatz-like machines, hidden behind an integer sweep ratio. These are reported as the F2 sub-cluster
   `phase-irregular`; their 'exponential counter' label should be treated as unverified.
+
+## 175628 `1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA` — parity-driven x3/2 counter with an auxiliary list (moved F2 -> F1)
+Found by the macro-sim phase batch (stage totals x3/2 at k=12), then re-run with `MACROSIM_K=2`, where the tape is
+~15-20 runs of the 2-cell blocks 10 / 11 / 01 and every exponent is an exact block count (macro vs direct
+`macrosim check` OK at 1.4e10 steps). To 2^48 (30 s): `analysis/stage_maps/175628_k2.tsv`, 21 recorded stages.
+- Tape at a stage start (left edge first): `10^x` (the big counter, 2x cells) then `11^1 01^1 11^1 11^a X^b ...`, a
+  short list of small counters ending in the fixed tail `11^1 10^4 11^2 01^1`.
+- One stage = the sweep rule 2 cells -> 3 cells (`10 10` -> `11 11 11`, the dynamics.md ratio-3 transfer) run over the
+  whole counter, then one sweep converts `11^y` back to `10^(y-2)`. Net: **x' = (3x + c)/2**.
+- c over all 19 observed single-stage transitions is a function of (x mod 2, leading auxiliary token X^b):
+
+  | x mod 2 | leading token | c | seen |
+  |---|---|---|---|
+  | 0 | `10^b` (any b) | +4 | 4 |
+  | 0 | `01^b`, b >= 2 | -2 | 3 |
+  | 1 | `10^1` or `01^1` | +1 | 5 |
+  | 1 | `10^b`, b >= 2 | +7 | 2 |
+  | 1 | `01^b`, b >= 2 | -5 | 5 |
+
+  (no even-x stage with `01^1` was seen). The auxiliary list changes every stage (its leading counters drift
+  slowly: `01^23` -> `01^21` -> `01^20` -> `01^18`, `10^26` -> ... -> `10^16`), i.e. it is fed by the parity sequence of
+  x — structurally like Antihydra's second counter. How the list evolves (and whether it can run out, which is
+  where a halt could come from) was not worked out.
+- Status: observation over 21 stages / 2^48 steps; NOT a proof of anything. Not in our known-Cryptid calibration list;
+  it may well be known elsewhere. Family F1 (Cryptid-like) via the phase-level rule.

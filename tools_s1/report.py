@@ -292,7 +292,7 @@ def main():
         if m in lr:
             f["long_run"] = lr[m]
     for fn, key in (("/transition_stats.jsonl", "late_stats"), ("/snapshots.jsonl", "long_snapshots"), ("/phase_level.jsonl", "phase"),
-                    ("/rare_contexts_2e36.jsonl", "rare_ctx"), ("/phase_macro.jsonl", "phase_macro")):
+                    ("/rare_contexts_2e36.jsonl", "rare_ctx"), ("/phase_macro.jsonl", "phase_macro"), ("/stage_scan.jsonl", "stage_scan")):
         try:
             for line in open(adir + fn):
                 r = json.loads(line)
@@ -604,8 +604,9 @@ def main():
             "same_table_group": f.get("same_table"),
             "cryptid_flag": f.get("cryptid_flag"),
             "label_checks": ({"multi_rule_sweep_ratios": f.get("multi_rule"), "matched_same_table_siblings": f.get("matched_siblings"),
-                              "sibling_majority_family": consensus_of(f)}
-                             if f.get("multi_rule") or f.get("matched_siblings") else None),
+                              "sibling_majority_family": consensus_of(f),
+                              "stage_scan": ({k: f["stage_scan"].get(k) for k in ("label", "main_block", "k", "n_stages", "steps")} if f.get("stage_scan") else None)}
+                             if f.get("multi_rule") or f.get("matched_siblings") or f.get("stage_scan") else None),
             "features": {
                 "steps": f["steps"],
                 "growth": f.get("gbin"),
@@ -912,6 +913,34 @@ def main():
                      len(pmac), "; ".join("%s: %s" % (fam, " / ".join("%d %s" % (tab[(fam, c)], c[6:]) for c in cls if tab[(fam, c)])) for fam in fams),
                      sum(1 for m, f in pmac if f["phase_macro"]["phase_class"] == "phase-clean"),
                      len(mcoll), "; ".join(mc_txt(m, f) for m, f in mcoll) or "(none)"))
+    ssc = [(m, f) for m, f in feats.items() if f.get("stage_scan") and f["stage_scan"].get("label")]
+    if ssc:
+        def scls(lab):
+            for pre, c in (("collatz-ratio", "collatz"), ("clean-x", "clean-x"), ("clean-ratio", "other-const-ratio"), ("additive", "additive"),
+                           ("irregular", "irregular"), ("few-stages", "few-stages")):
+                if lab.startswith(pre):
+                    return c
+            return "other"
+        cl_order = ("collatz", "clean-x", "other-const-ratio", "additive", "irregular", "few-stages", "other")
+        tab = collections.Counter(((f.get("family0") or f["family"])[:2], scls(f["stage_scan"]["label"])) for m, f in ssc)
+        fams = sorted({k[0] for k in tab})
+        pc = [(m, f) for m, f in ssc if (f.get("phase") or {}).get("phase_class") == "phase-collatz"]
+        agree = [(m, f) for m, f in pc if scls(f["stage_scan"]["label"]) == "collatz"]
+        dis = sorted([(m, f) for m, f in pc if scls(f["stage_scan"]["label"]) != "collatz"], key=lambda x: idx.get(x[0], 0))
+        new = sorted([(m, f) for m, f in ssc if scls(f["stage_scan"]["label"]) == "collatz" and (f.get("phase") or {}).get("phase_class") != "phase-collatz"],
+                     key=lambda x: idx.get(x[0], 0))
+        L.append("  - **Shape-key-free stage scan** (`analysis/stage_scan.jsonl`, `tools_s1/stage_scan.py` on compact macro-sim phase events to 2^%s, %d machines; "
+                 "stage = plateau of the LARGEST run's count, so a changing auxiliary structure no longer fragments the key; calibrated at 2^34: 7/7 known x3/2 machines found, 0/14 false): "
+                 "by pre-check family — %s. "
+                 "Agreement with the phase-level check: %d of %d phase-collatz machines are collatz-ratio here; the others (%d): %s. "
+                 "**Non-integer stage ratio here but NOT phase-collatz in `phase_level.jsonl` — new Collatz-like candidates, unverified (block counts are k-quantised unless `exact`; re-check at the natural block size before relying on them)** (%d): %s. "
+                 "Not used for families." % (
+                     max((f["stage_scan"].get("steps") or 1).bit_length() - 1 for m, f in ssc), len(ssc),
+                     "; ".join("%s: %s" % (fam, " / ".join("%d %s" % (tab[(fam, c)], c) for c in cl_order if tab[(fam, c)])) for fam in fams),
+                     len(agree), len(pc), len(dis), ", ".join("`%s` (%s)" % (f["id"], f["stage_scan"]["label"]) for m, f in dis) or "(none)",
+                     len(new), ", ".join("`%s` (%s, %s; block %s, k=%s%s)" % (f["id"], f["stage_scan"]["label"], (f.get("family0") or f["family"])[:2],
+                                                                        f["stage_scan"].get("main_block"), f["stage_scan"].get("k"),
+                                                                        ", exact" if f["stage_scan"].get("exact") else "") for m, f in new) or "(none)"))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
              and f["near_halt"]["distinct_local_contexts"] == 1]
