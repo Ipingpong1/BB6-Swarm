@@ -366,3 +366,10 @@ No claims anywhere; protected files unchanged. No checker logic changed; s6 adde
 an extra empirical guard that can only reject ASC certificates (fine). s6 TNG on the strong set is
 COMPLETE: 420/420 UNKNOWN, 0 NONHALT; s6 ASC 252/420 UNKNOWN so far. Strong set: 539 direct +
 326 macrosim-verified.
+
+### 2026-11-05 08:40 UTC
+No claims anywhere (s3 now also has an empty results file). Protected files unchanged. No checker logic
+changed (s3's `recheck_nohalt.py` is a census helper; s3's "NOHALT" labels are triage labels, not claims —
+s3 itself found one such label wrong: 106698 halts in its family at N=22 after 9.6e6 steps). s4's 155226
+lower-bound certificate replayed: 2/2 rules verified, NO-HALT-BEFORE 1.90259e79981 steps (6,008,771 loops).
+s6 ASC on the strong set: 298/420 UNKNOWN. Strong set: 560 direct + 326 macrosim-verified.
