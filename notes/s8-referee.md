@@ -16,7 +16,7 @@ keep the leaderboard below. Harsh by design: false positives are worse than no r
 
 ## Tools (tools_s8/)
 
-* `bbsim.c` — exact simulator, ~185M steps/s. Validated: BB(2)=6, BB(3)=21, BB(4)=107,
+* `bbsim.c` — exact simulator, ~185M steps/s. Build: `gcc -O3 -march=native -o tools_s8/bbsim tools_s8/bbsim.c` (binaries are not committed; macrosim: `gcc -O2 -o tools_s8/macrosim tools_s8/macrosim.c`). Validated: BB(2)=6, BB(3)=21, BB(4)=107,
   BB(5)=47,176,870 (same count with `1RZ` or `---` halting: the halting transition counts as a step).
   Modes: sim / batch / firstuse / cutoff / random / mutate.
 * `soundcheck_strong.py` — checks a `<machine> <HALT|NONHALT|UNKNOWN>` file or a results jsonl

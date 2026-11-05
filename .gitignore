@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+tools_s8/bbsim
+tools_s8/macrosim
