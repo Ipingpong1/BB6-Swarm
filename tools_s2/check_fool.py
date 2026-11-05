@@ -67,6 +67,20 @@ so both splices are in L.  If a and b cut the same configuration and the segment
 read from that state back to that state, the segment can be repeated any number of times.  Every pair
 has a halting witness: contradiction with (2).  v1 is the special case j = 0 for every vertex.
 
+Format v3 (blocks; ctl-macro-v1 with block size k): as v2 plus "k" and "grid" g (0 <= g < k):
+blocks are [g + k*i, g + k*i + k) in absolute cell coordinates (start cell 0).  Every vertex step must
+be a BLOCK CROSSING (t >= 1 and the head is in a different block after step t than after step t-1)
+when k > 1; such configurations are macro boundaries of every ctl-macro-v1 certificate with block
+size k, this grid and start at or before the step (in ctl-macro-v1 the grid is fixed by the start: the
+head is on the left-most / right-most cell of its block then).  The left word is made of whole blocks:
+from the block of the leftmost nonzero cell left of the head BLOCK up to the head block (exclusive);
+cuts j count blocks; the rest is the head block, the right part, the head's offset in its block and
+the state.  The splice keeps b's block alignment.  Side R: mirror (cell x -> -x, grid offset
+(1 - g) mod k).  The argument is the one of v2 with the left DFA reading blocks.  The statement is
+then: no ctl-macro-v1 certificate with block size k and this grid (start <= the first vertex step)
+whose left (right) DFA has <= N states.  A bound for ALL certificates with block size k needs one
+certificate per grid offset (take the minimum).
+
     python3 check_fool.py CERT.json | --jsonl FILE
 """
 import json
@@ -105,6 +119,8 @@ def halts_after_exactly(delta, tape, pos, q, s):
 def check(c):
     if c.get("format") == "ctl-fool-v2":
         return check_v2(c)
+    if c.get("format") == "ctl-fool-v3":
+        return check_v3(c)
     if c.get("format") != "ctl-fool-v1":
         return False, "format"
     delta = parse_machine(c["machine"])
@@ -223,6 +239,81 @@ def check_v2(c):
     return True, ("VALID: no closed language containing the configuration at step %d with a %s automaton "
                   "of <= %d states (reading the %s part)" % (min(want), side, N,
                                                              "left" if side == "L" else "right"))
+
+
+def check_v3(c):
+    delta = parse_machine(c["machine"])
+    side = c["side"]
+    k, g0 = int(c["k"]), int(c["grid"])
+    verts = [(int(v[0]), int(v[1])) for v in c["vertices"]]
+    n, N = len(verts), int(c["N"])
+    if side not in ("L", "R") or n < 2 or N < 1 or N > n - 1 or any(t < 0 or j < 0 for t, j in verts):
+        return False, "bad fields"
+    if k < 1 or not (0 <= g0 < k):
+        return False, "bad k / grid"
+    g = g0
+    if side == "R":   # mirror: cell x -> -x; block [g+k*i, g+k*i+k) -> [-g-k*i-k+1, -g-k*i+1)
+        delta = {kk: (None if v is None else (v[0], -v[1], v[2])) for kk, v in delta.items()}
+        g = (1 - g0) % k
+    blk = lambda x: (x - g) // k
+    want = sorted(set(t for t, _ in verts))
+    if k > 1 and want[0] < 1:
+        return False, "step 0 is not a block crossing"
+    confs = {}
+    tape, pos, q, t, prev = {}, 0, 0, 0, None
+    for tt in want:
+        while t < tt:
+            tr = delta[q, tape.get(pos, 0)]
+            if tr is None:
+                return False, "machine halts at step %d, before step %d" % (t, tt)
+            tape[pos] = tr[0]
+            prev = pos
+            pos += tr[1]
+            q = tr[2]
+            t += 1
+        if k > 1 and blk(prev) == blk(pos):
+            return False, "step %d is not a block crossing for this grid" % tt
+        hbs = g + k * blk(pos)                      # first cell of the head block
+        nzl = [x for x, v in tape.items() if v and x < hbs]
+        l0 = g + k * blk(min(nzl)) if nzl else hbs
+        word = [tape.get(x, 0) for x in range(l0, hbs)]
+        rest = {x - hbs: v for x, v in tape.items() if v and x >= hbs}
+        confs[tt] = (word, rest, pos - hbs, q)
+    if delta[q, tape.get(pos, 0)] is None:
+        return False, "configuration at step %d is halting" % t
+    for t_, j in verts:
+        if j * k > len(confs[t_][0]):
+            return False, "cut %d blocks beyond the left word (%d blocks) of step %d" % (j, len(confs[t_][0]) // k, t_)
+    cover = set()
+    for wit in c["witnesses"]:
+        if len(wit) not in (4, 5):
+            return False, "bad witness %r" % (wit,)
+        x, y, d, s = int(wit[0]), int(wit[1]), int(wit[2]), int(wit[3])
+        rep = int(wit[4]) if len(wit) > 4 else 1
+        if not (0 <= x < y < n) or d not in (0, 1) or s < 0 or rep < 1:
+            return False, "bad witness %r" % (wit,)
+        a, b = (x, y) if d == 0 else (y, x)      # prefix of a, rest of b
+        (ta, ja), (tb, jb) = verts[a], verts[b]
+        wa = confs[ta][0]
+        wb, rest, hoff, qb = confs[tb]
+        ia, ib = len(wa) - ja * k, len(wb) - jb * k
+        if rep > 1:
+            if not (ta == tb and ia > ib):
+                return False, "repetition only for a duplication within one configuration %r" % (wit,)
+            word = wa[:ia] + wa[ib:ia] * (rep - 1) + wb[ib:]
+        else:
+            word = wa[:ia] + wb[ib:]
+        cells = dict(rest)
+        for i, v in enumerate(word):
+            cells[i - len(word)] = v
+        if not halts_after_exactly(delta, cells, hoff, qb, s):
+            return False, "splice (prefix of %d, rest of %d, t=%d) does not halt after exactly %d steps" % (a, b, rep, s)
+        cover.add((x, y))
+    missing = [(x, y) for x in range(n) for y in range(x + 1, n) if (x, y) not in cover]
+    if missing:
+        return False, "no witness for pairs %r" % missing[:5]
+    return True, ("VALID: no ctl-macro-v1 certificate with k=%d, grid %d, start <= %d and a %s DFA of <= %d "
+                  "states" % (k, g0, min(want), "left" if side == "L" else "right", N))
 
 
 if __name__ == "__main__":

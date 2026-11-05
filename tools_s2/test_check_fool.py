@@ -55,8 +55,15 @@ def mutants_v2(c, rng):
 
 
 def mutants(c, rng):
-    if c["format"] == "ctl-fool-v2":
+    if c["format"] in ("ctl-fool-v2", "ctl-fool-v3"):
         yield from mutants_v2(c, rng)
+        if c["format"] == "ctl-fool-v3":
+            m = copy.deepcopy(c); m["grid"] = (c["grid"] + 1) % c["k"]
+            if c["k"] > 1:
+                yield "grid+1", m
+            m = copy.deepcopy(c); m["k"] += 1; m["grid"] = min(c["grid"], m["k"] - 1); yield "k+1", m
+            if c["k"] > 1:
+                m = copy.deepcopy(c); m["k"] -= 1; m["grid"] = min(c["grid"], m["k"] - 1); yield "k-1", m
         return
     n = len(c["times"])
     w = c["witnesses"]

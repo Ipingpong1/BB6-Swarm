@@ -29,15 +29,18 @@ def parse(line, minn=1):
 
 
 def parse_cut(t, minn):
-    """foolcut.c line -> ctl-fool-v2."""
+    """foolcut.c / foolext.c line -> ctl-fool-v2; foolextk.c line -> ctl-fool-v3."""
     n = int(t[t.index("n") + 1])
     if n - 1 < minn:
         return None
     verts = [[int(a) for a in v.split(":")] for v in t[t.index("vert") + 1].split(",")]
     wit = [[int(v) for v in w.split(":")] for w in t[t.index("wit") + 1:]]
     assert len(verts) == n
-    return {"format": "ctl-fool-v2", "id": t[0], "machine": t[1], "side": t[3], "vertices": verts,
-            "N": n - 1, "witnesses": wit}
+    c = {"format": "ctl-fool-v2", "id": t[0], "machine": t[1], "side": t[3], "vertices": verts,
+         "N": n - 1, "witnesses": wit}
+    if len(t) > 7 and t[4] == "k" and t[6] == "grid":      # foolextk.c: block version
+        c.update(format="ctl-fool-v3", k=int(t[5]), grid=int(t[7]))
+    return c
 
 
 if __name__ == "__main__":
