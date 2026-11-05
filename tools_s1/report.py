@@ -867,7 +867,11 @@ def main():
             if (f.get("phase") or {}).get("phase_class") == "phase-collatz":
                 continue      # confirmed at phase level: the other signals are weaker
             if sig:
-                doubt.append((len(sig), m, f, sig))
+                nsig = len(sig)
+                sl = (f.get("stage_scan") or {}).get("label", "")
+                if sl.startswith("collatz-ratio"):
+                    sig.append("BUT the stage scan to 2^36 finds %s (supports F1)" % sl)
+                doubt.append((nsig, m, f, sig))
         doubt.sort(key=lambda x: (-x[0], idx.get(x[1], 0)))
         L.append("  - **F1 labels with independent doubt signals** (not confirmed at the phase level; each signal is a separate check — the more signals, the less the 'Cryptid-like, skip' advice should be trusted) (%d): %s" % (
             len(doubt), "; ".join("`%s` (%s)" % (f["id"], "; ".join(sig)) for n, m, f, sig in doubt) or "(none)"))
@@ -931,18 +935,23 @@ def main():
         dis = sorted([(m, f) for m, f in pc if scls(f["stage_scan"]["label"]) != "collatz"], key=lambda x: idx.get(x[0], 0))
         new = sorted([(m, f) for m, f in ssc if scls(f["stage_scan"]["label"]) == "collatz" and (f.get("phase") or {}).get("phase_class") != "phase-collatz"],
                      key=lambda x: idx.get(x[0], 0))
+        newf1 = [(m, f) for m, f in new if f["family"].startswith("F1")]
+        newo = [(m, f) for m, f in new if not f["family"].startswith("F1")]
         L.append("  - **Shape-key-free stage scan** (`analysis/stage_scan.jsonl`, `tools_s1/stage_scan.py` on compact macro-sim phase events to 2^%s, %d machines; "
                  "stage = plateau of the LARGEST run's count, so a changing auxiliary structure no longer fragments the key; calibrated at 2^34: 7/7 known x3/2 machines found, 0/14 false): "
                  "by pre-check family — %s. "
                  "Agreement with the phase-level check: %d of %d phase-collatz machines are collatz-ratio here; the others (%d): %s. "
-                 "**Non-integer stage ratio here but NOT phase-collatz in `phase_level.jsonl` — new Collatz-like candidates, unverified (block counts are k-quantised unless `exact`; re-check at the natural block size before relying on them)** (%d): %s. "
-                 "Not used for families." % (
+                 "Non-integer stage ratio here, not phase-collatz in `phase_level.jsonl`, already F1 — extra support for the F1 label (%d): %s. "
+                 "**Non-integer stage ratio here, NOT F1 — new Collatz-like candidates, unverified (block counts are k-quantised unless `exact`)** (%d): %s. "
+                 "Scan verdicts do not set families by themselves: a candidate outside F1 is re-run at longer range and merged into `phase_level.jsonl` only if the ratio holds (done so far: %s)." % (
                      max((f["stage_scan"].get("steps") or 1).bit_length() - 1 for m, f in ssc), len(ssc),
                      "; ".join("%s: %s" % (fam, " / ".join("%d %s" % (tab[(fam, c)], c) for c in cl_order if tab[(fam, c)])) for fam in fams),
                      len(agree), len(pc), len(dis), ", ".join("`%s` (%s)" % (f["id"], f["stage_scan"]["label"]) for m, f in dis) or "(none)",
-                     len(new), ", ".join("`%s` (%s, %s; block %s, k=%s%s)" % (f["id"], f["stage_scan"]["label"], (f.get("family0") or f["family"])[:2],
+                     len(newf1), ids(newf1),
+                     len(newo), ", ".join("`%s` (%s, %s; block %s, k=%s%s)" % (f["id"], f["stage_scan"]["label"], f["family"][:2],
                                                                         f["stage_scan"].get("main_block"), f["stage_scan"].get("k"),
-                                                                        ", exact" if f["stage_scan"].get("exact") else "") for m, f in new) or "(none)"))
+                                                                        ", exact" if f["stage_scan"].get("exact") else "") for m, f in newo) or "(none)",
+                     ", ".join("`%s`" % f["id"] for m, f in sorted(ssc, key=lambda x: idx.get(x[0], 0)) if "stage_scan" in ((f.get("phase") or {}).get("source") or "")) or "(none)"))
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     rare1 = [(m, f) for m, f in feats.items() if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20
              and f["near_halt"]["distinct_local_contexts"] == 1]

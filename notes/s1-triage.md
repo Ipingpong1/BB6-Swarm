@@ -572,3 +572,17 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   have a multiplicative sweep rule -> family_of moves them F2 -> F1 (C05). F1 81, F2 96.
 - Also from the scan (all already F1): 20053, 22465, 48709, 55074 read phase-irregular in the direct trace
   but have clean x3/2 over their last 8 stages to 2^36 -> extra support for those F1 labels.
+
+### 18:59–19:10 — stage scan finished (all 608 to 2^36) and integrated
+- `analysis/stage_scan.jsonl` (re-scanned from the kept compact events with the final labels). Pre-check
+  family x label in clusters.md. 27 of the 33 phase-collatz machines are collatz-ratio here; the 6 others
+  are squared ratios ((4/3)^2 = 1.78, the block is largest only every 2nd stage: 18397, 176216, 141950,
+  45924), a ratio not yet converged at 2^36 (34042, fine at 2^46) or few stages (76238). No contradiction.
+- Already-F1 machines that the direct trace called irregular get x3/2 here (8): 20053, 22465, 48709, 55074,
+  74998, 89542, 126070, 130861.
+- New outside F1: 55861 and 147335 (both F2 C06), x4/3 over 16 stages. Their tapes do not compress at any
+  block size (thousands of runs at k=2..12, macro steps ~ steps/12), so 2^46 is out of reach; 2^40 runs
+  started (~30 min each). Not merged yet.
+- 70977 (F6): clean x2 on a growing 0-run (7 stages) — an exponential counter, not a bouncer; not moved
+  (families stay rule-based; noted here and visible in label_checks.stage_scan).
+- The worker process was restarted once (exit 137 during the 147335 2^46 attempt); scratch data survived.
