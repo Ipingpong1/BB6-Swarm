@@ -2,7 +2,8 @@
 """s1-triage: stage growth from compact macrosim phase events (MACROSIM_PHASE_COMPACT=1), without shape keys.
 
 Events: shape-change filtered sweep ends (macrosim.c phase_event), each [steps, side, state, W, nruns, top3] with
-top3 = the 3 largest merged runs "blk^cnt@index". For every block B that is ever the largest run:
+top3 = the 3 largest merged runs "blk^cnt@index". For every block B that is ever the largest run (by default blocks are compared by the rotation class of their
+minimal period, so '0101' / '1010' or '011111011111' / '111110111110' count as one; STAGE_SCAN_RAW_BLOCKS=1 turns that off):
   - a B-visit = a maximal stretch of consecutive events in which B is the largest run; its value = max count,
   - series = the visit values if B is the largest run in >= 3 separate visits, else B's count at every event,
   - stages = plateau starts of the series (a new plateau when a value is >= 5% above the PREVIOUS value, as in
@@ -21,7 +22,9 @@ For a non-integer p/q also the offsets P[i+1] - (p/q) P[i] (single-stage steps) 
 when the macro block size equals the main block's period (`exact`), otherwise counts are k-quantised.
 Heuristic, finite window; NOT a proof. Usage: python3 stage_scan.py compact_events.jsonl[.gz] ... > summary.jsonl
 """
-import json, sys, statistics, collections, gzip
+import json, sys, statistics, collections, gzip, os
+
+CANON = os.environ.get("STAGE_SCAN_RAW_BLOCKS") is None   # default: compare blocks by rotation class
 from fractions import Fraction
 
 def period(b):
@@ -29,6 +32,13 @@ def period(b):
         if len(b) % p == 0 and b == b[:p] * (len(b) // p):
             return p
     return len(b)
+
+def canon(b):
+    """Rotation class of the block's minimal period: '0101' and '1010' -> '01', '011111011111' and
+    '111110111110' -> '011111' (the same periodic content at a different phase / block alignment)."""
+    p = period(b)
+    w = b[:p]
+    return min(w[i:] + w[:i] for i in range(p))
 
 def parse_top(s):
     out = []
@@ -77,6 +87,7 @@ def analyse(d):
         if not tp:
             continue
         b, c, i = tp[0]
+        b = canon(b) if CANON else b
         raw[b].append((t, c, W))
         if b != cur:
             if cur is not None:
@@ -94,7 +105,7 @@ def analyse(d):
         prev = None
         for t, c, W in ser:
             if prev is None or c >= 1.05 * prev:
-                P.append(c); PT.append(t); share.append(c * len(b) / max(W, 1))
+                P.append(c); PT.append(t); share.append(c * d["k"] / max(W, 1))
             prev = c
         cands.append((len(P), statistics.median(share) if share else 0, b, P, PT))
     if not cands:
@@ -106,7 +117,7 @@ def analyse(d):
     if lab.startswith("few-stages") and n <= 2 and len(ev) >= 200:
         lab = "smooth(no stage jumps in %d events)" % len(ev)      # the largest run grows/shrinks gradually
     res["last_event_step"] = ev[-1][0] if ev else None           # < steps when the event cap was hit
-    res.update({"main_block": b, "block_period": period(b), "exact": period(b) == len(b) or None, "tape_share": round(sh, 3),
+    res.update({"main_block": b, "block_period": period(b), "exact": period(b) == d["k"] or None, "tape_share": round(sh, 3),
                 "n_stages": n, "stage_values": P[-40:], "stage_steps": PT[-40:], "label": lab,
                 "ratios": [round(y / x, 4) for x, y in zip(P, P[1:]) if x][-20:],
                 "other_blocks": [(c[2], c[0]) for c in cands[1:4]]})

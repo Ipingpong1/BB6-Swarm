@@ -638,3 +638,9 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   Irregular; not merged. (x1.557 ~ (5/4)^2 could be a missed stage, but x5.14 is not a power of 5/4.) The
   counter holds only 9-17% of these tapes, so the largest-run measure may simply be the wrong coordinate
   here. Logged and dropped.
+- 20:57: 40254 and 91338 (F2, 3/2 cell ratio, k=4 natural, compress very well) to 2^46: stage scan
+  irregular (ratios 0.58-1.85 over 40-57 stages). Negative. They exposed a scanner flaw: the largest run
+  flips between blocks 0101 and 1010 (same period-2 pattern, other phase) and the scan treated them as two
+  blocks. stage_scan.py now compares blocks by the rotation class of their minimal period (default;
+  STAGE_SCAN_RAW_BLOCKS=1 for the old behaviour); tape share now uses k cells per count. Re-scan of all
+  kept events running; `analysis/stage_scan.jsonl` is still the pre-change version until then.
