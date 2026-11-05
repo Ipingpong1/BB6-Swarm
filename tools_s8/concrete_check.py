@@ -90,7 +90,7 @@ def run_to(tr, inst, target, max_steps, ctxL, ctxR, Linf, Rinf):
     tape, pos, st = inst
     full = list(map(int, ctxL + tape + ctxR)); p = pos + len(ctxL); s = st
     for step in range(max_steps + 1):
-        if step > 0 and same_config(full, p, s, ctxL, ctxR, target, Linf, Rinf): return 'rhs', step
+        if same_config(full, p, s, ctxL, ctxR, target, Linf, Rinf): return "rhs", step
         if p < 0 or p >= len(full): return 'LEFT-CONTEXT', step
         t = tr[(s, full[p])]
         if t is None: return 'HALT', step

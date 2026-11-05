@@ -165,6 +165,24 @@ s6's `run_tng.py` on my six small non-halting test machines: 6 NONHALT with DFA 
 OK by `check_dfa.py` and ACCEPT through `convert_s6.py` + my `ctl_check.py`. The s6→s8 path works on
 real certificates, so every future s6/s7 claim gets re-verified independently.
 
+### s2 `tools_s2/check_wctl.py` (WEIGHTED macro-block CTL, "wctl-macro-v1"), read in full at 92b108e
+Integer weights on DFA transitions; accept entries carry weight intervals (unions allowed). I re-derived
+W_post = W_pre − wr[r][x] + wl[s][a2] (R-exit) and W_pre − wl[s][y] + wr[r][a2] (L-exit); the checker
+intersects the accepted interval with the achievable range [minL(s)+minR(r)+…, max…] (Bellman–Ford from
+state 0, −∞/+∞ when a cycle can grow the weight, propagated to everything reachable from the cycle),
+shifts, and requires inclusion in the successor tuple's interval union (merged with integer adjacency).
+Empty-side cases use exact W = WL(u) resp. WR(v). HALT heads: accepted interval ∩ achievable range must
+be empty. START: exact weight. Every condition quantifies over a superset of the real pairs → sound.
+Verdict: **no loophole found by reading**. (Weighted certificates are where MITM-WFAR had historical
+subtleties; this version keeps intervals per tuple and never assumes the weight is bounded.)
+
+### `tools_s8/concrete_check.py` (06:48)
+Semantic spot-check for s3/s5/s6-ASC certificates: instantiate every rule/lemma/shape/node with small
+exponent values, embed in random (open sides) or zero (closed sides) context, simulate the real TM and
+confirm the claimed successor is reached (rules: possibly 0 steps; shapes: ≥ 1 step). Tested on s3's
+own sample certificates (bouncer, sligocki counter rule): all instances OK; a deliberately wrong rule
+FAILS. Independent of all symbolic machinery, so a FAIL on a real claim is decisive.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
