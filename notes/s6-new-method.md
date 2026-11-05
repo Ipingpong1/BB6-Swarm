@@ -124,3 +124,12 @@ counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
 - **Deep accelerated simulation** `tools_s6/deep_sim.py` (k-block macro machine, run-length tape,
   chain steps only). Validated: BB(5) champion halts at exactly 47,176,870 steps with k=1 and k=3.
   Running on s1's ten "strictly decreasing side counter" machines (possible late halters).
+- **Bug caught by the independent checker (good news for the process).** On the bouncer control,
+  `check_asc.py` rejected 5 ASC certificates: "successor shape ... not in certificate". Cause:
+  `run_asc.py` copied the node list but dropped the top-level `"mod": 12` field, so the checker verified
+  *without* the residue sets and could not exclude branches that ASC had excluded by parity
+  (e.g. a `(10)^R0` run whose count is always even makes the `R0 = 1` branch infeasible). Fixed; all
+  5 re-verify. The failure was in the safe direction (checker stricter than prover); no claim was
+  ever made from a rejected certificate. Soundness runs contain 0 NONHALT and 0 rejected certificates.
+- **ASC soundness (blind, halting machines):** weak set 300 machines × k∈{1,2}: 600 attempts, all
+  "halting branch feasible", 0 claims. Holdout-mutant set (150, halting at 300–90k steps): running.
