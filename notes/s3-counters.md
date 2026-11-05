@@ -266,3 +266,4 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   against exact simulation (`verify`: N=3..200 -> 198/198 agree for each, incl. halting cases) + orbit iteration
   (`orbit`: 1e5 macro steps without halting for 101957 / 144815 / 31371; 55875: 4245 steps, then needs class s=13).
 - Soundness rerun with the final prover on the 31 halting champions: 31/31 FAIL (0 certificates).
+- Final prover batch on the 20 census-NOHALT machines outside the 80 fixed-shape set: 20/20 FAIL (no certificate).
