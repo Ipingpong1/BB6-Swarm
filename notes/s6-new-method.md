@@ -251,3 +251,6 @@ bbchallenge tooling has to be checked by the human against the live status and r
   invariants admit unboundedly many never-observed shapes. So "resource limits only" mostly means
   "the template invariants do not confine the tape structure to the observed shapes", not "almost
   proven". (127123, 95029-type: halting branch feasible even with the big budget.)
+- **Larger block sizes for the bounded-shape machines** (`results_s6_raw/shape_counts_bounded_bigk.txt`):
+  only 3 of 217 have fewer shapes at k in {5,6,8} than at k<=4 (70977: 1098 vs 1202 at k=8; 10681,
+  9146 at k=6); ASC at those k: too many nodes / time. Block size is not the bottleneck.

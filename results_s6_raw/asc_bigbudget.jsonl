@@ -3,3 +3,4 @@
 {"machine": "1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD", "result": "UNKNOWN", "log": [[2, "FAIL", "too many nodes", 20000, 40.6], [4, "FAIL", "too many nodes", 20000, 57.4]]}
 {"machine": "1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---", "result": "UNKNOWN", "log": [[2, "FAIL", "too many nodes", 9000, 143.4], [4, "FAIL", "halting branch feasible", 2235, 36.3]]}
 {"machine": "1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC---", "result": "UNKNOWN", "log": [[2, "FAIL", "too many nodes", 13800, 18.5], [4, "FAIL", "too many nodes", 20000, 60.6]]}
+{"machine": "1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF", "result": "UNKNOWN", "log": [[2, "FAIL", "halting branch feasible", 1624, 10.9], [4, "FAIL", "too many nodes", 20000, 183.0]]}
