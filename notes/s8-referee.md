@@ -226,6 +226,14 @@ reach fall back to s4's `check_cert.py` (reviewed) plus a direct re-derivation w
   state/direction unchanged by construction. Sound.
 * s2: only search-side files changed (cegar, pds, prestar); checkers untouched.
 
+### ASC cross-check on s6's bouncer control set (07:25)
+s6's nine ASC certificates for BB(5) bouncers (`results_s6_raw/asc_bouncers100.certs.jsonl`; not
+holdouts): all OK by `check_asc.py`; my `concrete_check.py` initially FAILED on all nine — **my bug**:
+the ASC macro step crosses the whole run of identical blocks when the head leaves in the same
+state/direction (chain), and I was crossing one block. After fixing (and taking the exit direction from
+the last crossed block), all nine pass (1,610 concrete instances) and two deliberately mutated machines
+with the same certificates FAIL both checkers. Lesson logged: my tools are held to the same standard.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC

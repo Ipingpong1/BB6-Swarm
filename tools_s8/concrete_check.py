@@ -164,17 +164,25 @@ def main():
                     # one macro step: run until the head leaves the current block
                     blk0 = (p - 3 * k - len(left)) // k if d == 'R' else (p - 3 * k - len(left)) // k
                     base = 3 * k + len(left) + (0 if d == 'R' else -k)
-                    for _ in range(10000):
-                        t = tr[(s, tape[p])]
-                        if t is None: bad += 1; print(f'  FAIL node {(q,d,Lb,Rb)} {cl}{cr}: halts'); break
-                        w, dd, s2 = t; tape[p] = w; p += dd; s = s2
-                        if p < base or p >= base + k: break
-                    else: ok += 1; continue   # loop inside block
-                    if t is None: continue
-                    # successor shape: runs outward from head
-                    nd = 'R' if p >= base + k else 'L'
-                    facing_empty = (len(Rb) == 0) if d == 'R' else (len(Lb) == 0)
-                    if facing_empty and (s, nd) == (q, d):
+                    facing_runs = Rb if d == 'R' else Lb
+                    run_count = ((cr[0] if d == 'R' else cl[0]) if facing_runs else 1)
+                    halted = looped = False; exit_dir = None
+                    for copy in range(run_count):
+                        for _ in range(10000):
+                            t = tr[(s, tape[p])]
+                            if t is None: halted = True; break
+                            w, dd, s2 = t; tape[p] = w; p += dd; s = s2
+                            if p < base or p >= base + k: break
+                        else: looped = True
+                        if halted or looped: break
+                        exit_dir = 'R' if p >= base + k else 'L'
+                        # chain semantic: same state & direction after the block -> keep crossing the run
+                        if (s, exit_dir) != (q, d): break
+                        if copy < run_count - 1: base = base + k if d == 'R' else base - k
+                    if halted: bad += 1; print(f'  FAIL node {(q,d,Lb,Rb)} {cl}{cr}: halts'); continue
+                    if looped: ok += 1; continue
+                    nd = exit_dir
+                    if not facing_runs and (s, nd) == (q, d):
                         ok += 1; continue   # sweep into 0^inf in the same state/direction: provably never halts
                     hp = p if nd == 'R' else p + 1  # first cell of right side
                     Ls, Rs = tape[:hp], tape[hp:]
