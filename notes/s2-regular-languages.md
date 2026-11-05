@@ -368,3 +368,6 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   machines' halting conditions are hard to reach even with arbitrary left content.
 - C_robust final: 421 machines x 2 orientations = 842 CEGAR runs (k=1, 150 iterations): 0 certificates;
   723 used all iterations, 119 stalled (no abstract counterexample within the BFS limits).
+- C2_drobust (CEGAR k=2, 150 iterations) on the 372 doubly robust machines, both orientations: 744 runs,
+  0 certificates; 671 used all iterations (learned left DFA median 7, max 10 states over 2-cell
+  blocks), 73 stalled (no abstract counterexample within the BFS limits).
