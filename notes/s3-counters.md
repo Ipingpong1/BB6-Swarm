@@ -132,3 +132,7 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   "probviously non-halting" (formula for t>=5 extrapolated from t<=4 + trajectory checks).
 - 31371 (and sibling 53489): family `<A 1^N 0 1`: N even -> (3N+2)/2; N=3 mod 4 (N>=7) -> (5N+5)/4; N=1 mod 4
   depends on trailing zeros of M=N+3; HALTS exactly when N+3 is a power of two (N=5,13,29,61). Cryptid-like.
+- 17454 correction: tracing the levels (`... 1^n 0 C>` events) shows a second counter in a left prefix
+  (`1^6 0`, `1 1 (10)^3`, `1^3 0 1 0`, `1^3 0`, `1 0 1 0`, `1^10 0`, `(10)^4`, `(01)^4`, `1^12 0`) and the
+  recursion continues even at n=162 (=0 mod 3). So the inner iteration is a 2-counter system; my 3-adic termination
+  argument does not apply. Verdict downgraded to UNCLEAR / Collatz-like-until-proven.
