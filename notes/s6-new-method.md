@@ -19,3 +19,64 @@ The same commits are pushed to `swarm/s6-new-method` and `swarm/s7-invariant-lea
    ccz181078/busycoq into the scratchpad as references (not committed).
 
 ## Log
+
+### Survey: how the existing methods work and why they fail on what is left
+
+Sources: READMEs/code in bbchallenge/bbchallenge-deciders, ccz181078/busycoq, sligocki/busy-beaver
+(cloned to scratchpad), plus memory. Where I am unsure I say so. Classification of the 608 is
+from the s1-triage branch (`analysis/clusters.md`): F1 Collatz-like 64, F2 exponential counters 108,
+F3 log (binary) counters 89, F4 drifting engines 8, F5 cubic multi-counters 47, F6 bouncer-like 52,
+F7 lists of counters 181, F8 irregular sweepers 59.
+
+| method | what it proves | certificate | why it fails on the remaining machines |
+|---|---|---|---|
+| Cyclers | exact repetition of (state, head, tape) | period | every holdout grows its tape |
+| Translated cyclers | record-time local configuration repeats, shifted | period + shift | growth is sqrt/log/cubic, not linear-periodic (only F4 is near-linear, and F4 engines leave non-periodic trails) |
+| Backward reasoning | all backward branches from halting transitions die within depth d | search tree | halting configs of holdouts have long, unboundedly deep pre-images |
+| Halting segment | halting unreachable in finite-segment abstraction | segment graph | purely local; holdouts need global information (counter values) |
+| Bouncers | tape = fixed words + linearly growing repeaters, one bounce cycle is a shift rule | symbolic cycle | needs a fixed segment structure with additive growth; counters change structure, F6 machines that remain presumably have too many segments / too long words for the parameters used |
+| FAR / CTL (closed regular tape language) | a regular language containing init, closed under step, halt-free | DFA (+NFA) | (a) no regular invariant exists when halting is avoided only through a relation between unbounded quantities (counter equality/order/divisibility); (b) regular invariant exists but is beyond the DFA-size search limit |
+| WFAR, MITM-WFAR | regular language + linear weight constraint | weighted automaton | linear relations only; exponential counters (F2), nested counters, Collatz-like (F1) need non-linear relations |
+| CPS, n-gram CPS (+history/LRU) | closed set of n-gram local views (abstract interpretation) | n-gram sets | sees only n cells; long runs (unary counters F5/F7) are invisible |
+| RepWL | finite abstract graph of (word^count) lists, count >= r collapsed to r+ | graph | unbounded number of *different* words / list entries (F7 lists of counters), exact counts that matter, nested repetition |
+| Ligocki proof system / rule validator | inductive rules with exponent variables, "infinite" rule detection | rule set (Rust validator) | needs the rule to re-apply with monotone exponents; multi-phase counters whose next phase depends on arithmetic of the exponent (parity, mod 3, ...) do not close |
+| class-specific (shift-overflow, bell counters, finned, Skelet, individual Rocq proofs) | hand/semiautomatic | Rocq | by construction cover only their class |
+
+Common failure pattern of the 608 (from s1's dynamics labels): the machines are *counters* whose
+macro-level map multiplies or transfers unbounded quantities (F2/F3/F5/F7 = 425 machines), and whose
+halting transition is only avoided because of a relation between those quantities. Regular and
+linearly-weighted invariants cannot express such relations, and n-gram/RepWL abstractions cannot even
+see them. Collatz-like (F1, 64) are believed to be number-theory-hard.
+
+### New ideas (proposals)
+
+1. **TNG — run-length token n-gram languages, data-seeded, with CEGAR** (= the S7 brief).
+   Abstract a half-tape as its sequence of maximal runs with capped exponents `(sym, min(len,K))`;
+   learn the allowed token n-grams + head contexts from simulation, compile to a DFA, check closure,
+   add counterexample successors, repeat. Explores *big but structured* regular languages (100s of DFA
+   states) that exhaustive FAR search cannot reach, and sees past long runs (unlike n-gram CPS).
+   Prediction: decides few/no holdouts, because most need non-regular invariants; still worth
+   measuring because it is cheap and its certificate is a plain DFA.
+2. **ASC — affine schema closure (symbolic execution with integer exponents + induction).**
+   Learn a milestone *schema* (fixed sequence of blocks with variable exponents, e.g.
+   `0^inf 1^a 0 (10)^b <C 0^inf`) from milestone configurations; symbolically simulate the schema
+   with chain rules (`S> w^n -> w'^n S>`) and case splits on small exponent values; obtain a finite set
+   of schema transitions with affine exponent maps and guards; prove the guards that lead to halting
+   are unreachable with a numeric invariant (intervals x congruences, or a learned linear relation).
+   Certificate = schemas + per-transition symbolic proof, re-executed by an independent checker.
+   Targets F2/F5/F6/F7 where the invariant is a relation between exponents.
+3. **Abstract interpretation with widening over exponent lists.** Like RepWL but each exponent carries
+   an interval x congruence value, and a repeated *group* of entries can be widened to `(group)*`
+   (handles unbounded lists of counters, F7). Standard widening/narrowing on the numeric part.
+4. **Relational invariant mining (Daikon-style) feeding 2/3.** From exponent vectors at milestones, mine
+   candidate relations (a = b + c, a >= 2b, a = 1 mod 3, monotone list entries), then try to prove them
+   inductive with the ASC symbolic stepper. This is "learn the invariant from long simulations, then
+   prove it" with arithmetic instead of regular templates.
+5. **Automata over numeration-system-encoded exponents.** Encode each exponent in base 2 (or the base
+   of the counter's growth ratio) so that macro maps like n -> 2n+1 become synchronous rational relations;
+   closure of an automatic invariant is then a decidable automata check (regular model checking over
+   compressed configurations). Aimed at F2 exponential counters. (Collatz maps are also automatic in
+   base 2, so this does not trivialise Cryptids; invariants may simply not exist there.)
+
+Order of work: 1 (cheap, gives the closure-checking infrastructure), then 2 (most promising for the
+counter-dominated list), then 4 on top of 2, then 3/5 if time allows.
