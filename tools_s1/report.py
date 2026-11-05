@@ -845,7 +845,7 @@ def main():
                  "**Contradicted — clean integer / additive stage growth; the sweep-level Collatz-like reading may describe only part of the dynamics, so check before skipping these** (%d): %s. "
                  "Irregular stage growth (plateaus and jumps of varying factor; consistent with residue-dependent maps but not a confirmation) (%d): %s. Too few stages to tell (%d). "
                  "Known Cryptids as calibration: %s." % (
-                     len(f1o), len(f1all), len(byf["phase-collatz"]), ", ".join("`%s` (x%s)" % (f["id"], f["phase"]["phase_ratio"]) for m, f in sorted(byf["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
+                     len(f1o), len(f1all), len(byf["phase-collatz"]), ", ".join("`%s` (x%s%s)" % (f["id"], f["phase"]["phase_ratio"], "; from macro-sim phase events to 2^36" if f["phase"].get("source") else "") for m, f in sorted(byf["phase-collatz"], key=lambda x: idx.get(x[0], 0))) or "(none)",
                      len(byf["phase-clean"]), ", ".join("`%s` (%s)" % (f["id"], f["phase"].get("stage_label")) for m, f in sorted(byf["phase-clean"], key=lambda x: idx.get(x[0], 0))) or "(none)",
                      len(byf["phase-irregular"]), ids(byf["phase-irregular"]), len(byf["phase-unknown"]), known_txt or "(not traced)"))
     if f1all:
