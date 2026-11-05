@@ -191,6 +191,18 @@ machine `1RB1LE_0RC0RF_1LD0RA_1LE1RZ_0LA0LB_1RC1RC` = 6,652,026,538 steps exactl
 steps give only constant-factor speedups on many machines (no rule induction), so claims beyond its
 reach fall back to s4's `check_cert.py` (reviewed) plus a direct re-derivation where feasible.
 
+### Checker diffs reviewed at 07:00
+* s5 `symcheck.py` 27b3267→88e4223: lemma/family configs canonicalised at parse time (identity rewrites);
+  new "edge" goal mode only matches families at a tape edge and raises on unmatched edge configurations
+  (stricter). Sound.
+* s6 `check_asc.py` 3f9ce04→50182c8: optional residue invariant (per-node residue sets mod `mod`);
+  branch-fixed values are intersected with the source residues, target expressions' residue sets are
+  computed combinatorially and must be contained in the target node's sets. Sound refinement.
+* s6 raw run outputs (`results_s6_raw/`): TNG on 142 holdouts → all UNKNOWN; ASC on BB5 bouncers → 4
+  NONHALT (not holdouts); mutant soundness runs → all UNKNOWN. No holdout claims.
+* ASC certificates for 5 small machines cross-checked with `concrete_check.py` (ASC branch, incl. the
+  sweep-into-0^∞ terminal case): all instances OK.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
