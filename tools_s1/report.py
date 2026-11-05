@@ -23,11 +23,42 @@ DYN_TXT = {
     "multiplicative": "Sweep-level dynamics: transfer rule with an integer ratio k>=2 (one block is converted into k times as many units of another): exponential-counter-like; often amenable to an accelerated rule system with an inductive invariant.",
     "conservative": "Sweep-level dynamics: units move 1:1 from one block to another (a block is shifted/copied across the tape); bouncer/shift-like at the sweep level, interesting behaviour is in what happens when a block is exhausted.",
     "additive": "Sweep-level dynamics: each sweep adds a constant to some exponents with no block shrinking (bouncer-like). If the shape is stable these should be within reach of bouncer-style deciders with longer macro blocks / more segments.",
+    "divisive": "Sweep-level dynamics: transfer rule with ratio 1/q (q units of one block are consumed per unit produced): repeated halving/division, typical of unary->binary style counters; needs a residue split but no multiplication by a non-integer.",
     "irregular-dyn": "Sweep-level dynamics: no dominant repeated rule between sweep-end configurations (counter-like or chaotic at the sweep level).",
     "weak-transfer": "Sweep-level dynamics: a transfer rule exists but explains <10% of sweep-end events (mixed behaviour).",
     "untraced": "",
     "*": "Mixed sweep-level dynamics (cluster merged across dynamics labels).",
 }
+
+FAMILY_TXT = {
+    "F1-cryptid-like": ("Cryptid-like / Collatz-like", "Known Cryptids plus machines whose sweep-level transfer rule has a non-integer ratio p/q with p >= 2 (Antihydra: 3/2). Each macro step needs a case split modulo q, and the fate of the machine depends on the long-run statistics of residues -- the hallmark of Collatz-like Cryptids. **Low priority for proof attempts** unless a specific machine's fitted macro map shows a deterministic structure (e.g. a side counter that is never decremented)."),
+    "F2-exponential-counter": ("Exponential (multiplicative) counters", "A dominant transfer rule with integer ratio k>=2 (or 1/q, 'divisive'): a block is consumed to produce k times as many units of another (e.g. 28830 `1^2 (01)^n 1^m`, delta (+2,-1)). Counter values grow geometrically between macro steps. These are the classic shape of machines that are provable with an accelerated rule system plus an inductive invariant (sligocki-style rule validation), provided the boundary cases (when the consumed block runs out) are finite in number. **Good proof targets.**"),
+    "F3-log-counter": ("Log-growth counters", "Width only ~100-600 after 2^31 steps, growing by a roughly constant number of cells per doubling of time (`LOG`) or with occasional bursts (`LOGB`). Exponential time per new cell: binary(-like) counters whose digits are irregular short words. Candidates for counter-specialised deciders (FAR/CPS with larger windows, carry-rule induction); the bursty ones may hide more complex (possibly Cryptid-like) carry behaviour."),
+    "F4-drifting-engine": ("Drifting engines", "Near-linear or super-sqrt growth (alpha 0.6-1.0): a short complex 'engine' at the moving end leaves a long simple trail (often `1^n`). The engine's internal counter grows slowly, so the drift speed decreases slowly. Candidates for translated-cycler / shift-overflow-counter style arguments with acceleration."),
+    "F5-cubic-multicounter": ("Cubic-time multi-counters", "Width ~ t^(1/3): every new cell costs ~w^2 steps, i.e. counters are moved cell-by-cell with a full sweep per unit. Tapes are 2-6 long unary blocks. Hypothesis: nested-loop counter machines; dynamics label inside each cluster tells whether the transfers are conservative, multiplicative or Collatz-like."),
+    "F6-bouncer-like": ("Bouncer-like", "Additive sweep dynamics (exponents grow by constants per sweep, nothing shrinks), equal big exponents, or 1:1 conservative transfers. These look like bouncers/shifters whose period or number of segments exceeds what standard bouncer deciders try. **Good targets for bouncer deciders with longer macro blocks / multi-segment support.**"),
+    "F7-list-of-counters": ("Lists of counters (sqrt growth)", "One sweep per new cell (t ~ w^2) and the tape is a growing list of blocks with unrelated exponents, with no single dominant sweep rule (the shape keeps changing as blocks are added). Hypothesis: queue/tag-system-like or multi-digit mixed-radix counters. The largest and least understood family; worth deeper per-machine rule induction."),
+    "F8-irregular-sweeper": ("Irregular sweepers", "Sqrt growth but the interior is not well described by repeated blocks (irregular words, small unary numbers, nested motifs). Hypothesis: substitution/fractal-like or small-counter lists."),
+}
+
+def family_of(f):
+    dyn = f["dynf"]["dyn"]
+    g = f.get("gbin")
+    if (f.get("cryptid_flag") or "").startswith("KNOWN") or dyn == "collatz-like":
+        return "F1-cryptid-like"
+    if dyn in ("multiplicative", "divisive"):
+        return "F2-exponential-counter"
+    if g in ("LOG", "LOGB", "SUBLOG", "SLOWPOW"):
+        return "F3-log-counter"
+    if g in ("LIN", "P0.7"):
+        return "F4-drifting-engine"
+    if g == "CBRT":
+        return "F5-cubic-multicounter"
+    if dyn in ("additive", "conservative") or f.get("sub") == "regular-exponents":
+        return "F6-bouncer-like"
+    if f.get("sub") in ("many-irregular-exponents", "few-counters"):
+        return "F7-list-of-counters"
+    return "F8-irregular-sweeper"
 
 def exp_regularity(exps):
     """Group big exponents (>=16) into near-equal classes (+-3 or +-2%). Return (#big, #classes)."""
@@ -70,7 +101,9 @@ def dyn_features(r):
         small = fr.denominator <= 6 and fr.numerator <= 16
     except Exception:
         pass
-    if "non-integer" in lab and "weak" not in lab and small:
+    if "non-integer" in lab and "weak" not in lab and small and fr.numerator == 1:
+        dyn = "divisive"
+    elif "non-integer" in lab and "weak" not in lab and small:
         dyn = "collatz-like"
     elif lab.startswith("transfer-x") and "weak" not in lab:
         dyn = "multiplicative"
@@ -103,7 +136,7 @@ def dyn_features(r):
     return out
 
 def write_dynamics_md(adir, feats, cid, idx):
-    rows = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] in ("collatz-like", "multiplicative", "conservative")]
+    rows = [(m, f) for m, f in feats.items() if f["dynf"]["dyn"] in ("collatz-like", "multiplicative", "divisive", "conservative")]
     if not rows:
         return
     L = ["# Sweep-level dynamics of transfer-rule machines (s1-triage)\n",
@@ -114,7 +147,7 @@ def write_dynamics_md(adir, feats, cid, idx):
          "Reading guide: non-integer ratio p/q => macro step needs a case split mod q => Collatz-like. "
          "A side counter that strictly decreases every macro step => the machine's fate is decided when it runs out ('probviously halting' Cryptids look like this). "
          "A side counter doing a +/- random walk => Antihydra-like. Exact maps with non-decreasing side counters => candidates for an accelerated inductive non-halting proof.\n"]
-    for dyn in ("collatz-like", "multiplicative", "conservative"):
+    for dyn in ("collatz-like", "multiplicative", "divisive", "conservative"):
         sel = sorted([x for x in rows if x[1]["dynf"]["dyn"] == dyn], key=lambda x: idx.get(x[0], 0))
         L.append("## %s (%d machines)\n" % (dyn, len(sel)))
         for m, f in sel:
@@ -184,22 +217,19 @@ def main():
         f["sub"] = subkind(f)
         side = f.get("side", "?")
         g = f.get("gbin", "?")
-        f["ckey"] = "%s|%s|%s|%s" % (g, side, f["sub"], f["dynf"]["dyn"])
-    # merge small clusters: drop dyn, then side/struct
+        f["family"] = family_of(f)
+        f["ckey"] = "%s|%s|%s|%s" % (f["family"], g, side, f["sub"])
+    # merge small clusters: drop structure, then side, then growth
+    for level in range(3):
+        cnt = collections.Counter(f["ckey"] for f in feats.values())
+        for f in feats.values():
+            if cnt[f["ckey"]] < 4:
+                parts = f["ckey"].split("|")
+                parts[3 - level] = "*"
+                f["ckey"] = "|".join(parts)
     cnt = collections.Counter(f["ckey"] for f in feats.values())
-    for f in feats.values():
-        if cnt[f["ckey"]] < 4:
-            f["ckey"] = "%s|%s|%s|*" % (f["gbin"], f["side"], f["sub"])
-    cnt = collections.Counter(f["ckey"] for f in feats.values())
-    for f in feats.values():
-        if cnt[f["ckey"]] < 4:
-            f["ckey"] = "%s|%s|misc|*" % (f["gbin"], f["side"])
-    cnt = collections.Counter(f["ckey"] for f in feats.values())
-    for f in feats.values():
-        if cnt[f["ckey"]] < 4:
-            f["ckey"] = "%s|*|misc|*" % f["gbin"]
-    cnt = collections.Counter(f["ckey"] for f in feats.values())
-    order = sorted(cnt, key=lambda k: (-cnt[k], k))
+    fam_order = sorted(FAMILY_TXT)
+    order = sorted(cnt, key=lambda k: (fam_order.index(k.split("|")[0]), -cnt[k], k))
     cid = {k: "C%02d" % (i + 1) for i, k in enumerate(order)}
 
     # behavioural duplicates: identical width trajectory + identical final tape
@@ -260,6 +290,7 @@ def main():
             "id": f["id"],
             "cluster": cid[f["ckey"]],
             "cluster_key": f["ckey"],
+            "family": f["family"],
             "cryptid_flag": f.get("cryptid_flag"),
             "features": {
                 "steps": f["steps"],
@@ -318,13 +349,20 @@ def main():
              "slope of log(width) vs log(t) over the second half of the power-of-two checkpoints. Tape snapshots use greedy "
              "macro-compression (blocks up to 12 symbols, `(blk)^n`); `recL`/`recR` = the tape at the first new left/right "
              "record after the last checkpoints, `head` = head offset from the left end of the visited region; `[...]^k` = second-level repetition of a token group.\n" % (logmax, 1 << logmax, sum(1 for f in feats.values() if f["steps"] > (1 << logmax))))
-    L.append("Cluster key = `growth | side | structure | dynamics` (dynamics `*` = merged across dynamics labels because the subgroup was small); `side`: 1side = >97% of the extension on one side, skew = >85%, "
+    L.append("Cluster key = `family | growth | side | structure` (`*` = merged because the subgroup had < 4 machines); families are assigned from the sweep-level dynamics label first, then growth/structure (see the family table); `side`: 1side = >97% of the extension on one side, skew = >85%, "
              "2side otherwise. Structure is from the final tape: `regular-exponents` = all big exponents nearly equal (bouncer-like), "
              "`one-big-block` = a single block with exponent >= 16, `few-counters` = 2-4 distinct big exponents, `many-irregular-exponents` = >4 unrelated exponents (unary lists / multi-counters), "
              "`irregular` = >25% of the tape not covered by repeated blocks (binary-counter-like or chaotic).\n")
+    L.append("## Families\n")
+    L.append("| family | size | description |\n|---|---|---|")
+    for fam in sorted(FAMILY_TXT):
+        L.append("| %s | %d | %s |" % (fam, sum(1 for f in feats.values() if f["family"] == fam), FAMILY_TXT[fam][0]))
+    L.append("")
+    L.append("## Clusters\n")
     L.append("| cluster | size | key | hypothesis (short) |\n|---|---|---|---|")
     for k in order:
-        h = hyp.get(k, {}).get("short", "")
+        kk = k.split("|")
+        h = (hyp.get(k) or hyp.get("|".join(kk[1:4])) or {}).get("short", "") or FAMILY_TXT[kk[0]][0]
         L.append("| %s | %d | `%s` | %s |" % (cid[k], cnt[k], k, h))
     L.append("")
     # ---- triage recommendations
@@ -362,10 +400,18 @@ def main():
         for g in dup_groups:
             L.append("- " + ", ".join("`%s` (%s)" % (m, feats[m]["id"]) for m in g))
         L.append("")
+    prev_fam = None
     for k in order:
         members = [(m, f) for m, f in feats.items() if f["ckey"] == k]
+        fam0 = k.split("|")[0]
+        if fam0 != prev_fam:
+            prev_fam = fam0
+            nfam = sum(1 for f in feats.values() if f["family"] == fam0)
+            L.append("# Family %s — %s (%d machines)\n" % (fam0, FAMILY_TXT[fam0][0], nfam))
+            L.append(FAMILY_TXT[fam0][1] + "\n")
         members.sort(key=lambda x: idx.get(x[0], 0))
-        g, side, sub, dyn = k.split("|")
+        fam, g, side, sub = k.split("|")
+        dyn = collections.Counter(f["dynf"]["dyn"] for m, f in members).most_common(1)[0][0]
         al = [f["alpha"] for m, f in members if f.get("alpha") is not None]
         dens = [f["density"] for m, f in members if f.get("density") is not None]
         sweeps = collections.Counter(f.get("side_pattern") for m, f in members)
@@ -375,10 +421,10 @@ def main():
                 "Record pattern: %s." % (txt, sorted(al)[len(al) // 2] if al else float("nan"), min(al) if al else float("nan"),
                                          max(al) if al else float("nan"), sorted(dens)[len(dens) // 2] if dens else float("nan"),
                                          ", ".join("%s ×%d" % kv for kv in sweeps.most_common())))
-        hk = hyp.get(k) or hyp.get("|".join(k.split("|")[:3])) or {}
+        hk = hyp.get(k) or hyp.get("%s|%s|%s" % (g, side, sub)) or {}
         h = hk.get("long")
         dyns = collections.Counter(f["dynf"]["dyn"] for m, f in members)
-        rat = collections.Counter((f["dynf"].get("transfer") or {}).get("ratio_exp") for m, f in members if f["dynf"]["dyn"] in ("collatz-like", "multiplicative", "conservative"))
+        rat = collections.Counter((f["dynf"].get("transfer") or {}).get("ratio_exp") for m, f in members if f["dynf"]["dyn"] in ("collatz-like", "multiplicative", "divisive", "conservative"))
         mg = sorted(f["dynf"]["macro_growth"] for m, f in members if f["dynf"].get("macro_growth"))
         dtxt = "Dynamics labels: %s." % ", ".join("%s ×%d" % kv for kv in dyns.most_common())
         if rat:

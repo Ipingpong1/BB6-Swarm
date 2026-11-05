@@ -36,6 +36,54 @@ def parse_tokens(s):
 def shape_of(toks):
     return tuple((b, c if c < BIG else None) for b, c in toks)
 
+def coarse_of(toks):
+    """Coarse shape: sequence of rotation classes of big tokens; value = segment length in cells
+    (big token + following small 'glue' tokens) divided by block length (approx exponent units)."""
+    shape, vals = [], []
+    cur = None
+    for b, c in toks:
+        if c >= BIG:
+            rc = min(b[i:] + b[:i] for i in range(len(b)))
+            if cur is not None:
+                shape.append(cur[0]); vals.append(cur[1] / cur[2])
+            cur = [rc, len(b) * c, len(b)]
+        elif cur is not None:
+            cur[1] += len(b) * c
+    if cur is not None:
+        shape.append(cur[0]); vals.append(cur[1] / cur[2])
+    return tuple(shape), vals
+
+def coarse_analysis(evs, P):
+    C = []
+    for (t, side, st, head, tok) in evs:
+        sh, vals = coarse_of(parse_tokens(tok))
+        C.append(((side, sh), vals))
+    deltas = collections.Counter()
+    for i in range(len(C)):
+        for j in range(i + 1, min(len(C), i + 13)):
+            if C[j][0] == C[i][0]:
+                dv = tuple(round(b - a) for a, b in zip(C[i][1], C[j][1]))
+                deltas[(C[i][0], dv, j - i)] += 1
+                break
+    loc = collections.Counter()
+    for (shp, dv, gap), v in deltas.items():
+        nz = tuple(x for x in dv if x != 0)
+        if nz:
+            loc[(nz, gap)] += v
+    res = {"coarse_top": [[list(k[0]), k[1], v] for k, v in loc.most_common(4)]}
+    for (nz, gap), v in loc.most_common(6):
+        if any(x < 0 for x in nz) and any(x > 0 for x in nz):
+            pos = sum(x for x in nz if x > 0)
+            neg = -sum(x for x in nz if x < 0)
+            res["coarse_transfer"] = {"nz_delta": list(nz), "gap": gap, "ratio_exp": str(Fraction(pos, neg)),
+                                      "count": v, "frac": round(v * gap / len(C), 3)}
+            break
+    add = [(k, v) for k, v in loc.most_common(6) if all(x > 0 for x in k[0])]
+    if add:
+        (nz, gap), v = add[0]
+        res["coarse_additive"] = {"nz_delta": list(nz), "gap": gap, "count": v, "frac": round(v * gap / len(C), 3)}
+    return res
+
 def analyze(d):
     evs = d["events"]
     res = {"id": d["id"], "machine": d["machine"], "n_events": len(evs), "steps": d["steps"]}
@@ -128,6 +176,7 @@ def analyze(d):
     elif additive and additive[1] / len(P) > 0.2:
         label = "additive(+%s per %d events)" % (",".join(str(x) for x in additive[0][1]), additive[0][2])
     res["label"] = label
+    res.update(coarse_analysis(evs, P))
     # macro configurations: starts of maximal runs of the dominant transfer key
     if best:
         k = best[0]

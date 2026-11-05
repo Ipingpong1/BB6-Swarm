@@ -1,0 +1,379 @@
+# Sweep-level dynamics of transfer-rule machines (s1-triage)
+
+Machines whose sweep-end configurations follow a dominant *transfer rule* (one block shrinks while another grows), from `tools_s1/trace.c` + `tools_s1/trace_analyze.py`; macro-step maps from `tools_s1/macro_fit.py` (x_i = exponents of the abstracted shape, macro configuration = start of each maximal run of the transfer rule; `[k/n]` = the fitted formula is exact on k of n observed macro steps). **Heuristic, empirically fitted, not proofs.**
+
+Reading guide: non-integer ratio p/q => macro step needs a case split mod q => Collatz-like. A side counter that strictly decreases every macro step => the machine's fate is decided when it runs out ('probviously halting' Cryptids look like this). A side counter doing a +/- random walk => Antihydra-like. Exact maps with non-decreasing side counters => candidates for an accelerated inductive non-halting proof.
+
+## collatz-like (58 machines)
+
+- `1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC` (id 3292, C01) ratio **9/2**, delta [0, -2, 9] on blocks of length [1, 3, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]
+    - shape `1^n 0^1 1^3 011^n 1^n 0^1 1^2 0^1 1^1` (side 1, state A)
+- `1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA` (id 9785, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 1, 1]; KNOWN CRYPTID: Antihydra (Collatz-like, wiki.bbchallenge.org/wiki/Antihydra; sligocki vali
+    - shape `1^n 0^1 1^n 0^1 1^n 0^1` (side 1, state A)
+- `1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE` (id 12189, C01) ratio **5/2**, delta [0, 0, 0, 0, 0, 0, -2, 5] on blocks of length [6, 3, 6, 3, 6, 3, 6, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/2, delta [0, 0, 0, 0, 0, 0, -2, 5]
+    - shape `011^2 0^1 1^1 0^2 110^2 100110^n 101^n 001101^n 011^n 010011^n 01^2 101^n 001101^n 011^n` (side 1, state B)
+- `1RB0LC_0LC1RF_1LE1RD_0RC1RC_0LA1LA_---1RA` (id 13743, C01) ratio **3/2**, delta [6, -4, 0] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -4, 0]
+    - shape `1^n 0^1 1^n 0^1 1^n` (side 1, state C)
+- `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (id 17454, C01) ratio **4/3**, delta [0, -3, 4] on blocks of length [1, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]
+    - shape `1^n 0^1 1^n 01^n 1^1` (side 1, state C)
+- `1RB0LC_1LC0RD_1LF1LA_1LB1RE_1RB1LE_---0LE` (id 20053, C01) ratio **3/2**, delta [-2, 3, 0] on blocks of length [1, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]
+    - shape `1^n 01^2 1^n 01^n 11101^2 1^1` (side -1, state E)
+- `1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC---` (id 21160, C02) ratio **4/3**, delta [0, 0, 0, 3, -3, 1] on blocks of length [3, 3, 3, 3, 3, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 0, 3, -3, 1]
+    - shape `001^n 0^3 100^n 1^1 0^1 1^2 001^n 0^1 1^2 001^n 0^3 100^n 101^n 1^1` (side 1, state B)
+- `1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LB---` (id 22465, C01) ratio **9/2**, delta [9, -2] on blocks of length [1, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [9, -2]
+    - shape `101^2 1^n 011^n 1^1` (side -1, state C)
+- `1RB1RA_0RC1RC_1LD0LF_0LE1LE_1RA0LB_---0LC` (id 24009, C01) ratio **3/2**, delta [6, -4, 0] on blocks of length [1, 1, 1]; KNOWN CRYPTID: mxdys 'probviously halting' BB(6) Cryptid (sligocki validator test_62_mxdys
+    - shape `1^1 0^1 1^n 0^n 1^n 0^1 1^1` (side -1, state B)
+- `1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE` (id 31371, C01) ratio **3/2**, delta [3, -2] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
+    - shape `1^n 0^1 1^n` (side 1, state E)
+- `1RB1LF_0LC0RE_1LA1RD_0LB1LB_1RC1RD_0LD---` (id 32070, C01) ratio **5/4**, delta [2, 0, -8, 8] on blocks of length [3, 1, 3, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/4, delta [2, 0, -8, 8]
+    - shape `10^2 1^2 0^3 11110110^2 110^n 1^n 011^n 1^2 0^3 110^n 1^2` (side -1, state C)
+- `1RB0LA_1LC0RD_0LD1LA_1LF0RE_1LB1RE_1RD---` (id 34517, C02) ratio **3/2**, delta [0, -2, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [1, 6, 1, 6, 1, 1, 8, 1, 1, 1, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 1, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 0, 3, 0, 0, 0, 0, 0, 0
+    - shape `1^n 011111^n 0^n 111110^n 0^1 1^n 0^2 1^n 01111100^n 0^n 1^n 0^1 1^n 0^3 111110^n 0^n 1^n 0^n 1^n 0^1 1^n 0^3 111110^2 0^n 1^n 011111^2 0^n 1^n 0^n 1^n 0^1 1^n ` (side -1, state A)
+- `1RB1LF_0RC1RD_1LA1LD_1LE0RA_---1LC_0LA1LA` (id 35366, C01) ratio **3/2**, delta [-2, -2, 6] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]
+    - shape `1^n 0^1 1^n 0^1 1^n` (side -1, state F)
+- `1RB1RF_1LC1RD_1LA1LC_1RA0RE_1RD1LA_---0LE` (id 38519, C01) ratio **3/2**, delta [6, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, 0, -4, 0, 0, 0, 0, 0, 0, 0
+    - shape `1^n 0^3 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^2 1^n` (side -1, state C)
+- `1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC---` (id 47099, C01) ratio **5/3**, delta [-3, 5] on blocks of length [1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [-3, 5]
+    - shape `1^n 01^n 1^2` (side 1, state D)
+- `1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_---1LB` (id 48709, C01) ratio **3/2**, delta [-2, 3, 0] on blocks of length [1, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]
+    - shape `0^1 1^n 0^1 1^n 01^n` (side -1, state B)
+- `1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB` (id 48788, C01) ratio **2/3**, delta [0, -3, 2] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [0, -3, 2]
+    - shape `1^1 0^2 10^n 0^n 1^1 0^2 10^n 1^1` (side 1, state F)
+- `1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC` (id 53489, C01) ratio **3/2**, delta [3, -2] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
+    - shape `1^n 0^1 1^n` (side 1, state C)
+- `1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA` (id 55074, C01) ratio **3/2**, delta [0, 0, 0, 0, 0, 0, 0, -4, 6] on blocks of length [1, 1, 1, 1, 1, 1, 1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, 0, 0, -4, 6]
+    - shape `1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n` (side 1, state A)
+- `1RB1RD_1LC0LE_1RA0LB_1RA1RF_0RA0RC_1RE---` (id 58362, C01) ratio **4/3**, delta [-3, 4] on blocks of length [1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-3, 4]
+    - shape `1^n 01^n 1^1` (side 1, state A)
+- `1RB1RF_1RC0LD_1LB1RA_1RE1LE_0RC0LB_0RB---` (id 65352, C02) ratio **4/3**, delta [8, -6] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]
+    - shape `1^1 0^1 1^n 0^1 1^n 0^1` (side 1, state A)
+- `1RB1LC_1LA1RF_0RD1RD_0RA0LE_1LA0LE_0RC---` (id 65980, C01) ratio **5/4**, delta [8, 0, -8, 0, 2, 0] on blocks of length [3, 1, 3, 1, 3, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/4, delta [8, 0, -8, 0, 2, 0]
+    - shape `110^n 0^2 1^n 011^n 1^n 011^n 110^2 1^n 0^3 1^2 01^2` (side 1, state A)
+- `1RB0RE_1RC0RF_1LD1RA_1LB1LD_1RA1LB_---0LD` (id 66128, C01) ratio **3/2**, delta [6, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, 0, -4, 0, 0, 0, 0, 0, 0, 0
+    - shape `1^n 0^3 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n 0^n 1^n` (side -1, state D)
+- `1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA` (id 68492, C03) ratio **7/2**, delta [6, 1, -2, 0] on blocks of length [2, 3, 2, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/2, delta [6, 1, -2, 0]
+    - shape `1^2 0^2 101^3 01^n 0^2 101^n 01^n 0^2 101^n` (side -1, state C)
+- `1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD` (id 70770, C03) ratio **3/2**, delta [3, -2] on blocks of length [2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
+    - shape `01^n 0^3 10^n 1^2` (side 1, state C)
+- `1RB0LC_0LC0RF_1RD1LC_0RA1LE_---0LD_1LF1LA` (id 74998, C01) ratio **3/2**, delta [-2, 3] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
+    - shape `0^1 1^n 0^1 1^n 01^3 0^1` (side -1, state C)
+- `1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB---` (id 76238, C01) ratio **4/3**, delta [-6, 8] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-6, 8]
+    - shape `1^n 0^1 1^n 0^1 1^1` (side -1, state B)
+- `1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD` (id 78977, C01) ratio **5/3**, delta [0, -3, 5] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]
+    - shape `10^n 1^n 01^n 1^2` (side 1, state C)
+- `1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_---1LB` (id 86694, C01) ratio **4/3**, delta [4, -3] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]
+    - shape `1^n 0^1 1^n` (side 1, state B)
+- `1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC` (id 91443, C01) ratio **4/3**, delta [-3, 4, 0] on blocks of length [2, 2, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [-3, 4, 0]
+    - shape `1^3 01^n 10^n 110^n` (side -1, state B)
+- `1RB0LF_1RC0RA_1LD0RB_0LE0LC_0LA0LC_0LB---` (id 92633, C02) ratio **3/2**, delta [0, 0, 0, 0, 0, -2, 3] on blocks of length [2, 2, 2, 2, 2, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, 0, 0, 0, 0, -2, 3]
+    - shape `010^3 10^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 0^2 10^n 1^2` (side 1, state C)
+- `1RB1LC_1LC0RD_0LE1LA_---1RA_1RF0LA_0RF0RB` (id 96840, C01) ratio **3/2**, delta [-2, 3] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
+    - shape `1^n 0^2 1^n` (side -1, state C)
+- `1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE---` (id 103424, C01) ratio **4/3**, delta [4, -3] on blocks of length [2, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [4, -3]
+    - shape `1^2 01^n 1^n` (side -1, state C)
+- `1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD---` (id 104936, C01) ratio **4/3**, delta [0, -3, 4] on blocks of length [1, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, -3, 4]
+    - shape `1^n 0^1 1^n 01^n 1^1` (side 1, state B)
+- `1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LB---` (id 112769, C02) ratio **4/3**, delta [0, 0, 4, -3, 0, 0, 0, 0] on blocks of length [3, 1, 3, 3, 3, 3, 3, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [0, 0, 4, -3, 0, 0, 0, 0]
+    - shape `110^n 1^n 011^n 100^n 110^n 1^3 001^n 101^n 1^2 001^n 101^2 1^2 001^2 101^2 1^2 0^2 110^2 1^3 0^2 1^2` (side -1, state C)
+- `1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---` (id 116343, C01) ratio **5/3**, delta [0, -3, 5] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [0, -3, 5]
+    - shape `10^n 1^n 01^n 1^2` (side 1, state B)
+- `1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF` (id 116538, C01) ratio **3/2**, delta [0, -2, 3] on blocks of length [1, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [0, -2, 3]
+    - shape `0^1 1^n 01^n 0^2 10^n 1^1` (side 1, state A)
+- `1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD---` (id 119197, C02) ratio **4/3**, delta [8, -6] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 4/3, delta [8, -6]
+    - shape `1^1 0^1 1^n 0^1 1^n` (side 1, state D)
+- `1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB` (id 122390, C03) ratio **3/4**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 2, 1] on blocks of length [1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/4, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    - shape `1^n 01^n 0^2 1^n 01^2 0^2 1^n 01^3 0^2 1^3 01^n 0^2 1^n 0^2 10^n 0^1 1^n 01^n 0^2 1^n 01010^2 10^n 0^1 1^n 01^2 0^2 1^n 01^3 0^2 1^n 01^3 0^2 1^n 01^n 0^2 1^3 0` (side 1, state D)
+- `1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD` (id 126068, C03) ratio **2/3**, delta [2, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 5, 2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 1, 2, 2, 1, 1, 2, 3, 2, 1, 2, 1, 1, 2, 2, 5, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 5, 1, 5, 1, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, 0, 0, 0, -3, 0, 0, 0, 0
+    - shape `1^3 011^n 01011^n 011^2 01^3 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2` (side -1, state A)
+- `1RB1LB_1RC1LD_1LA1RE_1RD0LA_0RB0RF_0RA---` (id 126070, C01) ratio **9/2**, delta [0, -2, 9] on blocks of length [3, 3, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 9/2, delta [0, -2, 9]
+    - shape `1^3 011^n 1110^2 110^n 1^n 0^1 1^2 0^1 1^1` (side 1, state B)
+- `1RB1LA_1LC0RE_1LF1LD_1RE0LC_1LB1RA_---0LA` (id 130861, C01) ratio **3/2**, delta [-2, 3, 0] on blocks of length [1, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]
+    - shape `1^n 01^2 1^n 01^n 1^3 0^1 1^2` (side -1, state A)
+- `1RB1LC_1LC0RD_0LE1LA_0RF1RA_1LA0LA_---0RB` (id 134427, C01) ratio **3/2**, delta [-2, 3, 0] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0]
+    - shape `1^n 0^2 1^n 0^2 1^n` (side -1, state C)
+- `1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB---` (id 141950, C01) ratio **2/3**, delta [2, -3, 0] on blocks of length [2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, -3, 0]
+    - shape `10^n 0^1 1^1 0^n 10^n 0^1 1^1` (side -1, state E)
+- `1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB` (id 144815, C01) ratio **3/2**, delta [3, -2] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2]
+    - shape `1^n 0^1 1^n` (side 1, state C)
+- `1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD` (id 145349, C03) ratio **7/3**, delta [4, 0, 0, 0, 3, 0, -3] on blocks of length [1, 1, 2, 1, 2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
+    - shape `1^1 0^1 1^n 0^1 1^n 0^1 1^3 01^n 1^2 01^3 1^n 01^n 1^n 01^n 1^2 01^3 1^2` (side -1, state B)
+- `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---` (id 145615, C01) ratio **5/3**, delta [5, -3] on blocks of length [2, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 5/3, delta [5, -3]
+    - shape `1^3 01^n 1^n` (side -1, state A)
+- `1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_---0RB` (id 145825, C01) ratio **3/2**, delta [2, -2, 1] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [2, -2, 1]
+    - shape `1^n 0^2 1^n 0^1 1^n` (side 1, state E)
+- `1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC` (id 149506, C02) ratio **7/5**, delta [-5, 7, 0, 0] on blocks of length [4, 4, 4, 4]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/5, delta [-5, 7, 0, 0]
+    - shape `1^3 01^2 1101^n 1^2 0^3 1110^n 101^2 1101^n 1^2 0^3 1110^n 1^3` (side -1, state B)
+- `1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD` (id 151747, C01) ratio **3/2**, delta [6, -2, -2] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [6, -2, -2]
+    - shape `1^n 0^1 1^n 0^1 1^n` (side 1, state F)
+- `1RB1RA_0LC0RA_1RC1LD_0LB1LE_1LF0RC_---0LD` (id 152765, C01) ratio **8/5**, delta [-5, 8] on blocks of length [3, 3]; COLLATZ-LIKE (behavioural): sweep transfer ratio 8/5, delta [-5, 8]
+    - shape `1^1 0^2 1^3 0^2 101^n 1^2 0^2 110^n` (side -1, state B)
+- `1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC` (id 157718, C03) ratio **2/3**, delta [2, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 5, 1, 2, 2, 2, 2, 2, 5, 2, 5, 2, 2, 2, 5, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 5, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 2, 1, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 5, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 1, 2, 5, 2, 2, 2, 2, 2, 5, 2, 2, 2, 2, 2, 2, 1, 1, 2, 5, 1, 1, 2, 2, 2, 2, 5, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 2/3, delta [2, 0, -3, 0, 0, 0, 0, 0, 0, 0
+    - shape `1^3 011^n 01011^n 1^n 011^2 01^3 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 01^2 101^3 ` (side -1, state E)
+- `1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA` (id 158007, C03) ratio **7/3**, delta [4, 0, 0, 0, 3, 0, -3] on blocks of length [1, 1, 2, 1, 2, 1, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 7/3, delta [4, 0, 0, 0, 3, 0, -3]
+    - shape `1^1 0^1 1^n 0^1 1^n 0^1 1^3 01^n 1^2 01^3 1^n 01^n 1^n 01^n 1^2 01^3` (side -1, state C)
+- `1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE` (id 159080, C01) ratio **3/2**, delta [-2, -2, 6] on blocks of length [1, 1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, -2, 6]
+    - shape `1^n 0^1 1^n 0^1 1^n` (side -1, state F)
+- `1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA` (id 166535, C01) ratio **4/3**, delta [-3, 4] on blocks of length [1, 2]; KNOWN CRYPTID: racheline 'probviously halting' BB(6) Cryptid (sligocki validator test_62_r
+    - shape `1011^3 1^n 01^n` (side 1, state A)
+- `1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB` (id 170561, C02) ratio **3/2**, delta [-2, 3] on blocks of length [1, 1]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3]
+    - shape `1^n 0^2 1^n` (side -1, state D)
+- `1RB0LE_1RC0LB_1RD0RC_1LA1RC_---1LF_1LB1LD` (id 173433, C02) ratio **3/2**, delta [-2, 3, 0, 0, 0, 0] on blocks of length [4, 4, 4, 4, 4, 4]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [-2, 3, 0, 0, 0, 0]
+    - shape `1110^n 1^1 0^2 1101^n 011^2 1011^n 10^2 1101^n 011^2 1011^n 10^2 1101^n` (side -1, state B)
+- `1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA` (id 174634, C01) ratio **3/2**, delta [3, -2, 0] on blocks of length [2, 2, 2]; COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta [3, -2, 0]
+    - shape `1^2 01^n 10^n 1^2 01^n` (side -1, state E)
+
+## multiplicative (92 machines)
+
+- `1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC` (id 279, C05) ratio **3**, delta [3, 3, -2, 0, 0, 0] on blocks of length [3, 4, 6, 4, 4, 4]; 
+    - shape `1^3 011^n 1011^n 111010^n 1110^n 0111^n 1011^n 1^1 0^1 1^1` (side -1, state C)
+- `1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB` (id 2090, C04) ratio **5**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 3] on blocks of length [2, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1, 2, 2]; 
+    - shape `1100^2 0^2 1^1 0110^3 010^2 10^n 0^1 1^1 0^3 1^2 01^2 1^2 0^2 1^2 01^n 0^2 1^n 0^2 1^1 0^1 1^n 0^2 1^2 0^n 1^2 0^1 1001^2 10^n 0110^2 1001^2 10^n 0^1 1^n 0^2 1^` (side 1, state B)
+- `1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE---` (id 3006, C08) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^` (side 1, state E)
+- `1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 4905, C04) ratio **3**, delta [0, 0, -1, 1, 2] on blocks of length [2, 4, 4, 2, 2]; 
+    - shape `0111^2 01^2 10^n 1110^n 1010110^2 10^3 1110^n 10^n 110^2 10^n 1^2` (side 1, state D)
+- `1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_---1RA` (id 5088, C11) ratio **4**, delta [4, 4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 6, 2]; 
+    - shape `1^n 0^1 1^n 01^n 1^n 01^n 1^n 0^1 1^n 01^n 1^n 01^2 111101^3 0^1 1^n 01^n 1^n 011111^2 01011111^2 0^1 1^n 01^2 1^n 01^n 111101^2 01^2 111101^n 01^n 111101^2 01^` (side -1, state E)
+- `1RB0RE_1RC0RA_0LD0LB_0LA1LE_1LC1LF_0LA---` (id 8754, C05) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+    - shape `1^1 0^2 10^n 1^2 01^n 110^2 10^n 1^3 0^1 1^2 01^n 110^2 1010101^2 01^n 110^2 10^n 1^3 0^1 1^2 01^n 10^n 1^3 0^1 1^2 01^n 110^2 10^n 1^3 0^1 1^2 01^n 110^2 10^3 ` (side -1, state A)
+- `1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---` (id 9146, C04) ratio **2**, delta [3, -2, 1, 0] on blocks of length [2, 2, 3, 2]; 
+    - shape `10^n 1^2 01^n 0^2 101^n 01^n` (side -1, state A)
+- `1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---` (id 10681, C05) ratio **2**, delta [1, -2, 3] on blocks of length [3, 2, 2]; 
+    - shape `101^n 0^2 10^n 1^2 01^n` (side 1, state D)
+- `1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LE---` (id 12600, C09) ratio **4**, delta [1, 0, 0, -1, 3, 0, 0, 0, 0] on blocks of length [8, 1, 1, 8, 1, 1, 8, 1, 8]; 
+    - shape `1010011^2 11010011^n 1^n 010011^2 1^n 01001111^n 1^2 01001^2 1^n 0^1 1^1 0^2 1^n 01001111^n 11010011^2 1^n 01001111^n 0100111^2 110^2 1^1` (side -1, state C)
+- `1RB1LC_0RC0RB_1LD0LA_1LE---_1LF1RA_1LA1LC` (id 15053, C07) ratio **7**, delta [5, 2, -1, 0, 0, 0, 0, 0] on blocks of length [1, 1, 2, 2, 1, 2, 1, 2]; 
+    - shape `1^n 0^1 1^n 01^n 1^2 01^n 1^2 0^1 1^n 01^3 1101^2 01^n 1^2 0^1 1^n 01^n 1^1` (side -1, state A)
+- `1RB0LC_1RC1RF_1LD0RA_1LE0LD_1RC0LA_0LA---` (id 16113, C04) ratio **2**, delta [2, -1, 0] on blocks of length [3, 3, 3]; 
+    - shape `1^2 001^n 0^3 100^n 010^n 0^1 1^1` (side -1, state E)
+- `1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LD---` (id 16609, C05) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `101^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 1^2` (side 1, state C)
+- `1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE` (id 21328, C04) ratio **3**, delta [6, -2] on blocks of length [1, 2]; 
+    - shape `1^1 0^n 1^3 01^n 1^1` (side -1, state C)
+- `1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD` (id 25239, C04) ratio **3**, delta [-2, 6] on blocks of length [1, 1]; 
+    - shape `1^n 0^1 1^n` (side -1, state E)
+- `1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD` (id 25899, C05) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 3, 1, 3, 1, 3, 3, 1, 3]; 
+    - shape `1^3 011^n 101^n 1^n 011^n 1^n 011^n 01^2 101^n 1^n 011^n 101^2` (side -1, state F)
+- `1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD` (id 26350, C04) ratio **4**, delta [0, -2, 8] on blocks of length [1, 2, 1]; 
+    - shape `1^n 01^n 1^n` (side 1, state C)
+- `1RB0LD_1LC0RD_1LA0LC_1RE0LB_1RB1RF_0LD---` (id 26463, C04) ratio **2**, delta [2, -1, 0] on blocks of length [3, 3, 3]; 
+    - shape `1^2 001^n 0^3 100^n 010^n 0^1 1^1` (side -1, state A)
+- `1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD` (id 28830, C04) ratio **2**, delta [2, -1] on blocks of length [2, 1]; 
+    - shape `1^2 01^n 1^n` (side -1, state D)
+- `1RB0RA_1LC0RA_0LD0LC_1RD1RE_1LF0LE_---0LB` (id 29825, C05) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, -2] on blocks of length [1, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2]; 
+    - shape `1^n 0^1 1^2 01010^2 10^n 1^3 010^2 10^n 1^n 0^1 1^1 0^3 10^n 1110^2 1^1 0^2 10^n 01^n 0^2 1^3 010^2 10^n 1110^2 1^1 0^2 10^n 01^n 1^n 0^1 1^1 0^3 10^n 1^3 010^2` (side 1, state B)
+- `1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_---1LA` (id 30875, C04) ratio **4**, delta [-1, 4] on blocks of length [3, 1]; 
+    - shape `110^n 1^1 0^2 1^n` (side -1, state F)
+- `1RB0RA_1LC0RE_0LD0LB_1LA1LF_1RA0LF_1LC---` (id 32883, C06) ratio **2**, delta [0, -1, 0, 0, 0, 0, 0, 0, 0, 2] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `10^n 01^n 0^3 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 1^1` (side 1, state A)
+- `1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE` (id 33818, C11) ratio **2**, delta [0, 0, -1, 1, 0, 0, 1] on blocks of length [5, 4, 4, 4, 1, 1, 4]; 
+    - shape `01111^n 011^2 0011^n 0111^3 1^1 0110^2 11110110^2 1^3 0011^n 0^1 1^3 0011^n 0^1 1^n 0110^2 1^3 0011^2 0^1 1^n 0111011^2 1011^3 1^1 0^2 11011^2 1011^n 1^1 0^1 1^` (side 1, state D)
+- `1RB1LF_1LC0RD_---1LD_1RB1RE_1LA0LB_0LA0LE` (id 34042, C04) ratio **2**, delta [0, 0, 0, -1, 2] on blocks of length [2, 2, 3, 3, 2]; 
+    - shape `10^n 010^3 0^1 1^2 01^n 001^n 010^n 0^1 1^2 01^n` (side 1, state D)
+- `1RB1RC_1LC0RC_0RA0LD_0LE---_0LF1LD_1LC1LE` (id 34590, C05) ratio **2**, delta [4, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `01^n 0^2 10^n 0^1 1^2 01^n 0^2 10^n 01^n 0^2 10^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 0^1 1^2 01^n 0^2 10^n 0^2 10^n 0` (side -1, state E)
+- `1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RA---` (id 37988, C05) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 1^2 0^1 1^1` (side -1, state C)
+- `1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD---` (id 39511, C05) ratio **2**, delta [1, 1, -1, 0, 0, 0, 0, 0, 0] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
+    - shape `01^3 10101^n 110^2 10110^n 1^1 0^1 1^3 00001^n 00010^n 00100^n 01000^n 10000^n 1000^2 01000^n 10000^n 1^1 0^3 1^1 0^1 1^3 00001^3 0^3 1^1 0^1 1^3 0^3 1^1 0^1 1^` (side -1, state F)
+- `1RB1RE_0LC0LF_0LA0LD_1LE1LC_1RA0LB_---0RE` (id 40254, C05) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1^2 01^n 0010^n 10^3 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n` (side -1, state C)
+- `1RB1RF_1LC0LB_1RE0LD_1LB0RF_0RA0RC_1RE---` (id 40600, C06) ratio **2**, delta [2, 0, 0, 0, 0, 0, 0, 0, -1, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 0^2 10^n 01^n` (side -1, state B)
+- `1RB1RA_0LC1RF_0LD1LD_1LE1LC_0RB0RA_---1RE` (id 41677, C10) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; 
+    - shape `011^2 1011^n 10^2 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1` (side 1, state A)
+- `1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_---1RA` (id 41716, C05) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [3, 1, 3, 3, 1, 3, 1, 3, 3, 3, 1, 3, 3, 3, 3]; 
+    - shape `101^n 1^n 011^n 101^n 1^n 011^n 1^n 011^n 101^n 110^n 1^n 011^n 101^n 110^n 1^3 011^n 1^1` (side 1, state C)
+- `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---` (id 42011, C05) ratio **2**, delta [1, 1, -1, 0, 0, 0, 0, 0, 0] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
+    - shape `01^3 10101^n 110^2 10110^n 1^1 0^1 1^3 00001^n 00010^n 00100^n 01000^n 10000^n 1000^2 01000^n 10000^3 1000^2 01000^n 1^1 0^1 1^3 00001^3 0^3 1^1 0^1 1^3 0^3 1^1` (side -1, state F)
+- `1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE` (id 46435, C12) ratio **2**, delta [-1, 1, 0, 1] on blocks of length [5, 3, 1, 5]; 
+    - shape `0111^2 1^2 011110^2 11110^n 100^n 1^n 00111^n 1^3` (side 1, state B)
+- `1RB1RE_1LC0RA_1LA0LD_1LB0LF_0RB0LE_0LA---` (id 48016, C06) ratio **2**, delta [0, -2, 4] on blocks of length [3, 3, 3]; 
+    - shape `101^2 001^2 10^2 0^1 1^1 0^2 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 0` (side 1, state B)
+- `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC---` (id 54407, C05) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+    - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0` (side -1, state C)
+- `1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---` (id 55861, C04) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
+    - shape `1^3 01101^n 10110^3 11010110^n 1^3 0^1 1^n 011^2 01011^2 10110110^2 10110^2 110^n 1^2` (side -1, state A)
+- `1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 55875, C04) ratio **3**, delta [-1, 3] on blocks of length [4, 2]; 
+    - shape `0111^n 01^n 1^1` (side 1, state D)
+- `1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB` (id 56057, C07) ratio **2**, delta [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1] on blocks of length [2, 1, 1, 1, 1, 1, 1, 1, 6, 1, 6]; 
+    - shape `10^n 1^n 0^1 1^n 011111^2 1^n 0^1 1^n 01^3 1^n 0^1 1^n 01^3 1^n 011111^n 1^n 011111^n 1^1` (side -1, state A)
+- `1RB0RE_1LC0RE_1LA1LD_0LB1LF_1RC1RA_1LB---` (id 59536, C05) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `101^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 1^2` (side 1, state A)
+- `1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RA---` (id 65140, C07) ratio **5**, delta [0, 0, -1, 2, 3] on blocks of length [2, 1, 2, 1, 1]; 
+    - shape `1^2 01^n 11010101^2 1^n 01^2 1101^2 01^2 1^2 01^n 1^n 01^2 1^n` (side 1, state B)
+- `1RB0LC_1LA0RE_0LD0LB_1RA1LD_0RC1RF_0RA---` (id 67956, C10) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
+    - shape `101^2 01^2 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^` (side 1, state B)
+- `1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_---0LD` (id 69875, C05) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
+    - shape `0^n 100^3 010^n 001^n 0^3 100^n 001^n 0^3 100^n 010^n 001^n 0^3 100^n 010^3 001^n 0^3 100^n 010^n 1^1` (side 1, state D)
+- `1RB0LC_1LA1RF_1LD0LE_1RE0RA_1LC0RD_0RE---` (id 71372, C06) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1001100^n 10011^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10` (side 1, state E)
+- `1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RC---` (id 75404, C10) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^` (side 1, state C)
+- `1RB0LF_0RC1RD_0LD0RA_1RC0RE_1RF---_1LA0LB` (id 79385, C05) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [4, 2, 2, 2, 2, 2, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 2, 4, 2, 4, 2]; 
+    - shape `1110^n 10^n 1^2 0^1 1^1 0^2 1110^3 110^2 1^3 01^n 101^2 01^n 10111^2 01^n 10111^2 01^n 10111^2 01^n 10^2 0111^n 011^3 1011^n 10^n 1^2 0^1 1^1 0^2 1110^n 110^2 1` (side 1, state F)
+- `1RB0RE_1LC1LF_1RA0LD_1LB1LA_1RB1RC_---0LA` (id 80070, C09) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
+    - shape `10^2 110^n 011^n 0^2 110^n 1^3 011^n 101^n 110^n 1^3 011^n 0^2 110^n 1^3 011^n 0^2 110^n 1^3 011^n 0^2 110^n 1^3 011^n 0^2 110^n 011^n 1011^2 011^n 101^n 1^1 0^` (side -1, state A)
+- `1RB---_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD` (id 82614, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
+    - shape `10^n 1^3 0^n 1^1` (side 1, state B)
+- `1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LC1RF_0RB---` (id 84927, C08) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1001100^n 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0` (side 1, state B)
+- `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RA1LF_0LC---` (id 86275, C06) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+    - shape `1^2 01^n 10^n 1^2 01^n 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 ` (side -1, state C)
+- `1RB1LE_0LC0LB_1RD1LC_1RD1RA_1RF0LA_---1RE` (id 89542, C04) ratio **3**, delta [6, -2, 0] on blocks of length [1, 2, 1]; 
+    - shape `1^1 0^n 10^n 1^n 0^1` (side -1, state B)
+- `1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD` (id 89641, C04) ratio **5**, delta [10, 0, -2, 0, 0, 0, 0, 0, 0] on blocks of length [1, 1, 2, 1, 2, 1, 1, 2, 1]; 
+    - shape `1^1 0^1 1^n 01^2 1^n 01^n 1^n 01^n 1111101^2 01^3 1^n 0^1 1^n 01^n 1^n 0^1 1^1` (side -1, state B)
+- `1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_---0RA` (id 91338, C05) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1^2 01^n 0010^n 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n` (side -1, state D)
+- `1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF` (id 92948, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
+    - shape `1^2 01^n 1^2 0^n 1^1` (side 1, state C)
+- `1RB0RD_1LC0RA_1LA0LB_1RE0LC_1RA1RF_0RB---` (id 93459, C10) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1001100^n 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0` (side 1, state B)
+- `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LC---` (id 95984, C05) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+    - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 1` (side -1, state C)
+- `1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA---` (id 97509, C05) ratio **2**, delta [0, 0, 0, 0, 0, 0, -1, 1, 1] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
+    - shape `11010001^2 00001^3 1^2 0100^2 00100^3 01000^n 10000^n 1000^2 01000^n 10000^n 1000^2 01000^n 10000^n 1000^2 01000^n 0^1 1^3 01011^n 0^1 1^3 01011^n 0^1 1^2` (side 1, state B)
+- `1RB---_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC` (id 99408, C05) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 1] on blocks of length [4, 2, 2, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 2]; 
+    - shape `1110^n 10^n 11011^2 10^n 1^2 0^1 1^1 0^2 1^3 01^n 10^2 0111^n 011^3 1011^n 10^n 1^2 0^1 1^1 0^2 1110^n 110^2 1110^n 10^n 1^2 0^1 1^1 0^2 1110^n 110^2 1110^n 10^` (side 1, state B)
+- `1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD` (id 101957, C07) ratio **2**, delta [-1, 2] on blocks of length [1, 1]; 
+    - shape `1^n 0^1 1^n` (side -1, state A)
+- `1RB0LE_0RC0RA_1RD1RF_1LA0LD_1LD0RF_1RB---` (id 103746, C06) ratio **2**, delta [2, 0, 0, 0, 0, 0, 0, 0, -1, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 0^2 10^n 01^n` (side -1, state D)
+- `1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA---` (id 107543, C04) ratio **2**, delta [-1, 0, 2] on blocks of length [3, 1, 2]; 
+    - shape `1^2 001^n 0^n 10^n 1^1` (side -1, state E)
+- `1RB---_1RC0RA_1LD0RB_0LE0LC_1RE1LF_0RD0RB` (id 108865, C07) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 2, -2, 6] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1^1 0^2 10^n 01^n 1^1 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^3 10^n 01^n 0^3 10^n 01^n 0^3 10^n 01^` (side 1, state C)
+- `1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC` (id 113170, C08) ratio **2**, delta [-1, 2] on blocks of length [2, 2]; 
+    - shape `01^n 10^n 1^2` (side 1, state B)
+- `1RB0RF_1LC0RA_0LD0LB_1RD1LE_0RC0RA_1RA---` (id 118323, C05) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 6] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^3 10^n 01^n 1^1 0^2 10^n 1^2 01^n 1^1` (side 1, state B)
+- `1RB0RF_1LC---_1RD0LC_0RE0RD_1LF1LC_1LE1RA` (id 119593, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
+    - shape `1^2 01^n 1^2 0^n 1^1` (side 1, state D)
+- `1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC---` (id 121010, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
+    - shape `1^2 01^n 1^2 0^n 1^1` (side 1, state B)
+- `1RB1RF_0RC0RE_0RD1RA_1LE0LA_1LB0LD_0RD---` (id 124060, C04) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `0111011^n 0^1 1^3 01^2 1^1 0^1 1^3 01^n 1^1 0^1 1^3 01^n 1^1 0^1 1^3 01^n 1^1 0^1 1^3 01^n 1^1 0^1 1^3 01^n 1^1 0^1 1^3 01^n 1^1 0^1 1^3 01^n 1^1 0^1 1^3 01^n 1` (side 1, state D)
+- `1RB0LC_1LA0RD_0LD1LF_0RE0RA_1LB1RE_0LB---` (id 126204, C12) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
+    - shape `1^3 011^n 0^2 110^n 10^2 110^2 011^n 101^n 110^n 10^2 110^2 011^n 01^3 1^1 0110^2 110^n 10^2 110^2 011^n 01^3 1^1 0110^2 110^n 10^2 110^2 011^n 01^3 1^1 0110^2 ` (side -1, state A)
+- `1RB0LF_1RC0RB_1LD0RA_0LE0LC_1LB1LF_1LD---` (id 131976, C06) ratio **2**, delta [0, -1, 0, 0, 0, 0, 0, 0, 0, 2] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `10^n 01^n 0^3 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 1^1` (side 1, state B)
+- `1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB` (id 132148, C04) ratio **4**, delta [8, -2] on blocks of length [1, 2]; 
+    - shape `1^n 01^n 1^3` (side -1, state E)
+- `1RB0RC_1LC1RF_1RE0LD_1LC1LA_---1RD_0RB0RA` (id 132224, C04) ratio **2**, delta [2, -1, 0, 0, 0, 0] on blocks of length [2, 3, 3, 3, 2, 3]; 
+    - shape `10^n 1^2 001^n 010^n 100^n 10^n 010^n 10^2 1^1` (side -1, state D)
+- `1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA` (id 134470, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
+    - shape `10^n 1^3 0^n 1^1` (side 1, state E)
+- `1RB1RE_1LC0LD_1RA0LD_1LA1LB_0RC1RF_1RC---` (id 139315, C05) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 1^2 0^1 1^1` (side -1, state B)
+- `1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB` (id 140963, C08) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3]; 
+    - shape `0101111^n 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 ` (side 1, state B)
+- `1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA` (id 147335, C08) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
+    - shape `1^3 01101^n 10110^3 11010110^n 1^3 0^1 1^n 011^2 01011^2 10110110^2 10110^2 110^n 1^2` (side -1, state C)
+- `1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF` (id 147837, C05) ratio **3**, delta [-2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 1]; 
+    - shape `1^2 010^3 10^n 01^2 1^2 01^n 0^2 1^1 0^1 1^3 01^n 0^3 1^1 0^1 1^n 01^n 0^2 10^n 01^2 1101^2 01^n 0^2 1^1 0^1 1^3 0^2 10^n 01^n 0^2 1011^2 10^n 0^2 1^1 0^1 1^n 0` (side -1, state A)
+- `1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF0LE_1RA---` (id 150065, C11) ratio **6**, delta [0, 0, -1, 1, 0, 0, 5] on blocks of length [2, 1, 2, 2, 1, 1, 1]; 
+    - shape `1^2 01^n 1^n 01^n 1^2 01^n 1^n 0^1 1^n 01011111^2 1^n` (side 1, state B)
+- `1RB1RA_1LC0RE_1LE0LD_0LB1LB_1RA0LF_1LD---` (id 152108, C09) ratio **4**, delta [1, 0, 0, 0, 0, -1, 3, 0, 0, 0] on blocks of length [8, 1, 1, 8, 1, 8, 1, 1, 1, 8]; 
+    - shape `1010011^2 11010011^n 1^n 010011^2 1^n 01001111^n 0100111^2 1^2 0^1 1^1 0^2 1^n 01001111^n 1^2 01001^2 1^n 01^2 0^2 1^n 0^1 1^1 0^2 1^n 01001111^n 0100111^2 1^2` (side -1, state B)
+- `1RB0RE_1LC1RD_1LA0LC_0RA1RF_1RD0LB_1RA---` (id 152969, C04) ratio **2**, delta [0, 0, -2, 2, 0, 2] on blocks of length [3, 3, 3, 3, 3, 3]; 
+    - shape `1^2 0^2 1^3 011^2 0^2 11101101^2 101^2 100^n 11101101^2 101^n 100^n 1^3 011^n 001^2 011^n 001^2 011^n` (side 1, state B)
+- `1RB1RE_0LC1RF_---1LD_1LE0LD_1LA1LB_1RF0RA` (id 154700, C09) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 2] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `10^n 1^2 01^n 1^2 01^n 10^n 1^3 01^n 10^n 1^3 01^n 10^n 1^3 01^2 10^3 1^3 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n ` (side 1, state E)
+- `1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_---1LC` (id 154944, C05) ratio **5**, delta [3, -1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2]; 
+    - shape `10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^2 0^2 10^3 1^2 0^2 1^n 0^2 10^2 110000^2 10^n 1^2 0^2 1^n 0^2` (side -1, state C)
+- `1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE` (id 155226, C04) ratio **3**, delta [0, -2, 6] on blocks of length [1, 2, 1]; 
+    - shape `1^n 0^2 10^n 1^n` (side 1, state A)
+- `1RB1LE_1RC0RB_1LD1RC_1LA1LE_1LF0LA_1LC---` (id 159749, C07) ratio **7**, delta [5, 0, 2, -1, 0, 0] on blocks of length [1, 1, 1, 2, 1, 2]; 
+    - shape `1^n 0^1 1^3 01^3 1^2 0^1 1^n 01^3 1^n 01^n 1^2 0^1 1^n 01^n 1^1` (side -1, state D)
+- `1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LA---` (id 160156, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
+    - shape `1^1 0^3 10^n 1^3 0^n 1^1` (side 1, state B)
+- `1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_0LD0RE` (id 162010, C11) ratio **2**, delta [0, 0, -1, 1, 0, 0, 1] on blocks of length [5, 4, 4, 4, 1, 1, 4]; 
+    - shape `01111^n 011^2 0011^n 0111^3 1^1 0110^2 11110110^2 1^3 0011^n 0^1 1^3 0011^n 0^1 1^n 0110^2 1^3 0011^2 0^1 1^n 0111011^2 1011^3 1^1 0^2 11011^2 1011^n 1^1 0^1 1^` (side 1, state D)
+- `1RB1LA_1RC0LD_1LB0RE_0LA0LC_0RD1RF_0RB---` (id 162730, C10) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
+    - shape `101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011` (side 1, state C)
+- `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` (id 165234, C04) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; 
+    - shape `01^n 1^n` (side 1, state B)
+- `1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB` (id 166700, C05) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+    - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0` (side -1, state D)
+- `1RB---_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF` (id 168752, C09) ratio **4**, delta [0, 0, 0, 0, 3, 0, -1, 0, 1] on blocks of length [1, 8, 1, 1, 1, 1, 8, 1, 8]; 
+    - shape `101^2 1^n 0010111^2 10010111^n 11110010^2 1^1 0^1 1^n 00101111^3 1^n 0^2 1^1 0^1 1^n 00101^2 1^n 00101111^n 1^3 0^2 1^1 0^1 1^n 00101111^n 0^2 1^1 0^1 1^3 0^2 1` (side 1, state C)
+- `1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA` (id 175628, C04) ratio **3**, delta [6, 0, -2, 0, 0, 0] on blocks of length [1, 1, 2, 1, 2, 2]; 
+    - shape `0^1 1^n 0^1 1^n 01^n 1^n 01^n 1^3 01^n 1^3 0^1 1^1` (side -1, state B)
+- `1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA` (id 179721, C04) ratio **3**, delta [0, 0, -4, 12] on blocks of length [1, 3, 3, 1]; 
+    - shape `1^n 0^1 1^3 011^n 101^n 1^n 0^1 1^3 0^1` (side 1, state D)
+- `1RB0RF_1RC0LD_1RD0RA_1LB1LE_0LB0RE_0RD---` (id 179725, C12) ratio **2**, delta [4, -2, 0] on blocks of length [3, 3, 3]; 
+    - shape `10^2 010^n 1^2 001^n 01^2 001^n 0^1 1^2 001^2 0^1 1^2 001^2 0^1 1^2 001^2 0^1 1^2 001^2 0^1 1^2 001^2 0^1 1^2 001^2 0^1 1^2 001^2 0^1 1^2 001^2 0^1 1^2 001^2 0^` (side -1, state B)
+- `1RB1LD_0RC1LE_1RD0LA_1RE0RF_1LF0LC_---1LB` (id 180047, C04) ratio **10**, delta [0, -1, 10, 0, 0] on blocks of length [1, 7, 1, 1, 1]; 
+    - shape `1^1 0^2 1^n 011111^2 1011111^n 1^1 0^3 1^n 011111^2 00011111^2 0^1 1^n 0^3 1^n` (side -1, state A)
+- `1RB0RE_0LC0RF_1LD1LC_1RA0LD_0RD1RE_---0LB` (id 180438, C12) ratio **2**, delta [0, 1, 1, -1, 0, 0, 0] on blocks of length [1, 5, 3, 5, 1, 3, 1]; 
+    - shape `1^n 00111^n 100^n 10111^n 1^1 0^2 1^n 0^3 1^3 001^n 100111^2 1^1 0^1 1^n 0^1 1^3 0^1` (side -1, state D)
+
+## divisive (5 machines)
+
+- `1RB0RE_0LC1LE_0RD1LD_1RA1LF_1LC0RA_0LB---` (id 53125, C04) ratio **1/2**, delta [0, -4, 2] on blocks of length [1, 1, 3]; 
+    - shape `0^1 1^1 0^n 10^2 010^2 0^n 1^1 0^3 100^n 1^1` (side 1, state E)
+- `1RB1LC_1LA0RD_0LB1LF_1RE1LC_1LC0RB_0LA---` (id 65944, C04) ratio **1/2**, delta [2, -4] on blocks of length [3, 1]; 
+    - shape `101^n 1^n` (side -1, state B)
+- `1RB1LC_1LC0RF_0LF1LD_0LE---_1RF1LC_1LE0RA` (id 126128, C04) ratio **1/2**, delta [2, -4] on blocks of length [3, 1]; 
+    - shape `101^n 1^n` (side -1, state F)
+- `1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RB---` (id 162473, C04) ratio **1/2**, delta [-4, 2] on blocks of length [1, 3]; 
+    - shape `1^2 0^1 1^n 011^n 0^1 1^1` (side 1, state A)
+- `1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD` (id 176107, C04) ratio **1/3**, delta [0, 1, -3] on blocks of length [1, 4, 1]; 
+    - shape `1^n 0111^n 1^n 0^1 1^2` (side -1, state B)
+
+## conservative (26 machines)
+
+- `1RB0LE_1RC1RF_1RD0RA_1LE0RC_1LC0LD_0RD---` (id 4608, C30) ratio **1**, delta [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1] on blocks of length [7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `11010^2 1011010^n 1010101^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 1` (side -1, state E)
+- `1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB` (id 8002, C27) ratio **1**, delta [-2, 2] on blocks of length [1, 2]; 
+    - shape `1^n 01^n 1^1` (side 1, state D)
+- `1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD` (id 10442, C23) ratio **1**, delta [2, -2] on blocks of length [2, 1]; 
+    - shape `1^2 01^n 1^n` (side -1, state A)
+- `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LA---` (id 14847, C30) ratio **1**, delta [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+    - shape `10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1` (side 1, state B)
+- `1RB0LF_1LC0LD_1RD1LB_---1RE_0RA1RE_1LA0LE` (id 15252, C27) ratio **1**, delta [2, -2, 0, 0] on blocks of length [2, 1, 2, 1]; 
+    - shape `1^2 01^n 1^n 01^n 1^n` (side -1, state A)
+- `1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB` (id 16925, C29) ratio **1**, delta [-2, 2] on blocks of length [1, 2]; 
+    - shape `1^n 01^n 1^3` (side 1, state A)
+- `1RB0LC_1RC0RA_1LA0LD_1LE0RB_1LC1LF_0LA---` (id 44840, C30) ratio **1**, delta [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+    - shape `10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1^2 01^n 10^n 1` (side 1, state B)
+- `1RB0RF_1LC0RC_0LD1LC_1RE1LB_1RF---_1LE1RA` (id 49956, C27) ratio **1**, delta [0, 2, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [1, 2, 1, 8, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 1, 1, 1, 6, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 6, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 6, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 6, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 6, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 6, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 6, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 6, 1]; 
+    - shape `1^n 01^n 1^n 01^3 11110111^n 1^n 0^1 1^n 01^2 1^n 01^2 1^2 01^n 1^2 01^2 1^n 01^3 1^n 0^1 1^n 0^1 1^n 01^2 1^n 01^2 1^2 01^n 1101^n 0111^2 1^n 01^2 1101^3 0111^` (side -1, state C)
+- `1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE` (id 50372, C27) ratio **1**, delta [2, -2] on blocks of length [2, 1]; 
+    - shape `1^2 01^n 1^n` (side -1, state A)
+- `1RB0RC_0RC1RC_0LD0RA_1LE0LF_0LA1LC_---1LA` (id 65826, C28) ratio **1**, delta [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0] on blocks of length [1, 7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
+    - shape `1^2 0^n 1101100^n 110^n 011^n 0^2 110^n 011^n 0^2 110^n 011^n 0^2 110^n 011^n 0011011^2 011^n 0^2 110^n` (side -1, state A)
+- `1RB---_0RC0RD_1LD0RF_0LE0LC_1RA0LC_1RC0RA` (id 67879, C29) ratio **1**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2] on blocks of length [1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2]; 
+    - shape `1^n 01^n 0^2 1^3 01^n 0^2 1^n 01^n 0^2 1^3 01^2 0^2 1^3 0101010^2 1^1 0^2 1^n 01^n 0^2 1^3 01^n 0^2 1^n 01^n 0^2 1^n 01^n 0^2 1^n 01^3 0^2 1^n 01^n 0^2 1^n 01^3` (side 1, state C)
+- `1RB0LE_1RC0RF_0RD0RB_1RE0RC_1LA0LA_1RA---` (id 70977, C27) ratio **1**, delta [0, 0, 0, 0, 0, 0, -4, 4] on blocks of length [1, 1, 1, 1, 1, 1, 1, 2]; 
+    - shape `110001^2 1^2 0^n 1110^2 1^1 0^1 1^n 0^1 1^3 0^n 1110^2 0^n 1^3 0^n 1^3 0^n 1^3 0^n 1^1 0^1 1^3 01^n 1^1` (side 1, state C)
+- `1RB1RE_1LC0RA_1RD0LB_1LB1RC_1LF0RD_---0LE` (id 87254, C27) ratio **1**, delta [-2, 2] on blocks of length [1, 2]; 
+    - shape `1^n 01^n 1^1` (side 1, state B)
+- `1RB0RB_1LC0LF_1RD0LB_1RE1RC_0RA---_1LA1RE` (id 95029, C27) ratio **1**, delta [-2, 2] on blocks of length [1, 2]; 
+    - shape `1^n 01^n 1^1` (side 1, state B)
+- `1RB0RE_1LC0RA_0LD0LB_1RE0LB_1RF---_0RB0RC` (id 98520, C29) ratio **1**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2] on blocks of length [1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2]; 
+    - shape `1^n 01^n 0^2 1^n 01^3 0^2 1^n 01^n 0^2 1^n 01^2 0^2 1^n 01^n 0^2 1^n 01^3 0^2 1^n 01^n 1^1` (side 1, state B)
+- `1RB0LC_1RC0RF_1LA0LD_0LE0RA_0RB1LD_0LA---` (id 101586, C22) ratio **1**, delta [-1, 1, 0] on blocks of length [2, 2, 2]; 
+    - shape `0^2 10^n 0^2 10^n 1^2 01^n` (side -1, state E)
+- `1RB1RD_1LC0LE_1RA0LB_1RB---_0LF0RC_0RA1LE` (id 105737, C22) ratio **1**, delta [-1, 1, 0] on blocks of length [2, 2, 2]; 
+    - shape `0^2 10^n 0^2 10^n 1^2 01^n` (side -1, state F)
+- `1RB1RE_1LC0RA_0RD1LB_---1RC_1LF1RE_0LB0LE` (id 107208, C27) ratio **1**, delta [-1, 2, -1] on blocks of length [2, 2, 1]; 
+    - shape `01^n 0^2 10^n 1^n` (side 1, state E)
+- `1RB0LE_1RC---_1RD1RE_1LA0RF_0RC0LA_0LC0RB` (id 113677, C28) ratio **1**, delta [0, 0, 0, 1, -1] on blocks of length [4, 2, 2, 7, 2]; 
+    - shape `1110^n 0^1 1^2 01^n 0^2 1^2 01^n 1110111^n 0^2 1^2 01^n` (side 1, state C)
+- `1RB0RE_1LC0RA_1LA1LD_1LA---_0RF0LB_0LD1RE` (id 126530, C22) ratio **1**, delta [0, 1, -1] on blocks of length [2, 2, 2]; 
+    - shape `10^n 1^2 01^n 0^3 10^n 0^1` (side 1, state F)
+- `1RB0RE_1LC0RA_1RF0RD_---1LE_0LB1LE_1LE1RC` (id 127123, C27) ratio **1**, delta [0, 0, -2, 2] on blocks of length [1, 2, 1, 2]; 
+    - shape `1^n 01^n 1^n 01^n 1^1` (side 1, state B)
+- `1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA` (id 133227, C27) ratio **1**, delta [2, 0, -2] on blocks of length [2, 3, 1]; 
+    - shape `1^2 01^n 101^n 1^n` (side -1, state C)
+- `1RB1RD_1LC0RD_1RF1RB_1LE0RA_0LB0LE_---0RC` (id 135376, C27) ratio **1**, delta [1, -1] on blocks of length [5, 2]; 
+    - shape `10101^n 0^2 10^n 1^2` (side 1, state D)
+- `1RB1LC_1LA---_1LD0LA_1RE0LE_0RF1RE_1LB1RD` (id 147121, C26) ratio **1**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 2, 0] on blocks of length [6, 1, 2, 2, 1, 1, 1, 2, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1, 4, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 8, 1, 1, 2, 1]; 
+    - shape `111110^n 1^3 0^1 1^n 01111101^2 1^2 01^2 1101^2 01^n 110101^2 0^1 1^3 01^n 1^2 01^2 1^n 011111^2 01^2 1^n 0^1 1^n 01^n 1^2 01^n 1^n 0^1 1^n 0111^2 01^2 1^n 0^1 ` (side 1, state E)
+- `1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LD1RF_0RB---` (id 157647, C30) ratio **1**, delta [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1] on blocks of length [7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+    - shape `1001100^n 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0` (side 1, state B)
+- `1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_---0RE` (id 167198, C27) ratio **1**, delta [2, -2] on blocks of length [2, 1]; 
+    - shape `1^2 01^n 1^n` (side -1, state B)

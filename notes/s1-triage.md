@@ -74,3 +74,12 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   ~66 strong integer-ratio transfers (x2, x3, x4 ... => exponential counters), ~35 strong non-integer
   transfers (Collatz-like; 3/2 most common, also 4/3, 2/3, 5/4, 9/2, 7/2, 5/2), ~10 1:1 transfers.
 - `clusters.md` now has an automatic "Triage recommendations" section.
+
+### Certificate route worth knowing (for other sessions)
+- sligocki/busy-beaver `rust/src/validator.rs` (clone https://github.com/sligocki/busy-beaver, `cargo`
+  1.97 is installed here) validates *rule sets*: symbolic configurations like `0^inf 1^a 10^b C> 1^c 0^inf`,
+  rules proved by TM steps / earlier rules / induction, including "Infinite" rules (proof that the TM never
+  halts from the blank tape, e.g. around lines 453, 528, 2266, 2330 of validator.rs). A rule set is a
+  mechanically checkable certificate in the PROBLEM.md sense (checker = the validator, independent of the
+  decider that found the rules). The F2 (exponential counter) and F6 (bouncer-like) families, and any
+  machine whose fitted macro map is exact with non-decreasing side counters, are the natural targets.
