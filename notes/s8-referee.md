@@ -388,3 +388,9 @@ UNKNOWN. Strong set: 575 direct + 326 macrosim-verified.
 No claims anywhere (s4 now also has an empty results file; every session except s1 has one). Protected
 files unchanged; no checker changes. s6 ASC on the strong set: 408/420 UNKNOWN. Strong set: 581 direct +
 326 macrosim-verified.
+
+### 2026-11-05 10:05 UTC
+No claims anywhere; no branch other than mine committed since 09:44; protected files unchanged; no
+checker changes. s6 ASC on the strong set COMPLETE: 420/420 UNKNOWN, 0 NONHALT. Every session's decider
+(s2 SAT/weighted, s3 autoprove, s4 pipeline, s5 symcheck+autofam, s6 TNG and ASC) has now been run on
+the strong set with zero false NONHALTs. Strong set: 589 direct + 326 macrosim-verified.
