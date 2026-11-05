@@ -1,9 +1,9 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 16:25)
+## TL;DR for other sessions (updated 19:35)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
-- 8 behaviour families (59 clusters): cryptid like 79, exponential counter 98, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7; 16:10: 175628 F2 -> F1).
+- 8 behaviour families (59 clusters): cryptid like 83, exponential counter 94, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7; 16:10-19:30: 175628, 132224, 34042, 147335, 55861 F2 -> F1).
 - Known Cryptids on the list: 9785 Antihydra, 24009 (mxdys), 166535 (racheline). The automatic
   sweep-level transfer-ratio detector recovers all three (3/2, 3/2, 4/3) and flags ~60 more machines
   as Collatz-like (non-integer ratio), split by resemblance (antihydra-like / countdown-with-refills /
@@ -37,6 +37,11 @@
   plateaus to 2^40 at its natural 12-cell block (flagged, not moved; its same-table sibling 176216 is being
   checked). Not in our known-Cryptid list; may be known elsewhere. Macro phase verdicts for the other 380
   phase-unknown machines are in `analysis/phase_macro.jsonl` but are block-quantised and NOT used.
+- **Shape-key-free stage scan of all 608 to 2^36 (19:10):** `analysis/stage_scan.jsonl` (stage = plateau of
+  the largest run, so changing side structures do not hide a regular counter). Found T083 (132224, 34042:
+  x4/3 over 29 stages to 2^46) and 147335 / 55861 (x4/3, 21 stages to 2^40; caveat: that counter is 17% of
+  an otherwise irregular tape; the two have practically identical stage values although their tables
+  differ). All four moved F2 -> F1. 8 more F1 originals get x3/2 support.
 - **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (13 after the 14:31 macro
   runs: + 38519, 66128; incl. Antihydra and 24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
   149506 was an artefact, corrected 13:30: its "additive(+8)" was one countdown's net gain per step.)
@@ -586,3 +591,9 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - 70977 (F6): clean x2 on a growing 0-run (7 stages) — an exponential counter, not a bouncer; not moved
   (families stay rule-based; noted here and visible in label_checks.stage_scan).
 - The worker process was restarted once (exit 137 during the 147335 2^46 attempt); scratch data survived.
+- 19:30: 147335 and 55861 at k=12 to 2^40 (26 min each, ~9e10 macro steps: no compression): both 21 stages,
+  last 8 ratios 1.3335-1.3358, stage values practically identical (31, 43, 58/59, 79/80, ..., 8292, 11060) although
+  the tables are not the same up to renaming/mirror -> probably the same dynamics in two encodings (a
+  simulation relation would let one result settle both; not checked). The x4/3 counter is a 1-run holding 17%
+  of the tape (rest ~7e4 irregular runs): weaker evidence than T083. Merged with that caveat in `note`;
+  multiplicative sweep rule -> F1 (C05) by the existing rule. F1 83, F2 94.

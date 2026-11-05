@@ -205,7 +205,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 55074	1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA	F1-cryptid-like	C01	SQRT	0.485	19993	268435456	1side	few-counters	collatz-like	3/2			1	COLLATZ-LIKE (behavioural): sweep transfer ratio 3/2, delta 
 55079	1RB---_0RC0LA_1LD0RB_1LE0LB_1LF0LC_1LB1RE	F8-irregular-sweeper	C55	SQRT	0.501	18609	268435456	2side	irregular	irregular-dyn			S16	01	
 55410	1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1LA_0RB---	F3-log-counter	C19	LOGB	0.065	244	2147483648	2side	irregular	irregular-dyn				01	
-55861	1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---	F2-exponential-counter	C06	SQRT	0.497	13392	268435456	1side	few-counters	multiplicative	4			01011	
+55861	1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---	F1-cryptid-like	C05	SQRT	0.497	13392	268435456	1side	few-counters	multiplicative	4			01011	COLLATZ-LIKE (phase level): sweep ratio 4 (cells 3/2) but st
 55875	1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA	F1-cryptid-like	C01	SQRT	0.509	25499	268435456	1side	few-counters	multiplicative	3		S31	01	COLLATZ-LIKE (macro level): sweep rule 3 but macro configura
 56057	1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB	F2-exponential-counter	C18	LOG	0.074	254	2147483648	2side	irregular	multiplicative	2			1	
 56722	1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1RE	F8-irregular-sweeper	C59	SQRT	0.528	22918	268435456	skew	irregular	weak-transfer	2/3		S07	01	
@@ -510,7 +510,7 @@ id	machine	family	cluster	growth	alpha	width	steps	side	structure	dyn	transfer_r
 147101	1RB0LF_0LC1LB_0RD1LA_1RE0RA_---1RD_1RC1LF	F7-list-of-counters	C49	SQRT	0.511	23016	268435456	2side	few-counters	irregular-dyn		w-1:1		010111	
 147121	1RB1LC_1LA---_1LD0LA_1RE0LE_0RF1RE_1LB1RD	F5-cubic-multicounter	C31	CBRT	0.334	20247	268435456	1side	few-counters	conservative	1			1	
 147183	1RB1RF_1LC0RB_1RD0LC_1LE1RA_0RC1LB_---1RE	F3-log-counter	C24	SLOWPOW	0.151	1796	2147483648	2side	few-counters	irregular-dyn				00111	
-147335	1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA	F2-exponential-counter	C06	SQRT	0.493	14147	268435456	1side	irregular	multiplicative	4			01011	
+147335	1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA	F1-cryptid-like	C05	SQRT	0.493	14147	268435456	1side	irregular	multiplicative	4			01011	COLLATZ-LIKE (phase level): sweep ratio 4 (cells 3/2) but st
 147837	1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF	F2-exponential-counter	C07	SQRT	0.507	29454	268435456	1side	many-irregular-exponents	multiplicative	3			01	
 147851	1RB1RA_1RC1LB_1LD0RA_---0LE_1LC0LF_1RE0LB	F7-list-of-counters	C40	SQRT	0.515	20751	268435456	1side	many-irregular-exponents	irregular-dyn		c-5/2?		1	
 148028	1RB1LC_1LA1RD_1LA0LA_1LD0RE_0RF1RB_---0RC	F3-log-counter	C20	LOGB	0.056	334	2147483648	skew	irregular	irregular-dyn				1	

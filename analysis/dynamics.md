@@ -308,7 +308,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `101^2 001^2 10^2 0^1 1^1 0^2 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 0` (side 1, state B)
 - `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC---` (id 54407, C06) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0` (side -1, state C)
-- `1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---` (id 55861, C06) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
+- `1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---` (id 55861, C05) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; COLLATZ-LIKE (phase level): sweep ratio 4 (cells 3/2) but stage totals grow by a constant 
     - shape `1^3 01101^n 10110^3 11010110^n 1^3 0^1 1^n 011^2 01011^2 10110110^2 10110^2 110^n 1^2` (side -1, state A)
 - `1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 55875, C01) ratio **3**, delta [-1, 3] on blocks of length [4, 2]; COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
     - shape `0111^n 01^n 1^1` (side 1, state D)
@@ -415,7 +415,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)
 - `1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB` (id 140963, C13) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3]; 
     - shape `0101111^n 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 ` (side 1, state B)
-- `1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA` (id 147335, C06) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
+- `1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA` (id 147335, C05) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; COLLATZ-LIKE (phase level): sweep ratio 4 (cells 3/2) but stage totals grow by a constant 
     - shape `1^3 01101^n 10110^3 11010110^n 1^3 0^1 1^n 011^2 01011^2 10110110^2 10110^2 110^n 1^2` (side -1, state C)
 - `1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF` (id 147837, C07) ratio **3**, delta [-2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 1]; 
     - shape `1^2 010^3 10^n 01^2 1^2 01^n 0^2 1^1 0^1 1^3 01^n 0^3 1^1 0^1 1^n 01^n 0^2 10^n 01^2 1101^2 01^n 0^2 1^1 0^1 1^3 0^2 10^n 01^n 0^2 1011^2 10^n 0^2 1^1 0^1 1^n 0` (side -1, state A)
