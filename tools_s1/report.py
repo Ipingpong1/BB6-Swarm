@@ -225,6 +225,7 @@ def main():
     feats = json.load(open(sys.argv[1]))
     adir = sys.argv[2]
     trace = {}
+    anchor = {}
     if len(sys.argv) > 5:
         for fn in sys.argv[5:]:
             for line in open(fn):
@@ -232,7 +233,20 @@ def main():
                     r = json.loads(line)
                 except json.JSONDecodeError:
                     continue
-                trace[r["machine"]] = dyn_features(r)
+                if "anchor" in fn.rsplit("/", 1)[-1]:
+                    anchor[r["machine"]] = (dyn_features(r), r.get("anchor"))
+                else:
+                    trace[r["machine"]] = dyn_features(r)
+    for m, (af, an) in anchor.items():
+        base = trace.get(m)
+        if base is None:
+            continue
+        if base["dyn"] in ("irregular-dyn", "weak-transfer") and af["dyn"] not in ("irregular-dyn", "weak-transfer", "untraced") \
+                and af.get("dyn_source") == "fine":
+            af = dict(af)
+            af["dyn_source"] = "anchor(transition %s)" % ("ABCDEF"[an // 2] + str(an % 2) if isinstance(an, int) and an >= 0 else an)
+            af["sweep_level"] = {"dyn": base["dyn"], "trace_label": base.get("trace_label")}
+            trace[m] = af
     for m, f in feats.items():
         f["dynf"] = trace.get(m, {"dyn": "untraced"})
     # optional macro-step fits (tools_s1/macro_fit.py output)
@@ -469,7 +483,8 @@ def main():
     L.append("- **Bouncer-like family F6 (additive or 1:1 sweep dynamics, or all big exponents equal) — try bouncer deciders with longer macro blocks / more segments** (%d): %s" % (len(bouncer), ids(bouncer)))
     L.append("- **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).")
     nfit = sum(1 for f in feats.values() if f["dynf"].get("macro_fit"))
-    L.append("- Macro-map fitting: %d transfer-rule machines had >= 8 macro steps observed; none had a single exact affine map on >= 99%% of steps, so the 'exact macro map' list is empty for now (the fitter only tries maps of the form a*x_dom + b*x_j + c per residue class)." % nfit)
+    exact = [(m, f) for m, f in feats.items() if (f["dynf"].get("macro_fit") or {}).get("exact_frac", 0) >= 0.99]
+    L.append("- Macro-map fitting: %d transfer-rule machines had >= 8 macro steps observed; %d have a fitted per-residue affine macro map that is exact on >= 99%% of observed steps: %s (see `dynamics.md`; empirical fits, not proofs)." % (nfit, len(exact), ids(exact)))
     L.append("- **Clean log growth (constant cells per doubling of time; binary-counter-like) — try counter-specific methods (FAR/CPS with larger windows, carry-rule induction)** (%d): %s" % (len(logc), ids(logc)))
     L.append("- **Near-linear / super-sqrt drift (translated engine leaving a trail) — try translated-cycler/shift-overflow style arguments with acceleration** (%d): %s" % (len(lin), ids(lin)))
     L.append("")

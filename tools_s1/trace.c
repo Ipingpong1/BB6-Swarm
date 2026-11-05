@@ -1,5 +1,7 @@
 // s1-triage tracer: emit macro-compressed tape snapshots at "sweep end" events.
-// Usage: trace <file of "id machine"> <log2 max steps> <max events> [log2 start]
+// Usage: trace <file of "id machine" [anchor]> <log2 max steps> <max events> [log2 start]
+// If a line has a third field (transition index 0..11 = state*2+read symbol), events are emitted each time
+// that transition fires (instead of at sweep ends): "rare transition anchors".
 // An event is emitted when the head stands on the leftmost (rightmost) visited cell after having been
 // >= 4 cells away from that edge since the previous event at that edge, after step 2^start.
 // Output per machine: one JSON line {"id","machine","events":[[t,side,state,head_off,"tokens"],...]}
@@ -54,13 +56,17 @@ int main(int argc, char **argv) {
   FILE *f = fopen(argv[1], "r");
   int logmax = atoi(argv[2]);
   long maxev = atol(argv[3]);
-  int logstart = argc > 4 ? atoi(argv[4]) : 16;
-  uint64_t maxsteps = 1ULL << logmax, start = 1ULL << logstart;
+  long long logstart = argc > 4 ? atoll(argv[4]) : 16;
+  uint64_t maxsteps = 1ULL << logmax;
+  uint64_t start = logstart > 64 ? (uint64_t)logstart : (1ULL << logstart);  // >64 = absolute step
   tape = malloc(TAPE_SIZE);
   obuf = malloc(obuf_cap);
   char line[256], idbuf[64], mbuf[128];
   while (fgets(line, sizeof line, f)) {
-    if (sscanf(line, "%63s %127s", idbuf, mbuf) != 2) continue;
+    int anchor = -1;
+    int nf = sscanf(line, "%63s %127s %d", idbuf, mbuf, &anchor);
+    if (nf < 2) continue;
+    if (nf < 3) anchor = -1;
     Tr T[12];
     parse(mbuf, T);
     memset(tape, 0, TAPE_SIZE);
@@ -70,10 +76,11 @@ int main(int argc, char **argv) {
     uint64_t t = 0;
     long nev = 0;
     long budget = 1L << 25;  // max chars of token output per machine
-    printf("{\"id\":\"%s\",\"machine\":\"%s\",\"events\":[", idbuf, mbuf);
+    printf("{\"id\":\"%s\",\"machine\":\"%s\",\"anchor\":%d,\"events\":[", idbuf, mbuf, anchor);
     while (t < maxsteps && nev < maxev && budget > 0) {
       uint8_t r = tape[pos];
-      Tr tr = T[st * 2 + r];
+      int tidx = st * 2 + r;
+      Tr tr = T[tidx];
       if (tr.ns == HALT) break;
       tape[pos] = tr.w;
       pos += tr.d;
@@ -85,7 +92,9 @@ int main(int argc, char **argv) {
       if (pos - lmost >= 4) awayL = 1;
       if (rmost - pos >= 4) awayR = 1;
       int side = 0;
-      if (pos == lmost && awayL) { side = -1; awayL = 0; }
+      if (anchor >= 0) {
+        if (tidx == anchor) side = 2;
+      } else if (pos == lmost && awayL) { side = -1; awayL = 0; }
       else if (pos == rmost && awayR) { side = 1; awayR = 0; }
       if (side) {
         if (t >= start && rmost - lmost < 4000000) {

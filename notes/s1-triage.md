@@ -111,3 +111,16 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - 12189 and 92633 had a side counter decreasing every macro step, but were traced past the estimated
   exhaustion time (4.3e9 / 1.6e9 steps) without halting -> exhaustion leads into another regime.
 - 16609, 37988, 59536, 139315 have *identical* macro-configuration sequences (behavioural duplicates).
+
+### 05:36–05:45 — rare-transition anchors, long runs
+- Cubic-time (F5) and many list machines do their work in the tape interior; sweep-end events are rare
+  and jump by whole blocks (12891: -91/+99 between edge visits). Added an alternative clock to
+  `trace.c`: emit an event whenever a chosen *rare transition* fires (per machine: the least-used
+  transition with >= 500 uses in 2^28 steps). Used only where the sweep-end analysis found no strong
+  rule; relabelled 53 machines (36 conservative 1:1, 10 divisive, 6 multiplicative, 1 Collatz-like),
+  marked `dyn_source = anchor(transition Xk)` in clusters.json. Example: 70028 1:1 transfer covering 94%
+  of anchor events.
+- Long direct runs (no halts): 155226 to 2^35 = 3.4e10 steps, 147121 to 2^36 = 6.9e10, 16609 to 2^33.
+  155226: the deterministic countdown x0 reaches 0 at ~1.4e10 steps (tape at 1.72e10:
+  `0^2 (10)^41896 1^101406`), the transfer rule keeps running, and a regime change (width jump,
+  left edge moves) follows at ~2.2e10 steps. Tracing that transition now.
