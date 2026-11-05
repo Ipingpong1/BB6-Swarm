@@ -26,7 +26,7 @@ import check_ctl
 from pysat.solvers import Solver
 
 
-def learn_dfa(pairs, A, max_states=40, budget=200000):
+def learn_dfa(pairs, A, max_states=40, budget=200000, start_n=1):
     """smallest DFA (state 0 initial, d(0,0)=0) mapping each pair (U, U') to different states."""
     # prefix tree
     nodes = {(): 0}
@@ -38,7 +38,7 @@ def learn_dfa(pairs, A, max_states=40, budget=200000):
                 if p not in nodes:
                     nodes[p] = len(nodes)
                     edges.append((nodes[tuple(w[:i - 1])], w[i - 1], nodes[p]))
-    for n in range(1, max_states + 1):
+    for n in range(max(1, start_n), max_states + 1):
         nv = [0]
 
         def var():
@@ -158,7 +158,7 @@ def cegar(machine, k, iters=40, side="L", verbose=False, max_states=40):
             hist.append(("same_word",))
             return None, hist
         pairs.append((U, U2))
-        new = learn_dfa(pairs, A, max_states=max_states)
+        new = learn_dfa(pairs, A, max_states=max_states, start_n=len(left))
         if new is None:
             hist.append(("learn_failed", len(pairs)))
             return None, hist

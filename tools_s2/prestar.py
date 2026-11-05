@@ -165,3 +165,66 @@ def walk_lie(machine, k, left, pre, max_macro=200000):
                     return (Ub, s0, gy)
             return "no_doomed_guess?"
     return "walk_limit"
+
+
+def doomed_bfs(machine, k, left, pre, start, limit=2_000_000):
+    """BFS over abstract configurations restricted to DOOMED ones (members of pre*).
+    start = (s, q, side, stack tuple incl. head block, without BOT).  Returns (path, parent map)."""
+    A = 1 << k
+    BOT = A
+    out, FIN, tab, P = pre["out"], pre["FIN"], pre["tab"], pre["P"]
+    into = {}
+    for q, d in out.items():
+        for g, ts in d.items():
+            for t2 in ts:
+                into.setdefault((g, t2), set()).add(q)
+    memo = {(): frozenset(into.get((BOT, FIN), set()))}
+
+    def B(st):  # st = right blocks below the head block (tuple, top first)
+        if st in memo:
+            return memo[st]
+        below = B(st[1:])
+        nb = set()
+        for t2 in below:
+            nb |= into.get((st[0], t2), set())
+        r = frozenset(nb)
+        if len(memo) < 3_000_000:
+            memo[st] = r
+        return r
+
+    def doomed(c):
+        s, q, sd, st = c
+        return bool(out.get(P(s, q, sd), {}).get(st[0], set()) & B(st[1:]))
+
+    from collections import deque
+    pred = pre["pred"]
+    if not doomed(start):
+        return None, {"reason": "start not doomed"}
+    par = {start: None}
+    dq = deque([start])
+    while dq:
+        c = dq.popleft()
+        s, q, sd, st = c
+        res = tab[(q * 2 + sd) * A + st[0]]
+        if res[0] == "HALT":
+            path = []
+            while c is not None:
+                path.append(c)
+                c = par[c][0] if par[c] else None
+            return path[::-1], par
+        if res[0] == "LOOP":
+            continue
+        d, q2, a2 = res
+        if d == "R":
+            rest = st[1:] or (0,)
+            nxt = [((left[s][a2], q2, 0, rest), ("R", a2))]
+        else:
+            gs = list(pred[s]) + ([(0, 0)] if s == 0 and (0, 0) not in pred[s] else [])
+            nxt = [((s0, q2, 1, (y, a2) + st[1:]), ("L", y)) for (s0, y) in gs]
+        for n, how in nxt:
+            if n not in par and doomed(n):
+                par[n] = (c, how)
+                dq.append(n)
+                if len(par) > limit:
+                    return None, {"reason": "limit"}
+    return None, {"reason": "exhausted?"}

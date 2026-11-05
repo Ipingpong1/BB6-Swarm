@@ -183,3 +183,26 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   the better refinement signal.
 - Weighted soundness sweep finished: 6,089 halting machines x 3 weighted variants -> 0 certificates.
 - sim_member re-run on a 1-in-4 sample of the positive-control certificates (3,000 steps): 44/44 ok.
+
+### 07:07-07:25 -- pumping-robustness triage, late starts, more diagnostics
+- **Late start does not help**: certificates may start at time T0 (checker simulates the prefix).
+  pds_complete with n-gram/runs left DFAs (k=1,2), both orientations, T0 = 1e3, 3e4, 3e5 on 8002,
+  14216, 279: 90/90 NO_CERT.
+- From late starts the spurious paths are long: plain BFS (3M configs) and even BFS restricted to
+  abstractly doomed configurations (`prestar.doomed_bfs`, 2M configs) find none for 8002 / 279.
+  For 14216 (T0 = 3e4) the doomed BFS finds a 31-step path: real left part `... 1 0^17 1 00 1^6 [head]`,
+  the 12-gram conjures a 1 at distance 12 inside the real 0^17 gap -> halts.  Again: exact gap length.
+- **`tools_s2/pump.c` (pumping-robustness test)**: simulate T0 steps, find maximal runs w^e (|w|<=4,
+  e>=4), rebuild the configuration with w^(e+p) for p in {+-1,+-2,+-3,+-4,+-6,+-12,+60} (or, mode `a`,
+  e' = 1..13) and simulate T1 steps.  A halting pumped configuration is a rigorous obstruction: any
+  closed language containing it is not a certificate, and a DFA cannot separate w^e from w^(e+p*t)
+  for suitable p (pumping lemma).  Self-test: p = 0 must reproduce the real continuation exactly
+  (0 failures).  Validation: 5/200 random non-halters have halting pumps (so the test can fire).
+  First results (T0 = T1 = 1e6): 28 of the first 98 holdouts have >= 1 halting pump, e.g.
+  2968 (odd pumps of a 1^5 run halt in ~1.3k steps, even pumps survive = parity invariant),
+  5788 (a (0100)^9 countdown block: +3..+60 all halt at exactly step 65,216 = counters are coupled),
+  9169, 696, 7085 (dozens of halting pumps).  Machines with NO halting pump are the only sensible
+  targets for deeper regular-language search.  Full run over 608 in progress.
+- In mode `a` (exponent set to 1..13) none of 279, 8002, 9785, 14216, 175438 halts within 1e6 steps,
+  so single-run length changes are not what defeats the regular abstractions on those; their spurious
+  paths are long and multi-site (see doomed BFS above).
