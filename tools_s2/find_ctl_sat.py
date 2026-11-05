@@ -50,7 +50,7 @@ class Enc:
                 prev = s
 
 
-def build(tab, nstates, k, n, m, side=0, sym_break=True):
+def build(tab, nstates, k, n, m, side=0, sym_break=True, normalize=True):
     A = 1 << k
     H = nstates * 2 * A
     e = Enc()
@@ -63,8 +63,9 @@ def build(tab, nstates, k, n, m, side=0, sym_break=True):
     for r in range(m):
         for a in range(A):
             e.exactly_one(R[r][a])
-    e.clauses.append([L[0][0][0]])
-    e.clauses.append([R[0][0][0]])
+    if normalize:
+        e.clauses.append([L[0][0][0]])
+        e.clauses.append([R[0][0][0]])
     if sym_break:
         # weak symmetry breaking: state t>0 must have a "parent" with smaller index
         for (D, sz) in ((L, n), (R, m)):
@@ -92,6 +93,10 @@ def build(tab, nstates, k, n, m, side=0, sym_break=True):
                             e.clauses.append([-R[r][x][r1], -X[s][h][r1], P])
                         for t in range(n):
                             e.clauses.append([-P, -L[s][a2][t], X[t][h2][r]])
+            if not normalize:  # empty right side: (s,h,0) -> (dL(s,a2), (q2,0,0-block), 0)
+                for s in range(n):
+                    for t in range(n):
+                        e.clauses.append([-X[s][h][0], -L[s][a2][t], X[t][(q2 * 2) * A][0]])
         else:
             for s in range(n):
                 for r in range(m):
@@ -102,6 +107,10 @@ def build(tab, nstates, k, n, m, side=0, sym_break=True):
                             e.clauses.append([-L[s][y][s1], -X[s1][h][r], Q])
                         for r2 in range(m):
                             e.clauses.append([-Q, -R[r][a2][r2], X[s][h2][r2]])
+            if not normalize:  # empty left side: (0,h,r) -> (0, (q2,1,0-block), dR(r,a2))
+                for r in range(m):
+                    for r2 in range(m):
+                        e.clauses.append([-X[0][h][r], -R[r][a2][r2], X[0][(q2 * 2 + 1) * A][r2]])
     return e, L, R, X
 
 
@@ -116,10 +125,10 @@ def decode(model_set, D, sz, A):
     return out
 
 
-def search(machine, k, n, m, budget=200000, side=0, solver_name="cadical195"):
+def search(machine, k, n, m, budget=200000, side=0, solver_name="cadical195", normalize=True):
     nstates, delta = ctl_lib.parse_machine(machine)
     tab = ctl_lib.macro_table(delta, nstates, k)
-    e, L, R, X = build(tab, nstates, k, n, m, side)
+    e, L, R, X = build(tab, nstates, k, n, m, side, normalize=normalize)
     A = 1 << k
     with Solver(name=solver_name, bootstrap_with=e.clauses) as S:
         if budget:

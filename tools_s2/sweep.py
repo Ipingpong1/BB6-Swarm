@@ -42,16 +42,16 @@ def load(path):
 
 
 def work(args):
-    mid, mach, variants, budget = args
+    mid, mach, variants, budget, normalize = args
     res = []
     for (k, n, m, side) in variants:
         t = time.time()
         try:
-            st, cert = find_ctl_sat.search(mach, k, n, m, budget, side)
+            st, cert = find_ctl_sat.search(mach, k, n, m, budget, side, normalize=normalize)
         except Exception as ex:
             st, cert = "ERROR:%r" % (ex,), None
         rec = {"id": mid, "machine": mach, "k": k, "n": n, "m": m, "side": "LR"[side],
-               "status": st, "secs": round(time.time() - t, 2)}
+               "status": st, "secs": round(time.time() - t, 2), "normalized": normalize}
         if cert is not None and st == "FOUND":
             ok, why = check_ctl.check(json.loads(json.dumps(cert)))
             rec["checked"] = ok
@@ -69,6 +69,7 @@ def main():
     ap.add_argument("variants")
     ap.add_argument("--procs", type=int, default=4)
     ap.add_argument("--budget", type=int, default=100000)
+    ap.add_argument("--no-normalize", action="store_true", help="do not assume d(0,0)=0 on the DFAs")
     ap.add_argument("--skip", default=None, help="file with machine texts to skip (already decided)")
     a = ap.parse_args()
     variants = []
@@ -85,7 +86,7 @@ def main():
             except Exception:
                 pass
     ms = [x for x in ms if x[1] not in skip]
-    jobs = [(mid, mach, variants, a.budget) for mid, mach in ms]
+    jobs = [(mid, mach, variants, a.budget, not a.no_normalize) for mid, mach in ms]
     found = 0; nerr = 0
     t0 = time.time()
     with open(a.out + ".attempts.jsonl", "a") as fa, open(a.out + ".found.jsonl", "a") as ff, \
