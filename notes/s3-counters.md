@@ -55,3 +55,19 @@ Session s3-counters, branch `swarm/s3-counters`. Job: arithmetic machines (count
     nested induction; parked.
   * 9516: two-sided 2-counter machine; nested loops (inner 4-op cycle shifting a 00-defect through (01)^k).
   * 87254/95029 (siblings): conservative 1^a (01)^b transfer + complicated resets.
+
+### 09:40 101957 -- Collatz-like reduction found (Cryptid territory)
+Machine `1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD` (id 101957, s1: F2 multiplicative 2).
+Macro configuration C(N) = `0^inf <D 1^N 0^inf` (head on the blank left of a solid block of N ones).
+Measured by direct simulation from C(N) for every N in 3..100 (`m101957.c` in my scratch, to be committed as
+tools_s3/m101957.c) and on the real trajectory: with t = number of trailing 1-bits of N and
+N = 2^(t+1) m + 2^t - 1,
+    C(N) -> C(g(N)),   g(N) = (2^(t+1)+3) m + 2^t + t - 1      (m >= 1)
+    C(N) HALTS                                                  (m = 0, i.e. N = 2^k - 1; seen for 3,7,15,31,63)
+    t=0: 5N/2;  t=1: (7N+1)/4;  t=2: (11N+7)/8;  t=3: (19N+27)/16;  t=4: (35N+83)/32.
+Trajectory from blank: C(5) -> 9 -> 16 -> 40 -> 100 -> 250 -> 625 -> 1094 -> 2735 -> 2994 -> ... (all match g).
+So: 101957 halts iff the orbit of 5 under g ever hits a number 2^k - 1. Each round multiplies N by
+(1+3/2^(t+1)) with t ~ geometric, so hitting 2^k-1 has probability ~1/N per round (summable): "probviously
+non-halting", but it is a Collatz-type question => CRYPTID TERRITORY, not provable by a finite affine invariant.
+(Not formally certified yet: the map above is empirical for N<=100 plus the trajectory; a formal reduction would
+need rules parameterized by t.)
