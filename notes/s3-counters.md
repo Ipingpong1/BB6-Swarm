@@ -210,3 +210,7 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - No modular obstruction for the overflow Cryptids: orbits of 101957 and 31371 (2e4 macro steps) hit every residue
   class mod m (m=3..39,45,63,81,105,127,255) that 2^k-c occupies.
 - Prover: cache of proven n-fold loop rules (concrete C(20)->C(50) with acceleration: 53 s/986 rules -> 3.7 s/176).
+- Feasibility test for an "affine + free regular tail" invariant on 21328: from synthetic configs
+  `<C 0^a 1^3 (01)^b TAIL` with random a,b and random binary tails, 48/300 halt. The real dynamics keep tail and
+  counters correlated, so a free regular tail would include halting configurations -> this extension would not
+  suffice; dropped.
