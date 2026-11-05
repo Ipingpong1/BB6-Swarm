@@ -153,3 +153,13 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   (`1^6 0`, `1 1 (10)^3`, `1^3 0 1 0`, `1^3 0`, `1 0 1 0`, `1^10 0`, `(10)^4`, `(01)^4`, `1^12 0`) and the
   recursion continues even at n=162 (=0 mod 3). So the inner iteration is a 2-counter system; my 3-adic termination
   argument does not apply. Verdict downgraded to UNCLEAR / Collatz-like-until-proven.
+- 17454 level dynamics (from `tools_s3/m17454L`-style traces and `tools_s3/m17454lvl.c` synthetic levels):
+  level configs `0^inf 1^x (10)^y 1^n 0 C> 0^inf`, n' = (8n+c)/3:
+    n=2 mod 3: x>=3 -> (x-3, y+2), c=-10;  x=2 -> (0, y+1), c=-10;  x=0 -> (2y+5, 1), c=-22
+    n=0 mod 3: y>=2 -> (x, y-1), c=+9;  y=1 -> EXIT to A(M)
+    n=1 mod 3: EXIT
+  Whether the inner loop always exits is a Collatz-type random walk, BUT non-halting does not need exits; it
+  only needs every branch to avoid the halting transition. Grid x<=6, y<=4, n=9..11: no halting at all.
+  Complication: x=1 is reachable ((0,1)->(7,1)->(4,3)->(1,5)) and x=1 levels create prefixes outside the family
+  (`1^6 0 1^4 0`, `1^6 0 1^6 0`, `(10)^3 1^3 0`): the prefix language grows (stack), so no finite affine shape
+  set found. Status: UNCLEAR; promising for a human / richer-invariant proof (no halting branch seen anywhere).
