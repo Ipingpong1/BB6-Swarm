@@ -500,3 +500,39 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   halting +-1..3 pump.  So for 421/608 machines nothing rules out small regular certificates by
   single-run pumping; for them the failure of every search above is the only evidence.
   (analysis/s2/lb/lbpump_robust421_1e6.txt)
+
+### 15:20-16:00 -- fooling-set lower bounds (ctl-fool-v1 / v2): much larger rigorous bounds
+- Idea (Myhill-Nerode / fooling sets instead of pumping): every closed language containing the
+  configuration at step T0 contains ALL reachable configurations after T0.  If L = { u . r : some
+  s in A(u) with (s, r) in R } (u = part strictly left of the head, r = the rest; covers ctl-macro-v1
+  k = 1, MITM-DFA, a left-to-right NFA that reads the scanned cell after the left part) and two
+  reachable configurations C_x, C_y get the same state, then both CROSSINGS (left part of one + rest
+  of the other) are in L.  So if every pair of a set of n reachable configurations has a halting
+  crossing, A needs >= n states (DFA or NFA, any right side).  v2 generalises the vertices to CUTS
+  (configuration, j cells left of the head): splice = prefix of one + rest of the other; for two cuts
+  of one configuration that is a removal or a (t-fold) duplication of the segment between them, so v2
+  contains the pumping bounds of ctl-lb-v1 as a special case.  Side R: mirror.
+- Tools: `tools_s2/fool.c` (crossings), `tools_s2/foolcut.c` (cuts), exact maximum clique (MCQ-style
+  branch and bound, node limit; "exact 1" in the output = proven maximum for the sampled graph),
+  `fool_export.py`, independent checker `tools_s2/check_fool.py` (stdlib; re-simulates every
+  configuration, rebuilds every splice, checks exact halting step counts and that all pairs are
+  covered).  A Python prototype and fool.c agree on the edge counts of 6 sampled graphs.
+- Tests: `test_check_fool.py` (mutations): v1 609/612, v2 983/993 + 83/83 rejected; EVERY accepted
+  mutant re-verified with a third, list-based simulator: all genuinely valid (time +-1 still halting
+  at the same step; a direction flip of a transition used only 4 times early; duplications far from
+  the halting region halt at the same step).  `test_fool_consistency.py` (bounds vs SAT certificates
+  on random non-halters; a violation = bound >= certificate side size): first run 13 pairs, 5 tight
+  (bound = size - 1), 0 violations -- unlike the pumping test this one is NOT vacuous.
+- First sweep over all 608 (T0 = 1e5, 150 configurations every 997 steps, T1 = 5000, crossings only):
+  1,086 bounds, **all VALID by check_fool**.  Clique sizes (N = size - 1) per side, L: 1:65 2:291 3:133
+  4:70 5:28 6:10 7:3 8:4 9:3 16:1; R: 1:65 2:247 3:179 4:57 5:39 6:10 7:5 8:3 10:2 17:1.  Sampling at
+  head-record times instead is much worse (max 4).
+- Large bounds: 82729 (crossings: L 16, R 17; with cuts, 50 configurations, T1 = 5000: **L 27, R 24**,
+  i.e. no such certificate with a left automaton of <= 26 states or a right one of <= 23 states);
+  43527 (crossings, 512 configurations, T1 = 2e5: **L 20, R 26**, exact maximum cliques).  For 43527 the
+  bound grows with the halting horizon T1 (R: 10 at T1 = 5000 / 150 samples, 22 at 5e4 / 400, 26 at 2e5
+  / 512): crossings of distinct configurations eventually halt, only late.  Not a proof of
+  non-regularity (that needs an argument for every n), but a hint where to look.
+- These bounds are far above the pumping bounds (max 9) and above the 4+4 .. 6+6 sizes of my complete
+  SAT negatives; they are statements about ALL right sides.  Still no claims (impossibility certificates
+  never decide a machine).
