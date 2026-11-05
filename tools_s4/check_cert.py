@@ -477,6 +477,26 @@ def match_concrete(rule, left, right):
     return env
 
 
+def general_selfloop(rule):
+    """True if for every y >= 0 the end window of a verified general rule matches its own start window
+    again (same symbols, equal fixed counts, var counts of the form mod*y' + min, y' affine with
+    nonneg integer coefficients). Then once it matches, it applies forever."""
+    for side in (0, 1):
+        w, ew = rule['win'][side], rule['endwin'][side]
+        if len(w) != len(ew): return False
+        for b, e in zip(w, ew):
+            if b['sym'] != e['sym']: return False
+            if 'fixed' in b:
+                if 'fixed' not in e or e['fixed'] != b['fixed']: return False
+            else:
+                ex = e['expr'] if 'expr' in e else Lin(e['fixed']) if e.get('fixed') != INF else None
+                if ex is None: return False
+                ex = ex + (-b['min'])
+                m = b['mod']
+                if ex.c < 0 or ex.c % m or any(a < 0 or a % m for a in ex.t.values()): return False
+    return True
+
+
 def match_general(rule, left, right):
     env = {}
     for side, stack in ((0, left), (1, right)):
@@ -521,6 +541,8 @@ def run_main(cert, rules, M, max_loops):
     for r in rules:
         if not r.get('general') and not any(dd < 0 for dd in r['diffs'].values()):
             infq.setdefault((r['q'], r['d']), []).append(r)
+        if r.get('general') and general_selfloop(r):
+            infq.setdefault((r['q'], r['d']), []).append(r)
     if log is not None:
         logmap = {}
         for li, nm in log:
@@ -541,9 +563,11 @@ def run_main(cert, rules, M, max_loops):
             if r.get('general'):
                 env = match_general(r, left, right)
                 if env is None:
-                    if logmap is not None:
+                    if logmap is not None and (loops - 1) in logmap:
                         return ('REJECT: logged rule %s does not match at loop %d' % (r['name'], loops - 1), steps, None, loops)
                     continue
+                if general_selfloop(r):
+                    return ('NONHALT', steps, r['name'], loops)
                 st = r['steps'].value(env)
                 assert st.denominator == 1
                 steps += int(st)

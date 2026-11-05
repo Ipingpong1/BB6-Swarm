@@ -375,8 +375,26 @@ class GRule:
         self.steps, self.loops, self.level, self.name, self.script = steps, loops, level, name, script
         self.uses = 0
         self.general = True
+        self.selfloop = self.check_selfloop()
 
-    def describe(self, mac):
+    def check_selfloop(self):
+        """True if, for every y >= 0, the end window again matches the start window (same symbols,
+        fixed counts equal, each var count of the form m*y' + c with y' >= 0 affine): then the rule
+        applies forever (NONHALT)."""
+        for side in (L, R):
+            if len(self.win[side]) != len(self.endwin[side]): return False
+            for (s1, k1, v1), (s2, k2, v2) in zip(self.win[side], self.endwin[side]):
+                if s1 != s2: return False
+                if k1 == 'c':
+                    if k2 != 'c' or v1 != v2: return False
+                else:
+                    m, c = self.mods[v1]
+                    e = to_aff(v2) if k2 == 'e' else Aff(v2)
+                    e = e - c
+                    if e.c < 0 or e.c % m: return False
+                    if any(a < 0 or a % m for a in e.t.values()): return False
+        return True
+
         def sb(b):
             sym, kind, val = b
             s = mac.sym_str(sym)
@@ -918,6 +936,10 @@ class Sim:
                 if not self.recursive:
                     past.clear()
             elif g is not None:
+                if g.selfloop:
+                    self.status = 'INF_GRULE'
+                    self.inf_rule = g
+                    break
                 self.gapply(g, genv)
             elif not self.step():
                 break

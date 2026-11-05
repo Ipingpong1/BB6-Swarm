@@ -26,7 +26,7 @@ def work(a):
             continue
         sim.run(time_limit=tl)
         if sim.status == 'HALT':
-            if sim.steps != hs or (sim.ones() != ones and sim.loops > 0):
+            if sim.steps != hs or (ones is not None and sim.ones() != ones and sim.loops > 0):
                 out.append('BAD halt mismatch %s k=%d o=%d got %d/%d want %d/%d' % (m, k, o, sim.steps, sim.ones(), hs, ones))
             else:
                 out.append('OK')
@@ -42,9 +42,13 @@ if __name__ == '__main__':
     f, tl = sys.argv[1], float(sys.argv[2])
     jobs = []
     for l in open(f):
+        if l.startswith('#'): continue
         p = l.split()
         if len(p) >= 4 and p[1] == 'HALT':
             jobs.append((p[0], int(p[2]), int(p[3]), tl))
+        elif len(p) >= 2 and p[1].isdigit():
+            jobs.append((p[0], int(p[1]), None, tl))   # s8 format: <machine> <steps> <provenance>
+    if len(sys.argv) > 3: jobs = jobs[:int(sys.argv[3])]
     stats = {}
     with Pool(int(os.environ.get('NPROC', '2'))) as pool:
         for m, out in pool.imap_unordered(work, jobs):

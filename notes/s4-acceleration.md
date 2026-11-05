@@ -105,3 +105,21 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   So ~57% of the holdouts are NOT accelerated at all by this method (irregular tapes, nothing for the
   local-window prover to generalise); for them direct simulation is just as good.
 - 139 machines reaching >= 1e12 steps were re-run deeper with the current code (see deep runs below).
+
+### Lead: 155226 `1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE` (s1's "countdown that refills") — 2nd refill reached
+- s1 found the first refill at ~3.09e10 steps with countdown x0 ~ 227085, next decision point
+  estimated at ~2.25^227085 ~ 1e80000 steps. With k=2/off=1 my simulator gets there in ~6 minutes:
+  the countdown (block `11^x0`) runs 61175 (t=60 s, 4.9e36890 steps) -> 12757 -> 2812 -> 0, and at
+  ~2^265693 (~10^79983) steps the tape is `00^inf 11^2.815e39990 00^1 10^7.9e13320 11^1 B> 10^1 11^1`:
+  **no halt at the second exhaustion; the countdown is refilled with x0 ~ 2.8e39990** (log:
+  `analysis/s4_155226_watch.log`). Next decision point ~1e39990 macro steps away: out of reach for any
+  simulation; this machine is a Cryptid-type (refill/countdown with Collatz-like x1.5 growth).
+
+### Lead: 127123 `1RB0RE_1LC0RA_1RF0RD_---1LE_0LB1LE_1LE1RC` (s5-hand-proofs' reduction)
+- s5 proved: halts iff the phase-start sequence M hits H = {2^(J+3)-2J-6} (modulo an undecoded
+  odd-remainder branch); simulated to 2e10 steps.
+- My k=2/off=1 accelerated run: **no halt within 2.8e373 steps (60 s)**; the record configurations
+  `$ D> (10)^n 1^m 10 $` reproduce s5's records exactly (e.g. phase M=12461: (12,12440),(28,12410),...,
+  phase M=16735), later phases reach m ~ 1.7e77. Since every applied rule is proven halt-free for all
+  parameter values, this also means no phase start (including the undecoded odd-remainder branch)
+  led to the halting transition anywhere below 2.8e373 steps. (`tools_s4/phase127123b.py`.)
