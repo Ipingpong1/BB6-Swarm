@@ -259,3 +259,12 @@ general rules (checker extension reviewed, sound). Decider runs on the strong se
 (s6 TNG 190/420 UNKNOWN, 0 NONHALT). New referee tools: `concrete_check.py`, `macrosim.c`,
 `audit_claims.py`. macrosim has so far verified 4 catalogue machines halting at 2.3e12–1.8e13 steps
 (exact), collected in `analysis/soundset_strong_macro.txt` (loaded automatically by soundcheck_strong.py).
+
+### 2026-11-05 07:12 UTC
+s6/s7 created `results/s6-new-method.jsonl` and `results/s7-invariant-learning.jsonl` — both EMPTY (0 claims).
+No other branch has a results file. Protected files unchanged everywhere.
+Independent confirmation of the holdout list: all 608 machines run 1e8 direct steps without halting
+(`analysis/holdout_direct_1e8.txt`, my bbsim; agrees with s1's 2^28–2^31 runs).
+Strong set rebuilt: 497 direct-verified halters (the catalogue "cutoff" pass at 1e8 added machines in
+the 1e6–1e8 band) + 326 macrosim-verified halters (1e9–1e13). Decider runs on the strong set still clean:
+s6 TNG 235/420 UNKNOWN, s6 ASC 117/420 UNKNOWN, 0 NONHALT.
