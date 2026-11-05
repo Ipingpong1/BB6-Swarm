@@ -254,5 +254,28 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   by long redistribution phases. Tagged `width-stalled-late`. Not a cycler (the gaps change).
 - Added snapshot dumping to `tools_s1/macrosim.c` (env `MACROSIM_SNAP`, `MACROSIM_SNAP_RUNS`,
   `MACROSIM_SNAP_FROM`): a JSON line with the run-length tape at every even power of two. Validated against
-  direct simulation: 48 snapshots of 12 machines (2^14..2^20), all identical (tape, head, state). Running
-  all 608 to 2^36 with snapshots at 2^30, 2^32, 2^34, 2^36 (4 workers, started 08:41).
+  direct simulation: 48 snapshots of 12 machines (2^14..2^20), all identical (tape, head, state).
+- Also added exact per-transition use counts + last-use times (`MACROSIM_STATS=1`; per cache entry
+  application counts, so no per-step cost) and block-level contexts of entries into the halting state
+  (`hctx`). Validated: counts and last-use indices identical to direct simulation on 60 snapshots
+  (15 machines incl. 9129/13768/95904); BB(5) champion use counts sum to 47,176,869; hctx hits x uses
+  reproduce the halting-state entry counts. (Restarted the sweep twice within 10 min to add these.)
+- Sweep: all 608 to 2^36 with snapshots + stats at 2^30, 2^32, 2^34, 2^36 (4 workers, started 08:51,
+  ETA ~10:20). Outputs feed `late_stats.py` (halting-state entries to 2^36, transitions unused after
+  2^30, late-core groups) and `snap_features.py` (long-time tape structure).
+- **Skeptical check of F2 ("exponential counters")**: 95 of 113 F2 machines have < 8 macro configurations
+  in the original trace window (or no fit), so their label rests only on a sweep-level integer transfer
+  ratio. That is not sufficient: 25239 (F2, x3 sweep transfer) looks Collatz-like at the phase level.
+  Shape-change trace to 2^32 (`TRACE_SHAPECHANGE=1`, see below): one block of N ones is split into
+  (a, N-a); several redistribution phases keep the total fixed (N=13,609: splits 3404, 4040, 4963) with
+  split points that vary irregularly; then a x3 transfer gives N' = N + 2a (stage totals 3,032 -> 4,538 ->
+  13,608 -> 23,542 -> 26,484 -> 39,728; ratios 1.50, 3.00, 1.73, 1.12, 1.50). At 2^34-2^36 the tape is
+  `1^20733 0 1^22338 B> 1^106128 0 1^52626` with the total fixed at ~201,8xx: four counters, total
+  conserved for > 5e10 steps. Treat its F2 label as wrong/unknown; the macro map looks residue-dependent.
+- Added a shape-change mode to `tools_s1/trace.c` (env `TRACE_SHAPECHANGE=1`): every sweep-end event is
+  compressed, but only events whose shape (side, state, tokens with counts >= 4 abstracted) is not among
+  the last 4 shapes on that side are emitted, i.e. ~one event per rule run instead of one per sweep, so a
+  2^32 trace covers many more phases. Also a compression speedup (skip block lengths > 1 inside uniform
+  runs); normal-mode output unchanged (byte-identical regression check). `tools_s1/phase_configs.py`
+  turns these traces into macro configurations (macro_fit.py-compatible) and stage totals/ratios.
+  Running on all 113 F2 machines to 2^32 (started 08:58).

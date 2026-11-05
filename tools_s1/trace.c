@@ -7,6 +7,9 @@
 // >= 4 cells away from that edge since the previous event at that edge, after step 2^start.
 // Output per machine: one JSON line {"id","machine","events":[[t,side,state,head_off,"tokens"],...]}
 // tokens: space separated "BLOCK^COUNT" items from greedy block compression (block len 1..8).
+// Env TRACE_SHAPECHANGE=1 (sweep-end mode only): every sweep-end event after the start is compressed, but it is
+// emitted only if its shape (side, state, tokens with counts >= 4 replaced by n) differs from the previous
+// event on the same side, i.e. one event at the start of each run of a sweep rule ("macro configurations").
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -19,6 +22,23 @@ typedef struct { uint8_t w; int8_t d; uint8_t ns; } Tr;
 static uint8_t *tape;
 static char *obuf;
 static long obuf_cap = 1L << 26;
+
+// shape key of a compressed token string: counts >= 4 replaced by 'n'
+static long shape_of(const char *tok, char *out, long cap) {
+  long o = 0;
+  const char *p = tok;
+  while (*p && o < cap - 32) {
+    while (*p && *p != '^') out[o++] = *p++;
+    if (!*p) break;
+    p++;
+    long c = strtol(p, (char **)&p, 10);
+    if (c >= 4) { out[o++] = '^'; out[o++] = 'n'; }
+    else o += snprintf(out + o, cap - o, "^%ld", c);
+    if (*p == ' ') out[o++] = *p++;
+  }
+  out[o] = 0;
+  return o;
+}
 
 static int parse(const char *s, Tr T[12]) {
   for (int st = 0; st < 6; st++)
@@ -38,6 +58,7 @@ static long compress(long a, long b, char *out, long cap) {
     long best_cov = 1, best_k = 1, best_c = 1;
     for (int k = 1; k <= 8; k++) {
       if (i + 2 * k - 1 > b) break;
+      if (k > 1 && best_k == 1 && best_c >= 8) break;  // inside a uniform run longer than any block: k > 1 cannot cover more
       long c = 1;
       long j = i + k;
       while (j + k - 1 <= b && memcmp(tape + i, tape + j, k) == 0) { c++; j += k; }
@@ -62,6 +83,12 @@ int main(int argc, char **argv) {
   uint64_t start = logstart > 64 ? (uint64_t)logstart : (1ULL << logstart);  // >64 = absolute step
   tape = malloc(TAPE_SIZE);
   obuf = malloc(obuf_cap);
+  int shapechange = getenv("TRACE_SHAPECHANGE") != NULL;
+  // ring of the last NRING shapes per side (sweep rules can alternate between a few shapes)
+  #define NRING 4
+  char *shp = malloc(obuf_cap), *ring[2][NRING];
+  int ringst[2][NRING], ringpos[2] = {0, 0};
+  for (int a = 0; a < 2; a++) for (int q = 0; q < NRING; q++) ring[a][q] = malloc(1 << 20);
   char line[256], idbuf[64], mbuf[128];
   while (fgets(line, sizeof line, f)) {
     int anchor = -1;
@@ -78,6 +105,7 @@ int main(int argc, char **argv) {
     uint64_t t = 0;
     long nev = 0;
     long budget = 1L << 25;  // max chars of token output per machine
+    for (int a = 0; a < 2; a++) for (int q = 0; q < NRING; q++) { ring[a][q][0] = 0; ringst[a][q] = -1; }
     printf("{\"id\":\"%s\",\"machine\":\"%s\",\"anchor\":%d,\"events\":[", idbuf, mbuf, anchor);
     while (t < maxsteps && nev < maxev && budget > 0) {
       uint8_t r = tape[pos];
@@ -104,6 +132,16 @@ int main(int argc, char **argv) {
       if (side) {
         if (t >= start && rmost - lmost < 4000000) {
           long n = compress(lmost, rmost, obuf, obuf_cap);
+          if (shapechange && anchor == -1) {
+            long sl = shape_of(obuf, shp, obuf_cap);
+            int a = side < 0 ? 0 : 1, seen = 0;
+            for (int q = 0; q < NRING; q++) if (ringst[a][q] == st && strcmp(ring[a][q], shp) == 0) { seen = 1; break; }
+            if (seen) continue;
+            if (sl >= (1 << 20) - 1) shp[(1 << 20) - 1] = 0;
+            strcpy(ring[a][ringpos[a]], shp);
+            ringst[a][ringpos[a]] = st;
+            ringpos[a] = (ringpos[a] + 1) % NRING;
+          }
           budget -= n;
           printf("%s[%llu,%d,%d,%ld,\"%s\"]", nev ? "," : "", (unsigned long long)t, side, st, pos - lmost, obuf);
           nev++;
