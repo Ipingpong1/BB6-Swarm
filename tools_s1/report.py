@@ -566,8 +566,21 @@ def main():
     nlong = sum(1 for f in feats.values() if f.get("long_run"))
     nch = sum(1 for f in feats.values() if f.get("long_run") and f["long_run"].get("alpha_long") is not None and f.get("alpha") is not None
               and abs(f["long_run"]["alpha_long"] - f["alpha"]) > 0.1)
+    def bin_of(a):
+        return "LIN" if a > 0.8 else "P0.7" if a > 0.6 else "SQRT" if a >= 0.42 else "CBRT" if a >= 0.28 else "SLOWPOW" if a >= 0.15 else "LOG/SUBLOG"
+    binchg = []
+    for m, f in feats.items():
+        lrf = f.get("long_run")
+        if lrf and lrf.get("alpha_long") is not None and f.get("gbin"):
+            b2 = bin_of(lrf["alpha_long"])
+            b1 = f["gbin"] if f["gbin"] not in ("LOG", "LOGB", "SUBLOG") else "LOG/SUBLOG"
+            if b2 != b1:
+                binchg.append((m, f, b1, b2))
     if nlong:
         L.append("- Long runs: all %d machines were also run to 2^34 = 1.7e10 steps with the validated macro simulator (`tools_s1/macrosim.c`, `analysis/long_runs.json`): **none halted**. %d machines change their growth exponent by > 0.1 between the 2^28-based estimate and the [2^28, 2^34] estimate (tag `growth-regime-change`); their growth bin is less reliable." % (nlong, nch))
+        if binchg:
+            L.append("  - machines whose growth bin would change on the [2^28, 2^34] exponent (family assignment kept from the detailed 2^28/2^31 features): " +
+                     ", ".join("`%s` %s→%s" % (f["id"], b1, b2) for m, f, b1, b2 in sorted(binchg, key=lambda x: idx.get(x[0], 0))))
     L.append("- No HALT/NONHALT claims are made by this triage; nothing here is a certificate.\n")
     # ---- triage recommendations
     def ids(sel):
