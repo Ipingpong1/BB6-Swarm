@@ -138,6 +138,7 @@ def main():
         if not ok:
             continue
         ncert += 1
+        print("cert %d %s tests so far %d failures %d" % (ncert, c["machine"], tests, fails), flush=True)
         acc = set(tuple(x) for x in c["accept"])
         tr = parse(c["machine"])
         st = c.get("start", {"steps": 0, "side": "L"})

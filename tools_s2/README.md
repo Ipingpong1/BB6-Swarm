@@ -11,10 +11,12 @@ checkers below decide validity.
 |---|---|---|
 | `check_ctl.py` | `ctl-macro-v1` | k-cell macro blocks at fixed absolute positions, left DFA (reads from the left end), right DFA (reads from the right end), accepted set of (left state, TM state, head side, head block, right state). Checks HALT exclusion, closure under macro steps (including the "word ends, extend by a 0-block" cases), START membership after an optional simulated prefix of T0 steps. Conditions are exact (iff) over reachable DFA states. The full semantics and soundness argument are in the docstring. |
 | `check_wctl.py` | `wctl-macro-v1` | Same, plus integer weights on DFA transitions and a weight-sum interval per accepted tuple (macro-block generalisation of MITM-WFAR). Uses exact per-state weight ranges (Bellman-Ford, ±inf on cycles); conditions are sufficient. |
+| `check_lb.py` | `ctl-lb-v1` | **Impossibility** certificates, never a decision: "no closed language containing the configuration at step T0 whose left (right) automaton, DFA or NFA, has <= N states" (k = 1; with fields `k`, `grid`: no ctl-macro-v1 certificate with that block grid and a <= N-state DFA on that side). Re-simulates T0 steps, checks the run w^e on the tape (strictly on the claimed side, inside every representing word), N <= e (or the number of complete lcm(|w|,k)-periods), a witness for every d <= N, and that every witness configuration (run pumped to e+t*d or e-d copies) halts after exactly the claimed number of steps. The pumping-lemma argument is in the docstring. |
 
 ```bash
 python3 tools_s2/check_ctl.py CERT.json            # or: --jsonl FILE.jsonl
 python3 tools_s2/check_wctl.py CERT.json
+python3 tools_s2/check_lb.py --jsonl analysis/s2/lb/lb_fragile_1e6.jsonl
 ```
 
 How the checkers were tested:
@@ -24,6 +26,11 @@ How the checkers were tested:
   597/604 mutated certificates rejected (the 7 accepted mutants were confirmed harmless).
 - `sim_member.py`: simulates the real machine on the absolute block grid and checks that every
   macro-boundary configuration is in L (would expose a certificate for a halting machine).
+- `test_check_lb.py`: mutation test for check_lb (1909/1919, 1437/1442 and 536/540 mutants rejected;
+  every accepted mutant inspected and genuinely valid). `test_pump_membership.py`: the pumping argument
+  checked against valid ctl-macro-v1 certificates (pumped configurations predicted to be in L must stay
+  in L and never halt). `test_lb_consistency.py`: bounds vs certificates on the same machines (so far
+  vacuous: random certifiable machines have no halting pumps).
 
 ## Search (untrusted)
 
@@ -34,7 +41,8 @@ How the checkers were tested:
 | `tnf_search.py`, `tnf_sweep.py` | TNF-style partial DFAs (undefined transitions = dead sink, branch only on needed transitions, halting-tuple pruning, iterative deepening). Makes k = 6..8 searchable. Optional MITM-WFAR-style weights on complete bases. |
 | `wctl_lib.py`, `wsweep.py` | Weighted macro CTL: interval fixpoint with widening; n-gram DFAs + single ±1 transition pairs. |
 | `cegar.py`, `cegar_sweep.py` | Counterexample-guided left-DFA learning (shortest abstract counterexample → separation pair → smallest consistent DFA by SAT). |
-| `shape_dfa.py` | Left DFA from observed tape shapes (trie of RLE tokens from the far-left end). |
+| `shape_dfa.py`, `shape2_dfa.py`, `shape_sweep.py` | Left DFA from observed tape shapes (trie of RLE tokens from the far-left end; shape2: periods <= 10 and repeated token groups), completed by `pds_complete`. `shape_sweep.py [--nested]` runs it over a list. |
+| `lbpump.c`, `lbpumpk.c`, `lb_export.py` | Search for `ctl-lb-v1` lower bounds (cell level / block size k); export to JSON for `check_lb.py`. |
 
 ## Diagnostics (no claims)
 
@@ -54,7 +62,9 @@ How the checkers were tested:
 - `gen_halters.c`: random 6-state halters (first-use trick).
 - `analysis/s2/sound_all.txt`: 6,089 entries / 6,010 distinct halting machines (the above + BB(2..6)
   champions).
-- `analysis/s2/s8_strong_all.txt`: s8-referee's strong set (824 halters, 1e4 .. 1e13 steps).
+- `analysis/s2/s8_strong_all.txt`: s8-referee's strong set as of 07:30 (824 halters, 1e4 .. 1e13
+  steps); `s8_strong_extra99.txt`: the 99 halters added since (923 in total, `s8_strong_all923.txt`),
+  run through every search by `analysis/s2/s8x_soundness.sh`.
 
 Soundness runs (no certificate was ever produced for a halting machine):
 - on `sound_all.txt`: SAT (normalised and unnormalised), pushdown n-gram and n-gram+flag, weighted,
