@@ -70,3 +70,24 @@ Implemented (`TNG(..., M)`: class = c if c < K else K + (c-K) mod M; DFA counts 
 Result on 9074: (K,n,M) in (2,2,1..4), (3,2,4), (2,3,4), (3,3,4), (4,2,8), (3,2,12): all
 "halting word in learned language". Diagnosis: the residue of the unary run is not what lets the
 machine avoid halting (or not alone); the digit region's language is the obstacle.
+
+## Summary (s7) — learned / proven / failed-and-why
+
+Per-machine table: `results_s6_raw/summary_608.tsv` (columns: id, machine, s1 family, min #shapes,
+TNG outcome, ASC outcome, witness). Regenerate with `python3 tools_s6/summarize.py`.
+
+| | TNG (regular patterns over run tokens, capped exponents) | ASC (block-exponent patterns, linear + mod-12 constraints) |
+|---|---|---|
+| pattern learned | 608/608 (always: the n-gram language of the observed data) | 217/608 have a bounded learned shape set (<3000 shapes in 3·10^4 macro steps at some k<=4); 391 do not at any k in {1..6,8,10,12,16} |
+| closure proven | **0** | **0** |
+| failed, why | every (machine, setting): the least closed TNG language containing the data contains a halting configuration ("halting word in learned language") | halting branch feasible after Houdini pruning (template invariants not inductive), or node/time budget; for 28/34 checked machines a *data-consistent* halting configuration exists (`witness.py`), proving that no invariant in the learned template language can work |
+| checker | `check_dfa.py` (independent) — adversarially tested, 0 false accepts | `check_asc.py` (independent) — caught one plumbing bug (safe direction) |
+
+Honest assessment: data-driven invariant learning works as advertised on the machines that existing
+deciders already handle (BB(5) bouncers / RepWL machines / random machines), and every certificate
+it produces is independently checked. On the 608 holdouts the learned patterns are never closed.
+The witness diagnostic explains why for the bounded-shape machines: their reachable counts satisfy
+non-linear relations (doubling/tripling phases whose remainder decides the next phase), so any
+invariant learned from linear/regular templates contains halting configurations. These machines
+look Collatz-like even when s1 labels them otherwise (e.g. 8002, 87254, 70028 labelled
+bouncer/conservative).
