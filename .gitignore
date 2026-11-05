@@ -4,3 +4,9 @@ tools_s1/sim2
 tools_s1/sim3
 tools_s1/trace
 *.o
+tools_s1/macrosim
+tools_s1/macrosim2
+tools_s1/simfast
+tools_s1/trace2
+tools_s1/trace3
+tools_s1/trace4
