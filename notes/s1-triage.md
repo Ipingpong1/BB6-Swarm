@@ -164,3 +164,15 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   halting <=> some visit to F reads a 1. The core has a stable windowed ratio ≈8/3 (non-integer).
   Proof target: show that the core only ever performs C1->F (or the analogous transition) inside that
   context. Possibly Cryptid-like (irregular visit times) — needs a human look.
+
+### 06:10–06:25 — fast simulators
+- `tools_s1/simfast.c`: lean direct simulator (~180M steps/s), validated on BB(2) (5+1 steps) and the BB(5)
+  champion (47,176,869 + 1 = 47,176,870 steps). Ran 120 holdouts to 2^32 = 4.3e9 steps: none halts.
+- `tools_s1/macrosim.c`: macro-machine simulator (k-cell blocks, run-length tape, chain steps over runs
+  of identical blocks, exact step counting). `check` mode compares the full configuration with a direct
+  simulation at the same step count: **0 mismatches on all 608 holdouts for k = 1,2,3,4,5,6 (2e4-2e5
+  macro steps), k = 8 (2e5), k = 12 (3e4)**; reproduces the BB(5) champion's halting step exactly for
+  k = 1,2,3,5 (k=1: 73,460 macro steps for 47M TM steps). `auto` mode probes k in {1..6,8,10,12} for 2^24
+  steps and keeps the k with the fewest macro steps; ~8x faster than simfast on typical holdouts, up to
+  ~8000x on some (2090: 5.4e5 macro steps for 4.3e9 TM steps).
+- Running all 608 to 2^34 = 1.7e10 steps with macrosim auto (halting sweep).

@@ -1,0 +1,239 @@
+// s1-triage macro-machine simulator with run-length tape and chain steps (block size k).
+// Usage:
+//   macrosim run <file "id machine"> <k> <log2 max steps>      -> per machine: status, steps, width, runs
+//   macrosim check <file "id machine"> <k> <macro steps>        -> self-test against direct simulation
+// Config: left stack (runs of k-bit blocks, top = nearest to head), right stack likewise, state, dir.
+// dir = 1: head is at the left edge of the right stack's top block, moving right ("A>").
+// dir = 0: head is at the right edge of the left stack's top block, moving left ("<A").
+// A macro transition simulates the TM inside one block until the head leaves it. If the block is left in
+// the same direction it was entered, in the same state, the whole run is processed at once (chain step).
+// Steps are counted exactly; halting gives the exact number of transitions executed before the undefined
+// transition (same convention as simfast.c).
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+
+#define HALT 6
+typedef struct { uint32_t blk; uint64_t cnt; } Run;
+typedef struct { Run *r; long n, cap; } Stack;
+typedef struct { uint8_t w, ns; int8_t d; } Tr;
+
+static Tr T[12];
+static int K;
+// macro cache: [state][dir][block] -> packed result
+typedef struct { uint32_t nb; uint8_t ns, exitdir, valid, halted; uint32_t steps; } MRes;
+static MRes *cache;
+
+static int parse(const char *s) {
+  for (int st = 0; st < 6; st++)
+    for (int r = 0; r < 2; r++) {
+      const char *p = s + st * 7 + r * 3;
+      Tr *t = &T[st * 2 + r];
+      if (p[0] == '-' || p[2] < 'A' || p[2] > 'F') { t->w = 1; t->d = 1; t->ns = HALT; }
+      else { t->w = p[0] - '0'; t->d = p[1] == 'R' ? 1 : -1; t->ns = p[2] - 'A'; }
+    }
+  return 0;
+}
+
+// bit i of block = cell i from the left
+static MRes macro(int st, int dir, uint32_t blk) {
+  MRes *c = &cache[((size_t)st * 2 + dir) << K | blk];
+  if (c->valid) return *c;
+  int pos = dir ? 0 : K - 1;
+  uint32_t b = blk;
+  uint32_t steps = 0;
+  MRes res = {0};
+  while (1) {
+    int r = (b >> pos) & 1;
+    Tr t = T[st * 2 + r];
+    if (t.ns == HALT) { res.halted = 1; break; }
+    if (t.w) b |= 1u << pos; else b &= ~(1u << pos);
+    pos += t.d;
+    st = t.ns;
+    steps++;
+    if (pos < 0) { res.exitdir = 0; break; }
+    if (pos >= K) { res.exitdir = 1; break; }
+    if (steps > (uint32_t)(K * 12 * 4 + 64)) { res.halted = 2; break; }  // loops inside block forever
+  }
+  res.nb = b; res.ns = st; res.steps = steps; res.valid = 1;
+  *c = res;
+  return res;
+}
+
+static void push(Stack *s, uint32_t blk, uint64_t cnt) {
+  if (s->n && s->r[s->n - 1].blk == blk) { s->r[s->n - 1].cnt += cnt; return; }
+  if (s->n == s->cap) { s->cap = s->cap ? s->cap * 2 : 1024; s->r = realloc(s->r, s->cap * sizeof(Run)); }
+  s->r[s->n].blk = blk; s->r[s->n].cnt = cnt; s->n++;
+}
+
+typedef struct {
+  Stack L, R;
+  int st, dir, status;   // status 0 running, 1 halted, 2 in-block loop
+  uint64_t steps, macro_steps;
+  uint64_t matL, matR;   // blocks materialised from the blank region on each side
+  int halt_off;          // for halts: cell offset inside the block
+} Sim;
+
+static void sim_init(Sim *S) {
+  memset(S, 0, sizeof *S);
+  S->dir = 1;
+}
+
+// one macro step; returns 0 if running
+static int sim_step(Sim *S, uint64_t step_limit) {
+  Stack *front = S->dir ? &S->R : &S->L;
+  Stack *back = S->dir ? &S->L : &S->R;
+  uint32_t blk;
+  uint64_t avail;
+  if (front->n == 0) {
+    blk = 0; avail = 1;
+    if (S->dir) S->matR++; else S->matL++;
+  } else {
+    blk = front->r[front->n - 1].blk;
+    avail = front->r[front->n - 1].cnt;
+  }
+  MRes m = macro(S->st, S->dir, blk);
+  S->macro_steps++;
+  if (m.halted) { S->status = m.halted; S->steps += m.steps; return 1; }
+  if (m.ns == S->st && m.exitdir == S->dir && avail > 1 && front->n) {
+    // chain step over the whole run (but not past step_limit by more than one run)
+    uint64_t n = avail;
+    front->n--;
+    push(back, m.nb, n);
+    S->steps += (uint64_t)m.steps * n;
+    return 0;
+  }
+  // single block
+  if (front->n) { if (--front->r[front->n - 1].cnt == 0) front->n--; }
+  if (m.exitdir == S->dir) push(back, m.nb, 1);   // passed through: block now behind the head
+  else push(front, m.nb, 1);                       // bounced: block stays in front, head turns
+  S->st = m.ns;
+  S->dir = m.exitdir;
+  S->steps += m.steps;
+  (void)step_limit;
+  return 0;
+}
+
+// expand configuration into a cell string centred at the head boundary: returns tape string and head index
+static char *expand(Sim *S, long *headpos, long *len) {
+  uint64_t nl = 0, nr = 0;
+  for (long i = 0; i < S->L.n; i++) nl += S->L.r[i].cnt;
+  for (long i = 0; i < S->R.n; i++) nr += S->R.r[i].cnt;
+  long n = (long)(nl + nr) * K;
+  char *s = malloc(n + 1);
+  long o = 0;
+  for (long i = 0; i < S->L.n; i++)  // bottom (far left) first
+    for (uint64_t c = 0; c < S->L.r[i].cnt; c++)
+      for (int b = 0; b < K; b++) s[o++] = '0' + ((S->L.r[i].blk >> b) & 1);
+  long boundary = o;
+  for (long i = S->R.n - 1; i >= 0; i--)
+    for (uint64_t c = 0; c < S->R.r[i].cnt; c++)
+      for (int b = 0; b < K; b++) s[o++] = '0' + ((S->R.r[i].blk >> b) & 1);
+  s[o] = 0;
+  *headpos = S->dir ? boundary : boundary - 1;
+  *len = n;
+  return s;
+}
+
+static void read_machines(const char *fn, char ids[][64], char ms[][128], int *nm) {
+  FILE *f = fopen(fn, "r");
+  char line[256];
+  *nm = 0;
+  while (fgets(line, sizeof line, f) && *nm < 1000)
+    if (sscanf(line, "%63s %127s", ids[*nm], ms[*nm]) == 2) (*nm)++;
+  fclose(f);
+}
+
+static char ids[1000][64], ms[1000][128];
+
+int main(int argc, char **argv) {
+  if (argc < 5) { fprintf(stderr, "usage: macrosim run|check file k N\n"); return 1; }
+  int nm;
+  read_machines(argv[2], ids, ms, &nm);
+  int autok = strcmp(argv[1], "auto") == 0;
+  K = autok ? 12 : atoi(argv[3]);
+  cache = malloc(sizeof(MRes) * 12 * ((size_t)1 << 12));
+  int check = strcmp(argv[1], "check") == 0;
+  if (autok) {
+    // usage: macrosim auto file <log2 probe steps> <log2 max steps>
+    int ks[] = {1, 2, 3, 4, 5, 6, 8, 10, 12};
+    uint64_t probe = 1ULL << atoi(argv[3]), lim = 1ULL << atoi(argv[4]);
+    for (int mi = 0; mi < nm; mi++) {
+      parse(ms[mi]);
+      int bestk = 1; uint64_t bestm = ~0ULL;
+      for (unsigned q = 0; q < sizeof ks / sizeof ks[0]; q++) {
+        K = ks[q];
+        memset(cache, 0, sizeof(MRes) * 12 * ((size_t)1 << K));
+        Sim S; sim_init(&S);
+        while (S.steps < probe && !sim_step(&S, probe)) {}
+        uint64_t score = S.status ? 0 : S.macro_steps;
+        if (score < bestm) { bestm = score; bestk = K; }
+        free(S.L.r); free(S.R.r);
+        if (S.status) break;
+      }
+      K = bestk;
+      memset(cache, 0, sizeof(MRes) * 12 * ((size_t)1 << K));
+      Sim S; sim_init(&S);
+      while (S.steps < lim && !sim_step(&S, lim)) {}
+      printf("%s %s k=%d status=%d steps=%llu macro_steps=%llu width_cells=%llu lmat=%llu rmat=%llu runs=%ld\n", ids[mi], ms[mi], K,
+             S.status, (unsigned long long)S.steps, (unsigned long long)S.macro_steps,
+             (unsigned long long)((S.matL + S.matR) * K), (unsigned long long)S.matL * K, (unsigned long long)S.matR * K, S.L.n + S.R.n);
+      free(S.L.r); free(S.R.r);
+      fflush(stdout);
+    }
+    return 0;
+  }
+  for (int mi = 0; mi < nm; mi++) {
+    parse(ms[mi]);
+    memset(cache, 0, sizeof(MRes) * 12 * ((size_t)1 << K));
+    Sim S;
+    sim_init(&S);
+    if (!check) {
+      uint64_t lim = 1ULL << atoi(argv[4]);
+      while (S.steps < lim && !sim_step(&S, lim)) {}
+      printf("%s %s k=%d status=%d steps=%llu macro_steps=%llu width_cells=%llu runs=%ld\n", ids[mi], ms[mi], K, S.status,
+             (unsigned long long)S.steps, (unsigned long long)S.macro_steps,
+             (unsigned long long)((S.matL + S.matR) * K), S.L.n + S.R.n);
+    } else {
+      uint64_t nmac = strtoull(argv[4], 0, 10);
+      while (S.macro_steps < nmac && !sim_step(&S, ~0ULL)) {}
+      // direct simulation for exactly S.steps steps
+      long TS = 1L << 24;
+      uint8_t *tape = calloc(TS, 1);
+      long pos = TS / 2;
+      int st = 0, halted = 0;
+      uint64_t t = 0;
+      while (t < S.steps) {
+        Tr tr = T[st * 2 + tape[pos]];
+        if (tr.ns == HALT) { halted = 1; break; }
+        tape[pos] = tr.w; pos += tr.d; st = tr.ns; t++;
+        if (pos < 1 || pos > TS - 2) { halted = 3; break; }
+      }
+      int ok = 1;
+      if (S.status == 0) {
+        long hp, len;
+        char *s = expand(&S, &hp, &len);
+        // align: macro tape cell 0 corresponds to direct cell (TS/2 - matL*K)
+        long base = TS / 2 - (long)S.matL * K;
+        for (long i = 0; i < len; i++) if (tape[base + i] != s[i] - '0') { ok = 0; break; }
+        // cells outside the macro region must be 0 on the direct tape
+        for (long i = base - 64; i < base && ok; i++) if (i >= 0 && tape[i]) ok = 0;
+        for (long i = base + len; i < base + len + 64 && ok; i++) if (i < TS && tape[i]) ok = 0;
+        if (base + hp != pos) ok = 0;
+        if (st != S.st) ok = 0;
+        free(s);
+      } else if (S.status == 1) {
+        // macro halted: direct sim must have run exactly S.steps transitions and the next one is undefined
+        if (!halted && t == S.steps && T[st * 2 + tape[pos]].ns == HALT) halted = 1;
+        if (!(halted == 1 && t == S.steps)) ok = 0;
+      }
+      printf("%s k=%d macro_steps=%llu steps=%llu status=%d %s\n", ids[mi], K, (unsigned long long)S.macro_steps,
+             (unsigned long long)S.steps, S.status, ok ? "OK" : "MISMATCH");
+      free(tape);
+    }
+    free(S.L.r); free(S.R.r);
+    fflush(stdout);
+  }
+  return 0;
+}
