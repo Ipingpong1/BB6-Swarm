@@ -93,7 +93,7 @@
     {
      "id": "54407",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "C",
@@ -159,7 +159,7 @@
     {
      "id": "166700",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "F",
@@ -533,7 +533,7 @@
     {
      "id": "95984",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "C",
@@ -611,7 +611,7 @@
     {
      "id": "5788",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "4",
      "start_state_in_reference": "B",
@@ -633,7 +633,7 @@
     {
      "id": "26895",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "4",
      "start_state_in_reference": "F",
@@ -4253,7 +4253,7 @@
     {
      "id": "39511",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "B",
@@ -4275,7 +4275,7 @@
     {
      "id": "42011",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "C",
@@ -4297,7 +4297,7 @@
     {
      "id": "97509",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "F",
@@ -5081,7 +5081,7 @@
     {
      "id": "118323",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "C",
@@ -6687,7 +6687,7 @@
     {
      "id": "154944",
      "family": "F2-exponential-counter",
-     "cluster": "C09",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "5",
      "start_state_in_reference": "E",
@@ -6845,7 +6845,7 @@
     {
      "id": "8754",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "B",
@@ -6987,7 +6987,7 @@
     {
      "id": "10681",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "C",
@@ -7227,7 +7227,7 @@
     {
      "id": "26463",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "F",
@@ -7625,7 +7625,7 @@
     {
      "id": "26350",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "4",
      "start_state_in_reference": "E",
@@ -7647,7 +7647,7 @@
     {
      "id": "132148",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "4",
      "start_state_in_reference": "C",
@@ -7805,7 +7805,7 @@
     {
      "id": "29825",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "D",
@@ -7827,7 +7827,7 @@
     {
      "id": "147837",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "B",
@@ -7985,7 +7985,7 @@
     {
      "id": "34042",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "E",
@@ -8045,7 +8045,7 @@
     {
      "id": "34590",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "E",
@@ -8405,7 +8405,7 @@
     {
      "id": "40254",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "C",
@@ -8427,7 +8427,7 @@
     {
      "id": "91338",
      "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "cluster": "C07",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "B",
@@ -9725,7 +9725,7 @@
     {
      "id": "79385",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "C",
@@ -9747,7 +9747,7 @@
     {
      "id": "99408",
      "family": "F2-exponential-counter",
-     "cluster": "C07",
+     "cluster": "C06",
      "dyn": "multiplicative",
      "ratio": "3",
      "start_state_in_reference": "D",

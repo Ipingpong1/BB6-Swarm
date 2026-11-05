@@ -216,25 +216,25 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
 
 ## multiplicative (98 machines)
 
-- `1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC` (id 279, C06) ratio **3**, delta [3, 3, -2, 0, 0, 0] on blocks of length [3, 4, 6, 4, 4, 4]; 
+- `1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC` (id 279, C07) ratio **3**, delta [3, 3, -2, 0, 0, 0] on blocks of length [3, 4, 6, 4, 4, 4]; 
     - shape `1^3 011^n 1011^n 111010^n 1110^n 0111^n 1011^n 1^1 0^1 1^1` (side -1, state C)
 - `1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB` (id 2090, C08) ratio **5**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -1, 3] on blocks of length [2, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 1, 2, 2]; 
     - shape `1100^2 0^2 1^1 0110^3 010^2 10^n 0^1 1^1 0^3 1^2 01^2 1^2 0^2 1^2 01^n 0^2 1^n 0^2 1^1 0^1 1^n 0^2 1^2 0^n 1^2 0^1 1001^2 10^n 0110^2 1001^2 10^n 0^1 1^n 0^2 1^` (side 1, state B)
 - `1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE---` (id 3006, C10) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^` (side 1, state E)
-- `1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 4905, C06) ratio **3**, delta [0, 0, -1, 1, 2] on blocks of length [2, 4, 4, 2, 2]; 
+- `1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 4905, C07) ratio **3**, delta [0, 0, -1, 1, 2] on blocks of length [2, 4, 4, 2, 2]; 
     - shape `0111^2 01^2 10^n 1110^n 1010110^2 10^3 1110^n 10^n 110^2 10^n 1^2` (side 1, state D)
 - `1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_---1RA` (id 5088, C14) ratio **4**, delta [4, 4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 6, 2]; 
     - shape `1^n 0^1 1^n 01^n 1^n 01^n 1^n 0^1 1^n 01^n 1^n 01^2 111101^3 0^1 1^n 01^n 1^n 011111^2 01011111^2 0^1 1^n 01^2 1^n 01^n 111101^2 01^2 111101^n 01^n 111101^2 01^` (side -1, state E)
-- `1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LD---_0RA0RD` (id 5788, C07) ratio **4**, delta [0, 12, 0, -2, -1, 0, 0, 0] on blocks of length [1, 4, 1, 4, 4, 4, 1, 4]; 
+- `1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LD---_0RA0RD` (id 5788, C06) ratio **4**, delta [0, 12, 0, -2, -1, 0, 0, 0] on blocks of length [1, 4, 1, 4, 4, 4, 1, 4]; 
     - shape `1^n 0111^n 1^n 0111^n 010^2 0010^n 0^2 1^2 0001^n 0^n 1000^n 0^1 1^1` (side 2, state F)
 - `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC` (id 8084, C16) ratio **2**, delta [4, -2, 0] on blocks of length [1, 2, 1]; 
     - shape `1^n 01^n 1^n` (side 2, state F)
-- `1RB0RE_1RC0RA_0LD0LB_0LA1LE_1LC1LF_0LA---` (id 8754, C07) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+- `1RB0RE_1RC0RA_0LD0LB_0LA1LE_1LC1LF_0LA---` (id 8754, C06) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `1^1 0^2 10^n 1^2 01^n 110^2 10^n 1^3 0^1 1^2 01^n 110^2 1010101^2 01^n 110^2 10^n 1^3 0^1 1^2 01^n 10^n 1^3 0^1 1^2 01^n 110^2 10^n 1^3 0^1 1^2 01^n 110^2 10^3 ` (side -1, state A)
 - `1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA---` (id 9146, C08) ratio **2**, delta [3, -2, 1, 0] on blocks of length [2, 2, 3, 2]; 
     - shape `10^n 1^2 01^n 0^2 101^n 01^n` (side -1, state A)
-- `1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---` (id 10681, C07) ratio **2**, delta [1, -2, 3] on blocks of length [3, 2, 2]; 
+- `1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD---` (id 10681, C06) ratio **2**, delta [1, -2, 3] on blocks of length [3, 2, 2]; 
     - shape `101^n 0^2 10^n 1^2 01^n` (side 1, state D)
 - `1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LE---` (id 12600, C15) ratio **4**, delta [1, 0, 0, -1, 3, 0, 0, 0, 0] on blocks of length [8, 1, 1, 8, 1, 1, 8, 1, 8]; 
     - shape `1010011^2 11010011^n 1^n 010011^2 1^n 01001111^n 1^2 01001^2 1^n 0^1 1^1 0^2 1^n 01001111^n 11010011^2 1^n 01001111^n 0100111^2 110^2 1^1` (side -1, state C)
@@ -252,25 +252,25 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)
 - `1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE` (id 21328, C02) ratio **3**, delta [6, -2] on blocks of length [1, 2]; COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant 
     - shape `1^1 0^n 1^3 01^n 1^1` (side -1, state C)
-- `1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD` (id 25239, C06) ratio **3**, delta [-2, 6] on blocks of length [1, 1]; 
+- `1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD` (id 25239, C07) ratio **3**, delta [-2, 6] on blocks of length [1, 1]; 
     - shape `1^n 0^1 1^n` (side -1, state E)
-- `1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD` (id 25899, C07) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 3, 1, 3, 1, 3, 3, 1, 3]; 
+- `1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD` (id 25899, C06) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 3, 1, 3, 1, 3, 3, 1, 3]; 
     - shape `1^3 011^n 101^n 1^n 011^n 1^n 011^n 01^2 101^n 1^n 011^n 101^2` (side -1, state F)
-- `1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD` (id 26350, C06) ratio **4**, delta [0, -2, 8] on blocks of length [1, 2, 1]; 
+- `1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD` (id 26350, C07) ratio **4**, delta [0, -2, 8] on blocks of length [1, 2, 1]; 
     - shape `1^n 01^n 1^n` (side 1, state C)
     - macro map (q=1, exact 0% over 17 macro steps, growth x1.6927): x2≡0 (mod 1): x2' = 1*x2 + 6145/3  [0/16 exact]
     - side counters: x2≡0: x1' = 5/8*x2 + 4/11*x1 + -902/5 [0/16]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.693 per macro step
-- `1RB0LD_1LC0RD_1LA0LC_1RE0LB_1RB1RF_0LD---` (id 26463, C06) ratio **2**, delta [2, -1, 0] on blocks of length [3, 3, 3]; 
+- `1RB0LD_1LC0RD_1LA0LC_1RE0LB_1RB1RF_0LD---` (id 26463, C07) ratio **2**, delta [2, -1, 0] on blocks of length [3, 3, 3]; 
     - shape `1^2 001^n 0^3 100^n 010^n 0^1 1^1` (side -1, state A)
-- `1RB1LD_1LC0RE_1LA0LD_0LB0LE_0RB0LF_1RE---` (id 26895, C07) ratio **4**, delta [0, 0, 0, 0, -1, -2, 0, 12] on blocks of length [4, 1, 4, 4, 4, 4, 1, 4]; 
+- `1RB1LD_1LC0RE_1LA0LD_0LB0LE_0RB0LF_1RE---` (id 26895, C06) ratio **4**, delta [0, 0, 0, 0, -1, -2, 0, 12] on blocks of length [4, 1, 4, 4, 4, 4, 1, 4]; 
     - shape `1^2 0001^n 0^n 1000^n 0010^n 0^2 1^2 0001^n 0^2 1011^n 1^n 0111^n 1^3` (side 2, state D)
 - `1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD` (id 28830, C08) ratio **2**, delta [2, -1] on blocks of length [2, 1]; 
     - shape `1^2 01^n 1^n` (side -1, state D)
     - macro map (q=1, exact 0% over 8 macro steps, growth x2.8079): x1≡0 (mod 1): x1' = 15/8*x1 + 3341/12  [0/7 exact]
     - side counters: x1≡0: x0' = 11/10*x1 + 11/12*x0 + -140 [0/7]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x2.808 per macro step
-- `1RB0RA_1LC0RA_0LD0LC_1RD1RE_1LF0LE_---0LB` (id 29825, C07) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, -2] on blocks of length [1, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2]; 
+- `1RB0RA_1LC0RA_0LD0LC_1RD1RE_1LF0LE_---0LB` (id 29825, C06) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, -2] on blocks of length [1, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2]; 
     - shape `1^n 0^1 1^2 01010^2 10^n 1^3 010^2 10^n 1^n 0^1 1^1 0^3 10^n 1110^2 1^1 0^2 10^n 01^n 0^2 1^3 010^2 10^n 1110^2 1^1 0^2 10^n 01^n 1^n 0^1 1^1 0^3 10^n 1^3 010^2` (side 1, state B)
 - `1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_---1LA` (id 30875, C05) ratio **4**, delta [-1, 4] on blocks of length [3, 1]; COLLATZ-LIKE (phase level): sweep ratio 4 (cells 4/3) but stage totals grow by a constant 
     - shape `110^n 1^1 0^2 1^n` (side -1, state F)
@@ -281,34 +281,34 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `10^n 01^n 0^3 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 1^1` (side 1, state A)
 - `1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE` (id 33818, C14) ratio **2**, delta [0, 0, -1, 1, 0, 0, 1] on blocks of length [5, 4, 4, 4, 1, 1, 4]; 
     - shape `01111^n 011^2 0011^n 0111^3 1^1 0110^2 11110110^2 1^3 0011^n 0^1 1^3 0011^n 0^1 1^n 0110^2 1^3 0011^2 0^1 1^n 0111011^2 1011^3 1^1 0^2 11011^2 1011^n 1^1 0^1 1^` (side 1, state D)
-- `1RB1LF_1LC0RD_---1LD_1RB1RE_1LA0LB_0LA0LE` (id 34042, C06) ratio **2**, delta [0, 0, 0, -1, 2] on blocks of length [2, 2, 3, 3, 2]; 
+- `1RB1LF_1LC0RD_---1LD_1RB1RE_1LA0LB_0LA0LE` (id 34042, C07) ratio **2**, delta [0, 0, 0, -1, 2] on blocks of length [2, 2, 3, 3, 2]; 
     - shape `10^n 010^3 0^1 1^2 01^n 001^n 010^n 0^1 1^2 01^n` (side 1, state D)
-- `1RB1RC_1LC0RC_0RA0LD_0LE---_0LF1LD_1LC1LE` (id 34590, C06) ratio **2**, delta [4, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+- `1RB1RC_1LC0RC_0RA0LD_0LE---_0LF1LD_1LC1LE` (id 34590, C07) ratio **2**, delta [4, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `01^n 0^2 10^n 0^1 1^2 01^n 0^2 10^n 01^n 0^2 10^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 0^1 1^2 01^n 0^2 10^n 0^2 10^n 0` (side -1, state E)
 - `1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RA---` (id 37988, C09) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 1^2 0^1 1^1` (side -1, state C)
     - macro map (q=4, exact 56% over 300 macro steps, growth x1.0): x2≡0 (mod 4): x2' = 1*x2 + -1/2  [0/76 exact]; x2≡1 (mod 4): x2' = 1*x2 + 65/12  [0/75 exact]; x2≡2 (mod 4): x2' = 1*x2 + -1/2  [0/74 exact]; x2≡3 (mod 4): x2' = 1*x2 + -1/2  [0/74 exact]
     - side counters: x2≡0: x0' = 0*x2 + 1*x0 + 6 [76/76]; x2≡0: x1' = 0*x2 + 1*x1 + -1 [76/76]; x2≡0: x3' = 1/2*x2 + 0*x3 + -7989 [76/76]; x2≡0: x5' = 0*x2 + 1*x5 + 0 [76/76]; x2≡0: x6' = 0*x2 + 1*x6 + 0 [76/76]; x2≡0: x7' = 0*x2 + 1*x7 + 0 [76/76]
     - reading: side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)
-- `1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD---` (id 39511, C07) ratio **2**, delta [1, 1, -1, 0, 0, 0, 0, 0, 0] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
+- `1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD---` (id 39511, C06) ratio **2**, delta [1, 1, -1, 0, 0, 0, 0, 0, 0] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
     - shape `01^3 10101^n 110^2 10110^n 1^1 0^1 1^3 00001^n 00010^n 00100^n 01000^n 10000^n 1000^2 01000^n 10000^n 1^1 0^3 1^1 0^1 1^3 00001^3 0^3 1^1 0^1 1^3 0^3 1^1 0^1 1^` (side -1, state F)
-- `1RB1RE_0LC0LF_0LA0LD_1LE1LC_1RA0LB_---0RE` (id 40254, C06) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+- `1RB1RE_0LC0LF_0LA0LD_1LE1LC_1RA0LB_---0RE` (id 40254, C07) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `1^2 01^n 0010^n 10^3 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n` (side -1, state C)
 - `1RB1RF_1LC0LB_1RE0LD_1LB0RF_0RA0RC_1RE---` (id 40600, C12) ratio **2**, delta [2, 0, 0, 0, 0, 0, 0, 0, -1, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `1^2 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 0^2 10^n 01^n` (side -1, state B)
 - `1RB1RA_0LC1RF_0LD1LD_1LE1LC_0RB0RA_---1RE` (id 41677, C17) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; 
     - shape `011^2 1011^n 10^2 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1 1^n 0^1` (side 1, state A)
-- `1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_---1RA` (id 41716, C07) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [3, 1, 3, 3, 1, 3, 1, 3, 3, 3, 1, 3, 3, 3, 3]; 
+- `1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_---1RA` (id 41716, C06) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [3, 1, 3, 3, 1, 3, 1, 3, 3, 3, 1, 3, 3, 3, 3]; 
     - shape `101^n 1^n 011^n 101^n 1^n 011^n 1^n 011^n 101^n 110^n 1^n 011^n 101^n 110^n 1^3 011^n 1^1` (side 1, state C)
-- `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---` (id 42011, C07) ratio **2**, delta [1, 1, -1, 0, 0, 0, 0, 0, 0] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
+- `1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC---` (id 42011, C06) ratio **2**, delta [1, 1, -1, 0, 0, 0, 0, 0, 0] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
     - shape `01^3 10101^n 110^2 10110^n 1^1 0^1 1^3 00001^n 00010^n 00100^n 01000^n 10000^n 1000^2 01000^n 10000^3 1000^2 01000^n 1^1 0^1 1^3 00001^3 0^3 1^1 0^1 1^3 0^3 1^1` (side -1, state F)
 - `1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE` (id 46435, C11) ratio **2**, delta [-1, 1, 0, 1] on blocks of length [5, 3, 1, 5]; 
     - shape `0111^2 1^2 011110^2 11110^n 100^n 1^n 00111^n 1^3` (side 1, state B)
 - `1RB1RE_1LC0RA_1LA0LD_1LB0LF_0RB0LE_0LA---` (id 48016, C10) ratio **2**, delta [0, -2, 4] on blocks of length [3, 3, 3]; 
     - shape `101^2 001^2 10^2 0^1 1^1 0^2 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 010^2 0^1 1^2 0` (side 1, state B)
-- `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC---` (id 54407, C06) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+- `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC---` (id 54407, C07) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0` (side -1, state C)
-- `1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---` (id 55861, C06) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
+- `1RB0LC_1LC0RE_1RF1LD_1LA0LB_1RD1RA_1LB---` (id 55861, C07) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
     - shape `1^3 01101^n 10110^3 11010110^n 1^3 0^1 1^n 011^2 01011^2 10110110^2 10110^2 110^n 1^2` (side -1, state A)
 - `1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA` (id 55875, C01) ratio **3**, delta [-1, 3] on blocks of length [4, 2]; COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
     - shape `0111^n 01^n 1^1` (side 1, state D)
@@ -326,7 +326,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1^2 01^n 11010101^2 1^n 01^2 1101^2 01^2 1^2 01^n 1^n 01^2 1^n` (side 1, state B)
 - `1RB0LC_1LA0RE_0LD0LB_1RA1LD_0RC1RF_0RA---` (id 67956, C15) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
     - shape `101^2 01^2 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^2 110^n 011^2 01^3 101^n 1^1 0^2 110^2 10^` (side 1, state B)
-- `1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_---0LD` (id 69875, C06) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
+- `1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_---0LD` (id 69875, C07) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
     - shape `0^n 100^3 010^n 001^n 0^3 100^n 001^n 0^3 100^n 010^n 001^n 0^3 100^n 010^3 001^n 0^3 100^n 010^n 1^1` (side 1, state D)
 - `1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB` (id 71252, C13) ratio **3**, delta [2, 4, -2] on blocks of length [1, 1, 3]; 
     - shape `1^n 0^1 1^n 011^n` (side 2, state A)
@@ -334,7 +334,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1001100^n 10011^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10` (side 1, state E)
 - `1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RC---` (id 75404, C17) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^1 1^2 0^2 10^2 0^` (side 1, state C)
-- `1RB0LF_0RC1RD_0LD0RA_1RC0RE_1RF---_1LA0LB` (id 79385, C07) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [4, 2, 2, 2, 2, 2, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 2, 4, 2, 4, 2]; 
+- `1RB0LF_0RC1RD_0LD0RA_1RC0RE_1RF---_1LA0LB` (id 79385, C06) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 3] on blocks of length [4, 2, 2, 2, 2, 2, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 2, 4, 2, 4, 2]; 
     - shape `1110^n 10^n 1^2 0^1 1^1 0^2 1110^3 110^2 1^3 01^n 101^2 01^n 10111^2 01^n 10111^2 01^n 10111^2 01^n 10^2 0111^n 011^3 1011^n 10^n 1^2 0^1 1^1 0^2 1110^n 110^2 1` (side 1, state F)
 - `1RB0RE_1LC1LF_1RA0LD_1LB1LA_1RB1RC_---0LA` (id 80070, C10) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]; 
     - shape `10^2 110^n 011^n 0^2 110^n 1^3 011^n 101^n 110^n 1^3 011^n 0^2 110^n 1^3 011^n 0^2 110^n 1^3 011^n 0^2 110^n 1^3 011^n 0^2 110^n 011^n 1011^2 011^n 101^n 1^1 0^` (side -1, state A)
@@ -351,7 +351,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.511 per macro step; macro-level growth ≈ 3/2 per macro step (non-integer) => Collatz-like at the macro level
 - `1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD` (id 89641, C08) ratio **5**, delta [10, 0, -2, 0, 0, 0, 0, 0, 0] on blocks of length [1, 1, 2, 1, 2, 1, 1, 2, 1]; 
     - shape `1^1 0^1 1^n 01^2 1^n 01^n 1^n 01^n 1111101^2 01^3 1^n 0^1 1^n 01^n 1^n 0^1 1^1` (side -1, state B)
-- `1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_---0RA` (id 91338, C06) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+- `1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_---0RA` (id 91338, C07) ratio **3**, delta [3, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `1^2 01^n 0010^n 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n` (side -1, state D)
 - `1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF` (id 92948, C02) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; COLLATZ-LIKE (phase level): sweep ratio 3 (cells 3/2) but stage totals grow by a constant 
     - shape `1^2 01^n 1^2 0^n 1^1` (side 1, state C)
@@ -359,13 +359,13 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: dominant counter grows x2.295 per macro step
 - `1RB0RD_1LC0RA_1LA0LB_1RE0LC_1RA1RF_0RB---` (id 93459, C17) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 4] on blocks of length [7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `1001100^n 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^3 0^1 1^2 0` (side 1, state B)
-- `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LC---` (id 95984, C06) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+- `1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LC---` (id 95984, C07) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 1` (side -1, state C)
 - `1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_0RA0LA` (id 97059, C13) ratio **2**, delta [-2, 1, 3] on blocks of length [2, 1, 1]; 
     - shape `10^n 0^2 1^n 0^1 1^n` (side 2, state A)
-- `1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA---` (id 97509, C07) ratio **2**, delta [0, 0, 0, 0, 0, 0, -1, 1, 1] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
+- `1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA---` (id 97509, C06) ratio **2**, delta [0, 0, 0, 0, 0, 0, -1, 1, 1] on blocks of length [5, 5, 5, 5, 5, 5, 5, 5, 5]; 
     - shape `11010001^2 00001^3 1^2 0100^2 00100^3 01000^n 10000^n 1000^2 01000^n 10000^n 1000^2 01000^n 10000^n 1000^2 01000^n 0^1 1^3 01011^n 0^1 1^3 01011^n 0^1 1^2` (side 1, state B)
-- `1RB---_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC` (id 99408, C07) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 1] on blocks of length [4, 2, 2, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 2]; 
+- `1RB---_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC` (id 99408, C06) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 1] on blocks of length [4, 2, 2, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 4, 2, 4, 2, 4, 2, 4, 2, 4, 2, 2]; 
     - shape `1110^n 10^n 11011^2 10^n 1^2 0^1 1^1 0^2 1^3 01^n 10^2 0111^n 011^3 1011^n 10^n 1^2 0^1 1^1 0^2 1110^n 110^2 1110^n 10^n 1^2 0^1 1^1 0^2 1110^n 110^2 1110^n 10^` (side 1, state B)
 - `1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD` (id 101957, C13) ratio **2**, delta [-1, 2] on blocks of length [1, 1]; 
     - shape `1^n 0^1 1^n` (side -1, state A)
@@ -382,7 +382,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=1, exact 0% over 34 macro steps, growth x1.0613): x1≡0 (mod 1): x1' = 1*x1 + 2215/9  [0/33 exact]
     - side counters: x1≡0: x0' = 0*x1 + 2/7*x0 + 939/8 [0/33]
     - reading: side-counter random walk (Antihydra-like)
-- `1RB0RF_1LC0RA_0LD0LB_1RD1LE_0RC0RA_1RA---` (id 118323, C07) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 6] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+- `1RB0RF_1LC0RA_0LD0LB_1RD1LE_0RC0RA_1RA---` (id 118323, C06) ratio **3**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 6] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^3 10^n 01^n 1^1 0^2 10^n 1^2 01^n 1^1` (side 1, state B)
 - `1RB0RF_1LC---_1RD0LC_0RE0RD_1LF1LC_1LE1RA` (id 119593, C01) ratio **3**, delta [-2, 6] on blocks of length [2, 1]; COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈7/3 per step
     - shape `1^2 01^n 1^2 0^n 1^1` (side 1, state D)
@@ -399,7 +399,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1^3 011^n 0^2 110^n 10^2 110^2 011^n 101^n 110^n 10^2 110^2 011^n 01^3 1^1 0110^2 110^n 10^2 110^2 011^n 01^3 1^1 0110^2 110^n 10^2 110^2 011^n 01^3 1^1 0110^2 ` (side -1, state A)
 - `1RB0LF_1RC0RB_1LD0RA_0LE0LC_1LB1LF_1LD---` (id 131976, C12) ratio **2**, delta [0, -1, 0, 0, 0, 0, 0, 0, 0, 2] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `10^n 01^n 0^3 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 0^2 10^n 01^n 1^1` (side 1, state B)
-- `1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB` (id 132148, C06) ratio **4**, delta [8, -2] on blocks of length [1, 2]; 
+- `1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB` (id 132148, C07) ratio **4**, delta [8, -2] on blocks of length [1, 2]; 
     - shape `1^n 01^n 1^3` (side -1, state E)
     - macro map (q=1, exact 0% over 13 macro steps, growth x1.9812): x0≡0 (mod 1): x0' = 1*x0 + 9279/8  [0/12 exact]
     - side counters: x0≡0: x1' = 7/11*x0 + 0*x1 + 1049/11 [0/12]
@@ -415,9 +415,9 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - reading: side-counter strictly decreasing every macro step (probviously halting? / boundary behaviour decides)
 - `1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB` (id 140963, C10) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2] on blocks of length [7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3, 3, 3, 3]; 
     - shape `0101111^n 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 011^2 01^2 1^3 ` (side 1, state B)
-- `1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA` (id 147335, C06) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
+- `1RB1RC_1LC0LF_1RF0LD_0RE1LB_1RC---_1LD0RA` (id 147335, C07) ratio **4**, delta [2, -1, 2, 0] on blocks of length [5, 8, 1, 3]; 
     - shape `1^3 01101^n 10110^3 11010110^n 1^3 0^1 1^n 011^2 01011^2 10110110^2 10110^2 110^n 1^2` (side -1, state C)
-- `1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF` (id 147837, C07) ratio **3**, delta [-2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 1]; 
+- `1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF` (id 147837, C06) ratio **3**, delta [-2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 1]; 
     - shape `1^2 010^3 10^n 01^2 1^2 01^n 0^2 1^1 0^1 1^3 01^n 0^3 1^1 0^1 1^n 01^n 0^2 10^n 01^2 1101^2 01^n 0^2 1^1 0^1 1^3 0^2 10^n 01^n 0^2 1011^2 10^n 0^2 1^1 0^1 1^n 0` (side -1, state A)
 - `1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF0LE_1RA---` (id 150065, C14) ratio **6**, delta [0, 0, -1, 1, 0, 0, 5] on blocks of length [2, 1, 2, 2, 1, 1, 1]; 
     - shape `1^2 01^n 1^n 01^n 1^2 01^n 1^n 0^1 1^n 01011111^2 1^n` (side 1, state B)
@@ -427,7 +427,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - shape `1^2 0^2 1^3 011^2 0^2 11101101^2 101^2 100^n 11101101^2 101^n 100^n 1^3 011^n 001^2 011^n 001^2 011^n` (side 1, state B)
 - `1RB1RE_0LC1RF_---1LD_1LE0LD_1LA1LB_1RF0RA` (id 154700, C15) ratio **2**, delta [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -2, 2] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `10^n 1^2 01^n 1^2 01^n 10^n 1^3 01^n 10^n 1^3 01^n 10^n 1^3 01^2 10^3 1^3 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n 1^2 01^n ` (side 1, state E)
-- `1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_---1LC` (id 154944, C09) ratio **5**, delta [3, -1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2]; 
+- `1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_---1LC` (id 154944, C06) ratio **5**, delta [3, -1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2]; 
     - shape `10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^n 0^2 10^n 1^2 0^2 1^n 010^2 10^2 0^2 10^3 1^2 0^2 1^n 0^2 10^2 110000^2 10^n 1^2 0^2 1^n 0^2` (side -1, state C)
 - `1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE` (id 155226, C01) ratio **3**, delta [0, -2, 6] on blocks of length [1, 2, 1]; COLLATZ-LIKE (macro level): sweep rule 3 but macro configurations grow by ≈3/2 per step
     - shape `1^n 0^2 10^n 1^n` (side 1, state A)
@@ -447,7 +447,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=2, exact 57% over 22 macro steps, growth x1.5005): x0≡1 (mod 2): x0' = 13/10*x0 + -3279/11  [0/9 exact]
     - side counters: x0≡0: x1' = 0*x0 + 0*x1 + 6 [12/12]; x0≡1: x1' = 3/7*x0 + 13/10*x1 + 1483/4 [0/9]; x0≡0: x0' = 3/2*x0 + 1/2*x1 + -1 [12/12, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.500 per macro step; macro-level growth ≈ 3/2 per macro step (non-integer) => Collatz-like at the macro level
-- `1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB` (id 166700, C07) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
+- `1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB` (id 166700, C06) ratio **2**, delta [4, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7]; 
     - shape `1^2 01^n 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 1^2 01^n 0^2 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0^1 1^2 0^2 10^n 0` (side -1, state D)
 - `1RB---_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF` (id 168752, C10) ratio **4**, delta [0, 0, 0, 0, 3, 0, -1, 0, 1] on blocks of length [1, 8, 1, 1, 1, 1, 8, 1, 8]; 
     - shape `101^2 1^n 0010111^2 10010111^n 11110010^2 1^1 0^1 1^n 00101111^3 1^n 0^2 1^1 0^1 1^n 00101^2 1^n 00101111^n 1^3 0^2 1^1 0^1 1^n 00101111^n 0^2 1^1 0^1 1^3 0^2 1` (side 1, state C)
@@ -492,7 +492,7 @@ Reading guide: non-integer ratio p/q => macro step needs a case split mod q => C
     - macro map (q=4, exact 50% over 11 macro steps, growth x1.5926): 
     - side counters: x1≡1: x0' = 0*x1 + 0*x0 + 4 [5/5]; x1≡1: x1' = 3*x0 + 3/2*x1 + -9/2 [5/5, full affine]
     - reading: side-counter random walk (Antihydra-like); dominant counter grows x1.593 per macro step
-- `1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA1RF_---1RD` (id 136824, C06) ratio **1/3**, delta [1, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [6, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
+- `1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA1RF_---1RD` (id 136824, C07) ratio **1/3**, delta [1, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0] on blocks of length [6, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]; 
     - shape `101011^n 0^1 1^n 01^n 1^2 01^n 1^2 01^3 1^2 01^2 1101^2 01^n 110101^2 01^n 11010101^2 01^n 1101^2 01^n 1^2 01^3 110101^3 01^2 1101^2 01^n 1^2 01^n 1^2 01^n 1101` (side 2, state F)
 - `1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RB---` (id 162473, C02) ratio **1/2**, delta [-4, 2] on blocks of length [1, 3]; COLLATZ-LIKE (phase level): sweep ratio 1/2 (cells 3/2) but stage totals grow by a constan
     - shape `1^2 0^1 1^n 011^n 0^1 1^1` (side 1, state A)

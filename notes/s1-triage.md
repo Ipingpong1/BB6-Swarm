@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 13:20)
+## TL;DR for other sessions (updated 13:40)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 207, irregular sweeper 33 (12:50: 26 genuine unary lists moved F8 -> F7).
@@ -27,8 +27,10 @@
 - **F2 caveat (10:10):** the integer sweep ratio is not enough. Phase-level check (shape-change traces to
   2^32) of all 113 former F2 machines: 14 are Collatz-like at the phase level (stage totals x3/2 or x4/3,
   stable to < 0.3%; e.g. 65944: 3140 -> 4715 -> 7076 -> ... -> 80720) and moved to F1 (cluster
-  `phase-x3/2`); 24 phase-clean (real counters, e.g. 15252 x0' = 2 x0 + 14), 37 phase-irregular
-  (unverified, e.g. 25239, 279), 38 too few stages to tell.
+  `phase-x3/2`); 37 phase-irregular (unverified, e.g. 25239, 279). **Corrected 13:35:** only 8 F2
+  machines are phase-clean (an integer x2/x4 rule on a coordinate: 15252 x0' = 2 x0 + 14, 16113, 16609,
+  37988, 49956, 59536, 107208, 139315); the earlier "24 phase-clean" included 16 additive labels that
+  were the net gain of one running countdown, not stage growth (see the 13:22-13:35 log entry).
 - **Phase level for all 608 (13:20):** confirms 11 of the 64 original F1 labels (incl. Antihydra and
   24009, but NOT 166535: one of three known Cryptids reads "irregular"). (A claimed contradiction for
   149506 was an artefact, corrected 13:30: its "additive(+8)" was one countdown's net gain per step.)
@@ -36,7 +38,7 @@
 - **Label noise (12:45):** same-table siblings in the same late regime disagree on family in 38 of 266
   pairs (~14%); 50 machines have several sweep steps with different ratios (tag `multi-rule-sweeps`). See
   clusters.md "Label reliability checks" before trusting a single family label.
-- Good proof targets: F2 `phase-clean` (integer-ratio transfer => exponential counters), F3 `doubling-records`
+- Good proof targets: F2 `phase-clean` (the 8 above; integer-ratio transfer => exponential counters), F3 `doubling-records`
   (clean exponential counters), F6 (bouncer-like). Certificates could be rule sets for sligocki's
   validator (see "Certificate route" below).
 - No machine halted in any run: all 608 to 2^36 = 6.9e10 steps (validated macro simulator, run twice
@@ -453,6 +455,16 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   configs were steps of one rule run. Fix: if some coordinate strictly decreases at every step over the
   last 8 configs (a countdown is running), the label becomes `countdown-run(+c)` -> phase-unknown, and
   plateau-level labelling is used when there are enough plateaus.
-- Recomputing all 608 phase labels; earlier "phase-clean (additive)" results, including the F2 sub-cluster
-  `phase-clean` and the F3 additive ones, are re-checked by this run.
+- Recomputed all 608 phase labels. The countdown fix moved 23 phase-clean labels to phase-unknown (15 of
+  them F2). A second look at the rest found more weak "additive" labels: 5-6 configurations only, and a
+  tolerance of +-(5% + 2) that accepts differences 2..6 as "+4". Tightened: an additive label on raw totals
+  needs a full 8-config window; tolerance max(5%, 1); countdown also = a coordinate that never increases
+  and ends lower. 14 more labels changed (12 -> unknown, 2 -> irregular).
+- Net: 37 of the original 52 phase-clean labels did not hold up; 15 remain. 8 are F2 with an integer x2/x4
+  coordinate rule (15252, 16113, 16609, 37988, 49956, 59536, 107208, 139315), 50372 (F6) doubles its stage
+  totals, 3 are steady additive F7 machines (69753, 95765, 133909), and 2 (F5 68184, 124651) have clean
+  totals but a /3 coordinate rule with residue-dependent offsets (Collatz-flavoured, flagged in clusters.md).
+  The 26 phase-collatz labels are unchanged. No family moves; F2 sub-cluster `phase-clean` shrank 24 -> 8.
+- Lesson: every "clean" phase claim had passed my own spot checks (15252) but not a check on a case
+  where it mattered. The 149506 counter-example came from reading the macro configs, not the summary label.
 
