@@ -245,3 +245,9 @@ bbchallenge tooling has to be checked by the human against the live status and r
   `check_asc.py` rejected **90/90**; the simulation guard caught 26/30, 30/30, 21/30 (it only sees
   violations within 2000 steps); **0 cases** of a corrupted certificate accepted by `check_asc.py` but
   shown wrong by simulation.
+- **Big-budget rerun, first results** (`results_s6_raw/asc_bigbudget.jsonl`): with the node cap lifted
+  to 20000 and 300 s per block size, the "resource-limited" machines mostly end at 7,900–20,000 nodes
+  while only ~80–100 shapes were ever observed — the abstract exploration *diverges*: the learned
+  invariants admit unboundedly many never-observed shapes. So "resource limits only" mostly means
+  "the template invariants do not confine the tape structure to the observed shapes", not "almost
+  proven". (127123, 95029-type: halting branch feasible even with the big budget.)
