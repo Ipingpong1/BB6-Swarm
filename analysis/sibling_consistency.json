@@ -4961,7 +4961,7 @@
     {
      "id": "126068",
      "family": "F1-cryptid-like",
-     "cluster": "C05",
+     "cluster": "C04",
      "dyn": "collatz-like",
      "ratio": "2/3",
      "start_state_in_reference": "C",
@@ -4983,7 +4983,7 @@
     {
      "id": "157718",
      "family": "F1-cryptid-like",
-     "cluster": "C05",
+     "cluster": "C04",
      "dyn": "collatz-like",
      "ratio": "2/3",
      "start_state_in_reference": "D",
@@ -7984,8 +7984,8 @@
    "members": [
     {
      "id": "34042",
-     "family": "F2-exponential-counter",
-     "cluster": "C06",
+     "family": "F1-cryptid-like",
+     "cluster": "C05",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "E",
@@ -8006,8 +8006,8 @@
     },
     {
      "id": "132224",
-     "family": "F2-exponential-counter",
-     "cluster": "C08",
+     "family": "F1-cryptid-like",
+     "cluster": "C05",
      "dyn": "multiplicative",
      "ratio": "2",
      "start_state_in_reference": "D",

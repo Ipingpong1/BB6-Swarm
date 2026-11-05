@@ -559,3 +559,16 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   non-integer stage ratio; 70977 (F6 bouncer-like) has a clean x2 stage ratio on a growing 0-run (1.999 x5)
   -> more exponential counter than bouncer; 17454 (F1) shows 8/3 per stage but only 5 stages.
   Mistake caught: my progress counter globbed `res*.jsonl` and also counted my own re-scan file.
+
+### 18:25–18:30 — first new candidates from the stage scan: T083 (132224, 34042) x4/3 -> F1
+- 132224 (F2 C08, direct trace 'few-stages(1)'): stage scan collatz-ratio-4/3 on its 101010101010 run. k=12 is
+  natural (16 runs at 2^32 vs 6545 at k=2: it mixes 2- and 3-cell blocks). Compact events to 2^46 (19 s):
+  29 stages, x = 218 ... 778348, last 8 ratios 1.3333-1.3335. Sweep rule 3 cells -> 4 cells (001^n -> 10^2n),
+  so the stage ratio is that rule's cell ratio over the whole counter and the x mod 3 rounding must matter.
+  phase_configs on the same events reads irregular (key fragmentation) -> the shape-key-free scan is what
+  found it. Its matched same-table sibling 34042 (T083, L1 0.0019; direct trace irregular with an early 2.24
+  then 1.3365, 1.335, 1.337) gives the same: 29 stages, ratios 1.3333-1.3336 to 2^46.
+- Merged both into phase_level.jsonl (`source`, `stage_map` = analysis/stage_maps/<id>_k12_scan.json); both
+  have a multiplicative sweep rule -> family_of moves them F2 -> F1 (C05). F1 81, F2 96.
+- Also from the scan (all already F1): 20053, 22465, 48709, 55074 read phase-irregular in the direct trace
+  but have clean x3/2 over their last 8 stages to 2^36 -> extra support for those F1 labels.

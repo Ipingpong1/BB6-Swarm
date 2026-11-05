@@ -287,17 +287,17 @@
   },
   "C04": {
    "key": "F1-cryptid-like|*|*|*",
-   "size": 6,
-   "flag": "CRYPTID-LIKE cluster (6 members): 6 Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d71."
+   "size": 8,
+   "flag": "CRYPTID-LIKE cluster (8 members): 8 Collatz-like at sweep level; resemblance by macro-step side counters: antihydra-like \u00d71."
   },
   "C05": {
-   "key": "F1-cryptid-like|SQRT|*|*",
+   "key": "F1-cryptid-like|SQRT|1side|phase-x4/3",
    "size": 5,
-   "flag": "CRYPTID-LIKE cluster (5 members): 2 Collatz-like at sweep level; 3 at phase level (stage totals x4/3); resemblance by macro-step side counters: antihydra-like \u00d71."
+   "flag": "CRYPTID-LIKE cluster (5 members): 5 at phase level (stage totals x4/3); resemblance by macro-step side counters: antihydra-like \u00d71."
   },
   "C06": {
    "key": "F2-exponential-counter|SQRT|1side|phase-irregular",
-   "size": 19,
+   "size": 18,
    "flag": null
   },
   "C07": {
@@ -307,7 +307,7 @@
   },
   "C08": {
    "key": "F2-exponential-counter|SQRT|1side|few-counters",
-   "size": 9,
+   "size": 8,
    "flag": null
   },
   "C09": {
@@ -70898,7 +70898,7 @@
    ],
    "id": "176107",
    "cluster": "C05",
-   "cluster_key": "F1-cryptid-like|SQRT|*|*",
+   "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x4/3",
    "family": "F1-cryptid-like",
    "family_before_phase_check": "F2-exponential-counter",
    "same_table_group": null,
@@ -90438,14 +90438,14 @@
     "few-counters",
     "multiplicative",
     "same-table-as(132224; T083)",
-    "phase-irregular(plateaus:irregular(ratios 1.33..2.24), additive-rules)",
+    "phase-collatz(stage-scan:collatz-ratio-4/3)",
     "counter-like"
    ],
    "id": "34042",
-   "cluster": "C06",
-   "cluster_key": "F2-exponential-counter|SQRT|1side|phase-irregular",
-   "family": "F2-exponential-counter",
-   "family_before_phase_check": null,
+   "cluster": "C05",
+   "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x4/3",
+   "family": "F1-cryptid-like",
+   "family_before_phase_check": "F2-exponential-counter",
    "same_table_group": {
     "group": "T083",
     "start_state_in_reference": "E",
@@ -90454,20 +90454,20 @@
      "132224"
     ]
    },
-   "cryptid_flag": null,
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 2 (cells 4/3) but stage totals grow by a constant \u22484/3 per stage (stage-scan:collatz-ratio-4/3)",
    "label_checks": {
     "multi_rule_sweep_ratios": null,
     "matched_same_table_siblings": [
      {
       "id": "132224",
       "group": "T083",
-      "family": "F2-exponential-counter",
+      "family": "F1-cryptid-like",
       "dyn": "multiplicative",
       "ratio": "2",
       "late_l1": 0.0019
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter",
+    "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": null
    },
    "features": {
@@ -90692,23 +90692,39 @@
      "alpha_late": 0.533
     },
     "phase_level": {
-     "phase_class": "phase-irregular",
-     "phase_ratio": null,
-     "stage_label": "plateaus:irregular(ratios 1.33..2.24)",
-     "stage_spread": 0.68,
-     "rule_label": "additive-rules",
+     "phase_class": "phase-collatz",
+     "phase_ratio": "4/3",
+     "stage_label": "stage-scan:collatz-ratio-4/3",
+     "stage_spread": 0.0001,
+     "rule_label": null,
      "plateau_ratios": [
-      2.2442,
-      1.3365,
-      1.335,
-      1.3371
+      1.3327,
+      1.3268,
+      1.3244,
+      1.3863,
+      1.3354,
+      1.3338,
+      1.3334,
+      1.3331,
+      1.3346,
+      1.3333,
+      1.3336,
+      1.3333,
+      1.3333,
+      1.3335,
+      1.3334,
+      1.3333,
+      1.3334,
+      1.3333,
+      1.3333,
+      1.3333
      ],
      "main_key": {
-      "type": "coarse",
-      "side": 1,
+      "type": "largest-run",
+      "side": null,
       "state": "*",
-      "shape": "01^n 01^n 001^n 01^n 001^n 01^n 001^n",
-      "n": 50
+      "shape": "010101010101^n",
+      "n": 29
      }
     },
     "late_stats": {
@@ -119475,7 +119491,7 @@
    ],
    "id": "107543",
    "cluster": "C05",
-   "cluster_key": "F1-cryptid-like|SQRT|*|*",
+   "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x4/3",
    "family": "F1-cryptid-like",
    "family_before_phase_check": "F2-exponential-counter",
    "same_table_group": null,
@@ -127496,14 +127512,14 @@
     "few-counters",
     "multiplicative",
     "same-table-as(34042; T083)",
-    "phase-unknown(few-stages(1), additive-rules)",
+    "phase-collatz(stage-scan:collatz-ratio-4/3)",
     "counter-like"
    ],
    "id": "132224",
-   "cluster": "C08",
-   "cluster_key": "F2-exponential-counter|SQRT|1side|few-counters",
-   "family": "F2-exponential-counter",
-   "family_before_phase_check": null,
+   "cluster": "C05",
+   "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x4/3",
+   "family": "F1-cryptid-like",
+   "family_before_phase_check": "F2-exponential-counter",
    "same_table_group": {
     "group": "T083",
     "start_state_in_reference": "D",
@@ -127512,20 +127528,20 @@
      "34042"
     ]
    },
-   "cryptid_flag": null,
+   "cryptid_flag": "COLLATZ-LIKE (phase level): sweep ratio 2 (cells 4/3) but stage totals grow by a constant \u22484/3 per stage (stage-scan:collatz-ratio-4/3)",
    "label_checks": {
     "multi_rule_sweep_ratios": null,
     "matched_same_table_siblings": [
      {
       "id": "34042",
       "group": "T083",
-      "family": "F2-exponential-counter",
+      "family": "F1-cryptid-like",
       "dyn": "multiplicative",
       "ratio": "2",
       "late_l1": 0.0019
      }
     ],
-    "sibling_majority_family": "F2-exponential-counter",
+    "sibling_majority_family": "F1-cryptid-like",
     "stage_scan": null
    },
    "features": {
@@ -127748,18 +127764,39 @@
      "alpha_late": 0.492
     },
     "phase_level": {
-     "phase_class": "phase-unknown",
-     "phase_ratio": null,
-     "stage_label": "few-stages(1)",
-     "stage_spread": null,
-     "rule_label": "additive-rules",
-     "plateau_ratios": [],
+     "phase_class": "phase-collatz",
+     "phase_ratio": "4/3",
+     "stage_label": "stage-scan:collatz-ratio-4/3",
+     "stage_spread": 0.0001,
+     "rule_label": null,
+     "plateau_ratios": [
+      1.335,
+      1.3535,
+      1.349,
+      1.3353,
+      1.3335,
+      1.3345,
+      1.3331,
+      1.336,
+      1.3336,
+      1.3336,
+      1.3334,
+      1.3335,
+      1.3335,
+      1.3333,
+      1.3333,
+      1.3335,
+      1.3334,
+      1.3333,
+      1.3333,
+      1.3333
+     ],
      "main_key": {
-      "type": "exact",
-      "side": -1,
-      "state": "C",
-      "shape": "1^2 0^2 10^3 010^2 10^n 1^2 001^n 01^n 100^n 10^n 010^n 10^n 010^n 10^2 1^1",
-      "n": 97
+      "type": "largest-run",
+      "side": null,
+      "state": "*",
+      "shape": "101010101010^n",
+      "n": 29
      }
     },
     "late_stats": {
@@ -158716,7 +158753,7 @@
    ],
    "id": "30875",
    "cluster": "C05",
-   "cluster_key": "F1-cryptid-like|SQRT|*|*",
+   "cluster_key": "F1-cryptid-like|SQRT|1side|phase-x4/3",
    "family": "F1-cryptid-like",
    "family_before_phase_check": "F2-exponential-counter",
    "same_table_group": null,
@@ -211539,8 +211576,8 @@
     "family-differs-from-matched-sibling(56722:F8)"
    ],
    "id": "157718",
-   "cluster": "C05",
-   "cluster_key": "F1-cryptid-like|SQRT|*|*",
+   "cluster": "C04",
+   "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
    "family_before_phase_check": null,
    "same_table_group": {
@@ -271994,8 +272031,8 @@
     "family-differs-from-matched-sibling(56722:F8)"
    ],
    "id": "126068",
-   "cluster": "C05",
-   "cluster_key": "F1-cryptid-like|SQRT|*|*",
+   "cluster": "C04",
+   "cluster_key": "F1-cryptid-like|*|*|*",
    "family": "F1-cryptid-like",
    "family_before_phase_check": null,
    "same_table_group": {
