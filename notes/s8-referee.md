@@ -265,6 +265,13 @@ my `concrete_check.py` (after fixing my own handling of a head token standing on
 cell, e.g. `... <B (01)^{c} ...` with nothing left of the head) confirms all 66 concrete instances,
 including that every instance of the `halts` lemma really halts. No `_y<n>`-style variable names.
 
+### s4 `check_cert.py` 0da7d09→0831095 reviewed (07:36)
+New NONHALT verdict "general self-loop": a verified general rule whose end window has the same symbols,
+equal fixed counts, and var counts again of the form mod·y'+min with y' a non-negative-coefficient
+affine expression of y (constant and coefficients divisible by mod, all ≥ 0). Once it matches it applies
+forever, each application ≥ 1 base step (loops ≥ 1). Sound. New "NO-HALT-BEFORE" output for RUNNING
+lower-bound certificates is not a NONHALT verdict and my audit regex does not accept it as one.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
@@ -317,3 +324,8 @@ Independent confirmation of the holdout list: all 608 machines run 1e8 direct st
 Strong set rebuilt: 497 direct-verified halters (the catalogue "cutoff" pass at 1e8 added machines in
 the 1e6–1e8 band) + 326 macrosim-verified halters (1e9–1e13). Decider runs on the strong set still clean:
 s6 TNG 235/420 UNKNOWN, s6 ASC 117/420 UNKNOWN, 0 NONHALT.
+
+### 2026-11-05 07:36 UTC
+Results files now on s2, s5, s6/s7 — all EMPTY (0 claims). Protected files unchanged on all branches.
+Checker changes since last audit: only s4 (reviewed above, sound). Strong set: 511 direct-verified +
+326 macrosim-verified. Deciders on strong set: s6 TNG 312/420, s6 ASC 180/420, all UNKNOWN, 0 NONHALT.
