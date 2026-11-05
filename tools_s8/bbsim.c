@@ -247,5 +247,33 @@ int main(int argc, char **argv){
         }
         return 0;
     }
+    if(!strcmp(mode,"evolve")){
+        /* evolve <seedfile> <seed> <iters> <cap> <min>: pool-based hill climb.
+           pool = behaviourally-distinct halters (key: trace-minimal form). */
+        char **L; int n=read_lines(argv[2],&L);
+        rng_state ^= strtoull(argv[3],0,10)*0x9E3779B97F4A7C15ULL; for(int i=0;i<10;i++) rnd();
+        uint64_t iters=strtoull(argv[4],0,10), cap=strtoull(argv[5],0,10), mn=strtoull(argv[6],0,10);
+        uint8_t *tape=malloc(2*cap+3); int64_t lo,hi; int64_t first[MAXS][2];
+        size_t HS=1<<20; char **hset=calloc(HS,sizeof(char*));
+        int pcap=1<<16, pn=0; TM *pool=malloc(pcap*sizeof(TM)); uint64_t *psteps=malloc(pcap*sizeof(uint64_t));
+        #define HINS(key) ({ uint64_t h=1469598103934665603ULL; for(const char*q=(key);*q;q++){h^=(unsigned char)*q;h*=1099511628211ULL;} size_t i=h&(HS-1); int found=0; while(hset[i]){ if(!strcmp(hset[i],(key))){found=1;break;} i=(i+1)&(HS-1);} if(!found) hset[i]=strdup(key); !found; })
+        for(int i=0;i<n;i++){ TM m; if(parse(L[i],&m)) continue; if(m.ns!=6){ /* pad */ for(int s=m.ns;s<6;s++) for(int j=0;j<2;j++){m.defined[s][j]=0;m.t[s][j].n=-1;} m.ns=6; }
+            memset(tape,0,2*cap+3); uint64_t s=run_firstuse(&m,tape,cap,first); if(!s) continue;
+            TM mm=m; for(int a=0;a<6;a++) for(int b=0;b<2;b++) if(first[a][b]<0){mm.defined[a][b]=0;mm.t[a][b].n=-1;}
+            char key[128]; fmt(&mm,key); if(HINS(key) && pn<pcap){ pool[pn]=m; psteps[pn]=s; pn++; } }
+        fprintf(stderr,"evolve: pool starts with %d distinct halters\n",pn);
+        for(uint64_t k=0;k<iters && pn>0;k++){
+            /* pick parent: half the time uniformly, half the time among the longest-running quarter */
+            int pi; if(rnd()&1) pi=rnd()%pn; else { pi=rnd()%pn; for(int t=0;t<3;t++){ int pj=rnd()%pn; if(psteps[pj]>psteps[pi]) pi=pj; } }
+            TM m=pool[pi]; int nm=1+(rnd()%3); for(int q=0;q<nm;q++) mutate_one(&m);
+            memset(tape,0,2*cap+3); uint64_t s=run_firstuse(&m,tape,cap,first);
+            if(s<mn) continue;
+            TM mm=m; for(int a=0;a<6;a++) for(int b=0;b<2;b++) if(first[a][b]<0){mm.defined[a][b]=0;mm.t[a][b].n=-1;}
+            char key[128]; fmt(&mm,key);
+            if(HINS(key)){ if(pn<pcap){ pool[pn]=m; psteps[pn]=s; pn++; } char out[128]; fmt(&m,out); printf("%s %llu evolve\n",out,(unsigned long long)s); fflush(stdout); }
+        }
+        fprintf(stderr,"evolve: pool ends with %d\n",pn);
+        return 0;
+    }
     fprintf(stderr,"unknown mode\n"); return 2;
 }
