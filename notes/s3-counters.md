@@ -190,3 +190,14 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
   matches. Binary-digit recursion -> each N ends after finitely many levels; non-halting would follow if no
   branch ever halts (none seen). Mechanism has a variable tail (`1`, `1 1`, `0^3 1`, `0 0 1`) -> finite shape
   set not yet found. CANDIDATE (like 17454).
+- Prover performance fix: no loop acceleration on fully concrete configurations (plain chains over regrouped
+  constant blocks instead): C(20)->C(50) of 101957 went from 53 s / 986 auxiliary rules to 0.1 s / 0 rules.
+  Failed accelerations are now caught (branch abandoned, signature blacklisted) instead of killing the proof.
+- 101957 phase rule `0^inf <D 1^2m+4 0^inf -> 0^inf 1^m+2 B> 0 0 1^m+2 0^inf` (the halving phase) is now proved
+  by the prover and verified by ccheck (rules-only). The full t=0 rule C(2m+4) -> C(5m+10) still times out.
+- **16925** `1RB0RC_1RC---_1LD1RE_1LE0LD_1RA0LF_0RC0RB` (census NOHALT): family `<E 1^N 0 1`:
+  N=2 mod 4: 3N/2+4; N=3 mod 4: (3N+1)/2; N=1 mod 16: (5N+23)/4; other classes deeper; N=3..120: all return,
+  no halt. Same group as 17454/21328 (digit-recursive, no halting branch seen).
+- 21328: distinct abstract shapes per macro step stay small in token count (<=13) but grow with recursion depth
+  (N=11, a deep case of 3.8e7 steps, adds 30 new shapes). Running a shape-proof attempt with shapes collected from
+  several N.
