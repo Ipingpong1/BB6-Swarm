@@ -262,3 +262,6 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - Non-halting argument: blank start reaches a shape instance; every shape instance reaches a shape instance after
   >= 1 TM step on every branch; hence infinitely many TM steps, never a halting transition.
 - Note: no holdout certificate was produced, so this checker has only been exercised on dev machines and tests.
+- `tools_s3/recurrences.py`: the overflow-type macro rules as code (101957, 144815, 31371, 55875) + exhaustive checker
+  against exact simulation (`verify`: N=3..200 -> 198/198 agree for each, incl. halting cases) + orbit iteration
+  (`orbit`: 1e5 macro steps without halting for 101957 / 144815 / 31371; 55875: 4245 steps, then needs class s=13).
