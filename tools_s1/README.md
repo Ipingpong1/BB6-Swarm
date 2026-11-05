@@ -45,3 +45,10 @@ python3 tools_s1/snap_features.py s36/snap*.jsonl > analysis/snapshots.jsonl
 
 Nothing here proves anything; it is triage only. No HALT/NONHALT claims are made from it.
 - `sibling_consistency.py analysis > analysis/sibling_consistency.json` — label-noise estimate from same-table siblings (late-window transition-use fingerprint in reference labels; also run inside `report.py`, which writes the same file and the `label_checks` field / tags `family-differs-from-matched-sibling`, `multi-rule-sweeps`).
+- `macrosim auto ... ` with `MACROSIM_PHASE=<file>` (optional `MACROSIM_PHASE_FROM`, `MACROSIM_PHASE_MAXEV`): phase events
+  (sweep ends at the edge of the materialised tape, shape-change filtered like `trace.c TRACE_SHAPECHANGE=1`, same JSON)
+  for `phase_configs.py`, at macro-sim speed (2^36 and beyond). Output without the env var is byte-identical to before.
+  Calibration at 2^32 against direct traces: same class and ratio for 9785, 24009, 21328, 65944 (x3/2) and 25239
+  (irregular); but exponents are quantised to k-cell blocks, so integer coordinate rules with odd offsets are lost
+  (15252: clean -> irregular), and residue-dependent boundary blocks can flood the shape filter (166535: 16534 events).
+  Use it for stage RATIOS (Collatz-like detection), not for clean-counter rule detection. Build: `gcc -O2 -o tools_s1/macrosim5 tools_s1/macrosim.c`.

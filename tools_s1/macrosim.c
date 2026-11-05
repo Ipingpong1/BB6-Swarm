@@ -229,6 +229,70 @@ static void fprint_stats(FILE *f, int json) {
   }
 }
 
+// optional phase-event trace (auto mode): env MACROSIM_PHASE=<file>, MACROSIM_PHASE_FROM=<log2 first step, default 22>,
+// MACROSIM_PHASE_MAXEV=<max events, default 20000>. Same JSON as tools_s1/trace.c with TRACE_SHAPECHANGE=1:
+// {"id","machine","anchor":-1,"k":K,"events":[[t,side,state,head_off,"tokens"],...],"steps":N}. An event is a macro-step
+// boundary at which the head is at the edge of the materialised tape (front stack empty) on side -1/+1, having been
+// >= 4 cells away from that edge since the last event on that side; it is emitted only if its shape (side, state,
+// runs with counts >= 4 replaced by n) is not among the last 4 shapes emitted on that side. Tokens are the k-cell
+// blocks as 0/1 strings with run counts ("011011^5"), adjacent equal blocks merged. Events with > 20000 runs skipped.
+static FILE *phasef;
+#define PRING 4
+typedef struct {
+  int away[2], ringst[2][PRING], ringpos[2];
+  char *ring[2][PRING];
+  long nev, maxev;
+  uint64_t from;
+  char *buf, *shp;
+  size_t cap;
+} Phase;
+static void tok_append(char **o, uint32_t blk, uint64_t cnt, int abstract) {
+  for (int j = 0; j < K; j++) *(*o)++ = '0' + ((blk >> j) & 1);
+  if (abstract && cnt >= 4) *o += sprintf(*o, "^n ");
+  else *o += sprintf(*o, "^%llu ", (unsigned long long)cnt);
+}
+static void phase_event(Sim *S, Phase *P) {
+  int a = S->dir ? 1 : 0;           // side index: 1 = right edge, 0 = left edge
+  Stack *front = S->dir ? &S->R : &S->L;
+  // away-from-edge bookkeeping for both sides
+  for (int sd = 0; sd < 2; sd++) {
+    Stack *f = sd ? &S->R : &S->L;
+    uint64_t cells = 0;
+    for (long i = 0; i < f->n && cells < 4; i++) cells += f->r[i].cnt * (uint64_t)K;
+    if (cells >= 4) P->away[sd] = 1;
+  }
+  if (front->n != 0 || !P->away[a] || S->steps < P->from || P->nev >= P->maxev) return;
+  P->away[a] = 0;
+  long nr = S->L.n + S->R.n;
+  if (nr > 20000) return;
+  size_t need = (size_t)nr * (K + 24) + 64;
+  if (need > P->cap) { P->cap = need * 2; P->buf = realloc(P->buf, P->cap); P->shp = realloc(P->shp, P->cap); }
+  // merged run list, far left .. far right
+  char *o = P->buf, *q = P->shp;
+  uint32_t pb = 0; uint64_t pc = 0; int have = 0;
+  for (long i = 0; i < nr; i++) {
+    Run r = i < S->L.n ? S->L.r[i] : S->R.r[S->R.n - 1 - (i - S->L.n)];
+    if (have && r.blk == pb) { pc += r.cnt; continue; }
+    if (have) { tok_append(&o, pb, pc, 0); tok_append(&q, pb, pc, 1); }
+    pb = r.blk; pc = r.cnt; have = 1;
+  }
+  if (have) { tok_append(&o, pb, pc, 0); tok_append(&q, pb, pc, 1); }
+  if (o > P->buf) o--;
+  *o = 0;
+  *q = 0;
+  for (int i = 0; i < PRING; i++)
+    if (P->ringst[a][i] == S->st && P->ring[a][i] && strcmp(P->ring[a][i], P->shp) == 0) return;
+  free(P->ring[a][P->ringpos[a]]);
+  P->ring[a][P->ringpos[a]] = strdup(P->shp);
+  P->ringst[a][P->ringpos[a]] = S->st;
+  P->ringpos[a] = (P->ringpos[a] + 1) % PRING;
+  uint64_t nl = 0;
+  for (long i = 0; i < S->L.n; i++) nl += S->L.r[i].cnt;
+  long head_off = (long)nl * K - (S->dir ? 0 : 1);
+  fprintf(phasef, "%s[%llu,%d,%d,%ld,\"%s\"]", P->nev ? "," : "", (unsigned long long)S->steps, S->dir ? 1 : -1, S->st, head_off, P->buf);
+  P->nev++;
+}
+
 static void reset_cache(void) {
   size_t ne = (size_t)12 << K;
   memset(cache, 0, sizeof(MRes) * ne);
@@ -263,6 +327,7 @@ int main(int argc, char **argv) {
     // usage: macrosim auto file <log2 probe steps> <log2 max steps>
     int ks[] = {1, 2, 3, 4, 5, 6, 8, 10, 12};
     int snap_from = 30;
+    if (getenv("MACROSIM_PHASE")) phasef = fopen(getenv("MACROSIM_PHASE"), "w");   // do not combine with MACROSIM_SNAP
     if (getenv("MACROSIM_SNAP")) {
       snapf = fopen(getenv("MACROSIM_SNAP"), "w");
       if (getenv("MACROSIM_SNAP_RUNS")) snap_runs = atol(getenv("MACROSIM_SNAP_RUNS"));
@@ -293,6 +358,18 @@ int main(int argc, char **argv) {
           snapshot(&S, ids[mi], ms[mi]);
           c += 2;
         }
+      }
+      if (phasef) {
+        Phase P; memset(&P, 0, sizeof P);
+        for (int a = 0; a < 2; a++) for (int i = 0; i < PRING; i++) P.ringst[a][i] = -1;
+        P.from = 1ULL << (getenv("MACROSIM_PHASE_FROM") ? atoi(getenv("MACROSIM_PHASE_FROM")) : 22);
+        P.maxev = getenv("MACROSIM_PHASE_MAXEV") ? atol(getenv("MACROSIM_PHASE_MAXEV")) : 20000;
+        fprintf(phasef, "{\"id\":\"%s\",\"machine\":\"%s\",\"anchor\":-1,\"k\":%d,\"events\":[", ids[mi], ms[mi], K);
+        while (S.steps < lim && !sim_step(&S, lim)) phase_event(&S, &P);
+        fprintf(phasef, "],\"steps\":%llu}\n", (unsigned long long)S.steps);
+        fflush(phasef);
+        for (int a = 0; a < 2; a++) for (int i = 0; i < PRING; i++) free(P.ring[a][i]);
+        free(P.buf); free(P.shp);
       }
       while (S.steps < lim && !sim_step(&S, lim)) {}
       printf("%s %s k=%d status=%d steps=%llu macro_steps=%llu width_cells=%llu lmat=%llu rmat=%llu runs=%ld", ids[mi], ms[mi], K,
