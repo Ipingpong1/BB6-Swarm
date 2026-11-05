@@ -334,3 +334,14 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
 - No session has any claim in results/ yet (checked 08:18).
 - Strong-set soundness, this branch: SAT (8 variants), pushdown n-gram / n-gram+flag / runs mod 2,
   weighted, CEGAR, shape DFAs: 0 certificates on all 824; TNF step running.
+
+### 08:20-08:32 -- more coverage
+- P_runs3 (runs capped at 3, k=1 j=3..6, k=2 j=2..4, k=3 j=2..3): 0/608.
+- P_late1e5 (certificate starts at T0 = 1e5 steps; n-gram+flag k=1 j=8,12, k=2 j=4, k=3 j=3, both
+  orientations): 0/608, 0 errors.
+- Strong-set soundness complete: SAT, pushdown (n-gram, n-gram+flag, runs mod 2), weighted, CEGAR,
+  shape DFAs, TNF -- 0 certificates on all 824; the referee's soundcheck_strong.py: 824/824 seen,
+  0 violations.
+- Absolute-exponent pumping (each run's exponent set to 1..13) on the 421 machines without a halting
+  +-p pump: 49 more halt; 372 machines survive both tests (analysis/s2/pump_doubly_robust_1e6.txt):
+  the remaining sensible targets for regular-language certificates.

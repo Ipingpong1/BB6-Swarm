@@ -8,13 +8,13 @@
 | A | SAT k=3 n=3 m=3 side=L | 608 | UNSAT 608 | 0 |
 | A | SAT k=4 n=2 m=2 side=L | 608 | UNSAT 608 | 0 |
 | A | SAT k=2 n=4 m=4 side=L | 608 | UNSAT 608 | 0 |
-| A2 | SAT k=2 n=5 m=5 side=L | 349 | TIMEOUT 11, UNSAT 338 | 0 |
-| A2 | SAT k=3 n=4 m=4 side=L | 349 | UNSAT 349 | 0 |
-| A2 | SAT k=4 n=3 m=3 side=L | 349 | UNSAT 349 | 0 |
-| A2 | SAT k=5 n=2 m=2 side=L | 349 | UNSAT 349 | 0 |
-| A2 | SAT k=2 n=5 m=5 side=R | 349 | TIMEOUT 12, UNSAT 337 | 0 |
-| A2 | SAT k=3 n=4 m=4 side=R | 349 | UNSAT 349 | 0 |
-| A2 | SAT k=4 n=3 m=3 side=R | 349 | UNSAT 349 | 0 |
+| A2 | SAT k=2 n=5 m=5 side=L | 461 | TIMEOUT 15, UNSAT 446 | 0 |
+| A2 | SAT k=3 n=4 m=4 side=L | 461 | UNSAT 461 | 0 |
+| A2 | SAT k=4 n=3 m=3 side=L | 461 | UNSAT 461 | 0 |
+| A2 | SAT k=5 n=2 m=2 side=L | 461 | UNSAT 461 | 0 |
+| A2 | SAT k=2 n=5 m=5 side=R | 461 | TIMEOUT 16, UNSAT 445 | 0 |
+| A2 | SAT k=3 n=4 m=4 side=R | 461 | UNSAT 461 | 0 |
+| A2 | SAT k=4 n=3 m=3 side=R | 461 | UNSAT 461 | 0 |
 | A_unnorm | SAT k=1 n=3 m=3 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=1 n=4 m=4 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=2 n=2 m=2 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
@@ -23,7 +23,7 @@
 | A_unnorm | SAT k=2 n=3 m=3 side=R (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=3 n=2 m=2 side=R (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | C1_partial | CEGAR k=1 iters=300 | 10 | NONE 20 | 0 |
-| C_robust | CEGAR k=1 iters=150 | 131 | NONE 262 | 0 |
+| C_robust | CEGAR k=1 iters=150 | 182 | NONE 364 | 0 |
 | P1 | PDS ngram k=1 j=2 | 123 | NO_CERT 246 | 0 |
 | P1 | PDS ngram k=1 j=4 | 123 | NO_CERT 246 | 0 |
 | P1 | PDS ngram k=1 j=6 | 123 | NO_CERT 246 | 0 |
@@ -69,6 +69,10 @@
 | P1b | PDS ngram k=5 j=1 | 485 | NO_CERT 970 | 0 |
 | P1b | PDS ngram k=5 j=2 | 485 | NO_CERT 965, TOO_BIG 5 | 0 |
 | P1b | PDS ngram k=6 j=1 | 485 | NO_CERT 970 | 0 |
+| P_late1e5 | PDS ngflag1 k=1 j=8 | 608 | NO_CERT 1216 | 0 |
+| P_late1e5 | PDS ngflag1 k=1 j=12 | 608 | NO_CERT 1216 | 0 |
+| P_late1e5 | PDS ngflag1 k=2 j=4 | 608 | NO_CERT 1216 | 0 |
+| P_late1e5 | PDS ngflag1 k=3 j=3 | 608 | NO_CERT 1216 | 0 |
 | P_ngflag1 | PDS ngflag1 k=1 j=6 | 608 | NO_CERT 1216 | 0 |
 | P_ngflag1 | PDS ngflag1 k=1 j=8 | 608 | NO_CERT 1216 | 0 |
 | P_ngflag1 | PDS ngflag1 k=1 j=10 | 608 | NO_CERT 1216 | 0 |
@@ -79,15 +83,15 @@
 | P_ngflag1 | PDS ngflag1 k=3 j=2 | 608 | NO_CERT 1216 | 0 |
 | P_ngflag1 | PDS ngflag1 k=3 j=3 | 608 | NO_CERT 1216 | 0 |
 | P_ngflag1 | PDS ngflag1 k=4 j=2 | 608 | NO_CERT 1216 | 0 |
-| P_runs3 | PDS runs3 k=1 j=3 | 539 | NO_CERT 1078 | 0 |
-| P_runs3 | PDS runs3 k=1 j=4 | 539 | NO_CERT 1078 | 0 |
-| P_runs3 | PDS runs3 k=1 j=5 | 539 | NO_CERT 1078 | 0 |
-| P_runs3 | PDS runs3 k=1 j=6 | 539 | NO_CERT 1078 | 0 |
-| P_runs3 | PDS runs3 k=2 j=2 | 539 | NO_CERT 1078 | 0 |
-| P_runs3 | PDS runs3 k=2 j=3 | 539 | NO_CERT 1078 | 0 |
-| P_runs3 | PDS runs3 k=2 j=4 | 539 | NO_CERT 1059, TOO_BIG 19 | 0 |
-| P_runs3 | PDS runs3 k=3 j=2 | 539 | NO_CERT 1078 | 0 |
-| P_runs3 | PDS runs3 k=3 j=3 | 539 | NO_CERT 1056, TOO_BIG 22 | 0 |
+| P_runs3 | PDS runs3 k=1 j=3 | 608 | NO_CERT 1216 | 0 |
+| P_runs3 | PDS runs3 k=1 j=4 | 608 | NO_CERT 1216 | 0 |
+| P_runs3 | PDS runs3 k=1 j=5 | 608 | NO_CERT 1216 | 0 |
+| P_runs3 | PDS runs3 k=1 j=6 | 608 | NO_CERT 1216 | 0 |
+| P_runs3 | PDS runs3 k=2 j=2 | 608 | NO_CERT 1216 | 0 |
+| P_runs3 | PDS runs3 k=2 j=3 | 608 | NO_CERT 1216 | 0 |
+| P_runs3 | PDS runs3 k=2 j=4 | 608 | NO_CERT 1196, TOO_BIG 20 | 0 |
+| P_runs3 | PDS runs3 k=3 j=2 | 608 | NO_CERT 1216 | 0 |
+| P_runs3 | PDS runs3 k=3 j=3 | 608 | NO_CERT 1193, TOO_BIG 23 | 0 |
 | P_runsmod2 | PDS runsmod2 k=1 j=3 | 608 | NO_CERT 1216 | 0 |
 | P_runsmod2 | PDS runsmod2 k=1 j=4 | 608 | NO_CERT 1216 | 0 |
 | P_runsmod2 | PDS runsmod2 k=1 j=5 | 608 | NO_CERT 1214, TOO_BIG 2 | 0 |
@@ -101,7 +105,7 @@
 | T2_partial_k568 | TNF k=5 size<=6 nodes=6000 | 50 | NONE 100 | 0 |
 | T2_partial_k568 | TNF k=6 size<=6 nodes=6000 | 50 | NONE 100 | 0 |
 | T2_partial_k568 | TNF k=8 size<=6 nodes=6000 | 50 | NONE 100 | 0 |
-| TW_cons_k1 | TNF k=1 size<=5 nodes=5000 +w | 19 | NONE 38 | 0 |
+| TW_cons_k1 | TNF k=1 size<=5 nodes=5000 +w | 31 | NONE 62 | 0 |
 | TW_cons_k12_first3 | TNF k=1 size<=5 nodes=5000 +w | 3 | NONE 6 | 0 |
 | TW_cons_k12_first3 | TNF k=2 size<=4 nodes=5000 +w | 3 | NONE 6 | 0 |
 | W1_full5 | WFAR-macro ngram k=1 jl=1 jr=1 | 24 | NONE 48 | 0 |
@@ -139,8 +143,8 @@
 | s8Pr | PDS runsmod2 k=1 j=4 | 824 | NO_CERT 1648 | 0 |
 | s8Pr | PDS runsmod2 k=2 j=2 | 824 | NO_CERT 1648 | 0 |
 | s8Shape | PDS shape k=1 j=2 | 824 | ERROR:MemoryError('shape dfa too big') 27, NO_CERT 1610, TOO_BIG 11 | 0 |
-| s8T | TNF k=2 size<=4 nodes=2000 | 395 | NONE 790 | 0 |
-| s8T | TNF k=3 size<=3 nodes=2000 | 395 | NONE 790 | 0 |
+| s8T | TNF k=2 size<=4 nodes=2000 | 824 | NONE 1648 | 0 |
+| s8T | TNF k=3 size<=3 nodes=2000 | 824 | NONE 1648 | 0 |
 | s8W | WFAR-macro ngram k=1 jl=1 jr=1 | 824 | NONE 1648 | 0 |
 | s8W | WFAR-macro ngram k=1 jl=2 jr=2 | 824 | NONE 1648 | 0 |
 | s8W | WFAR-macro ngram k=2 jl=1 jr=1 | 824 | NONE 1648 | 0 |
