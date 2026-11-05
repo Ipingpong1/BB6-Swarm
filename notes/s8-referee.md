@@ -488,3 +488,10 @@ protected files unchanged. Strong set unchanged: 597 direct-verified + 326 macro
 ### 2026-11-05 16:08 UTC
 No claims anywhere; only s2 committed (search side); protected files unchanged; no checker changes.
 Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
+
+### 2026-11-05 16:29 UTC
+No claims anywhere; s1 (triage) and s2 committed; protected files unchanged. s2 `check_fool.py` gained
+a v3 (block-grid) variant: still an impossibility certificate ("no ctl-macro-v1 certificate with k=…
+and a DFA of ≤ N states"); its VALID line no longer mentions "no closed language", but `audit_claims.py`
+refuses the `ctl-fool*` format prefix, so it cannot be mistaken for a proof. Strong set unchanged:
+597 direct-verified + 326 macrosim-verified.
