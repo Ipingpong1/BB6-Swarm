@@ -47,12 +47,17 @@ int main(int argc,char**argv){
   for(int s=0;s<6;s++)for(int b=0;b<2;b++){const char*x=m+s*7+b*3; if(x[0]=='-'){nx[s][b]=-1;continue;} wr[s][b]=x[0]-'0';mv[s][b]=x[1]=='R'?1:-1;nx[s][b]=x[2]-'A';}
   // per-unit length of the variable part
   long long varw=0; for(int i=0;i<nl;i++) if(L[i].var) varw+=L[i].wl; for(int i=0;i<nr;i++) if(R[i].var) varw+=R[i].wl;
+  long long fones=0, vones=0;
+  for(int i=0;i<nl;i++){ int o=0; for(int k=0;k<L[i].wl;k++) o+=L[i].w[k]-'0'; if(L[i].var) vones+=o; else fones+=o*L[i].e; }
+  for(int i=0;i<nr;i++){ int o=0; for(int k=0;k<R[i].wl;k++) o+=R[i].w[k]-'0'; if(R[i].var) vones+=o; else fones+=o*R[i].e; }
   for(long long N=N0;N<=N1;N++){
     long long base=TS/2, lo, hi; memset(t+base-(TS/4), 0, TS/2);
     long long h=build(N,base,&lo,&hi); int q=hq; long long st=0; int done=0;
+    long long ones=fones+vones*N;
     long long vlo=lo, vhi=hi; if(h<vlo)vlo=h; if(h>vhi)vhi=h;
     while(st<maxs){
       int b=t[h]; if(nx[q][b]<0){printf("%lld HALT %lld\n",N,st);done=1;break;}
+      if(t[h]!=wr[q][b]) ones += wr[q][b]? 1 : -1;
       t[h]=wr[q][b]; h+=mv[q][b]; q=nx[q][b]; st++;
       if(h<=1||h>=TS-2){printf("%lld OVERFLOW\n",N);done=1;break;}
       int edge=0;
@@ -65,7 +70,8 @@ int main(int argc,char**argv){
         long long span = (hdir==1)? (h - (a<h?a:h)) : (z - h);
         long long Mc = varw? (span - fixedlen)/varw : 0; if(Mc<0) Mc=0;
         long long Mlo = Mc - (fixedlen/ (varw?varw:1)) - 4; if(Mlo<0) Mlo=0;
-        for(long long M=Mlo; M<=Mc+4; M++){
+        if(vones>0){ if((ones-fones)<0 || (ones-fones)%vones) continue; Mlo = Mc = (ones-fones)/vones; }
+        for(long long M=Mlo; M<=Mc+4 && (vones==0 || M==Mlo); M++){
           long long plen = fixedlen + varw*M;
           // build pattern in scratch at a far region and compare aligned at head
           static unsigned char pt[1<<22]; long long sb=(1<<21); long long plo,phi; memset(pt+sb-4, 0, plen+8);
