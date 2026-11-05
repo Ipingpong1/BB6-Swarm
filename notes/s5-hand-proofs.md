@@ -88,3 +88,13 @@ Proven for all n>=1, k>=0 (symcheck + concrete cross-check):
 `$ C> (01)^n (1)^{2n+k+2} $ ⇒ $ C> (01)^{2n+2} (1)^k $` (two lemmas, one by induction).
 This is the exponential-counter phase rule. The overflow/reset map (m < 2n+2) is not decoded, so
 **no NONHALT claim**.
+
+### 6. 127123 reduction (update)
+9 lemmas proven (`notes/s5-proofs/127123_lemmas.json`, run `python3 tools_s5/symcheck.py` on it):
+phase start, doubling, overflow remainder 0, overflow even remainder, and **remainder 1 ⇒ HALT**
+(new `halts` lemma kind, documentation only). Consequence: 127123 halts at the end of the phase
+started at M iff M ∈ H = {2^{J+3}−2J−6} (verified by simulation for M ≤ 130), plus the undecoded
+odd-remainder overflow G. Simulation shows G can map into H (P(32) → P(114) → halt), so the orbit
+question is genuinely arithmetic. symcheck changes this round: matcher tries right-then-left
+order and enumerates all matches (the first non-trivial one wins); new HaltReached /
+`halts: true` lemma kind. Regression certs still pass.

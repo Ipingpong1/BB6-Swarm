@@ -61,6 +61,9 @@ class Unmatched(CheckError):
         super().__init__('edge configuration %r (bounds %r) reached from family %s matches no family' % (cfg, bounds, src))
         self.cfg, self.bounds, self.src = cfg, bounds, src
 
+class HaltReached(CheckError):
+    pass
+
 class NeedSplit(Exception):
     def __init__(self, expr):
         self.expr = expr
@@ -356,7 +359,7 @@ def single_step(cfg, ctx):
         a = peel_right(cfg, ctx)
         if cfg.R: cfg.R.pop(0)
         tr = ctx.T[(cfg.state, a)]
-        if tr is None: raise CheckError('reaches undefined (halting) transition %s%d at %r' % ('ABCDEF'[cfg.state], a, cfg))
+        if tr is None: raise HaltReached('reaches undefined (halting) transition %s%d at %r' % ('ABCDEF'[cfg.state], a, cfg))
         b, d, ns = tr
         if d == 'R':
             cfg.L.append((str(b), Lin(1))); cfg.head = '>'
@@ -367,7 +370,7 @@ def single_step(cfg, ctx):
         a = peel_left(cfg, ctx)
         if cfg.L: cfg.L.pop()
         tr = ctx.T[(cfg.state, a)]
-        if tr is None: raise CheckError('reaches undefined (halting) transition %s%d at %r' % ('ABCDEF'[cfg.state], a, cfg))
+        if tr is None: raise HaltReached('reaches undefined (halting) transition %s%d at %r' % ('ABCDEF'[cfg.state], a, cfg))
         b, d, ns = tr
         if d == 'L':
             cfg.R.insert(0, (str(b), Lin(1))); cfg.head = '<'
@@ -523,29 +526,39 @@ def reorient(cfg, head, bounds):
     return c.canon(bounds)
 
 def match_config(pat, pbounds, cur, ctx_bounds):
-    """Match pattern Config (with its own variables/bounds) against current Config.  Returns
-    (sigma, restL, restR) or None.  Sides of a closed pattern must consume everything."""
-    if pat.state != cur.state: return None
+    """First match of pattern Config (own variables/bounds) against current Config, or None."""
+    for m in iter_matches(pat, pbounds, cur, ctx_bounds):
+        return m
+    return None
+
+def iter_matches(pat, pbounds, cur, ctx_bounds):
+    """All matches (sigma, restL, restR).  Sides of a closed pattern must consume everything."""
+    if pat.state != cur.state: return
     if pat.head != cur.head:
         cur = reorient(cur, pat.head, ctx_bounds)
-        if cur is None: return None
-    if pat.Lc and not cur.Lc: return None
-    if pat.Rc and not cur.Rc: return None
+        if cur is None: return
+    if pat.Lc and not cur.Lc: return
+    if pat.Rc and not cur.Rc: return
     patL = list(reversed(pat.L)); curL = list(reversed(cur.L))
     patR = list(pat.R); curR = list(cur.R)
-    left_opts = list(match_side(patL, curL, {}, ctx_bounds, True))
-    for sigma, restL in left_opts:
+    def bounds_ok(sg):
+        for v, lb in pbounds.items():
+            if v not in sg or not ge(sg[v], lb, ctx_bounds): return False
+        return True
+    # order 1: left side first, then right side
+    for sigma, restL in list(match_side(patL, curL, {}, ctx_bounds, True)):
         if pat.Lc and not side_is_blank(restL): continue
         for sigma2, restR in match_side(patR, curR, sigma, ctx_bounds, False):
             if pat.Rc and not side_is_blank(restR): continue
-            # bounds
-            ok = True
-            for v, lb in pbounds.items():
-                if v not in sigma2: ok = False; break
-                if not ge(sigma2[v], lb, ctx_bounds): ok = False; break
-            if ok:
-                return sigma2, list(reversed(restL)), restR
-    return None
+            if bounds_ok(sigma2):
+                yield sigma2, list(reversed(restL)), restR
+    # order 2: right side first (variables may only be solvable from the right)
+    for sigma, restR in list(match_side(patR, curR, {}, ctx_bounds, False)):
+        if pat.Rc and not side_is_blank(restR): continue
+        for sigma2, restL in match_side(patL, curL, sigma, ctx_bounds, True):
+            if pat.Lc and not side_is_blank(restL): continue
+            if bounds_ok(sigma2):
+                yield sigma2, list(reversed(restL)), restR
 
 def side_is_blank(items):
     return all(w.strip('0') == '' for w, e in items)
@@ -555,8 +568,9 @@ class Lemma:
     def __init__(self, name, d):
         self.name = name
         self.bounds = {v: int(b) for v, b in d.get('vars', {}).items()}
+        self.kind = 'halts' if d.get('halts') else 'rule'
         self.lhs = parse_config(d['lhs']).canon(self.bounds)
-        self.rhs = parse_config(d['rhs']).canon(self.bounds)
+        self.rhs = parse_config(d['rhs'] if 'rhs' in d else d['lhs']).canon(self.bounds)
         self.induction = d.get('induction')  # variable name or None
         self.uses = d.get('uses', [])
         self.proven = False
@@ -569,9 +583,8 @@ class Lemma:
 
 def try_lemmas(cfg, ctx):
     for lem, ih in ctx.lemmas:
-        lb = dict(lem.bounds)
-        m = match_config(lem.lhs, lb, cfg, ctx.bounds)
-        if m is None: continue
+      lb = dict(lem.bounds)
+      for m in iter_matches(lem.lhs, lb, cfg, ctx.bounds):
         sigma, restL, restR = m
         if ih is not None:
             # induction hypothesis: only for strictly smaller values of the induction variable
@@ -755,7 +768,19 @@ class Extra:
         return Extra(self.goal.copy().subst(s) if self.goal is not None else None,
                      self.limit.subst(s) if self.limit is not None else None)
 
+def prove_halts(T, lem, all_lemmas, budget):
+    """lemma kind 'halts': from every instance of lhs the machine halts (every branch reaches an
+    undefined transition).  Used only to document reductions, never for NONHALT claims."""
+    used = [all_lemmas[u] for u in lem.uses]
+    res = run_symbolic_extra(T, lem.lhs.copy(), dict(lem.bounds), lambda *a: None,
+                             lambda bn, ex: [(u, None) for u in used], budget, None, halt_ok=True)
+    if not all(g == 'HALT' for _, g in res): raise CheckError('halts-lemma %s: a branch did not halt' % lem.name)
+    lem.proven = False   # never usable as a rewriting lemma
+    return True
+
 def prove_lemma(T, lem, all_lemmas, budget):
+    if lem.kind == 'halts':
+        return prove_halts(T, lem, all_lemmas, budget)
     used = [all_lemmas[u] for u in lem.uses]
     for u in used:
         if not u.proven: raise CheckError('lemma %s uses unproven lemma %s' % (lem.name, u.name))
@@ -788,7 +813,7 @@ def prove_lemma(T, lem, all_lemmas, budget):
     lem.positive = allpos
     return True
 
-def run_symbolic_extra(T, start, bounds, goal_fn, lemmas_fn, budget, extra, max_splits=16):
+def run_symbolic_extra(T, start, bounds, goal_fn, lemmas_fn, budget, extra, max_splits=16, halt_ok=False):
     # wrapper so that `extra` (goal / induction limit) is threaded through case splits
     results = []
     stack = [(start.copy().canon(bounds), dict(bounds), [], False, extra, {})]
@@ -821,6 +846,9 @@ def run_symbolic_extra(T, start, bounds, goal_fn, lemmas_fn, budget, extra, max_
                 cfg.canon_local(bnds)
                 steps += 1
                 log('  [%d] %r' % (steps, cfg))
+            except HaltReached:
+                if not halt_ok: raise
+                results.append((hist, 'HALT')); break
             except NeedResidue as nr:
                 v, q = nr.var, nr.q
                 if len(hist) > max_splits: raise CheckError('case split depth exceeded at %r' % cfg)
@@ -879,7 +907,7 @@ def check(cert):
         lemmas[name] = Lemma(name, d)
     for name in cert.get('lemma_order', list(lemmas)):
         prove_lemma(T, lemmas[name], lemmas, budget)
-        print('lemma %-12s PROVEN%s' % (name, ' (by induction on %s)' % lemmas[name].induction if lemmas[name].induction else ''))
+        print('lemma %-12s %s%s' % (name, 'PROVEN (machine HALTS from every instance)' if lemmas[name].kind == 'halts' else 'PROVEN', ' (by induction on %s)' % lemmas[name].induction if lemmas[name].induction else ''))
     if 'families' not in cert:
         print('RESULT: all %d lemma(s) proven (no family claim in this certificate)' % len(lemmas))
         return True

@@ -1,8 +1,103 @@
-{"machine": "1RB0RE_1LC0RA_1RF0RD_---1LE_0LB1LE_1LE1RC", "budget": 5000,
+{
+ "machine": "1RB0RE_1LC0RA_1RF0RD_---1LE_0LB1LE_1LE1RC",
+ "budget": 5000,
  "lemmas": {
-   "body": {"vars": {"c": 1}, "lhs": "... 1 1 <B (01)^{c} 1 1 ...", "rhs": "... <B (01)^{c+2} ..."},
-   "loop": {"vars": {"j": 0, "c": 1}, "induction": "j", "uses": ["body"],
-            "lhs": "... (1)^{2j} <B (01)^{c} (1)^{2j} ...", "rhs": "... <B (01)^{c+2j} ..."},
-   "double": {"vars": {"n": 1, "k": 0}, "uses": ["loop"],
-            "lhs": "$ C> (01)^{n} (1)^{2n+k+2} $", "rhs": "$ C> (01)^{2n+2} (1)^{k} $"}
- }, "lemma_order": ["body", "loop", "double"]}
+  "body": {
+   "vars": {
+    "c": 1
+   },
+   "lhs": "... 1 1 <B (01)^{c} 1 1 ...",
+   "rhs": "... <B (01)^{c+2} ..."
+  },
+  "loop": {
+   "vars": {
+    "j": 0,
+    "c": 1
+   },
+   "induction": "j",
+   "uses": [
+    "body"
+   ],
+   "lhs": "... (1)^{2j} <B (01)^{c} (1)^{2j} ...",
+   "rhs": "... <B (01)^{c+2j} ..."
+  },
+  "double": {
+   "vars": {
+    "n": 1,
+    "k": 0
+   },
+   "uses": [
+    "loop"
+   ],
+   "lhs": "$ C> (01)^{n} (1)^{2n+k+2} $",
+   "rhs": "$ C> (01)^{2n+2} (1)^{k} $"
+  },
+  "start": {
+   "vars": {
+    "M": 2
+   },
+   "lhs": "$ <E (1)^{M} $",
+   "rhs": "$ C> (01)^{2} (1)^{M-1} $"
+  },
+  "ovf0": {
+   "vars": {
+    "n": 1
+   },
+   "lhs": "$ C> (01)^{n} $",
+   "rhs": "$ <E (1)^{2n+2} $"
+  },
+  "ovfeven": {
+   "vars": {
+    "s": 0,
+    "u": 0
+   },
+   "uses": [
+    "loop",
+    "loop2"
+   ],
+   "lhs": "$ C> (01)^{s+u+1} (1)^{2s+2} $",
+   "rhs": "$ <E (1)^{4s+4u+10} $"
+  },
+  "body2": {
+   "vars": {
+    "c": 1
+   },
+   "lhs": "... 1 1 <B (01)^{c} $",
+   "rhs": "... <B (01)^{c+2} $"
+  },
+  "loop2": {
+   "vars": {
+    "j": 0,
+    "c": 1
+   },
+   "induction": "j",
+   "uses": [
+    "body2"
+   ],
+   "lhs": "... (1)^{2j} <B (01)^{c} $",
+   "rhs": "... <B (01)^{c+2j} $"
+  },
+  "ovf1halt": {
+   "vars": {
+    "n": 1
+   },
+   "uses": [
+    "loop",
+    "loop2"
+   ],
+   "halts": true,
+   "lhs": "$ C> (01)^{n} 1 $"
+  }
+ },
+ "lemma_order": [
+  "body",
+  "loop",
+  "double",
+  "start",
+  "ovf0",
+  "body2",
+  "loop2",
+  "ovfeven",
+  "ovf1halt"
+ ]
+}
