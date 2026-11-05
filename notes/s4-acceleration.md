@@ -170,3 +170,14 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   i.e. past its second countdown exhaustion/refill: 
   `python3 tools_s4/check_cert.py analysis/s4_certs/155226_nohalt_before_1.9e79981.json.gz`
   (checker replay ~20 min; the exact step count has 79,982 digits).
+
+### 08:20 deep runs, first round (139 machines, 100 s wall each, shared CPU) — and a throttle bug
+- Result: **0 HALT, 0 INF** on all 139; reach median 1e613, max 1e68913 steps; 49 machines with proven
+  residue maps. Report `analysis/s4_deep_runs.md` (+ `.jsonl`).
+- Bug found by checking each deep result against pass 1 (9146: 1e19 in the deep run vs 1e182 in pass 1):
+  the CPU budget for GRule proofs (15%) was computed against the elapsed time of the current `run()`
+  call, so in chunked runs (deeprun.py: 10 s chunks) GRule proofs were effectively disabled after the
+  first chunk. Fixed (cumulative CPU time); all time limits are now CPU-time based
+  (`time.process_time`) so CPU sharing does not shrink the budget. 9146 chunked 4x5 s: 6.5e310.
+  Halting regression (BB5, e1730, e21132 incl. checker) unchanged/exact.
+- Deep runs restarted for all 139 machines with the fix (round 2, 100 CPU-s each).
