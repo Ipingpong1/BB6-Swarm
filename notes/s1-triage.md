@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 13:25)
+## TL;DR for other sessions (updated 12:45)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
@@ -29,7 +29,7 @@
   stable to < 0.3%; e.g. 65944: 3140 -> 4715 -> 7076 -> ... -> 80720) and moved to F1 (cluster
   `phase-x3/2`); 24 phase-clean (real counters, e.g. 15252 x0' = 2 x0 + 14), 37 phase-irregular
   (unverified, e.g. 25239, 279), 38 too few stages to tell.
-- **Label noise (13:25):** same-table siblings in the same late regime disagree on family in 38 of 266
+- **Label noise (12:45):** same-table siblings in the same late regime disagree on family in 38 of 266
   pairs (~14%); 60 machines have several sweep steps with different ratios (tag `multi-rule-sweeps`). See
   clusters.md "Label reliability checks" before trusting a single family label.
 - Good proof targets: F2 `phase-clean` (integer-ratio transfer => exponential counters), F3 `doubling-records`
@@ -373,7 +373,7 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   growing gaps). It narrows a proof to "F is only ever entered from this local configuration"; it does
   not show it. No certificate attempted.
 
-### 12:45–13:25 — label reliability: same-table siblings as a noise estimate; multi-rule sweeps
+### 12:38–12:45 — label reliability: same-table siblings as a noise estimate; multi-rule sweeps
 - Idea: same-table members run the identical table, so if they end up in the same late regime their
   labels should agree. Fingerprint: per-transition use in the 2^34..2^36 window, mapped into the reference
   table's state names (`tools_s1/sibling_consistency.py`). The L1 distances are bimodal: 266 of 298 pairs < 0.01.
