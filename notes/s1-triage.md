@@ -553,3 +553,9 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   (they rarely reach the tape edge): 'few-stages' is correct there. Counts that drain and refill give
   stage ratios of exactly 1.0 (696, 1309): needs a 'bounded' label rather than 'irregular' (to do on the
   kept events after the batch).
+- 16:25 restart: the stage-scan batch with MAXEV=10^6 ran ~1.9 machines/min (the per-sweep shape building
+  continues for the whole 2^36 run on many-run machines); restarted the remaining 595 with MAXEV=50000
+  (~3.6/min, ETA ~19:10). Interim (17:35, 253 machines, mostly the 394 direct-unknown ones): no new
+  non-integer stage ratio; 70977 (F6 bouncer-like) has a clean x2 stage ratio on a growing 0-run (1.999 x5)
+  -> more exponential counter than bouncer; 17454 (F1) shows 8/3 per stage but only 5 stages.
+  Mistake caught: my progress counter globbed `res*.jsonl` and also counted my own re-scan file.
