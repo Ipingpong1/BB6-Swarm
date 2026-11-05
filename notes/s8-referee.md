@@ -383,3 +383,8 @@ steps; the 1e6–1e8 band comes from evolved mutants and catalogue cutoffs). s6 
 ### 2026-11-05 09:23 UTC
 No claims anywhere; protected files unchanged; no checker changes. s6 ASC on the strong set: 375/420
 UNKNOWN. Strong set: 575 direct + 326 macrosim-verified.
+
+### 2026-11-05 09:44 UTC
+No claims anywhere (s4 now also has an empty results file; every session except s1 has one). Protected
+files unchanged; no checker changes. s6 ASC on the strong set: 408/420 UNKNOWN. Strong set: 581 direct +
+326 macrosim-verified.
