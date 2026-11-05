@@ -29,6 +29,16 @@ S. Ligocki's Proof_System in sligocki/busy-beaver, which I read but did not run)
    to symbolic configurations when the number of applications is an affine expression.
 """
 import sys, math, time
+sys.set_int_max_str_digits(0)
+
+def numstr(n):
+    if n == INF: return 'inf'
+    if n < 10**30: return str(n)
+    b = n.bit_length()
+    if b < 200000:
+        s = str(n)
+        return '%s.%se%d' % (s[0], s[1:4], len(s) - 1)
+    return '~2^%d' % b
 from fractions import Fraction
 
 INF = math.inf
@@ -646,6 +656,7 @@ class Sim:
             self.failed_proofs += 1
             return None
         win, start_cnt, diffs, steps, minc, notight, level = res
+        script = self._attempt_script
         mins = {}
         for v, c0 in start_cnt.items():
             if level == 1 and v not in notight:
@@ -677,6 +688,7 @@ class Sim:
                 mins = dict(trial)
                 steps = steps2   # start count = x + trial => rule var = x
                 level = lvl2
+                script = self._attempt_script
                 break
         dz = {v: dd for v, dd in diffs.items() if dd != 0}
         for mon in steps.m:
@@ -685,6 +697,7 @@ class Sim:
                     raise AssertionError('steps depend on trimmed var')
         rule = Rule(q0, d0, [tuple(win[0]), tuple(win[1])], mins, dz, steps, delta, level,
                     '%d' % (len(self.rule_list) + 1))
+        rule.script = script
         self.add_rule(rule)
         self.past.clear()
         if self.verbose:
@@ -721,6 +734,7 @@ class Sim:
             symstack[side] = [[sym, Aff.var(val, start_cnt[val]) if kind == 'v' else val]
                               for sym, kind, val in reversed(win[side])]
         q1, d1, stacks, steps, minc, notight, level, untouched = self.sym_run(q0, d0, symstack, delta, start_cnt)
+        script = list(self._last_script)
         if (q1, d1) != (q0, d0):
             return None
         win = [list(win[0]), list(win[1])]
@@ -749,6 +763,7 @@ class Sim:
                     if not isinstance(c, Aff) or set(c.t.keys()) != {val} or c.t[val] != 1:
                         return None
                     diffs[val] = c.c - sc[val]
+        self._attempt_script = script
         return win, sc, diffs, steps, minc, notight, level
 
     def sym_run(self, q, d, stacks, nloops, start_cnt):
@@ -761,6 +776,8 @@ class Sim:
         level = 1
         loops = 0
         untouched = [len(stacks[L]), len(stacks[R])]
+        script = []
+        self._last_script = script
         def push(stack, sym, n):
             if stack and stack[-1][0] == sym:
                 side = L if stack is stacks[L] else R
@@ -777,7 +794,8 @@ class Sim:
             if self.recursive and loops > 0:
                 app = self.sym_try_rules(q, d, stacks, untouched)
                 if app is not None:
-                    st, lvl = app
+                    st, lvl, rname = app
+                    script.append((loops, rname))
                     steps = steps + st
                     level = max(level, lvl + 1)
                     loops += 1
@@ -849,7 +867,7 @@ class Sim:
             if res is not None:
                 untouched[L] = min(untouched[L], nl - a - 1)
                 untouched[R] = min(untouched[R], nr - b - 1)
-                return res, rule.level
+                return res, rule.level, rule.name
         return None
 
     def sym_apply(self, rule, stacks):
@@ -932,7 +950,7 @@ class Sim:
         mac = self.mac
         def b2s(b):
             s = mac.sym_str(b[0])
-            return '%s^%s' % (s, 'inf' if b[1] == INF else b[1])
+            return '%s^%s' % (s, numstr(b[1]))
         lf = [b2s(b) for b in self.left]
         rt = [b2s(b) for b in reversed(self.right)]
         st = chr(65 + self.q)
@@ -958,6 +976,29 @@ def run_machine(tmstr, k, time_limit=5.0, recursive=True, verbose=False, max_ste
     sim = Sim(tm, k, recursive=recursive, verbose=verbose)
     st = sim.run(time_limit=time_limit, max_steps=max_steps)
     return sim
+
+def export_cert(sim, tmstr, k, off, nmin, claim=None):
+    mac = sim.mac
+    rules = []
+    for r in sim.rule_list:
+        def blk(b):
+            sym, kind, val = b
+            s = mac.sym_str(sym)
+            if kind == 'c':
+                return {'sym': s, 'fixed': 'inf' if val == INF else val}
+            return {'sym': s, 'var': 'x%d' % val, 'min': r.mins[val]}
+        rules.append({'name': r.name, 'state': chr(65 + r.q), 'dir': 'R' if r.d == R else 'L',
+                      'left': [blk(b) for b in r.win[L]], 'right': [blk(b) for b in r.win[R]],
+                      'diffs': {'x%d' % v: dd for v, dd in r.diffs.items()},
+                      'loops': r.loops, 'level': r.level,
+                      'script': [[i, nm] for i, nm in getattr(r, 'script', [])],
+                      'steps_claimed': repr(r.steps)})
+    cert = {'machine': tmstr, 'k': k, 'off': off, 'direct_steps_min': nmin,
+            'rules': rules, 'claim': claim or sim.status}
+    if sim.status == 'HALT':
+        cert['claimed_steps'] = str(sim.steps)
+        cert['claimed_ones'] = str(sim.ones())
+    return cert
 
 # ---------------------------------------------------------------- direct sim + block finder
 

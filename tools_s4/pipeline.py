@@ -4,7 +4,7 @@ import sys, json, time, math, traceback, accel
 from multiprocessing import Pool
 
 def digits(n):
-    return len(str(n)) if n < 10**4000 else int(n.bit_length() * 0.30103) + 1
+    return len(str(n)) if n.bit_length() < 100000 else int(n.bit_length() * 0.30103) + 1
 
 def summary(sim):
     st = sim.steps
