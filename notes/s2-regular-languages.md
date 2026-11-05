@@ -365,3 +365,5 @@ right half -- in either orientation.  Spurious halting paths come from the forgo
   misses, CEGAR advances one refinement, then the next counterexample exceeds 4M doomed configurations
   (~30-90 s per step).  Not pursued over all 114 (hours, low prospect); logged as a lead: these
   machines' halting conditions are hard to reach even with arbitrary left content.
+- C_robust final: 421 machines x 2 orientations = 842 CEGAR runs (k=1, 150 iterations): 0 certificates;
+  723 used all iterations, 119 stalled (no abstract counterexample within the BFS limits).

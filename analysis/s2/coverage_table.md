@@ -8,13 +8,23 @@
 | A | SAT k=3 n=3 m=3 side=L | 608 | UNSAT 608 | 0 |
 | A | SAT k=4 n=2 m=2 side=L | 608 | UNSAT 608 | 0 |
 | A | SAT k=2 n=4 m=4 side=L | 608 | UNSAT 608 | 0 |
-| A2 | SAT k=2 n=5 m=5 side=L | 461 | TIMEOUT 15, UNSAT 446 | 0 |
-| A2 | SAT k=3 n=4 m=4 side=L | 461 | UNSAT 461 | 0 |
-| A2 | SAT k=4 n=3 m=3 side=L | 461 | UNSAT 461 | 0 |
-| A2 | SAT k=5 n=2 m=2 side=L | 461 | UNSAT 461 | 0 |
-| A2 | SAT k=2 n=5 m=5 side=R | 461 | TIMEOUT 16, UNSAT 445 | 0 |
-| A2 | SAT k=3 n=4 m=4 side=R | 461 | UNSAT 461 | 0 |
-| A2 | SAT k=4 n=3 m=3 side=R | 461 | UNSAT 461 | 0 |
+| A2 | SAT k=2 n=5 m=5 side=L | 608 | TIMEOUT 21, UNSAT 587 | 0 |
+| A2 | SAT k=3 n=4 m=4 side=L | 608 | UNSAT 608 | 0 |
+| A2 | SAT k=4 n=3 m=3 side=L | 608 | UNSAT 608 | 0 |
+| A2 | SAT k=5 n=2 m=2 side=L | 608 | UNSAT 608 | 0 |
+| A2 | SAT k=2 n=5 m=5 side=R | 608 | TIMEOUT 21, UNSAT 587 | 0 |
+| A2 | SAT k=3 n=4 m=4 side=R | 608 | UNSAT 608 | 0 |
+| A2 | SAT k=4 n=3 m=3 side=R | 608 | UNSAT 608 | 0 |
+| A2_retry | SAT k=2 n=5 m=5 side=L | 34 | UNSAT 34 | 0 |
+| A2_retry | SAT k=2 n=5 m=5 side=R | 34 | UNSAT 34 | 0 |
+| A3 | SAT k=3 n=5 m=5 side=L | 33 | UNSAT 33 | 0 |
+| A3 | SAT k=4 n=4 m=4 side=L | 33 | UNSAT 33 | 0 |
+| A3 | SAT k=5 n=3 m=3 side=L | 33 | UNSAT 33 | 0 |
+| A3 | SAT k=6 n=2 m=2 side=L | 33 | UNSAT 33 | 0 |
+| A3 | SAT k=3 n=5 m=5 side=R | 33 | UNSAT 33 | 0 |
+| A3 | SAT k=4 n=4 m=4 side=R | 33 | UNSAT 33 | 0 |
+| A3 | SAT k=5 n=3 m=3 side=R | 33 | UNSAT 33 | 0 |
+| A3 | SAT k=6 n=2 m=2 side=R | 33 | UNSAT 33 | 0 |
 | A_unnorm | SAT k=1 n=3 m=3 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=1 n=4 m=4 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=2 n=2 m=2 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
@@ -23,7 +33,8 @@
 | A_unnorm | SAT k=2 n=3 m=3 side=R (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=3 n=2 m=2 side=R (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | C1_partial | CEGAR k=1 iters=300 | 10 | NONE 20 | 0 |
-| C_robust | CEGAR k=1 iters=150 | 182 | NONE 364 | 0 |
+| C2_drobust | CEGAR k=2 iters=150 | 85 | NONE 170 | 0 |
+| C_robust | CEGAR k=1 iters=150 | 421 | NONE 842 | 0 |
 | P1 | PDS ngram k=1 j=2 | 123 | NO_CERT 246 | 0 |
 | P1 | PDS ngram k=1 j=4 | 123 | NO_CERT 246 | 0 |
 | P1 | PDS ngram k=1 j=6 | 123 | NO_CERT 246 | 0 |
@@ -105,7 +116,7 @@
 | T2_partial_k568 | TNF k=5 size<=6 nodes=6000 | 50 | NONE 100 | 0 |
 | T2_partial_k568 | TNF k=6 size<=6 nodes=6000 | 50 | NONE 100 | 0 |
 | T2_partial_k568 | TNF k=8 size<=6 nodes=6000 | 50 | NONE 100 | 0 |
-| TW_cons_k1 | TNF k=1 size<=5 nodes=5000 +w | 31 | NONE 62 | 0 |
+| TW_cons_k1 | TNF k=1 size<=5 nodes=5000 +w | 59 | NONE 118 | 0 |
 | TW_cons_k12_first3 | TNF k=1 size<=5 nodes=5000 +w | 3 | NONE 6 | 0 |
 | TW_cons_k12_first3 | TNF k=2 size<=4 nodes=5000 +w | 3 | NONE 6 | 0 |
 | W1_full5 | WFAR-macro ngram k=1 jl=1 jr=1 | 24 | NONE 48 | 0 |
@@ -129,6 +140,11 @@
 | s8A | SAT k=3 n=3 m=3 side=L | 824 | UNSAT 824 | 0 |
 | s8A | SAT k=4 n=2 m=2 side=L | 824 | UNSAT 824 | 0 |
 | s8A | SAT k=2 n=4 m=4 side=L | 824 | UNSAT 824 | 0 |
+| s8A3 | SAT k=2 n=5 m=5 side=L | 163 | TIMEOUT 1, UNSAT 162 | 0 |
+| s8A3 | SAT k=3 n=5 m=5 side=L | 163 | TIMEOUT 1, UNSAT 162 | 0 |
+| s8A3 | SAT k=4 n=4 m=4 side=L | 163 | UNSAT 163 | 0 |
+| s8A3 | SAT k=5 n=3 m=3 side=L | 163 | UNSAT 163 | 0 |
+| s8A3 | SAT k=6 n=2 m=2 side=L | 163 | UNSAT 163 | 0 |
 | s8C | CEGAR k=1 iters=40 | 824 | NONE 1648 | 0 |
 | s8P | PDS ngram k=1 j=4 | 824 | NO_CERT 1648 | 0 |
 | s8P | PDS ngram k=1 j=8 | 824 | NO_CERT 1648 | 0 |
