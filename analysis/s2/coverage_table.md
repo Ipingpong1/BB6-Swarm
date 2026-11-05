@@ -17,14 +17,14 @@
 | A2 | SAT k=4 n=3 m=3 side=R | 608 | UNSAT 608 | 0 |
 | A2_retry | SAT k=2 n=5 m=5 side=L | 34 | UNSAT 34 | 0 |
 | A2_retry | SAT k=2 n=5 m=5 side=R | 34 | UNSAT 34 | 0 |
-| A3 | SAT k=3 n=5 m=5 side=L | 275 | UNSAT 275 | 0 |
-| A3 | SAT k=4 n=4 m=4 side=L | 275 | UNSAT 275 | 0 |
-| A3 | SAT k=5 n=3 m=3 side=L | 275 | UNSAT 275 | 0 |
-| A3 | SAT k=6 n=2 m=2 side=L | 275 | UNSAT 275 | 0 |
-| A3 | SAT k=3 n=5 m=5 side=R | 275 | UNSAT 275 | 0 |
-| A3 | SAT k=4 n=4 m=4 side=R | 275 | UNSAT 275 | 0 |
-| A3 | SAT k=5 n=3 m=3 side=R | 275 | UNSAT 275 | 0 |
-| A3 | SAT k=6 n=2 m=2 side=R | 275 | UNSAT 275 | 0 |
+| A3 | SAT k=3 n=5 m=5 side=L | 608 | UNSAT 608 | 0 |
+| A3 | SAT k=4 n=4 m=4 side=L | 608 | UNSAT 608 | 0 |
+| A3 | SAT k=5 n=3 m=3 side=L | 608 | UNSAT 608 | 0 |
+| A3 | SAT k=6 n=2 m=2 side=L | 608 | UNSAT 608 | 0 |
+| A3 | SAT k=3 n=5 m=5 side=R | 608 | UNSAT 608 | 0 |
+| A3 | SAT k=4 n=4 m=4 side=R | 608 | UNSAT 608 | 0 |
+| A3 | SAT k=5 n=3 m=3 side=R | 608 | UNSAT 608 | 0 |
+| A3 | SAT k=6 n=2 m=2 side=R | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=1 n=3 m=3 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=1 n=4 m=4 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
 | A_unnorm | SAT k=2 n=2 m=2 side=L (no d(0,0)=0 normalisation) | 608 | UNSAT 608 | 0 |
@@ -140,11 +140,11 @@
 | s8A | SAT k=3 n=3 m=3 side=L | 824 | UNSAT 824 | 0 |
 | s8A | SAT k=4 n=2 m=2 side=L | 824 | UNSAT 824 | 0 |
 | s8A | SAT k=2 n=4 m=4 side=L | 824 | UNSAT 824 | 0 |
-| s8A3 | SAT k=2 n=5 m=5 side=L | 531 | TIMEOUT 3, UNSAT 528 | 0 |
-| s8A3 | SAT k=3 n=5 m=5 side=L | 531 | TIMEOUT 5, UNSAT 526 | 0 |
-| s8A3 | SAT k=4 n=4 m=4 side=L | 531 | UNSAT 531 | 0 |
-| s8A3 | SAT k=5 n=3 m=3 side=L | 531 | UNSAT 531 | 0 |
-| s8A3 | SAT k=6 n=2 m=2 side=L | 531 | UNSAT 531 | 0 |
+| s8A3 | SAT k=2 n=5 m=5 side=L | 824 | TIMEOUT 3, UNSAT 821 | 0 |
+| s8A3 | SAT k=3 n=5 m=5 side=L | 824 | TIMEOUT 5, UNSAT 819 | 0 |
+| s8A3 | SAT k=4 n=4 m=4 side=L | 824 | UNSAT 824 | 0 |
+| s8A3 | SAT k=5 n=3 m=3 side=L | 824 | UNSAT 824 | 0 |
+| s8A3 | SAT k=6 n=2 m=2 side=L | 824 | UNSAT 824 | 0 |
 | s8C | CEGAR k=1 iters=40 | 824 | NONE 1648 | 0 |
 | s8P | PDS ngram k=1 j=4 | 824 | NO_CERT 1648 | 0 |
 | s8P | PDS ngram k=1 j=8 | 824 | NO_CERT 1648 | 0 |
