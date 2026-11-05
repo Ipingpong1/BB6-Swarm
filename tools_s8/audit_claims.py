@@ -48,7 +48,8 @@ def main():
                     r = sh(f'cd {bdir} && timeout 600 python3 {checker} {os.path.relpath(certpath, bdir)}')
                     out = (r.stdout + r.stderr).strip().splitlines()
                     last = out[-1] if out else ''
-                    ok = r.returncode == 0 and re.search(r'VALID|ACCEPT|verified|^OK|RESULT NONHALT|RESULT HALT', last + ' '.join(out[-3:]), re.M) is not None and not re.search(r'INVALID|FAIL', last)
+                    tail = '\n'.join(out[-3:])
+                    ok = r.returncode == 0 and re.search(r'\bVALID\b|\bACCEPT\b|\bverified\b|^OK\b|RESULT NONHALT\b|RESULT HALT\b', tail, re.M) is not None and not re.search(r'INVALID|FAIL|REJECT|UNDECIDED|NO-HALT-BEFORE', tail)
                     verdict = 'checker-accepts' if ok else 'checker-REJECTS'
                     if not ok: problems.append('checker output: ' + last[:120])
                     if ok and claim.upper() == 'NONHALT' and not nofuzz and certpath.endswith('.json'):
