@@ -201,3 +201,22 @@ bbchallenge tooling has to be checked by the human against the live status and r
   steps. The next epoch is presumably exponentially further away, beyond this simulator's reach;
   an epoch-level arithmetic analysis (the kind done in busycoq individual proofs) would be the next
   step for this machine.
+
+## What I would do next (for the human / other sessions)
+
+1. **Bounded-shape "doubling/tripling with remainder" machines** (most of the 217; e.g. 8002, 70028,
+   87254, 92948, 25239, 101957): the useful object is the *epoch map* (state at the start of each
+   epoch -> next), not tape invariants. Extract it exactly (accelerated simulation + symbolic phase
+   rules), then either (a) recognise a known Cryptid pattern, or (b) try regular model checking over
+   base-2-encoded epoch parameters (idea 5): the within-epoch sequences seen here (y+7 = 10·2^n,
+   c -> 2c+2, c -> 3c+2) are base-2/base-3 automatic, so the question becomes whether the remainder
+   dynamics has an automatic invariant.
+2. **Unbounded-shape machines (391)**: idea 3 (list widening). TNG's failures say regular
+   per-element constraints (bounded-length runs, n-gram neighbourhoods up to n=4, run lengths mod M)
+   are not enough, so per-element *relations* (e.g. adjacent counters ordered, or tied to a global
+   counter) would be needed.
+3. **Triage signal**: `tools_s6/witness.py` finds data-consistent halting configurations quickly; for a
+   machine where it does, no invariant mined from simulation data in a linear/residue/regular template
+   language can prove it — skip such machines for template-learning methods.
+4. **Certificates**: `check_dfa.py` and `check_asc.py` are independent and adversarially tested; any
+   future DFA / shape-closure certificate from another session can be fed to them.
