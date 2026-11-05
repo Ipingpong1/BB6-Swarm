@@ -8,16 +8,19 @@
   loop acceleration) + independent concrete validator. Soundness evidence: checker negative tests pass;
   randomized differential tests of the step engine and normalizer (6000+ cases, 0 failures); 0/31 halting
   champions certified; 46/60 random sublinear dev machines certified (all also validated by direct simulation).
-- Holdouts: no certificate on the 80 fixed-shape holdouts (+F5/F6/F2/F3 families tried). Analysis shows why:
-  * **Overflow-type Cryptids** (closed-form macro maps on 2-adic classes; halt iff a counter hits 2^k - c):
-    101957 (c=1, verified N<=400), 31371 (c=3, N<=300), 53489 (sibling), 55875 (c=4, N<=1000). Orbits iterated
-    1e4..1e5 macro steps without halting -> "probviously non-halting", deciding them is a number-theory question.
-  * Collatz-like / chaotic 2-counter maps with halting branches: 145615, 70028 family, 9146/10681, 25239, 126128,
-    and every machine with an irregular halting set in the census.
-  * **No-halting-branch digit-recursive maps** (the only plausible provable group, but they need digit-induction
-    invariants beyond finite affine shapes): 17454 (+104936, 47099), 21328, 16925, 45924, 82614=92948 (identical
-    maps), 8002, 10442, 30875, 68492, 69875, 65352, 70770, 76238, 78977, 12189. See `analysis/s3-nohalt-candidates.md`.
-- Census of one-parameter macro families over the holdouts (`tools_s3/census.py`) in progress.
+- Holdouts: no certificate on the 80 fixed-shape holdouts (+F5/F6/F2/F3 families and census NOHALT machines tried).
+  Analysis shows why:
+  * **Overflow-type Cryptids** (closed-form macro maps per 2-adic class; halt iff a counter hits 2^k - c):
+    101957 (c=1, verified N<=400), 144815 (c=1, N<=300), 31371 (c=3, N<=300), 53489 (sibling of 31371),
+    55875 (c=4, N<=1000 + classes up to s=11). Orbits iterated 4e3..3e5 macro steps without halting ->
+    "probviously non-halting"; deciding them is a number-theory question (Cryptid territory).
+  * Collatz-like / chaotic maps with halting branches: 145615, 70028 family, 9146/10681, 25239, 126128, 17454
+    (+104936, 47099; halting branch in the extended level space), 21328 (halting for random intermediate tails),
+    and the 41 census HALTSET machines.
+  * Census NOHALT (40 machines: no halting instance in their one-parameter families): all have digit-recursive
+    maps (none shallow); listed in `analysis/s3-nohalt-candidates.md` / `analysis/s3-census.md`. Plausible but
+    unproven; proofs need digit induction (shift-overflow style), beyond finite affine shapes.
+- Census of all 608 holdouts: `analysis/s3-census.md` (522 NOFAMILY, 41 HALTSET, 40 NOHALT, 5 OVERFLOW).
 - Classification table: `analysis/s3-counters-classification.md`; write-ups: `analysis/s3-101957.md`, `analysis/s3-31371.md`.
 
 ## Environment (2026-11-05)
