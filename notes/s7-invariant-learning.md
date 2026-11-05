@@ -88,6 +88,7 @@ deciders already handle (BB(5) bouncers / RepWL machines / random machines), and
 it produces is independently checked. On the 608 holdouts the learned patterns are never closed.
 The witness diagnostic explains why for 62 of the 217 bounded-shape machines: their reachable counts satisfy
 non-linear relations (doubling/tripling phases whose remainder decides the next phase), so any
-invariant learned from linear/regular templates contains halting configurations. These machines
-look Collatz-like even when s1 labels them otherwise (e.g. 8002, 87254, 70028 labelled
-bouncer/conservative).
+invariant learned from linear/regular templates contains halting configurations. Several look
+Collatz-like even when s1 labels them otherwise: 87254 and 70028 (labelled bouncer-like /
+conservative) have witnesses; 8002 has none and is judged Collatz-like only from its phase structure
+(c -> 3c+2 phases with a remainder), which is weaker evidence.
