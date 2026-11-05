@@ -230,3 +230,7 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - OVERFLOW (overflow-type Cryptid candidates): 101957 (c=1), 144815 (c=1 in `1^N C>`), 53489 (c=2), 31371 (c=3),
   55875 (c=4/5 depending on family). New: **144815** `1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB`: N=2^(t+1)m+2^t-1 ->
   (2^(t+1)+1)m+2^t+t+1, halts iff N=2^k-1; trajectory matches; 3e5 macro steps without halting.
+- Shallow-map screen of the 41 census-NOHALT machines (`tools_s3/shallow.py`): none has a map that is exactly affine
+  on all residue classes at a small modulus; the best (82614, 92948, 101586, 105737) resolve all but ~2 classes by
+  mod 16, the remaining classes need deeper binary digits. So no NOHALT machine is a finite-case-analysis target;
+  all need digit induction.
