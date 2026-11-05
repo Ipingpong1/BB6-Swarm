@@ -568,9 +568,19 @@ def run_main(cert, rules, M, max_loops):
                     continue
                 if general_selfloop(r):
                     return ('NONHALT', steps, r['name'], loops)
-                st = r['steps'].value(env)
-                assert st.denominator == 1
-                steps += int(st)
+                if 'stepint' not in r:
+                    D = 1
+                    for cf in r['steps'].m.values(): D = D * cf.denominator // math.gcd(D, cf.denominator)
+                    r['stepint'] = (D, [(int(cf * D), k) for k, cf in r['steps'].m.items()])
+                D, terms = r['stepint']
+                tot = 0
+                for cf, k in terms:
+                    t = cf
+                    for x, e in k: t *= env[x] ** e
+                    tot += t
+                qq, rr = divmod(tot, D)
+                assert rr == 0
+                steps += qq
                 for side, stack in ((0, left), (1, right)):
                     del stack[len(stack) - len(r['win'][side]):]
                     for b in reversed(r['endwin'][side]):
@@ -593,12 +603,25 @@ def run_main(cert, rules, M, max_loops):
             if not dec:
                 return ('NONHALT', steps, r['name'], loops)
             n = min(env[v] // dd + 1 for v, dd in dec)
-            # exact steps: sum_{j<n} S(env + j*diff)
-            J = '__j'
-            s = {v: P.c(env[v]) + P({((J, 1),): Fraction(r['diffs'].get(v, 0))}) for v in env}
-            st = sum_over(r['steps'].sub(s), J, n).value({})
-            assert st.denominator == 1
-            steps += int(st)
+            # exact steps: sum_{j<n} S(env + j*diff); the sum polynomial in (vars, N) is computed once
+            # per rule (Newton forward differences) and evaluated with exact integer arithmetic
+            if 'sumint' not in r:
+                J = '__j'; NN = '__n'
+                s = {v: P({((v, 1),): Fraction(1)}) + P({((J, 1),): Fraction(r['diffs'].get(v, 0))}) for v in r['diffs']}
+                SP = sum_over(r['steps'].sub(s), J, P({((NN, 1),): Fraction(1)}))
+                D = 1
+                for cf in SP.m.values(): D = D * cf.denominator // math.gcd(D, cf.denominator)
+                r['sumint'] = (D, [(int(cf * D), k) for k, cf in SP.m.items()])
+            D, terms = r['sumint']
+            ev = dict(env); ev['__n'] = n
+            tot = 0
+            for cf, k in terms:
+                t = cf
+                for x, e in k: t *= ev[x] ** e
+                tot += t
+            qq, rr = divmod(tot, D)
+            assert rr == 0
+            steps += qq
             for side, stack in ((0, left), (1, right)):
                 win = r['win'][side]
                 del stack[len(stack) - len(win):]
