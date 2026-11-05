@@ -2613,6 +2613,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:16/3~",
     "rare-near-halt(2 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(45197,93836; T018)",
     "phase-unknown(few-stages(4), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
@@ -4847,6 +4848,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(5 entries, 1 context)",
     "same-table-as(69987,156951; T022)",
     "phase-unknown(few-stages(1), additive-rules)",
     "halting-state-sparse(F: 2 entries in 2^30..2^36, exponent 0.12)"
@@ -6767,6 +6769,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(5 entries, 1 context)",
     "same-table-as(25702,94115; T026)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 2 entries in 2^30..2^36, exponent 0.12)"
@@ -9765,6 +9768,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(12989,67596; T021)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=6437978)",
@@ -24108,6 +24112,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(5 entries, 2 contexts, single within 5 cells)",
     "same-table-as(59893; T100)",
     "phase-unknown(few-stages(1), additive-rules)",
     "halting-state-sparse(F: 2 entries in 2^30..2^36, exponent 0.12)"
@@ -26871,6 +26876,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(5 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(5 entries, 1 context)",
     "same-table-as(97302,172498; T045)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=408344718)",
@@ -29450,6 +29456,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(6 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(7 entries, 2 contexts, single within 5 cells)",
     "same-table-as(12989,25839; T021)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.04)"
@@ -32037,6 +32044,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=166846792)",
     "transient-transitions(D1,F0 unused in 2^30..2^36)",
@@ -37740,6 +37748,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:16/3~",
     "rare-near-halt(2 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(67635,79009; T050)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
@@ -47281,6 +47290,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(21561,114051; T030)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=166848681)",
@@ -53917,6 +53927,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(4 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(4 entries, 1 context)",
     "same-table-as(95020,134083; T056)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=210849252)",
@@ -54934,6 +54945,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(4 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(7 entries, 1 context)",
     "same-table-as(97237,159639; T057)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 3 entries in 2^30..2^36, exponent 0.14)"
@@ -61319,6 +61331,7 @@
     "few-counters",
     "multiplicative",
     "rare-near-halt(20 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(26 entries, 1 context)",
     "same-table-as(21328,119593; T029)",
     "phase-collatz(plateaus:clean-ratio-1.501)",
     "halting-state-sparse(F: 6 entries in 2^30..2^36, exponent 0.06)",
@@ -67028,6 +67041,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(5 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(12 entries, 2 contexts, single within 5 cells)",
     "same-table-as(99697,173562; T058)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 7 entries in 2^30..2^36, exponent 0.21)"
@@ -77264,6 +77278,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(25839,67596; T021)",
     "phase-unknown(few-stages(1), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=6436653)",
@@ -81824,6 +81839,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(4 entries, 1 context)",
     "same-table-as(18495,94115; T026)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.07)"
@@ -82477,6 +82493,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(7 entries, 1 context)",
     "same-table-as(19849,95740; T028)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 3 entries in 2^30..2^36, exponent 0.14)"
@@ -96443,6 +96460,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(2 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
    ],
@@ -99331,6 +99349,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(4 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(7 entries, 1 context)",
     "same-table-as(79009,95904; T050)",
     "phase-unknown(few-stages(1), additive-rules)",
     "halting-state-sparse(F: 3 entries in 2^30..2^36, exponent 0.14)"
@@ -110347,6 +110366,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(2 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(9129,45197; T018)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
@@ -118490,6 +118510,7 @@
     "few-counters",
     "multiplicative",
     "rare-near-halt(19 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(25 entries, 1 context)",
     "same-table-as(134470; T126)",
     "phase-collatz(plateaus:clean-ratio-1.501)",
     "halting-state-sparse(F: 5 entries in 2^30..2^36, exponent 0.05)",
@@ -133468,6 +133489,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(7 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(8 entries, 1 context)",
     "same-table-as(13768,69987; T022)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.03)"
@@ -158691,6 +158713,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(4 entries, 1 context)",
     "same-table-as(9129,93836; T018)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.07)"
@@ -172103,6 +172126,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(4 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(7 entries, 1 context)",
     "same-table-as(67635,95904; T050)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 3 entries in 2^30..2^36, exponent 0.14)"
@@ -175697,6 +175721,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(5 entries, 1 context)",
     "same-table-as(18495,25702; T026)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 2 entries in 2^30..2^36, exponent 0.12)"
@@ -175987,6 +176012,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(7 entries, 1 context)",
     "same-table-as(19849,26817; T028)",
     "phase-unknown(few-stages(4), additive-rules)",
     "halting-state-sparse(F: 3 entries in 2^30..2^36, exponent 0.14)"
@@ -176783,6 +176809,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:16/3~",
     "rare-near-halt(2 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(136458,159639; T057)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
@@ -183458,6 +183485,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:16/3~",
     "rare-near-halt(2 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(168729; T125)",
     "phase-unknown(few-stages(4), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.10)"
@@ -194255,6 +194283,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(6 entries, 1 context)",
     "same-table-as(95020,132708; T056)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 2 entries in 2^30..2^36, exponent 0.10)"
@@ -204756,6 +204785,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(4 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(7 entries, 1 context)",
     "same-table-as(97237,136458; T057)",
     "phase-unknown(few-stages(1), additive-rules)",
     "halting-state-sparse(F: 3 entries in 2^30..2^36, exponent 0.14)"
@@ -209169,6 +209199,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(5 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(6 entries, 1 context)",
     "same-table-as(65180,97302; T045)",
     "phase-unknown(few-stages(4), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.04)"
@@ -209467,6 +209498,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(5 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(12 entries, 2 contexts, single within 5 cells)",
     "same-table-as(99697,170624; T058)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 7 entries in 2^30..2^36, exponent 0.21)"
@@ -219302,6 +219334,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(5 entries, 2 contexts, single within 5 cells)",
     "same-table-as(26817,95740; T028)",
     "phase-unknown(few-stages(1), additive-rules)",
     "halting-state-sparse(F: 2 entries in 2^30..2^36, exponent 0.12)"
@@ -224001,6 +224034,7 @@
     "many-irregular-exponents",
     "collatz-like(3/2)",
     "rare-near-halt(20 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(22 entries, 2 contexts, single within 5 cells)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.01)"
    ],
    "id": "34517",
@@ -231887,6 +231921,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(7 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(8 entries, 1 context)",
     "same-table-as(59221; T100)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.03)"
@@ -238375,6 +238410,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(7 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(8 entries, 1 context)",
     "same-table-as(13768,156951; T022)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.03)"
@@ -247223,6 +247259,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(4 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(4 entries, 1 context)",
     "same-table-as(132708,134083; T056)",
     "phase-unknown(few-stages(2), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=210851137)",
@@ -250026,6 +250063,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(5 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(5 entries, 1 context)",
     "same-table-as(65180,172498; T045)",
     "phase-unknown(few-stages(4), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=408346603)",
@@ -250890,6 +250928,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(4 entries, 2 contexts, single within 5 cells)",
     "same-table-as(170624,173562; T058)",
     "phase-unknown(few-stages(1), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=570334322)",
@@ -255878,6 +255917,7 @@
     "irregular-dyn",
     "coarse-sweep-rule:x4",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(3 entries, 1 context)",
     "same-table-as(21561,115768; T030)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-silent(F not entered in 2^30..2^36; last entry at t=166846796)",
@@ -274544,6 +274584,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(7 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(8 entries, 1 context)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.03)"
    ],
@@ -275624,6 +275665,7 @@
     "irregular-dyn",
     "windowed-sweep-rule:8/3~",
     "rare-near-halt(3 visits, 1 context)",
+    "halting-entry-contexts-to-2^36(4 entries, 1 context)",
     "same-table-as(114464; T125)",
     "phase-unknown(few-stages(3), additive-rules)",
     "halting-state-sparse(F: 1 entries in 2^30..2^36, exponent 0.07)"

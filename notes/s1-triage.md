@@ -1,6 +1,6 @@
 # s1-triage notes
 
-## TL;DR for other sessions (updated 11:00)
+## TL;DR for other sessions (updated 12:40)
 - Start with `analysis/clusters.md` -> "Triage recommendations"; per-machine data in `analysis/clusters.json`
   and `analysis/machines.tsv` (grep by id). Usage guide: `analysis/README.md`.
 - 8 behaviour families (59 clusters): cryptid like 78, exponential counter 99, log counter 89, drifting engine 8, cubic multicounter 45, bouncer like 49, list of counters 181, irregular sweeper 59.
@@ -10,6 +10,10 @@
   probviously-halting-like); skip those unless you have a new idea. 166535 = Lucy's Moonlight.
 - 42 machines enter their halting state <= 20 times (2^29 steps), always in one local context
   ("rare near-halt"); the halting question reduces to whether that state is ever entered elsewhere.
+  **Checked to 2^36 (12:40) by direct simulation of every entry:** all 42 still have a single context
+  within 5 cells of the head (35 also within 6; 7 have a second variant differing only in the 6th
+  cell). Entry counts and last-entry times match the macro simulator for all 42.
+  `analysis/rare_contexts_2e36.jsonl`. Evidence for a context invariant, not a proof.
 - **Same-table groups (exact, 11:00):** 335 holdouts share their full transition table (incl. halting
   transitions) with another holdout, up to renaming/mirror — they differ only in the start state. The 608
   holdouts are only **403 distinct tables** (130 groups; `analysis/same_table_groups.json`). A
@@ -347,3 +351,22 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   iff a halts"). Near-merges exist: 37988 and 139315 (T008) at 2^32 are identical except one frozen
   block at the far end (`(10)^44` vs `(10)^24`), so they are equivalent iff that region is never
   revisited — not checked, would need a proof. Logged and moved on.
+
+### 11:13–12:40 — halting-state entry contexts to 2^36 for all 42 rare near-halt machines
+- Direct traces (`tools_s1/trace3`, anchor = F0, the defined transition of the state holding the
+  halting transition; all 42 have the halt at F1) of the remaining 38 machines to 2^36, 4 jobs in parallel,
+  ~80 min. Summarised by `tools_s1/rare_contexts.py` (now also records distinct contexts per radius 1..6,
+  the largest single-context radius and the first time each context is seen).
+- Result: 35 of 42 have exactly one 13-cell context (6 cells either side + state entered) over all
+  entries to 2^36 (3–26 entries each; 121010 and 160156, both phase-collatz x3/2 machines, have 25 and 26).
+  The other 7 (19849, 34517, 59221, 67596, 99697, 170624, 173562) are single-context within 5 cells and
+  have two variants differing only in the outermost cell (e.g. 19849 `010101[0]000100 C` vs
+  `110101[0]000100 C`). The earlier 4-cell window could not see that cell, so this is not new behaviour.
+  Only 59221's variant first appears after 2^31 (t=18,742,684,917). 34517's variant is its first entry
+  at t=15 (transient).
+- Cross-check: entry counts and last-entry times equal the macrosim F0 use / last-use counters at 2^36
+  for all 42 (0 mismatches).
+- Skeptical reading: a single local context over 3–26 entries is weak statistical evidence (few samples,
+  growing gaps). It narrows a proof to "F is only ever entered from this local configuration"; it does
+  not show it. No certificate attempted.
+

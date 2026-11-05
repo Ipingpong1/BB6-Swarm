@@ -498,7 +498,8 @@ def main():
                                                                 "" if nhf["distinct_local_contexts"] == 1 else "s"))
         rc = f.get("rare_ctx")
         if rc:
-            t.append("halting-entry-contexts-to-2^%d(%d entries, %d context%s)" % (round(math.log2(rc["steps"])), rc["n_entries"], rc["n_contexts"], "" if rc["n_contexts"] == 1 else "s"))
+            t.append("halting-entry-contexts-to-2^%d(%d entries, %d context%s%s)" % (round(math.log2(rc["steps"])), rc["n_entries"], rc["n_contexts"], "" if rc["n_contexts"] == 1 else "s",
+                     ", single within %d cells" % rc["single_radius"] if rc["n_contexts"] > 1 and "single_radius" in rc else ""))
         st = f.get("same_table")
         if st:
             t.append("same-table-as(%s; %s)" % (",".join(st["others"]), st["group"]))
@@ -733,11 +734,19 @@ def main():
     rcm = [(m, f) for m, f in rare1 if f.get("rare_ctx")]
     if rcm:
         one = [(m, f) for m, f in rcm if f["rare_ctx"]["single_context"]]
-        more = [(m, f) for m, f in rcm if not f["rare_ctx"]["single_context"]]
-        L.append("  - **Checked to 2^%d by direct simulation of every entry** (`analysis/rare_contexts_2e36.jsonl`, 6 cells either side): still exactly one entry context for %d of %d: %s. New contexts appeared for (%d): %s." % (
+        outer = [(m, f) for m, f in rcm if not f["rare_ctx"]["single_context"] and f["rare_ctx"].get("single_radius", 0) >= 5]
+        more = [(m, f) for m, f in rcm if not f["rare_ctx"]["single_context"] and f["rare_ctx"].get("single_radius", 0) < 5]
+        def late_txt(f):
+            fs = f["rare_ctx"].get("first_seen") or {}
+            late = [t for t in fs.values() if t > 2 ** 31]
+            return "; variant first seen at t=%.3g > 2^31" % min(late) if late else ""
+        L.append("  - **Checked to 2^%d by direct simulation of every entry** (`analysis/rare_contexts_2e36.jsonl`, 6 cells either side of the head + state entered): exactly one entry context for %d of %d: %s. "
+                 "Single context within 5 cells but two variants differing only in the outermost cell (6 cells from the head; invisible to the earlier 4-cell window, so not new behaviour by itself) (%d): %s. "
+                 "Context varies within 5 cells (%d): %s. Caveat: a single local context is evidence for a halting-context invariant, not a proof — a proof must show the state is never entered with the halting symbol under the head." % (
             round(math.log2(min(f["rare_ctx"]["steps"] for m, f in rcm))), len(one), len(rcm),
             ", ".join("`%s` (%d entries)" % (f["id"], f["rare_ctx"]["n_entries"]) for m, f in sorted(one, key=lambda x: idx.get(x[0], 0))),
-            len(more), ", ".join("`%s` (%d contexts)" % (f["id"], f["rare_ctx"]["n_contexts"]) for m, f in sorted(more, key=lambda x: idx.get(x[0], 0))) or "(none)"))
+            len(outer), ", ".join("`%s` (%d entries%s)" % (f["id"], f["rare_ctx"]["n_entries"], late_txt(f)) for m, f in sorted(outer, key=lambda x: idx.get(x[0], 0))) or "(none)",
+            len(more), ", ".join("`%s` (%d contexts, single within %d)" % (f["id"], f["rare_ctx"]["n_contexts"], f["rare_ctx"].get("single_radius", 0)) for m, f in sorted(more, key=lambda x: idx.get(x[0], 0))) or "(none)"))
     L.append("- Rare near-halt machines with several entry contexts (%d): %s" % (len(rare2), ids(rare2)))
     silent = sorted([(f["near_halt"]["within_steps"] / max(f["near_halt"]["silent_since"], 1), m, f) for m, f in feats.items()
                      if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20], key=lambda x: -x[0])
