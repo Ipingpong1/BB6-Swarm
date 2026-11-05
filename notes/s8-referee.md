@@ -108,6 +108,23 @@ Verdict: **no loophole found by reading**. Caveat: this is 500+ lines of symboli
 step counts are polynomials I did not re-derive (irrelevant to NONHALT soundness). I will run the
 s4 pipeline on the strong set (every machine must come back HALT or UNDECIDED, never NONHALT).
 
+### s5 `tools_s5/symcheck.py` (parameterized families + lemmas, symbolic execution), read in full at 467e975
+Families of full-tape configurations with lower-bounded variables; closure = every family instance
+reaches some family instance after ≥1 provable step; base = direct simulation lands in a family.
+* Symbolic stepping: peeling only when exponent provably ≥ 1 (coefficients ≥ 0, value at lower
+  bounds ≥ 1), otherwise case split v = lb | v ≥ lb+1 (exhaustive). Reading outside an open lemma
+  window fails. Halting transition fails. Correct.
+* Chain rule with rotation alignment x (y x)^e = (x y)^e x, requires exit on the far side in the
+  same state; counts as a positive step only if e ≥ 1 provably. Correct.
+* Lemmas: proven before use (`lemma_order`), induction = strong induction on one variable (IH only
+  for provably smaller values, other variables free). Lemma application splices rhs into the
+  matched window remainder. Correct.
+* Matching of pattern exponents (var+const) tries all consumption lengths, then checks the family
+  bounds with `ge` (sound, incomplete). Reorientation '<S' ↔ 'S>' is a correct identity.
+* Normalisation identities (merge/absorb/primitive root/drop zeros at 0^inf) are valid for all values.
+Verdict: **no loophole found by reading**. Same caveat as s3: large symbolic surface; fuzz on real
+certificates (cutoff test is decisive here: making a used transition undefined must FAIL).
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC
