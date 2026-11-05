@@ -154,6 +154,17 @@ Verdict: **no loophole found by reading**.
 * s2 `find_ctl_sat.py` (k=1..2, DFA sizes 2–3, budget 20000) on 40 machines: all UNSAT, 0 certificates.
 * s6 `run_tng.py` (TNG, sim 20000): 148/420 so far, all UNKNOWN, 0 NONHALT.
 
+### s4 `check_cert.py` diff bf2f924 → bdb79b3 reviewed
+New "general" rules: start counts mod·y+min (y ≥ 0), end counts claimed affine expressions; verified by
+the same symbolic run for all y, end window compared exactly, end counts provably ≥ 0; applied once in
+the main run only when (count−min) is a non-negative multiple of mod; cannot be used inside other
+proofs and never produce the infinite-rule NONHALT verdict. Sound.
+
+### s6 TNG certificates cross-verified (06:42)
+s6's `run_tng.py` on my six small non-halting test machines: 6 NONHALT with DFA certificates; all 6
+OK by `check_dfa.py` and ACCEPT through `convert_s6.py` + my `ctl_check.py`. The s6→s8 path works on
+real certificates, so every future s6/s7 claim gets re-verified independently.
+
 ## Audit log
 
 ### 2026-11-05 06:02 UTC

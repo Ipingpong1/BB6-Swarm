@@ -260,6 +260,7 @@ int main(int argc, char **argv){
         for(int i=0;i<n;i++){ TM m; if(parse(L[i],&m)) continue; if(m.ns!=6){ /* pad */ for(int s=m.ns;s<6;s++) for(int j=0;j<2;j++){m.defined[s][j]=0;m.t[s][j].n=-1;} m.ns=6; }
             memset(tape,0,2*cap+3); uint64_t s=run_firstuse(&m,tape,cap,first); if(!s) continue;
             TM mm=m; for(int a=0;a<6;a++) for(int b=0;b<2;b++) if(first[a][b]<0){mm.defined[a][b]=0;mm.t[a][b].n=-1;}
+            for(int a=0;a<6;a++) for(int b=0;b<2;b++) if(mm.t[a][b].n<0){mm.defined[a][b]=0;}
             char key[128]; fmt(&mm,key); if(HINS(key) && pn<pcap){ pool[pn]=m; psteps[pn]=s; pn++; } }
         fprintf(stderr,"evolve: pool starts with %d distinct halters\n",pn);
         for(uint64_t k=0;k<iters && pn>0;k++){
@@ -268,7 +269,7 @@ int main(int argc, char **argv){
             TM m=pool[pi]; int nm=1+(rnd()%3); for(int q=0;q<nm;q++) mutate_one(&m);
             memset(tape,0,2*cap+3); uint64_t s=run_firstuse(&m,tape,cap,first);
             if(s<mn) continue;
-            TM mm=m; for(int a=0;a<6;a++) for(int b=0;b<2;b++) if(first[a][b]<0){mm.defined[a][b]=0;mm.t[a][b].n=-1;}
+            TM mm=m; for(int a=0;a<6;a++) for(int b=0;b<2;b++) if(first[a][b]<0 || mm.t[a][b].n<0){mm.defined[a][b]=0;mm.t[a][b].n=-1;}
             char key[128]; fmt(&mm,key);
             if(HINS(key)){ if(pn<pcap){ pool[pn]=m; psteps[pn]=s; pn++; } char out[128]; fmt(&m,out); printf("%s %llu evolve\n",out,(unsigned long long)s); fflush(stdout); }
         }
