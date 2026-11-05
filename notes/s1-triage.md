@@ -13,3 +13,27 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - 608 machines, 610 `---` entries => 2 machines have two undefined transitions.
 
 ## Log
+
+### 04:35–04:50 — v1 triage pipeline
+- Wrote `tools_s1/sim.c` (direct C simulator, ~130M steps/s/core with feature tracking) and
+  `tools_s1/analyze.py`, `tools_s1/report.py` (features + rule-based clustering).
+- Ran all 608 holdouts for 2^28 = 268,435,456 steps (4 cores, ~5 min). **No machine halted, no machine
+  overflowed a 64M-cell tape.** (So no direct HALT claim within 2^28 steps; expected.)
+- Growth-exponent histogram (alpha = d log width / d log t): big peak at 0.5 (sqrt / one sweep per
+  new cell), a secondary peak at ~0.33 (cubic time), ~70 machines with log-like growth
+  (width 100–460 after 2^28 steps), and a handful super-sqrt (0.6–1.0).
+- ~60% of the machines grow (almost) only on one side.
+- Clusters: 29 rule-based clusters `growth|side|structure`, see `analysis/clusters.md`.
+  The two dominant clusters are one-sided sqrt-growth machines whose tapes are (a) 2–4 long blocks
+  with unrelated exponents (150 machines, C02: "few counters") and (b) >4 such blocks (151, C01).
+- Known Cryptids found (exact match after canonicalisation, sources in sligocki/busy-beaver
+  `rust/src/validator.rs`, cloned from GitHub): Antihydra (9785), mxdys "probviously halting"
+  Cryptid (24009), racheline "probviously halting" Cryptid (166535). **All three fall in C02**, which
+  supports using C02 as the "Antihydra-like / Collatz-like candidate" cluster. 111805 appears as an
+  example in sligocki's `Tape_Pattern_Sim.py` (status unknown).
+- Behavioural duplicates: 8 pairs with identical width trajectory + identical final tape hash
+  (e.g. 23933/85227 differ only in E1; 53104/114206 differ only in F1 — that transition is probably
+  never or rarely used in a way that matters). One proof might cover both members.
+- Caveat: wiki.bbchallenge.org unreachable, so the Cryptid list is only what is in sligocki's repo;
+  other Cryptids may be on the holdout list unflagged.
+- No results/claims from this session so far (triage only).
