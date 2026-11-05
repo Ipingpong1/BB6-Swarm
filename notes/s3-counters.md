@@ -1,5 +1,22 @@
 # s3-counters notes
 
+## SUMMARY (kept up to date)
+- **Resolved holdouts: 0.** No NONHALT/HALT claims (so no `results/s3-counters.jsonl` lines yet).
+- Built a checkable-certificate pipeline for counter/bouncer-style non-halting proofs:
+  `tools_s3/ccheck.py` (trusted, self-contained checker: symbolic configs with affine exponents, induction
+  rules, residue/threshold/comparison case splits, closed shape sets) + `tools_s3/autoprove.py` (untrusted prover
+  with loop acceleration) + independent concrete validator. Soundness evidence: checker negative tests pass;
+  0/31 halting champions certified; 46/60 random sublinear dev machines certified, all also validated concretely.
+- Holdouts: on 80 fixed-shape holdouts (+ F5/F6 families) the prover finds no certificate. Analysis shows why:
+  their macro maps are digit-dependent / Collatz-like with halting branches (overflow-type conditions such as
+  "halts iff N = 2^k - 1" for **101957**, "halts iff N+3 = 2^k" for **31371/53489**), or 2-counter chaotic maps
+  (70028 family, 9146/10681, 8002, 30875, 76238), or digit-recursive iterations with a secondary prefix counter
+  (**17454**, 104936, 47099: no halting for N <= 200, totality unproven).
+- Classification table: `analysis/s3-counters-classification.md`.
+- Most promising open target for a human proof: 17454 family (no halting branch observed; needs an argument that
+  the inner 2-counter iteration always exits).
+
+
 Session s3-counters, branch `swarm/s3-counters`. Job: arithmetic machines (counters / number systems / recurrences).
 
 ## Environment (2026-11-05)
