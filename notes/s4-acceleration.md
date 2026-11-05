@@ -46,3 +46,19 @@ Session: s4-acceleration. Branch: `swarm/s4-acceleration`. Job: accelerated simu
   decreasing count matches).
 - Checked: BB5 (exact 47176870/4098), e1730 machine and e21132 machine: verified all rules,
   exact step counts equal to the prover's.
+
+### 06:30–07:00 — residue-split general rules ("Collatz rules"), speedups
+- Main loop optimised ~5x (stripped keys built once per loop and sliced).
+- New rule type GRule: when a window repeats with the same loop delta but NON-constant count deltas,
+  the counts are generalised as m*y + c (m inferred from sub-rule applications whose iteration count
+  is not affine, e.g. a block consumed 2 or 3 cells at a time), the window is run symbolically, and
+  the end counts must be affine in the y's (provably >= 0). Applied once per loop. Pure diff-form
+  results are rejected (left to Diff rules). Proof time is capped at ~15% of run time.
+  Examples found automatically:
+  - Antihydra 9785: `1^(y+1) 0 1^(2z+3) B> 1^(2w+4)` -> `1^y 0 1^3 B> 1^(3z+3w+9)` and
+    `1^(y+1) 0 1 0 1^(2z+1) B>` -> `1^(y+3) 0 1 0 1^(3z+5) B>` (the known Antihydra map).
+  - 17454: `10^(3y+6)` -> `10^(8y+20)` (x8/3 map with mod-3 residues).
+  Steps reached in 10 s: Antihydra 1e14909 (was 1e8281 with diff rules only).
+- check_cert.py extended to GRules (start counts mod*y+min, end expressions verified exactly).
+  e21132 machine now halts via 1 GRule + 1 Diff rule in 7594 loops; checker verifies both rules and
+  reproduces the identical exact step count (3.80914e21132).

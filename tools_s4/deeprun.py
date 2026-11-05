@@ -23,6 +23,8 @@ def work(args):
         out = dict(id=mid, tm=tmstr, k=k, off=off, status=sim.status, steps_digits=digits(sim.steps),
                    loops=sim.loops, rules=len(sim.rule_list), maxlevel=max([r.level for r in sim.rule_list], default=0),
                    series=series, tape=sim.tape_str(40)[:1500], time=round(time.time() - t0))
+        out['top_rules'] = [r.describe(sim.mac)[:600] + ' uses %d' % r.uses for r in sorted(sim.rule_list, key=lambda r: -r.uses)[:10]]
+        out['grules'] = [r.describe(sim.mac)[:800] + ' uses %d' % r.uses for r in sim.rule_list if getattr(r, 'general', False)]
         if sim.status != 'RUNNING':
             json.dump(accel.export_cert(sim, tmstr, k, off, 20000), open(os.path.join(certdir, '%s_%s.json' % (mid, sim.status)), 'w'))
             out['rules_text'] = [r.describe(sim.mac) for r in sim.rule_list[:60]]
