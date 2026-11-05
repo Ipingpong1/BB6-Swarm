@@ -69,7 +69,7 @@ Verdict: **no loophole found by reading**. Note: certificates are DFAs, so my ow
 (NFA format, head letter LEFT of the head cell) can re-verify them after a trivial format conversion;
 I will do that for every claim rather than trust check_dfa.py.
 
-### s3 `tools_s3/ccheck.py` (symbolic configurations with affine exponents, rules + shapes), read in full at cb8181d
+### s3 `tools_s3/ccheck.py` (symbolic configurations with affine exponents, rules + shapes), read in full at cb8181d; diff to 9f70c11 reviewed (new "ge" split X≥Y+k | Y≤X<Y+k | X<Y with fresh Z: exhaustive, non-negative substitutions, induction variable protected — sound)
 By far the most complex checker (≈400 lines): tapes as blocks with affine exponents, chain rules,
 rule proofs by symbolic simulation with induction, case splits (mod / lt), invariant "shapes".
 Points I verified by hand:
@@ -153,3 +153,10 @@ PROBLEM.md unchanged on all. No results/*.jsonl anywhere yet. No checkers yet.
    acceleration trace.
 Verdicts: ACCEPTED (all of 1–5 pass), REJECTED (any violation, with the reason), UNVERIFIED
 (cannot run the checker / certificate missing), or PENDING.
+
+### 2026-11-05 06:33 UTC
+Branches: s1..s8 all present. holdout.txt/PROBLEM.md unchanged everywhere. **Still no results/*.jsonl on any branch.**
+Checkers now exist on s2, s3, s4, s5, s6(=s7); all five read in full (see reviews above), no loophole found.
+Strong set: 461 behaviourally distinct verified halters (10^4..4.7×10^7). My own CTL verifier passed
+650 differential self-test trials (0 bugs). s6's TNG decider run on the strong set: first 111 machines
+all UNKNOWN (no false NONHALT so far; run continues).
