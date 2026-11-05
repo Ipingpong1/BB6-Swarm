@@ -56,3 +56,21 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
 - Second-level compression (`[tokens]^k`) exposes nested structure, e.g. 41677
   `([0 1^15])^103 ... ([0 1^63])^32 ... ([0 1^255])^7 ... 1^1023 0 1^1023`, 82729 `([1^2 0 1^5 (011)^5 1])^255`.
   New feature `pow2_frac` (fraction of counts >=15 equal to 2^k-1, 2^k, 2^k+1): 38 machines >= 0.5.
+
+### 04:55–05:05 — macro-step fits, block rotation classes, recommendations
+- `tools_s1/macro_fit.py`: macro configuration = exponent vector at the start of each maximal run of the
+  dominant transfer rule; fits x' = a*x_dom + b*x + c per residue class of x_dom mod q (q from the
+  transfer ratio, else 2,3,4,6), small rational coefficients, reports exactness.
+  Validation (trace from step 2^10, 40000 sweep events):
+  - Antihydra 9785: x1 even: x1' = 3/2 x1 + 3, x0' = x0 - 1; x1 odd: x0' = x0 + 2 (exact on all observed
+    steps) -> the well-known Antihydra random walk.
+  - mxdys 24009: x1 ≡ 0 (4): x1' = 3/2 x1 + 6, x2' = x2 - 1; x1 ≡ 2 (4): x1' = 3/2 x1 + 7, x2' = x2 - 2
+    -> x2 strictly decreasing: consistent with its 'probviously halting' label.
+  - racheline 166535: growth x8/3 with a decreasing side counter in two of three residue classes.
+- Block rotation classes (e.g. 100/010/001 = phases of one cyclic word): dominant classes over all 608:
+  `01` 189, `1` (unary) 154, `0001` 49, `011` 34, `0` 28, `0111` 20, `011111` 19. 100 machines show 3+
+  phases of the same word (shifted copies => counters stored at different phases).
+- Trace labels over 608 (first pass, 2000 sweep events after 2^22): ~45% irregular at sweep level,
+  ~66 strong integer-ratio transfers (x2, x3, x4 ... => exponential counters), ~35 strong non-integer
+  transfers (Collatz-like; 3/2 most common, also 4/3, 2/3, 5/4, 9/2, 7/2, 5/2), ~10 1:1 transfers.
+- `clusters.md` now has an automatic "Triage recommendations" section.
