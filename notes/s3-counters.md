@@ -202,3 +202,11 @@ Machine 17454 `1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA` (s1: Collatz-like 4/3)
 - 21328: distinct abstract shapes per macro step stay small in token count (<=13) but grow with recursion depth
   (N=11, a deep case of 3.8e7 steps, adds 30 new shapes). Running a shape-proof attempt with shapes collected from
   several N.
+- 21328 structure: during a macro step the right end carries a small binary string that grows with recursion
+  depth (`1`, `1 1`, `1 0 1`, `1 1 0 1`, `0 0 1 1`, `1 1 0 1 1`, `0^3 1 1`, ...) -- apparently a binary counter of the
+  depth. The natural invariant is "affine counters + regular (binary) tail", i.e. a mixed affine/regular language;
+  ccheck would need a regular-tail side token with DFA-based case analysis. Not implemented (multi-hour extension;
+  could still fail if a specific tail pattern, e.g. an overflow, leads to halting).
+- No modular obstruction for the overflow Cryptids: orbits of 101957 and 31371 (2e4 macro steps) hit every residue
+  class mod m (m=3..39,45,63,81,105,127,255) that 2^k-c occupies.
+- Prover: cache of proven n-fold loop rules (concrete C(20)->C(50) with acceleration: 53 s/986 rules -> 3.7 s/176).
