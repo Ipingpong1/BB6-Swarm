@@ -204,3 +204,16 @@ Session: s1-triage. Branch: `swarm/s1-triage`. Job: behavioural triage + cluster
   2^k-1 (75625 `3 7 11 15 3 11 7 3 ...`, 24506, 126123) -> ruler/binary-carry-like sequences written in
   unary, or queue/tag-system processes. F8 now has `unary-list` sub-clusters (C49, C50).
 - Sibling pair 41157/141594 holds a descending list `324 10824 104 1555 974 965 283 219 148 64 14 7 6 4`.
+
+### 06:25 — which known Cryptid does an F1 machine resemble?
+- From the fitted macro steps (side-counter step statistics): **antihydra-like** (small-step +/- walk;
+  23 machines incl. 9785), **countdown-with-refills** (counts down, rare large refills; 6 incl. 166535),
+  **probviously-halting-like** (strictly decreasing within the observed window; 5 incl. 24009 — and
+  155226, which we know refills later, so this class is only "within the window"). Each known Cryptid
+  lands in a different class, which is reassuring. Listed in clusters.md recommendations and as tags.
+- Re-traced the visits to F for 9129, 13768, 25839, 65180 up to 2^33 = 8.6e9 steps: **no new visits**
+  (9129: last visit t=612,167; 13768: 1.89e7; 25839: 6.4e6; 65180: 4.08e8). After the transient these
+  machines behave as 5-state cores; the halting question is whether the rare transition into F ever
+  fires again. (Possible attack: the core with that transition made halting is a 5-state machine started
+  from the configuration right after the last visit; prove it never halts, e.g. with FAR/CPS adapted to a
+  non-blank initial tape.)

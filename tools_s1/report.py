@@ -287,6 +287,7 @@ def main():
         if m in nh:
             r = nh[m]
             f["near_halt"] = {"visits_to_halting_state": r["n_visits"], "within_steps": r["sim_steps"],
+                              "silent_since": (r["last_times"] or [0])[-1],
                               "first_visit_times": r["first_times"], "last_visit_times": r["last_times"],
                               "distinct_local_contexts": r["n_contexts"], "top_contexts": r["top_contexts"][:3]}
     try:
@@ -581,6 +582,10 @@ def main():
              and f["near_halt"]["distinct_local_contexts"] > 1]
     L.append("- **Rare near-halt machines: the state holding the halting transition is entered <= 20 times in 2^29 steps, always in the SAME local tape context** — the whole halting question reduces to 'is that state only ever entered in this context?'; candidates for a halting-context invariant proof (and the big sibling groups S01-S03 are all of this kind; members differ only in the rarely-used state) (%d): %s" % (len(rare1), ids(rare1)))
     L.append("- Rare near-halt machines with several entry contexts (%d): %s" % (len(rare2), ids(rare2)))
+    silent = sorted([(f["near_halt"]["within_steps"] / max(f["near_halt"]["silent_since"], 1), m, f) for m, f in feats.items()
+                     if f.get("near_halt") and f["near_halt"]["visits_to_halting_state"] <= 20], key=lambda x: -x[0])
+    silent = [(m, f) for r, m, f in silent if r >= 100]
+    L.append("  - of these, halting state silent for >= 100x its last visit time (last visit at t, no visit up to 2^29 >= 100 t) (%d): %s. E.g. 9129 visited its halting state F only at t=40900 and t=612167 and never again up to 2^33 = 8.6e9 steps (same for 13768, 25839, 65180 up to 2^33): after the transient they run as 5-state cores, and the open question is whether the rare transition into F ever fires again." % (len(silent), ids(silent)))
     L.append("- **Big sibling groups (one technique may settle the whole group)**: see the sibling table below (S01-S03 are 15/14/14 F7 machines).")
     nfit = sum(1 for f in feats.values() if f["dynf"].get("macro_fit"))
     exact = [(m, f) for m, f in feats.items() if (f["dynf"].get("macro_fit") or {}).get("exact_frac", 0) >= 0.99]

@@ -816,6 +816,7 @@
     "near_halt": {
      "visits_to_halting_state": 16,
      "within_steps": 536870912,
+     "silent_since": 136905561,
      "first_visit_times": [
       145,
       338,
@@ -1470,6 +1471,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 38631743,
+     "silent_since": 38631743,
      "first_visit_times": [
       2,
       13,
@@ -2143,6 +2145,7 @@
     "near_halt": {
      "visits_to_halting_state": 2,
      "within_steps": 536870912,
+     "silent_since": 612167,
      "first_visit_times": [
       40900,
       612167
@@ -3913,6 +3916,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 18863923,
      "first_visit_times": [
       49250,
       18721953,
@@ -5423,6 +5427,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 126921720,
      "first_visit_times": [
       49250,
       35644300,
@@ -7706,6 +7711,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 6437978,
      "first_visit_times": [
       40900,
       842459,
@@ -7940,6 +7946,7 @@
     "near_halt": {
      "visits_to_halting_state": 90,
      "within_steps": 536870912,
+     "silent_since": 255057597,
      "first_visit_times": [
       9,
       67,
@@ -10548,6 +10555,7 @@
     "near_halt": {
      "visits_to_halting_state": 115,
      "within_steps": 536870912,
+     "silent_since": 523146336,
      "first_visit_times": [
       43,
       116,
@@ -11958,6 +11966,7 @@
     "near_halt": {
      "visits_to_halting_state": 74,
      "within_steps": 536870912,
+     "silent_since": 180825717,
      "first_visit_times": [
       139,
       291,
@@ -12934,6 +12943,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 169849879,
+     "silent_since": 169849879,
      "first_visit_times": [
       2055,
       2060,
@@ -17631,6 +17641,7 @@
     "near_halt": {
      "visits_to_halting_state": 6,
      "within_steps": 536870912,
+     "silent_since": 4072132,
      "first_visit_times": [
       9,
       120,
@@ -19191,6 +19202,7 @@
     "near_halt": {
      "visits_to_halting_state": 12,
      "within_steps": 536870912,
+     "silent_since": 330517020,
      "first_visit_times": [
       93,
       525,
@@ -19398,6 +19410,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 18863919,
      "first_visit_times": [
       49250,
       18721951,
@@ -21761,6 +21774,7 @@
     "near_halt": {
      "visits_to_halting_state": 5,
      "within_steps": 536870912,
+     "silent_since": 408344718,
      "first_visit_times": [
       39735,
       6895082,
@@ -23949,6 +23963,7 @@
     "near_halt": {
      "visits_to_halting_state": 6,
      "within_steps": 536870912,
+     "silent_since": 43330989,
      "first_visit_times": [
       49250,
       172820,
@@ -25896,6 +25911,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 166846792,
      "first_visit_times": [
       39735,
       5839644,
@@ -26543,6 +26559,7 @@
     "near_halt": {
      "visits_to_halting_state": 37,
      "within_steps": 536870912,
+     "silent_since": 521189376,
      "first_visit_times": [
       2,
       29,
@@ -30092,6 +30109,7 @@
     "near_halt": {
      "visits_to_halting_state": 2,
      "within_steps": 536870912,
+     "silent_since": 390893439,
      "first_visit_times": [
       49250,
       390893439
@@ -30697,6 +30715,7 @@
     "near_halt": {
      "visits_to_halting_state": 15,
      "within_steps": 536870912,
+     "silent_since": 2898606,
      "first_visit_times": [
       71,
       806,
@@ -37902,6 +37921,7 @@
     "near_halt": {
      "visits_to_halting_state": 6,
      "within_steps": 536870912,
+     "silent_since": 4072132,
      "first_visit_times": [
       9,
       120,
@@ -38120,6 +38140,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 166848681,
      "first_visit_times": [
       40900,
       5841211,
@@ -39951,6 +39972,7 @@
     "near_halt": {
      "visits_to_halting_state": 24,
      "within_steps": 536870912,
+     "silent_since": 321692682,
      "first_visit_times": [
       10,
       24,
@@ -42637,6 +42659,7 @@
     "near_halt": {
      "visits_to_halting_state": 58,
      "within_steps": 536870912,
+     "silent_since": 518727558,
      "first_visit_times": [
       38,
       197,
@@ -43389,6 +43412,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 210849252,
      "first_visit_times": [
       39735,
       38549907,
@@ -43901,6 +43925,7 @@
     "near_halt": {
      "visits_to_halting_state": 20,
      "within_steps": 536870912,
+     "silent_since": 395485246,
      "first_visit_times": [
       2,
       41,
@@ -44113,6 +44138,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 303718702,
      "first_visit_times": [
       40900,
       483351,
@@ -44508,6 +44534,7 @@
     "near_halt": {
      "visits_to_halting_state": 10,
      "within_steps": 536870912,
+     "silent_since": 153303848,
      "first_visit_times": [
       1,
       40,
@@ -47391,6 +47418,7 @@
     "near_halt": {
      "visits_to_halting_state": 15,
      "within_steps": 536870912,
+     "silent_since": 455,
      "first_visit_times": [
       8,
       10,
@@ -48904,6 +48932,7 @@
     "near_halt": {
      "visits_to_halting_state": 20,
      "within_steps": 536870912,
+     "silent_since": 529078477,
      "first_visit_times": [
       28,
       145,
@@ -53922,6 +53951,7 @@
     "near_halt": {
      "visits_to_halting_state": 5,
      "within_steps": 536870912,
+     "silent_since": 83341006,
      "first_visit_times": [
       39735,
       84611,
@@ -54349,6 +54379,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 53413958,
+     "silent_since": 53413958,
      "first_visit_times": [
       3,
       16,
@@ -55158,6 +55189,7 @@
     "near_halt": {
      "visits_to_halting_state": 23,
      "within_steps": 536870912,
+     "silent_since": 135460719,
      "first_visit_times": [
       5989,
       5994,
@@ -62271,6 +62303,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 6436653,
      "first_visit_times": [
       39735,
       841214,
@@ -65717,6 +65750,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 7941550,
      "first_visit_times": [
       39735,
       1019160,
@@ -66181,6 +66215,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 33152112,
      "first_visit_times": [
       39735,
       610716,
@@ -77560,6 +77595,7 @@
     "near_halt": {
      "visits_to_halting_state": 2,
      "within_steps": 536870912,
+     "silent_since": 610822,
      "first_visit_times": [
       39735,
       610822
@@ -78291,6 +78327,7 @@
     "near_halt": {
      "visits_to_halting_state": 8,
      "within_steps": 536870912,
+     "silent_since": 247867492,
      "first_visit_times": [
       145,
       585,
@@ -79660,6 +79697,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 303716971,
      "first_visit_times": [
       39735,
       482024,
@@ -81888,6 +81926,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 143792,
      "first_visit_times": [
       71,
       719,
@@ -82562,6 +82601,7 @@
     "near_halt": {
      "visits_to_halting_state": 49,
      "within_steps": 536870912,
+     "silent_since": 448880534,
      "first_visit_times": [
       5,
       40,
@@ -86960,6 +87000,7 @@
     "near_halt": {
      "visits_to_halting_state": 142,
      "within_steps": 536870912,
+     "silent_since": 359046708,
      "first_visit_times": [
       1,
       94,
@@ -88749,6 +88790,7 @@
     "near_halt": {
      "visits_to_halting_state": 2,
      "within_steps": 536870912,
+     "silent_since": 610842,
      "first_visit_times": [
       39735,
       610842
@@ -91383,6 +91425,7 @@
     "near_halt": {
      "visits_to_halting_state": 10,
      "within_steps": 536870912,
+     "silent_since": 166999737,
      "first_visit_times": [
       37,
       227,
@@ -91792,6 +91835,7 @@
     "near_halt": {
      "visits_to_halting_state": 13,
      "within_steps": 536870912,
+     "silent_since": 468136719,
      "first_visit_times": [
       16,
       117,
@@ -92898,6 +92942,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 144626322,
+     "silent_since": 144626322,
      "first_visit_times": [
       107,
       176,
@@ -93127,6 +93172,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 67730062,
+     "silent_since": 67730062,
      "first_visit_times": [
       4,
       22,
@@ -94843,6 +94889,7 @@
     "near_halt": {
      "visits_to_halting_state": 19,
      "within_steps": 536870912,
+     "silent_since": 364157566,
      "first_visit_times": [
       28,
       179,
@@ -95047,6 +95094,7 @@
     "near_halt": {
      "visits_to_halting_state": 11,
      "within_steps": 536870912,
+     "silent_since": 297999451,
      "first_visit_times": [
       150,
       284,
@@ -104305,6 +104353,7 @@
     "near_halt": {
      "visits_to_halting_state": 23,
      "within_steps": 536870912,
+     "silent_since": 12962688,
      "first_visit_times": [
       1,
       162,
@@ -106293,6 +106342,7 @@
     "near_halt": {
      "visits_to_halting_state": 5,
      "within_steps": 536870912,
+     "silent_since": 21705,
      "first_visit_times": [
       71,
       322,
@@ -106730,6 +106780,7 @@
     "near_halt": {
      "visits_to_halting_state": 116,
      "within_steps": 536870912,
+     "silent_since": 199026139,
      "first_visit_times": [
       66,
       106,
@@ -106969,6 +107020,7 @@
     "near_halt": {
      "visits_to_halting_state": 7,
      "within_steps": 536870912,
+     "silent_since": 88991022,
      "first_visit_times": [
       39735,
       84625,
@@ -114720,6 +114772,7 @@
     "near_halt": {
      "visits_to_halting_state": 91,
      "within_steps": 536870912,
+     "silent_since": 514266455,
      "first_visit_times": [
       83,
       227,
@@ -116545,6 +116598,7 @@
     "near_halt": {
      "visits_to_halting_state": 15,
      "within_steps": 536870912,
+     "silent_since": 289978408,
      "first_visit_times": [
       145,
       512,
@@ -118550,6 +118604,7 @@
     "near_halt": {
      "visits_to_halting_state": 156,
      "within_steps": 536870912,
+     "silent_since": 387196868,
      "first_visit_times": [
       27,
       60,
@@ -118806,6 +118861,7 @@
     "near_halt": {
      "visits_to_halting_state": 13,
      "within_steps": 536870912,
+     "silent_since": 332166745,
      "first_visit_times": [
       1,
       96,
@@ -119953,6 +120009,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 338646218,
      "first_visit_times": [
       1,
       49253,
@@ -126771,6 +126828,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 81278704,
      "first_visit_times": [
       49250,
       18690485,
@@ -127832,6 +127890,7 @@
     "near_halt": {
      "visits_to_halting_state": 75,
      "within_steps": 536870912,
+     "silent_since": 381957785,
      "first_visit_times": [
       6,
       70,
@@ -131537,6 +131596,7 @@
     "near_halt": {
      "visits_to_halting_state": 19,
      "within_steps": 536870912,
+     "silent_since": 240683837,
      "first_visit_times": [
       139,
       1007,
@@ -131752,6 +131812,7 @@
     "near_halt": {
      "visits_to_halting_state": 13,
      "within_steps": 536870912,
+     "silent_since": 79160467,
      "first_visit_times": [
       145,
       279,
@@ -132583,6 +132644,7 @@
     "near_halt": {
      "visits_to_halting_state": 18,
      "within_steps": 536870912,
+     "silent_since": 173166341,
      "first_visit_times": [
       139,
       1009,
@@ -132782,6 +132844,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 2822070,
      "first_visit_times": [
       71,
       2268,
@@ -135384,6 +135447,7 @@
     "near_halt": {
      "visits_to_halting_state": 17,
      "within_steps": 536870912,
+     "silent_since": 313662146,
      "first_visit_times": [
       24568,
       31730,
@@ -137066,6 +137130,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 272802006,
+     "silent_since": 272802006,
      "first_visit_times": [
       44,
       80,
@@ -137273,6 +137338,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 303718696,
      "first_visit_times": [
       40900,
       483349,
@@ -140030,6 +140096,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 125838894,
      "first_visit_times": [
       40900,
       34570394,
@@ -140221,6 +140288,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 33153677,
      "first_visit_times": [
       40900,
       612041,
@@ -140812,6 +140880,7 @@
     "near_halt": {
      "visits_to_halting_state": 2,
      "within_steps": 536870912,
+     "silent_since": 390893441,
      "first_visit_times": [
       49250,
       390893441
@@ -145309,6 +145378,7 @@
     "near_halt": {
      "visits_to_halting_state": 75,
      "within_steps": 536870912,
+     "silent_since": 381957786,
      "first_visit_times": [
       7,
       71,
@@ -145850,6 +145920,7 @@
     "near_halt": {
      "visits_to_halting_state": 232,
      "within_steps": 536870912,
+     "silent_since": 25500758,
      "first_visit_times": [
       7,
       17,
@@ -146089,6 +146160,7 @@
     "near_halt": {
      "visits_to_halting_state": 2,
      "within_steps": 536870912,
+     "silent_since": 612153,
      "first_visit_times": [
       40900,
       612153
@@ -154647,6 +154719,7 @@
     "near_halt": {
      "visits_to_halting_state": 144,
      "within_steps": 536870912,
+     "silent_since": 449374056,
      "first_visit_times": [
       4,
       16,
@@ -155386,6 +155459,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 338646243,
      "first_visit_times": [
       49250,
       5644097,
@@ -158331,6 +158405,7 @@
     "near_halt": {
      "visits_to_halting_state": 51,
      "within_steps": 536870912,
+     "silent_since": 523125996,
      "first_visit_times": [
       8,
       49,
@@ -164048,6 +164123,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 303716977,
      "first_visit_times": [
       39735,
       482026,
@@ -167698,6 +167774,7 @@
     "near_halt": {
      "visits_to_halting_state": 5,
      "within_steps": 536870912,
+     "silent_since": 39210922,
      "first_visit_times": [
       49250,
       217985,
@@ -167893,6 +167970,7 @@
     "near_halt": {
      "visits_to_halting_state": 5,
      "within_steps": 536870912,
+     "silent_since": 83342651,
      "first_visit_times": [
       40900,
       85776,
@@ -172702,6 +172780,7 @@
     "near_halt": {
      "visits_to_halting_state": 45,
      "within_steps": 536870912,
+     "silent_since": 417910056,
      "first_visit_times": [
       6,
       22,
@@ -175626,6 +175705,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 308077502,
      "first_visit_times": [
       49250,
       3777100,
@@ -175857,6 +175937,7 @@
     "near_halt": {
      "visits_to_halting_state": 20,
      "within_steps": 536870912,
+     "silent_since": 293597990,
      "first_visit_times": [
       1,
       18,
@@ -176257,6 +176338,7 @@
     "near_halt": {
      "visits_to_halting_state": 200,
      "within_steps": 536870912,
+     "silent_since": 126402753,
      "first_visit_times": [
       9,
       25,
@@ -178073,6 +178155,7 @@
     "near_halt": {
      "visits_to_halting_state": 97,
      "within_steps": 536870912,
+     "silent_since": 96222302,
      "first_visit_times": [
       43,
       156,
@@ -179297,6 +179380,7 @@
     "near_halt": {
      "visits_to_halting_state": 20,
      "within_steps": 536870912,
+     "silent_since": 304376808,
      "first_visit_times": [
       15,
       464,
@@ -180470,6 +180554,7 @@
     "near_halt": {
      "visits_to_halting_state": 53,
      "within_steps": 536870912,
+     "silent_since": 108281008,
      "first_visit_times": [
       20,
       32,
@@ -181546,6 +181631,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 13535606,
+     "silent_since": 13535606,
      "first_visit_times": [
       2,
       30,
@@ -184709,6 +184795,7 @@
     "near_halt": {
      "visits_to_halting_state": 39,
      "within_steps": 536870912,
+     "silent_since": 186270373,
      "first_visit_times": [
       4,
       22,
@@ -184945,6 +185032,7 @@
     "near_halt": {
      "visits_to_halting_state": 7,
      "within_steps": 536870912,
+     "silent_since": 88991010,
      "first_visit_times": [
       39735,
       84623,
@@ -185575,6 +185663,7 @@
     "near_halt": {
      "visits_to_halting_state": 19,
      "within_steps": 536870912,
+     "silent_since": 8289914,
      "first_visit_times": [
       71,
       500,
@@ -190391,6 +190480,7 @@
     "near_halt": {
      "visits_to_halting_state": 7,
      "within_steps": 536870912,
+     "silent_since": 88992587,
      "first_visit_times": [
       40900,
       85790,
@@ -193502,6 +193592,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 68762084,
+     "silent_since": 68762084,
      "first_visit_times": [
       2,
       16,
@@ -194111,6 +194202,7 @@
     "near_halt": {
      "visits_to_halting_state": 20,
      "within_steps": 536870912,
+     "silent_since": 395412673,
      "first_visit_times": [
       1,
       28,
@@ -197275,6 +197367,7 @@
     "near_halt": {
      "visits_to_halting_state": 20,
      "within_steps": 536870912,
+     "silent_since": 364087909,
      "first_visit_times": [
       2,
       33,
@@ -197487,6 +197580,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 210851137,
      "first_visit_times": [
       40900,
       38551392,
@@ -199971,6 +200065,7 @@
     "near_halt": {
      "visits_to_halting_state": 5,
      "within_steps": 536870912,
+     "silent_since": 408346603,
      "first_visit_times": [
       40900,
       6896647,
@@ -200557,6 +200652,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 308402142,
      "first_visit_times": [
       49250,
       3808590,
@@ -204454,6 +204550,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 166846796,
      "first_visit_times": [
       39735,
       5839646,
@@ -204624,6 +204721,7 @@
     "near_halt": {
      "visits_to_halting_state": 4,
      "within_steps": 536870912,
+     "silent_since": 143786,
      "first_visit_times": [
       71,
       717,
@@ -207062,6 +207160,7 @@
     "near_halt": {
      "visits_to_halting_state": 21,
      "within_steps": 536870912,
+     "silent_since": 364227212,
      "first_visit_times": [
       2,
       23,
@@ -212475,6 +212574,7 @@
     "near_halt": {
      "visits_to_halting_state": 55,
      "within_steps": 536870912,
+     "silent_since": 304614804,
      "first_visit_times": [
       89,
       259,
@@ -219545,6 +219645,7 @@
     "near_halt": {
      "visits_to_halting_state": 7,
      "within_steps": 536870912,
+     "silent_since": 88992587,
      "first_visit_times": [
       40900,
       85790,
@@ -220125,6 +220226,7 @@
     "near_halt": {
      "visits_to_halting_state": 300,
      "within_steps": 92389974,
+     "silent_since": 92389974,
      "first_visit_times": [
       70,
       232,
@@ -220337,6 +220439,7 @@
     "near_halt": {
      "visits_to_halting_state": 3,
      "within_steps": 536870912,
+     "silent_since": 81278676,
      "first_visit_times": [
       49250,
       18690471,
