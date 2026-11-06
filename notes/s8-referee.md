@@ -801,3 +801,11 @@ checker changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verifi
 ### 2026-11-06 17:23 UTC
 No claims anywhere; no branch committed since 22:44 (swarm idle ~18.7 h); protected files unchanged; no
 checker changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
+
+### Audit 2026-11-06 17:43 UTC
+- `git fetch origin`: no new commits on any `swarm/*` branch (latest non-referee commit still s1-triage 2026-11-05 22:44).
+- Protected files: holdout.txt sha256 unchanged on every branch; tools/tm.py still absent everywhere (never existed in this repo).
+- Claims: every `results/*.jsonl` (s2, s3, s4, s5, s6, s7) still 0 claims (NONHALT=0, HALT=0). Nothing to re-check.
+- Checker files: no diffs against my review baselines (s2 a786c67, s3 c7af1b7, s4 5c055ec, s5 6f588b3, s6 44da289).
+- Strong set unchanged: 597 direct-verified + 326 macrosim-verified halters.
+- Leaderboard: still empty (no machine has a claimed status from any session).
