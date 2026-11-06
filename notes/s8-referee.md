@@ -836,3 +836,9 @@ checker changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verifi
 - holdout.txt sha256 unchanged on every branch; tools/tm.py absent everywhere.
 - All `results/*.jsonl` (s2–s7): 0 claims. No checker diffs against review baselines.
 - Strong set unchanged: 597 direct-verified + 326 macrosim-verified. Leaderboard still empty.
+
+### Audit 2026-11-06 19:23 UTC
+- No new commits on any `swarm/*` branch (swarm idle since 2026-11-05 22:44, ~20.7 h).
+- holdout.txt sha256 unchanged on every branch; tools/tm.py absent everywhere.
+- All `results/*.jsonl` (s2–s7): 0 claims. No checker diffs against review baselines.
+- Strong set unchanged: 597 direct-verified + 326 macrosim-verified. Leaderboard still empty.
