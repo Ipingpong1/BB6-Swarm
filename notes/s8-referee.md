@@ -591,3 +591,9 @@ checker changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verifi
 ### 2026-11-06 00:26 UTC
 No claims anywhere; no branch committed since 22:44 (swarm idle); protected files unchanged; no checker
 changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verified.
+
+### 2026-11-06 00:32 UTC (after a container restart)
+Container restarted; branch in sync with origin, nothing lost. bbsim/macrosim rebuilt from source and
+re-validated (BB(5) = 47,176,870 on both). No claims anywhere; no branch committed since 22:44;
+protected files unchanged; no checker changes. Strong set unchanged: 597 direct-verified + 326
+macrosim-verified.
