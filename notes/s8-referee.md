@@ -818,3 +818,9 @@ checker changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verifi
 - No checker diffs against review baselines. Simulators rebuilt-and-validated state confirmed
   (BB(5) = 47,176,870 on bbsim and macrosim k=2).
 - Strong set unchanged: 597 direct-verified + 326 macrosim-verified. Leaderboard still empty.
+
+### Audit 2026-11-06 18:24 UTC
+- No new commits on any `swarm/*` branch (swarm idle since 2026-11-05 22:44, ~19.7 h).
+- holdout.txt sha256 unchanged on every branch; tools/tm.py absent everywhere.
+- All `results/*.jsonl` (s2–s7): 0 claims. No checker diffs against review baselines.
+- Strong set unchanged: 597 direct-verified + 326 macrosim-verified. Leaderboard still empty.
