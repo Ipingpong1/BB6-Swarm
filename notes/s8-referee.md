@@ -809,3 +809,12 @@ checker changes. Strong set unchanged: 597 direct-verified + 326 macrosim-verifi
 - Checker files: no diffs against my review baselines (s2 a786c67, s3 c7af1b7, s4 5c055ec, s5 6f588b3, s6 44da289).
 - Strong set unchanged: 597 direct-verified + 326 macrosim-verified halters.
 - Leaderboard: still empty (no machine has a claimed status from any session).
+
+### Audit 2026-11-06 18:05 UTC
+- No new commits on any `swarm/*` branch (swarm idle since 2026-11-05 22:44, ~19.4 h).
+- holdout.txt sha256 unchanged on every branch; tools/tm.py absent everywhere.
+- All `results/*.jsonl` (s2–s7): 0 claims. Session notes re-scanned for informal claims: none
+  (s4's 127123 entry is a conditional criterion + NO-HALT-BEFORE lower bound, already reviewed).
+- No checker diffs against review baselines. Simulators rebuilt-and-validated state confirmed
+  (BB(5) = 47,176,870 on bbsim and macrosim k=2).
+- Strong set unchanged: 597 direct-verified + 326 macrosim-verified. Leaderboard still empty.
